@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<defs><radialGradient id="bg"><stop stop-color="#265067"/><stop offset="1" stop-color="#14273b"/></radialGradient><linearGradient id="a" x2="0.8" y2="1"><stop stop-color="#ffbfa0"/><stop offset="1" stop-color="#216173"/></linearGradient><pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="17" r="1.6" fill="#88e1df" opacity=".19"/></pattern></defs>
+<rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#dots)"/>
+<g transform="translate(400 225)" stroke="#ffbfa0" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" fill="none">
+<g opacity=".22" stroke-width="3"><path d="M-400 -77H-290L-242 -29M400 77H290L242 29M-400 -48H-302L-254 0M400 48H302L254 0"/><circle r="187" stroke-dasharray="2 16"/></g>
+<circle cx="68" cy="-59" r="79" fill="#ffcca2" stroke="none"/><path fill="#326578" stroke="none" d="M-400 98L-163 -107L-25 13L38 -38L209 92L400 -38V225H-400Z"/><path stroke="none" fill="#164556" d="M-400 -58L-100 115L176 -53L400 83V225H-400Z"/><path d="M-400 111Q-250 89 0 112T400 97V225H-400Z" fill="#246778" stroke="none"/><path d="M-86 139H124M-37 163H58M-3 187H24" stroke-width="5"/>
+</g></svg>

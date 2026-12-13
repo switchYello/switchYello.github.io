@@ -11,12 +11,12 @@
 <entry><title>使用 Docker macvlan 为容器分配独立 IP</title><id>https://www.zshell.top/2533120124.html</id><link href="https://www.zshell.top/2533120124.html"/>
       <published>2025-05-13T16:00:00.000Z</published><updated>2025-05-13T16:00:00.000Z</updated>
       <summary>希望容器像局域网中的独立设备一样拥有自己的地址，记录 macvlan 网络的配置方式。</summary></entry>
-<entry><title>systemd 的两个系统服务目录有什么区别？</title><id>https://www.zshell.top/3242209425.html</id><link href="https://www.zshell.top/3242209425.html"/>
-      <published>2025-04-29T16:00:00.000Z</published><updated>2025-04-29T16:00:00.000Z</updated>
-      <summary>对比 /etc/systemd/system 和 /lib/systemd/system，区分本地服务配置与软件包提供的单元文件。</summary></entry>
 <entry><title>如何删除 Syncthing 中已忽略的文件？</title><id>https://www.zshell.top/1745260155.html</id><link href="https://www.zshell.top/1745260155.html"/>
       <published>2025-04-29T16:00:00.000Z</published><updated>2025-04-29T16:00:00.000Z</updated>
       <summary>同步规则忽略文件后，磁盘上的旧文件仍然存在。记录处理这些残留文件的经历。</summary></entry>
+<entry><title>systemd 的两个系统服务目录有什么区别？</title><id>https://www.zshell.top/3242209425.html</id><link href="https://www.zshell.top/3242209425.html"/>
+      <published>2025-04-29T16:00:00.000Z</published><updated>2025-04-29T16:00:00.000Z</updated>
+      <summary>对比 /etc/systemd/system 和 /lib/systemd/system，区分本地服务配置与软件包提供的单元文件。</summary></entry>
 <entry><title>最近的反思</title><id>https://www.zshell.top/1880172858.html</id><link href="https://www.zshell.top/1880172858.html"/>
       <published>2024-10-17T16:00:00.000Z</published><updated>2024-10-17T16:00:00.000Z</updated>
       <summary>白天精神不济，晚上回家却迟迟不睡。回顾最近的作息和工作状态，给自己列出几项改变。</summary></entry>
