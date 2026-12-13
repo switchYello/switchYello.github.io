@@ -121,3 +121,37 @@
     box-shadow: 0 0 0 1px var(--line-color), 0 6px 20px rgba(0, 0, 0, .28);
   }
 }
+
+/* Home and pagination only */
+.blog-home .home-title { font-size: clamp(1.85rem, 4vw, 3rem); font-weight: 650; letter-spacing: .06em; margin: 0 0 .85rem; }
+.blog-home .banner-text { text-shadow: 0 2px 12px #0008; }
+.blog-home .banner-text .h2 { font-size: clamp(.95rem, 1.6vw, 1.25rem); line-height: 1.65; min-height: 1.65em; }
+.blog-home #navbar:not(.top-nav-collapse):not(.navbar-col-show) { background: transparent; box-shadow: none; }
+@supports (backdrop-filter: blur(12px)) {
+  .blog-home #navbar.top-nav-collapse { background: rgba(31,48,67,.84); backdrop-filter: blur(12px); }
+}
+.blog-home main > .container { max-width: 1080px; }
+.blog-home #board > .container .col-md-10 { flex: 0 0 100%; max-width: 100%; }
+.blog-home .home-heading { display: flex; align-items: center; justify-content: space-between; padding: 0 15px 1.15rem; }
+.blog-home .home-heading h2 { font-size: 1.15rem; font-weight: 600; margin: 0; }
+.blog-home .home-heading a { color: var(--sec-text-color); font-size: .9rem; }
+.blog-home .index-card { padding: 1.6rem 0; margin-bottom: 0; border-top: 1px solid var(--line-color); transition: background-color .16s; }
+.blog-home .index-header { font-size: 22px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.blog-home .index-excerpt { display: block; height: auto; max-height: 5.25em; margin: .55rem 0 .8rem; font-size: 16px; }
+.blog-home .index-excerpt > div { line-height: 1.75; -webkit-line-clamp: 3; }
+.blog-home .index-btm { display: flex; flex-wrap: wrap; align-items: center; font-size: .875rem; color: var(--sec-text-color); row-gap: .55rem; }
+.blog-home .home-duration { order: 1; }
+.blog-home .index-btm .post-meta:has(.icon-tags) { order: 2; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .45rem; }
+.blog-home .index-btm .icon-tags { display: none; }
+.blog-home .index-btm a[href*="/tags/"] { padding: .15rem .6rem; border-radius: 1rem; background: rgba(100,140,180,.12); font-size: .81rem; }
+.blog-home #pagination :is(.page-number,.extend) { border-radius: 8px; }
+.blog-home #pagination .current { background: #28629e; color: white; }
+@media (hover:hover) {
+  .blog-home .index-card:hover { background: rgba(96,144,200,.055); }
+  .blog-home :is(.index-header,.home-heading) a:hover { color: var(--link-hover-color); }
+}
+@media (max-width: 768px) {
+  .blog-home .index-card { padding-block: 1.25rem; }
+  .blog-home .index-header { font-size: 19px; }
+  .blog-home .index-btm { font-size: .8rem; }
+}
