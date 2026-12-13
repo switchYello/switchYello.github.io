@@ -2,6 +2,7 @@
 
 (function() {
   // Modified from [hexo-generator-search](https://github.com/wzpan/hexo-generator-search)
+  var searchStarted = false;
   function localSearchFunc(path, searchSelector, resultSelector) {
     'use strict';
     // 0x00. environment initialization
@@ -17,14 +18,20 @@
       throw Error('No element selected by the resultSelector');
     }
 
+    if (searchStarted) return;
     if ($result.attr('class').indexOf('list-group-item') === -1) {
       $result.html('<div class="m-auto text-center"><div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div><br/>Loading...</div>');
     }
 
+    searchStarted = true;
     jQuery.ajax({
       // 0x01. load xml file
       url     : path,
       dataType: 'xml',
+      error: function() {
+        searchStarted = false;
+        $result.text('索引加载失败，请重新打开搜索。');
+      },
       success : function(xmlResponse) {
         // 0x02. parse xml file
         var dataList = jQuery('entry', xmlResponse).map(function() {
@@ -121,6 +128,7 @@
           $input.addClass('valid').removeClass('invalid');
           $result.html(resultHTML);
         });
+        if ($input.val()) $input.trigger('input');
       }
     });
   }
