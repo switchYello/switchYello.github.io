@@ -4490,6 +4490,33 @@
   
   
   <entry>
+    <title>忘记 MySQL 密码后的处理记录</title>
+    <link href="/2618678352.html"/>
+    <url>/2618678352.html</url>
+    
+    <content type="html"><![CDATA[<pre><code class="hljs">如果密码不小心忘记了，需要重置密码，请按照一下步骤来</code></pre><h2 id="1-vim-etc-my-cnf-加入skip-grant-tables"><a href="#1-vim-etc-my-cnf-加入skip-grant-tables" class="headerlink" title="1. vim &#x2F;etc&#x2F;my.cnf 加入skip-grant-tables"></a>1. vim &#x2F;etc&#x2F;my.cnf 加入skip-grant-tables</h2><pre><code class="hljs">注意5.7版本以上可能是 /etc/mysql/mysql.conf.d/mysqld.cnf 文件</code></pre><h2 id="重启mysql"><a href="#重启mysql" class="headerlink" title="重启mysql"></a>重启mysql</h2><pre><code class="hljs">/etc/init.d/mysql restart</code></pre><h2 id="无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）"><a href="#无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）" class="headerlink" title="无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）"></a>无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）</h2><pre><code class="hljs">mysql -uroot -puse mysql#旧版本update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;#5.7以后的版本删除了password字段，改为authentication_stringupdate user set authentication_string=password(&#39;123456&#39;) where user=&#39;root&#39; ;#如果还不可以请百度搜索 mysql5.7 修改密码</code></pre><h2 id="删除添加的skip-grant-tables-这一行"><a href="#删除添加的skip-grant-tables-这一行" class="headerlink" title="删除添加的skip-grant-tables 这一行"></a>删除添加的skip-grant-tables 这一行</h2><h2 id="重启mysql-1"><a href="#重启mysql-1" class="headerlink" title="重启mysql"></a>重启mysql</h2>]]></content>
+    
+    
+    <categories>
+      
+      <category>数据库</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>MySQL</tag>
+      
+      <tag>用户管理</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>用 OpenSSL 生成证书并配置 Nginx</title>
     <link href="/169366740.html"/>
     <url>/169366740.html</url>
@@ -4511,33 +4538,6 @@
       <tag>Nginx</tag>
       
       <tag>HTTPS</tag>
-      
-    </tags>
-    
-  </entry>
-  
-  
-  
-  <entry>
-    <title>忘记 MySQL 密码后的处理记录</title>
-    <link href="/2618678352.html"/>
-    <url>/2618678352.html</url>
-    
-    <content type="html"><![CDATA[<pre><code class="hljs">如果密码不小心忘记了，需要重置密码，请按照一下步骤来</code></pre><h2 id="1-vim-etc-my-cnf-加入skip-grant-tables"><a href="#1-vim-etc-my-cnf-加入skip-grant-tables" class="headerlink" title="1. vim &#x2F;etc&#x2F;my.cnf 加入skip-grant-tables"></a>1. vim &#x2F;etc&#x2F;my.cnf 加入skip-grant-tables</h2><pre><code class="hljs">注意5.7版本以上可能是 /etc/mysql/mysql.conf.d/mysqld.cnf 文件</code></pre><h2 id="重启mysql"><a href="#重启mysql" class="headerlink" title="重启mysql"></a>重启mysql</h2><pre><code class="hljs">/etc/init.d/mysql restart</code></pre><h2 id="无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）"><a href="#无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）" class="headerlink" title="无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）"></a>无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）</h2><pre><code class="hljs">mysql -uroot -puse mysql#旧版本update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;#5.7以后的版本删除了password字段，改为authentication_stringupdate user set authentication_string=password(&#39;123456&#39;) where user=&#39;root&#39; ;#如果还不可以请百度搜索 mysql5.7 修改密码</code></pre><h2 id="删除添加的skip-grant-tables-这一行"><a href="#删除添加的skip-grant-tables-这一行" class="headerlink" title="删除添加的skip-grant-tables 这一行"></a>删除添加的skip-grant-tables 这一行</h2><h2 id="重启mysql-1"><a href="#重启mysql-1" class="headerlink" title="重启mysql"></a>重启mysql</h2>]]></content>
-    
-    
-    <categories>
-      
-      <category>数据库</category>
-      
-    </categories>
-    
-    
-    <tags>
-      
-      <tag>MySQL</tag>
-      
-      <tag>用户管理</tag>
       
     </tags>
     

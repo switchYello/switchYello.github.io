@@ -1,3 +1,106 @@
+/* Article typography: use installed fonts only. */
+.post-content .markdown-body {
+  max-width: 960px;
+  margin-inline: auto;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  line-break: strict;
+  word-break: normal;
+  letter-spacing: .025em;
+  text-autospace: normal;
+  --reading-code-size: 14px;
+}
+.post-content .markdown-body p { margin-block: 0 1.05em; }
+.post-content .markdown-body > p:not(:has(img, picture, video, iframe)) {
+  text-indent: 2em;
+}
+.post-content .markdown-body > p {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  text-align-last: start;
+}
+.post-content .markdown-body :is(h2, h3, h4) {
+  margin-block: 1.7em .65em;
+  line-height: 1.45;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.post-content .markdown-body h2 { font-size: 1.45em; }
+.post-content .markdown-body h3 { font-size: 1.23em; }
+.post-content .markdown-body h4 { font-size: 1.08em; }
+.post-content .markdown-body li + li { margin-top: .35em; }
+.post-content .markdown-body blockquote > p:last-child { margin-bottom: 0; }
+
+/* Widen the reading column and reserve space for Fluid's sidebar. */
+@media screen and (min-width: 992px) {
+  .row:has(> .col-lg-8 #board-ctn .post-content) {
+    justify-content: center;
+  }
+  .row:has(> .col-lg-8 #board-ctn .post-content) > .side-col:first-child {
+    display: none !important;
+  }
+  .col-lg-8:has(> #board-ctn .post-content) {
+    flex: 0 1 1100px;
+    min-width: 0;
+    max-width: 1100px;
+  }
+  .col-lg-8:has(> #board-ctn .post-content) + .side-col {
+    flex: 0 0 clamp(210px, 20vw, 280px);
+    max-width: none;
+  }
+  .row:has(> .col-lg-8 #board-ctn .post-content) {
+    flex-wrap: nowrap;
+  }
+  #board-ctn:has(.post-content) { max-width: 100%; }
+  #board-ctn .post-content {
+    max-width: 1040px;
+    padding-inline: clamp(24px, 2.5vw, 40px);
+  }
+}
+.post-content .markdown-body :is(pre, code, kbd, samp) {
+  font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: normal;
+  text-autospace: no-autospace;
+  line-break: auto;
+}
+.post-content .markdown-body :not(pre) > code:not(.hljs) {
+  padding: .12em .35em;
+  border-radius: 4px;
+  background: var(--highlight-bg-color);
+  color: var(--post-text-color);
+  font-size: .9em;
+}
+@media screen {
+  .post-content .markdown-body :is(figure.highlight, pre:not(figure.highlight pre)) {
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    background-color: var(--highlight-bg-color);
+    box-shadow: inset 0 0 0 1px var(--line-color);
+  }
+  .post-content .markdown-body pre,
+  .post-content .markdown-body pre > code {
+    /* Fluid sets the pre font size with !important. */
+    font-size: var(--reading-code-size) !important;
+    line-height: 1.65;
+    white-space: pre;
+    overflow-wrap: normal;
+    tab-size: 4;
+  }
+  .post-content .markdown-body figure.highlight pre { border-radius: 0; }
+}
+@media screen and (max-width: 768px) {
+  .post-content .markdown-body {
+    font-size: 16px;
+    line-height: 1.85;
+    letter-spacing: .015em;
+    --reading-code-size: 13px;
+  }
+  .post-content .markdown-body > p { text-align: start; }
+  .post-content .markdown-body figure.highlight td.gutter { display: none; }
+}
+
 .markdown-body { overflow-wrap: anywhere; min-width: 0; }
 .markdown-body pre, .markdown-body .highlight { overflow-x: auto; max-width: 100%; }
 .markdown-body > table { display: block; max-width: 100%; overflow-x: auto; }
@@ -7,3 +110,14 @@
 .related-posts { margin: 1.5rem 0; padding: 1rem 0; border-block: 1px solid var(--line-color); }
 .related-posts ul { margin: .5rem 0 0; padding-left: 1.3rem; }
 .related-posts li { line-height: 1.9; overflow-wrap: anywhere; }
+
+@media screen and (min-width: 992px) {
+  .side-col #toc {
+    background: var(--board-color);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(22, 34, 51, .06), 0 6px 20px rgba(22, 34, 51, .09);
+  }
+  [data-user-color-scheme="dark"] .side-col #toc {
+    box-shadow: 0 0 0 1px var(--line-color), 0 6px 20px rgba(0, 0, 0, .28);
+  }
+}
