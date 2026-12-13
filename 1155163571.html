@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -80,7 +80,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          323 字
+          324 字
         
       </span>
     
@@ -321,10 +321,10 @@
               <div class="markdown-body">
                 
                 <p>开发阶段需要添加一个过滤器来做一些log，方便调试，如打印方法执行时间，方法参数等信息</p>
-<h2 id="1-添加过滤器"><a href="#1-添加过滤器" class="headerlink" title="1. 添加过滤器"></a>1. 添加过滤器</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-meta">@Configuration</span><br>public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">FilterConfig</span> </span>&#123;<br><br>	<span class="hljs-comment">//配置filter，默认filter的顺序是最后执行的，可以修改，这里不进行修改</span><br>	<span class="hljs-comment">//springboot 默认会添加一些编码相关的filter在最前面，如果该顺序不要改太小，OrderedCharacterEncodingFilter的顺序是 `Ordered.HIGHEST_PRECEDENCE`</span><br>	<span class="hljs-comment">//这里使用默认顺序</span><br>	<span class="hljs-comment">//注意UrlPatterns不是ant路径模式，不要写成了 `/**`否则不生效</span><br>    <span class="hljs-meta">@Bean</span><br>    public <span class="hljs-title class_">FilterRegistrationBean</span> <span class="hljs-title function_">filterRegistrationBean</span>() &#123;<br>        <span class="hljs-title class_">FilterRegistrationBean</span>&lt;<span class="hljs-title class_">Filter</span>&gt; register = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FilterRegistrationBean</span>&lt;&gt;();<br>        register.<span class="hljs-title function_">setFilter</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">TimeFilter</span>());<br>        register.<span class="hljs-title function_">addUrlPatterns</span>(<span class="hljs-string">&quot;/*&quot;</span>);<br>        <span class="hljs-keyword">return</span> register;<br>    &#125;<br><br><br>	<span class="hljs-comment">//过滤器器打印请求路径和参数，方法执行完成统计执行毫秒值</span><br>    private <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">TimeFilter</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">Filter</span> </span>&#123;<br>        private <span class="hljs-keyword">static</span> <span class="hljs-title class_">Logger</span> log = <span class="hljs-title class_">LoggerFactory</span>.<span class="hljs-title function_">getLogger</span>(<span class="hljs-title class_">TimeFilter</span>.<span class="hljs-keyword">class</span>);<br><br>        <span class="hljs-meta">@Override</span><br>        public <span class="hljs-keyword">void</span> <span class="hljs-title function_">doFilter</span>(<span class="hljs-title class_">ServletRequest</span> request, <span class="hljs-title class_">ServletResponse</span> response, <span class="hljs-title class_">FilterChain</span> chain) throws <span class="hljs-title class_">IOException</span>, <span class="hljs-title class_">ServletException</span> &#123;<br>            <span class="hljs-title class_">HttpServletRequest</span> req = (<span class="hljs-title class_">HttpServletRequest</span>) request;<br>            long start = <span class="hljs-title class_">System</span>.<span class="hljs-title function_">currentTimeMillis</span>();<br>            log.<span class="hljs-title function_">info</span>(<span class="hljs-string">&quot;&#123;&#125; &#123;&#125;&quot;</span>, req.<span class="hljs-title function_">getServletPath</span>(), <span class="hljs-title class_">JSONObject</span>.<span class="hljs-title function_">toJSONString</span>(request.<span class="hljs-title function_">getParameterMap</span>()));<br>            chain.<span class="hljs-title function_">doFilter</span>(request, response);<br>            log.<span class="hljs-title function_">info</span>(<span class="hljs-string">&quot;&#123;&#125; &#123;&#125;ms&quot;</span>, req.<span class="hljs-title function_">getServletPath</span>(), <span class="hljs-title class_">System</span>.<span class="hljs-title function_">currentTimeMillis</span>() - start);<br>        &#125;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+<h2 id="一、添加过滤器"><a href="#一、添加过滤器" class="headerlink" title="一、添加过滤器"></a>一、添加过滤器</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-meta">@Configuration</span><br>public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">FilterConfig</span> </span>&#123;<br><br>	<span class="hljs-comment">//配置filter，默认filter的顺序是最后执行的，可以修改，这里不进行修改</span><br>	<span class="hljs-comment">//springboot 默认会添加一些编码相关的filter在最前面，如果该顺序不要改太小，OrderedCharacterEncodingFilter的顺序是 `Ordered.HIGHEST_PRECEDENCE`</span><br>	<span class="hljs-comment">//这里使用默认顺序</span><br>	<span class="hljs-comment">//注意UrlPatterns不是ant路径模式，不要写成了 `/**`否则不生效</span><br>    <span class="hljs-meta">@Bean</span><br>    public <span class="hljs-title class_">FilterRegistrationBean</span> <span class="hljs-title function_">filterRegistrationBean</span>() &#123;<br>        <span class="hljs-title class_">FilterRegistrationBean</span>&lt;<span class="hljs-title class_">Filter</span>&gt; register = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FilterRegistrationBean</span>&lt;&gt;();<br>        register.<span class="hljs-title function_">setFilter</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">TimeFilter</span>());<br>        register.<span class="hljs-title function_">addUrlPatterns</span>(<span class="hljs-string">&quot;/*&quot;</span>);<br>        <span class="hljs-keyword">return</span> register;<br>    &#125;<br><br><br>	<span class="hljs-comment">//过滤器器打印请求路径和参数，方法执行完成统计执行毫秒值</span><br>    private <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">TimeFilter</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">Filter</span> </span>&#123;<br>        private <span class="hljs-keyword">static</span> <span class="hljs-title class_">Logger</span> log = <span class="hljs-title class_">LoggerFactory</span>.<span class="hljs-title function_">getLogger</span>(<span class="hljs-title class_">TimeFilter</span>.<span class="hljs-keyword">class</span>);<br><br>        <span class="hljs-meta">@Override</span><br>        public <span class="hljs-keyword">void</span> <span class="hljs-title function_">doFilter</span>(<span class="hljs-title class_">ServletRequest</span> request, <span class="hljs-title class_">ServletResponse</span> response, <span class="hljs-title class_">FilterChain</span> chain) throws <span class="hljs-title class_">IOException</span>, <span class="hljs-title class_">ServletException</span> &#123;<br>            <span class="hljs-title class_">HttpServletRequest</span> req = (<span class="hljs-title class_">HttpServletRequest</span>) request;<br>            long start = <span class="hljs-title class_">System</span>.<span class="hljs-title function_">currentTimeMillis</span>();<br>            log.<span class="hljs-title function_">info</span>(<span class="hljs-string">&quot;&#123;&#125; &#123;&#125;&quot;</span>, req.<span class="hljs-title function_">getServletPath</span>(), <span class="hljs-title class_">JSONObject</span>.<span class="hljs-title function_">toJSONString</span>(request.<span class="hljs-title function_">getParameterMap</span>()));<br>            chain.<span class="hljs-title function_">doFilter</span>(request, response);<br>            log.<span class="hljs-title function_">info</span>(<span class="hljs-string">&quot;&#123;&#125; &#123;&#125;ms&quot;</span>, req.<span class="hljs-title function_">getServletPath</span>(), <span class="hljs-title class_">System</span>.<span class="hljs-title function_">currentTimeMillis</span>() - start);<br>        &#125;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
 
 <p>！！同理 相同的办法可以添加自定义servlet listener等，分别构造出一个 <code>ServletRegistrationBean</code> , <code>FilterRegistrationBean</code>,<code>ServletListenerRegistrationBean</code></p>
-<h2 id="2-添加拦截器"><a href="#2-添加拦截器" class="headerlink" title="2. 添加拦截器"></a>2. 添加拦截器</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-comment">//继承WebMvcConfigurationSupport</span><br><span class="hljs-meta">@Configuration</span><br>public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">WebConfig</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">WebMvcConfigurationSupport</span> </span>&#123;<br><br>    <span class="hljs-comment">//重写此方法</span><br>    <span class="hljs-comment">//注意此处的路径格式是ant模式</span><br>       <span class="hljs-meta">@Override</span><br>    protected <span class="hljs-keyword">void</span> <span class="hljs-title function_">addInterceptors</span>(<span class="hljs-title class_">InterceptorRegistry</span> reg) &#123;<br>        reg.<span class="hljs-title function_">addInterceptor</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">loginInterceptor</span>())<br>                .<span class="hljs-title function_">addPathPatterns</span>(<span class="hljs-string">&quot;/**&quot;</span>);<br>    &#125;<br><br><br>    private <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">loginInterceptor</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">HandlerInterceptor</span> </span>&#123;<br>        <span class="hljs-meta">@Override</span><br>        public boolean <span class="hljs-title function_">preHandle</span>(<span class="hljs-title class_">HttpServletRequest</span> request, <span class="hljs-title class_">HttpServletResponse</span> response, <span class="hljs-title class_">Object</span> handler) throws <span class="hljs-title class_">Exception</span> &#123;<br>            <span class="hljs-title class_">System</span>.out.<span class="hljs-title function_">println</span>(<span class="hljs-string">&quot;请求经过拦截器&quot;</span>);<br>            <span class="hljs-keyword">return</span> <span class="hljs-keyword">true</span>;<br>        &#125;<br>    &#125;<br><br><br>&#125;<br><br></code></pre></td></tr></table></figure>
+<h2 id="二、添加拦截器"><a href="#二、添加拦截器" class="headerlink" title="二、添加拦截器"></a>二、添加拦截器</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-comment">//继承WebMvcConfigurationSupport</span><br><span class="hljs-meta">@Configuration</span><br>public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">WebConfig</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">WebMvcConfigurationSupport</span> </span>&#123;<br><br>    <span class="hljs-comment">//重写此方法</span><br>    <span class="hljs-comment">//注意此处的路径格式是ant模式</span><br>       <span class="hljs-meta">@Override</span><br>    protected <span class="hljs-keyword">void</span> <span class="hljs-title function_">addInterceptors</span>(<span class="hljs-title class_">InterceptorRegistry</span> reg) &#123;<br>        reg.<span class="hljs-title function_">addInterceptor</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">loginInterceptor</span>())<br>                .<span class="hljs-title function_">addPathPatterns</span>(<span class="hljs-string">&quot;/**&quot;</span>);<br>    &#125;<br><br><br>    private <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">loginInterceptor</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">HandlerInterceptor</span> </span>&#123;<br>        <span class="hljs-meta">@Override</span><br>        public boolean <span class="hljs-title function_">preHandle</span>(<span class="hljs-title class_">HttpServletRequest</span> request, <span class="hljs-title class_">HttpServletResponse</span> response, <span class="hljs-title class_">Object</span> handler) throws <span class="hljs-title class_">Exception</span> &#123;<br>            <span class="hljs-title class_">System</span>.out.<span class="hljs-title function_">println</span>(<span class="hljs-string">&quot;请求经过拦截器&quot;</span>);<br>            <span class="hljs-keyword">return</span> <span class="hljs-keyword">true</span>;<br>        &#125;<br>    &#125;<br><br><br>&#125;<br><br></code></pre></td></tr></table></figure>
 
                 
               </div>
@@ -377,49 +377,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Spring Boot 注册过滤器、Servlet、监听器和拦截器</div>
-      <div>https://www.zshell.top/1155163571.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2019年10月10日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -738,5 +695,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

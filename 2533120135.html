@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -80,7 +80,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          774 字
+          778 字
         
       </span>
     
@@ -320,18 +320,18 @@
             
               <div class="markdown-body">
                 
-                <h2 id="线程切换与预取"><a href="#线程切换与预取" class="headerlink" title="线程切换与预取"></a>线程切换与预取</h2><p>reactor会在很多地方使用到缓存，或者称为预取功能。但当上游生产的对象比较大想要减少预取的数量时可能会踩到坑，需要格外注意。</p>
-<h2 id="示例代码"><a href="#示例代码" class="headerlink" title="示例代码"></a>示例代码</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br>    Flux.range(<span class="hljs-number">0</span>, <span class="hljs-number">10000</span>)<br>            .buffer(<span class="hljs-number">1</span>)<br>            <span class="hljs-comment">// 问题在这里</span><br>	    .parallel(<span class="hljs-number">5</span>, <span class="hljs-number">1</span>)<br>            .runOn(Schedulers.boundedElastic())<br>            .doOnNext(list -&gt; &#123;<br>                System.out.println(<span class="hljs-string">&quot;处理数据:&quot;</span> + list.size());<br>                <span class="hljs-comment">//模拟耗时</span><br>                <span class="hljs-keyword">try</span> &#123;<br>                    Thread.sleep(<span class="hljs-number">5000</span>);<br>                &#125; <span class="hljs-keyword">catch</span> (InterruptedException e) &#123;<br>                &#125;<br>            &#125;)<br>            .checkpoint()<br>            .then()<br>            .block();<br>&#125;<br></code></pre></td></tr></table></figure>
+                <h2 id="一、线程切换与预取"><a href="#一、线程切换与预取" class="headerlink" title="一、线程切换与预取"></a>一、线程切换与预取</h2><p>reactor会在很多地方使用到缓存，或者称为预取功能。但当上游生产的对象比较大想要减少预取的数量时可能会踩到坑，需要格外注意。</p>
+<h2 id="二、示例代码"><a href="#二、示例代码" class="headerlink" title="二、示例代码"></a>二、示例代码</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br>    Flux.range(<span class="hljs-number">0</span>, <span class="hljs-number">10000</span>)<br>            .buffer(<span class="hljs-number">1</span>)<br>            <span class="hljs-comment">// 问题在这里</span><br>	    .parallel(<span class="hljs-number">5</span>, <span class="hljs-number">1</span>)<br>            .runOn(Schedulers.boundedElastic())<br>            .doOnNext(list -&gt; &#123;<br>                System.out.println(<span class="hljs-string">&quot;处理数据:&quot;</span> + list.size());<br>                <span class="hljs-comment">//模拟耗时</span><br>                <span class="hljs-keyword">try</span> &#123;<br>                    Thread.sleep(<span class="hljs-number">5000</span>);<br>                &#125; <span class="hljs-keyword">catch</span> (InterruptedException e) &#123;<br>                &#125;<br>            &#125;)<br>            .checkpoint()<br>            .then()<br>            .block();<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>这段代码中我们使用Flux.range模拟生产者，假设生产的对象大，比如说从db中查询数据，我们不希望一次性全部生产到内存中。</p>
 <p>本意上我们使用parallel将处理分片为 5 份，通过runOn分配到5个线程中同时消费。而且 <code>parallel(5, 1)</code> 中的第二个参数控制了分片预取的数量为1，所以每次从上游最多取5个元素。</p>
 <p>但是并没有达到预期内存直接爆了。下面是runOn的源码，<code>runOn</code> 操作符同样也有预取能力，我们不填第二个参数默认256个。而这个参数是每个通道的预取数量，也就是说不知不觉中预取了 5 * 256 &#x3D; 1280个元素，与我们原先设想的预取5个相差甚远。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">final</span> <span class="hljs-type">ParallelFlux</span>&lt;T&gt; <span class="hljs-title function_">runOn</span><span class="hljs-params">(Scheduler scheduler, <span class="hljs-type">int</span> prefetch)</span> &#123;<br>	Objects.requireNonNull(scheduler, <span class="hljs-string">&quot;scheduler&quot;</span>);<br>	<span class="hljs-keyword">return</span> onAssembly(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ParallelRunOn</span>&lt;&gt;(<span class="hljs-built_in">this</span>,<br>			scheduler,<br>			prefetch,<br>			Queues.get(prefetch)));<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="其他场景"><a href="#其他场景" class="headerlink" title="其他场景"></a>其他场景</h2><p>同理再看一个publishOn的例子，我们只是期望切换消费者线程，但不知不觉中预取了 256个元素 (publishOn的第二个参数，默认从上游预取256个) ，从而可能与我们的预期相悖。</p>
+<h2 id="三、其他场景"><a href="#三、其他场景" class="headerlink" title="三、其他场景"></a>三、其他场景</h2><p>同理再看一个publishOn的例子，我们只是期望切换消费者线程，但不知不觉中预取了 256个元素 (publishOn的第二个参数，默认从上游预取256个) ，从而可能与我们的预期相悖。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br>    Flux.range(<span class="hljs-number">0</span>, <span class="hljs-number">10000</span>)<br>            .buffer(<span class="hljs-number">1</span>)<br>            <span class="hljs-comment">//</span><br>            .publishOn(Schedulers.boundedElastic())<br>            .doOnNext(list -&gt; &#123;<br>                System.out.println(<span class="hljs-string">&quot;处理数据:&quot;</span> + list.size());<br>                <span class="hljs-comment">//模拟耗时</span><br>            <span class="hljs-keyword">try</span> &#123;<br>                    Thread.sleep(<span class="hljs-number">5000</span>);<br>                &#125; <span class="hljs-keyword">catch</span> (InterruptedException e) &#123;<br>                &#125;<br>            &#125;)<br>            .checkpoint()<br>            .then()<br>            .block();<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>使用reactor的多线程能力一定要注意预取控制，有些情况还是挺反预期的，最好自己指定第二个参数人工控制预取数量，否则可能导致预取数量引起oom。</p>
+<h2 id="四、总结"><a href="#四、总结" class="headerlink" title="四、总结"></a>四、总结</h2><p>使用reactor的多线程能力一定要注意预取控制，有些情况还是挺反预期的，最好自己指定第二个参数人工控制预取数量，否则可能导致预取数量引起oom。</p>
 <p>还有一种 flatMap + publishOn的写法 , 利用 flatMap 控制并发数量和预取数量，同时内部使用 publishOn切换线程 （此时使用publishOn就无需指定预取数量了，因为只有一个)。 这种用法不会预取数量过多。</p>
 <p>flatMap第一个参数会返回一个流，示例代码中限制从上游取5个生成5个子流，只有前一个流完成后才会向上游再申请数据，所以不存在对上游的预取。</p>
 <p>flatMap的第三个参数prefetch值表示是从第一个参数的返回的子流中预取的数量，而不是从flatMap的上游预取的数量，如果返回的Mono本身不会产生大量的数据，不写也可以。</p>
@@ -388,49 +388,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Project Reactor 切换线程时的内存溢出问题</div>
-      <div>https://www.zshell.top/2533120135.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2025年12月2日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -743,5 +700,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

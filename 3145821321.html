@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -80,7 +80,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          1.2k 字
+          1.3k 字
         
       </span>
     
@@ -320,7 +320,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="1-get请求路径参数内的中文"><a href="#1-get请求路径参数内的中文" class="headerlink" title="1. get请求路径参数内的中文"></a>1. get请求路径参数内的中文</h2><p>发起请求 <code>/test?name=黄</code></p>
+                <h2 id="一、get请求路径参数内的中文"><a href="#一、get请求路径参数内的中文" class="headerlink" title="一、get请求路径参数内的中文"></a>一、get请求路径参数内的中文</h2><p>发起请求 <code>/test?name=黄</code></p>
 <ol>
 <li>因为有汉字，浏览器会将其编码为Url编码，使用哪种字符集浏览器决定，但是多数应该都是utf-8</li>
 <li>tomcat解析此处的参数为<code>name=%E9%BB%84</code>的形式</li>
@@ -328,7 +328,7 @@
 <li>tomcat将<code>name=%E9%BB%84</code>解码，使用utf-8字符集，此字符集是硬编码在代码里的。</li>
 </ol>
 <p>请查看类<code>org.apache.tomcat.util.http.Parameters</code>类，此类有个字段<code>queryStringCharset</code>默认就是utf-8,默认情况下使用utf-8解析路径上的参数。	</p>
-<h2 id="2-post请求，x-www-form-urlencoded"><a href="#2-post请求，x-www-form-urlencoded" class="headerlink" title="2. post请求，x-www-form-urlencoded"></a>2. post请求，x-www-form-urlencoded</h2><p>此类型的请求体的参数是由tomcat解析的。</p>
+<h2 id="二、post请求，x-www-form-urlencoded"><a href="#二、post请求，x-www-form-urlencoded" class="headerlink" title="二、post请求，x-www-form-urlencoded"></a>二、post请求，x-www-form-urlencoded</h2><p>此类型的请求体的参数是由tomcat解析的。</p>
 <ol>
 <li><p>如果调用过<code>request.setCharacterEncoding()</code>,设置过字符集，则使用设置的。</p>
 </li>
@@ -342,8 +342,8 @@
 <p>tomcat内获取字符集源码</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><code class="hljs java">  <span class="hljs-keyword">private</span> <span class="hljs-type">Charset</span> <span class="hljs-title function_">getCharset</span><span class="hljs-params">()</span> &#123;<br>      <span class="hljs-type">Charset</span> <span class="hljs-variable">charset</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;<br>      <span class="hljs-keyword">try</span> &#123;<br>          <span class="hljs-comment">//如果设置过的返回设置的，否则尝试从content-type里获取</span><br>          charset = coyoteRequest.getCharset();<br>      &#125; <span class="hljs-keyword">catch</span> (UnsupportedEncodingException e) &#123;<br>      &#125;<br>      <span class="hljs-keyword">if</span> (charset != <span class="hljs-literal">null</span>) &#123;<br>          <span class="hljs-keyword">return</span> charset;<br>      &#125;<br><span class="hljs-comment">//从context里获取</span><br>      <span class="hljs-type">Context</span> <span class="hljs-variable">context</span> <span class="hljs-operator">=</span> getContext();<br>      <span class="hljs-keyword">if</span> (context != <span class="hljs-literal">null</span>) &#123;<br>          <span class="hljs-type">String</span> <span class="hljs-variable">encoding</span> <span class="hljs-operator">=</span> context.getRequestCharacterEncoding();<br>          <span class="hljs-keyword">if</span> (encoding != <span class="hljs-literal">null</span>) &#123;<br>              <span class="hljs-keyword">try</span> &#123;<br>                  <span class="hljs-keyword">return</span> B2CConverter.getCharset(encoding);<br>              &#125; <span class="hljs-keyword">catch</span> (UnsupportedEncodingException e) &#123;<br>                  <span class="hljs-comment">// Ignore</span><br>              &#125;<br>          &#125;<br>      &#125;<br><span class="hljs-comment">//返回默认iso8859-1</span><br>      <span class="hljs-keyword">return</span> org.apache.coyote.Constants.DEFAULT_BODY_CHARSET;<br>  &#125;<br><br><br> <span class="hljs-keyword">public</span> <span class="hljs-type">Charset</span> <span class="hljs-title function_">getCharset</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> UnsupportedEncodingException &#123;<br>     <span class="hljs-comment">//这个charset就是调用request.setCharacterEncoding()设置的</span><br>     <span class="hljs-keyword">if</span> (charset == <span class="hljs-literal">null</span>) &#123;<br>          getCharacterEncoding();<br>          <span class="hljs-keyword">if</span> (characterEncoding != <span class="hljs-literal">null</span>) &#123;<br>              charset = B2CConverter.getCharset(characterEncoding);<br>          &#125;<br>       &#125;<br><br>      <span class="hljs-keyword">return</span> charset;<br>  &#125;<br>	<br>  <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">getCharacterEncoding</span><span class="hljs-params">()</span> &#123;<br>      <span class="hljs-keyword">if</span> (characterEncoding == <span class="hljs-literal">null</span>) &#123;<br>          <span class="hljs-comment">//从contentType里获取</span><br>          characterEncoding = getCharsetFromContentType(getContentType());<br>      &#125;<br><br>      <span class="hljs-keyword">return</span> characterEncoding;<br>  &#125;<br><br></code></pre></td></tr></table></figure>
 
-<h2 id="3-post请求，form-data"><a href="#3-post请求，form-data" class="headerlink" title="3. post请求，form-data"></a>3. post请求，form-data</h2><p>获取请求体内参数的过程和<code>x-www-form-urlencoded</code>是一样的，<br>只是解析的方式不一样，但获取字符集过程是一样的。</p>
-<h2 id="4-post请求体内的中文，application-json"><a href="#4-post请求体内的中文，application-json" class="headerlink" title="4. post请求体内的中文，application&#x2F;json"></a>4. post请求体内的中文，application&#x2F;json</h2><p><code>Tomcat</code>不会处理此类型的请求体，会当成<code>inputstream</code>的形式放入<code>request</code>里。</p>
+<h2 id="三、post请求，form-data"><a href="#三、post请求，form-data" class="headerlink" title="三、post请求，form-data"></a>三、post请求，form-data</h2><p>获取请求体内参数的过程和<code>x-www-form-urlencoded</code>是一样的，<br>只是解析的方式不一样，但获取字符集过程是一样的。</p>
+<h2 id="四、post请求体内的中文，application-json"><a href="#四、post请求体内的中文，application-json" class="headerlink" title="四、post请求体内的中文，application&#x2F;json"></a>四、post请求体内的中文，application&#x2F;json</h2><p><code>Tomcat</code>不会处理此类型的请求体，会当成<code>inputstream</code>的形式放入<code>request</code>里。</p>
 <p><code>Controller</code>内使用<code>@RequestBody</code>接收参数，参数类型为<code>String</code>。</p>
 <p><code>Springmvc</code>会帮我们将它映射到参数上，根据参数类型不同，映射方法也不同，如果是Pojo则会使用配置的<code>MappingJackson2HttpMessageConverter</code> 或者<code>FastJsonHttpMessageConverter</code>将流转成Pojo，现在我们讨论转成字符串的形式。</p>
 <p>处理参数映射时，从多个<code>MessageConverter</code>中选择一个能处理的<code>Converter</code>，因为参数是字符串，这里选择到的是<code>StringMessageConverter</code>。</p>
@@ -356,16 +356,16 @@
 <p>在<code>StringmessageConverter</code>读取数据时，会先从<code>content-type</code>中获取，再使用默认的，这里的<code>content-type</code>已经在上面被改写了。所以默认的字符集只有在没有主动调用<code>request.setCharEncoding</code>，也无法从<code>content-type</code>上获取到字符集时才会使用。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">protected</span> <span class="hljs-type">String</span> <span class="hljs-title function_">readInternal</span><span class="hljs-params">(Class&lt;? extends String&gt; clazz, HttpInputMessage inputMessage)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>		<span class="hljs-type">Charset</span> <span class="hljs-variable">charset</span> <span class="hljs-operator">=</span> getContentTypeCharset(inputMessage.getHeaders().getContentType());<br>		<span class="hljs-keyword">return</span> StreamUtils.copyToString(inputMessage.getBody(), charset);<br>	&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="5-总结"><a href="#5-总结" class="headerlink" title="5. 总结"></a>5. 总结</h2><hr>
-<h3 id="1"><a href="#1" class="headerlink" title="1"></a>1</h3><p>对于get请求路径上的中文字符，默认是utf-8就可以，一般不会有问题。</p>
+<h2 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h2><hr>
+<h3 id="1-1"><a href="#1-1" class="headerlink" title="1. 1"></a>1. 1</h3><p>对于get请求路径上的中文字符，默认是utf-8就可以，一般不会有问题。</p>
 <hr>
-<h3 id="2"><a href="#2" class="headerlink" title="2"></a>2</h3><p>对于post请求中的<code>form-data</code>和<code>x-www-form-urlencoded</code>，参数是由Tomcat解析的，对字符集的优先级是:</p>
+<h3 id="2-2"><a href="#2-2" class="headerlink" title="2. 2"></a>2. 2</h3><p>对于post请求中的<code>form-data</code>和<code>x-www-form-urlencoded</code>，参数是由Tomcat解析的，对字符集的优先级是:</p>
 <p><code>request.getEncoding()</code> &gt;<code> Content-Type上的</code> &gt;  <code>context.getRequestCharacterEncoding()</code> &gt; <code>默认的iso8859-1</code></p>
 <hr>
-<h3 id="3"><a href="#3" class="headerlink" title="3"></a>3</h3><p>对于post请求是<code>application/json</code>的，解析操作由<code>Springmvc</code>处理，优先级为:</p>
+<h3 id="3-3"><a href="#3-3" class="headerlink" title="3. 3"></a>3. 3</h3><p>对于post请求是<code>application/json</code>的，解析操作由<code>Springmvc</code>处理，优先级为:</p>
 <p><code> Content-Type上的</code>  &gt;  <code>request.getEncoding()</code> &gt; <code>StringMessageConverter指定的</code></p>
 <hr>
-<h3 id="4"><a href="#4" class="headerlink" title="4"></a>4</h3><p>对<code>Request</code>设置字符集需要在第一次获取参数前设置才可以，所以可以添加一个<code>Filter</code>在最前面，将指定的字符集设置进去。<code>Spring</code>为我们提供了一个<code>CharacterEncodingFilter</code>来做这样的事。</p>
+<h3 id="4-4"><a href="#4-4" class="headerlink" title="4. 4"></a>4. 4</h3><p>对<code>Request</code>设置字符集需要在第一次获取参数前设置才可以，所以可以添加一个<code>Filter</code>在最前面，将指定的字符集设置进去。<code>Spring</code>为我们提供了一个<code>CharacterEncodingFilter</code>来做这样的事。</p>
 
                 
               </div>
@@ -418,49 +418,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Java Web 请求参数乱码排查</div>
-      <div>https://www.zshell.top/3145821321.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2020年6月19日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -779,5 +736,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

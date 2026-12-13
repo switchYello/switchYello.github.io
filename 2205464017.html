@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -80,7 +80,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          626 字
+          628 字
         
       </span>
     
@@ -320,13 +320,13 @@
             
               <div class="markdown-body">
                 
-                <h2 id="Flux-parallel操作符"><a href="#Flux-parallel操作符" class="headerlink" title="Flux parallel操作符"></a>Flux parallel操作符</h2><h2 id="1-parallel操作符"><a href="#1-parallel操作符" class="headerlink" title="1. parallel操作符"></a>1. parallel操作符</h2><p>parallel操作符执行过后，会生成一个新的flux 即parallelFLux。他能够接受多个订阅者，他会从原始flux中请求perfetch个元素，将上游传递push过来的元素依次按顺序分配给子订阅者。</p>
+                <h2 id="一、Flux-parallel操作符"><a href="#一、Flux-parallel操作符" class="headerlink" title="一、Flux parallel操作符"></a>一、Flux parallel操作符</h2><h2 id="二、parallel操作符"><a href="#二、parallel操作符" class="headerlink" title="二、parallel操作符"></a>二、parallel操作符</h2><p>parallel操作符执行过后，会生成一个新的flux 即parallelFLux。他能够接受多个订阅者，他会从原始flux中请求perfetch个元素，将上游传递push过来的元素依次按顺序分配给子订阅者。</p>
 <p>分配上游元素过程是：依次分配给下游每个订阅者，当某个子订阅者请求数已经满足时，将跳过此订阅者继续向下一个子订阅者分配。</p>
 <p>他有两个个参数 parallelism 和 prefetch，第一个参数表示划分子流的数量默认等于cpu核心数，prefetch表示向原始流预取的数量。</p>
-<h2 id="2-parallel操作符后接map操作符"><a href="#2-parallel操作符后接map操作符" class="headerlink" title="2. parallel操作符后接map操作符"></a>2. parallel操作符后接map操作符</h2><pre><code class="hljs">	map操作符会将真实订阅者生成代理，他将上游onNext的值使用map操作符进行转换。在parallelFlux场景下，它会将每个子订阅者包装起来进行转换。
+<h2 id="三、parallel操作符后接map操作符"><a href="#三、parallel操作符后接map操作符" class="headerlink" title="三、parallel操作符后接map操作符"></a>三、parallel操作符后接map操作符</h2><pre><code class="hljs">	map操作符会将真实订阅者生成代理，他将上游onNext的值使用map操作符进行转换。在parallelFlux场景下，它会将每个子订阅者包装起来进行转换。
 </code></pre>
-<h2 id="3-parallel后面可以接Sequential操作符"><a href="#3-parallel后面可以接Sequential操作符" class="headerlink" title="3. parallel后面可以接Sequential操作符"></a>3. parallel后面可以接Sequential操作符</h2><p>可以将parallelFlux转成普通flux，他的原理是创建parallel需要的子订阅者，使用子订阅者订阅parallelFlux，然后将数据依次从每个子订阅者中获取到数据，向下游发送。<br>在sequential操作执行时，数据可能来自多个线程，这里采用的是哪个线程先到则负责将其他子订阅者队列中的值向下发，没获取到锁的线程存入队列直接退出。允许传递参数，表示每个子订阅者身上能存储的元素最大数。<br>（这里想到支持并发的websocket也是这个原理）</p>
-<h2 id="4-parallel后接runOn操作符"><a href="#4-parallel后接runOn操作符" class="headerlink" title="4. parallel后接runOn操作符"></a>4. parallel后接runOn操作符</h2><p>本质上是包装每个子订阅者，将接受到的数据存入子订阅者的queue中，然后使用线程池处理queue内的数据。<br>处理的逻辑也是和上面Sequential类似，使用AtomicInteger限制每个子订阅者同时只会有一个线程在执行，如果当前已经存在一个线程在执行，后来的数据存入queue后会直接退出。</p>
+<h2 id="四、parallel后面可以接Sequential操作符"><a href="#四、parallel后面可以接Sequential操作符" class="headerlink" title="四、parallel后面可以接Sequential操作符"></a>四、parallel后面可以接Sequential操作符</h2><p>可以将parallelFlux转成普通flux，他的原理是创建parallel需要的子订阅者，使用子订阅者订阅parallelFlux，然后将数据依次从每个子订阅者中获取到数据，向下游发送。<br>在sequential操作执行时，数据可能来自多个线程，这里采用的是哪个线程先到则负责将其他子订阅者队列中的值向下发，没获取到锁的线程存入队列直接退出。允许传递参数，表示每个子订阅者身上能存储的元素最大数。<br>（这里想到支持并发的websocket也是这个原理）</p>
+<h2 id="五、parallel后接runOn操作符"><a href="#五、parallel后接runOn操作符" class="headerlink" title="五、parallel后接runOn操作符"></a>五、parallel后接runOn操作符</h2><p>本质上是包装每个子订阅者，将接受到的数据存入子订阅者的queue中，然后使用线程池处理queue内的数据。<br>处理的逻辑也是和上面Sequential类似，使用AtomicInteger限制每个子订阅者同时只会有一个线程在执行，如果当前已经存在一个线程在执行，后来的数据存入queue后会直接退出。</p>
 <p>它还可以传递第二个参数表示每个子订阅者预取的数量，这里为什么要预取呢，是因为如果下游订阅者请求了非常大的数量，而runOn将任务分配到线程池中本身是非堵塞的，也就是任务全部堆积在线程池中，可能导致内存溢出。所以使用预取参数分批次满足下游的请求数量。</p>
 
                 
@@ -380,58 +380,15 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Flux.parallel 的用法</div>
-      <div>https://www.zshell.top/2205464017.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2022年1月17日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/933416019.html" title="Project Reactor 中的线程池">
+                      <a href="/3230586475.html" title="MyBatis Dynamic SQL 查询指定字段">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Project Reactor 中的线程池</span>
+                        <span class="hidden-mobile">MyBatis Dynamic SQL 查询指定字段</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -439,8 +396,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/775901284.html" title="MyBatis 如何实现 MySQL 流式查询？">
-                        <span class="hidden-mobile">MyBatis 如何实现 MySQL 流式查询？</span>
+                      <a href="/933416019.html" title="Project Reactor 中的线程池">
+                        <span class="hidden-mobile">Project Reactor 中的线程池</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -741,5 +698,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

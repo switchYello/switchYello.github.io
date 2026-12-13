@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -79,7 +79,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          542 字
+          546 字
         
       </span>
     
@@ -320,22 +320,22 @@
               <div class="markdown-body">
                 
                 <p>&emsp;&emsp; 现在家庭宽带基本都有公网的ipv6地址了，本篇介绍如何让容器内获取到ip6地址，这里说的ip6地址不是从路由器获取的公网地址而是由docker分配的内网地址。<br>当容器内的程序向外部发送消息时docker会进行转换，因此这个地址虽然不能被外部访问，但是可以访问外部也是有价值的。</p>
-<h2 id="1-检查本地的ipv6是否正确"><a href="#1-检查本地的ipv6是否正确" class="headerlink" title="1. 检查本地的ipv6是否正确"></a>1. 检查本地的ipv6是否正确</h2><p>使用下面命令尝试ping和curl试试能否成功，不成功代表本地的ipv6没配置好。如果宿主机都不能使用ipv6那容器获取ipv6也没用了。</p>
+<h2 id="一、检查本地的ipv6是否正确"><a href="#一、检查本地的ipv6是否正确" class="headerlink" title="一、检查本地的ipv6是否正确"></a>一、检查本地的ipv6是否正确</h2><p>使用下面命令尝试ping和curl试试能否成功，不成功代表本地的ipv6没配置好。如果宿主机都不能使用ipv6那容器获取ipv6也没用了。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs shell">ping6 ipv6.baidu.com<br>curl https://speed.neu6.edu.cn/getIP.php<br></code></pre></td></tr></table></figure>
 
 <p>下面是我的<code>/etc/network/interfaces</code>配置文件,指明了enp2s0网卡的ipv6为auto。 这样配置我可以获取到ipv6地址了</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">This file describes the network interfaces available on your system</span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">and how to activate them. For more information, see interfaces(5).</span><br><br>source /etc/network/interfaces.d/*<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">The loopback network interface</span><br>auto lo<br>iface lo inet loopback<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">The primary network interface</span><br>auto enp2s0<br>allow-hotplug enp2s0<br>iface enp2s0 inet dhcp<br>iface enp2s0 inet6 auto<br></code></pre></td></tr></table></figure>
 
-<h2 id="2-配置docker使用ipv6"><a href="#2-配置docker使用ipv6" class="headerlink" title="2. 配置docker使用ipv6"></a>2. 配置docker使用ipv6</h2><p>下面是我的docker配置文件, ipv6表示启用ipv6, ip6tables,experimental 设为 true。fixed-cidr-v6是容器内的内网地址，和上面的172.31是一种用途。<br>修改后记得重启docker <code>sudo systemctl restart docker</code></p>
+<h2 id="二、配置docker使用ipv6"><a href="#二、配置docker使用ipv6" class="headerlink" title="二、配置docker使用ipv6"></a>二、配置docker使用ipv6</h2><p>下面是我的docker配置文件, ipv6表示启用ipv6, ip6tables,experimental 设为 true。fixed-cidr-v6是容器内的内网地址，和上面的172.31是一种用途。<br>修改后记得重启docker <code>sudo systemctl restart docker</code></p>
  <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs shell"> hcy@debian:/$ cat /etc/docker/daemon.json <br>&#123;<br>  &quot;bip&quot;: &quot;172.31.0.1/24&quot;,<br>  &quot;ipv6&quot;: true,  <br>  &quot;fixed-cidr-v6&quot;: &quot;2001:db8:1::/64&quot;,<br>  &quot;experimental&quot;: true,<br>  &quot;ip6tables&quot;: true,  <br>  &quot;data-root&quot;: &quot;/var/lib/docker/&quot;,<br>  &quot;log-level&quot;: &quot;warn&quot;,<br>  &quot;log-driver&quot;: &quot;json-file&quot;,<br>  &quot;log-opts&quot;: &#123;<br>     &quot;max-size&quot;: &quot;10m&quot;,<br>     &quot;max-file&quot;: &quot;5&quot;<br>   &#125;,<br>   &quot;registry-mirrors&quot;: [<br>      &quot;https://hub.docker.com&quot; <br>    ]<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="3-配置docker-compose文件"><a href="#3-配置docker-compose文件" class="headerlink" title="3. 配置docker-compose文件"></a>3. 配置docker-compose文件</h2><p>在原先的compose文件中，指明启用ipv6,注意networks是根元素</p>
+<h2 id="三、配置docker-compose文件"><a href="#三、配置docker-compose文件" class="headerlink" title="三、配置docker-compose文件"></a>三、配置docker-compose文件</h2><p>在原先的compose文件中，指明启用ipv6,注意networks是根元素</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs shell">services:<br>  app:<br>    image: xxx<br>    volumes:<br>      - config.json:/config.json<br>    ports:<br>      - &#x27;30011:30011&#x27;<br>    restart: always<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">这里是需要增加的</span><br>networks:<br>  default:<br>    enable_ipv6: true<br></code></pre></td></tr></table></figure>
 
-<h2 id="4-下线并重新上线服务"><a href="#4-下线并重新上线服务" class="headerlink" title="4. 下线并重新上线服务"></a>4. 下线并重新上线服务</h2><p>服务重新上线后，使用下面手段判断ipv6能否使用。</p>
+<h2 id="四、下线并重新上线服务"><a href="#四、下线并重新上线服务" class="headerlink" title="四、下线并重新上线服务"></a>四、下线并重新上线服务</h2><p>服务重新上线后，使用下面手段判断ipv6能否使用。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs shell">docker exec -it xxx /bin/sh  #进入容器内部<br>ifconfig                     #查看容器内已经可以获取到ipv6了<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">ping或者curl ipv6的网站能够成功</span><br>ping6 ipv6.baidu.com<br>curl https://speed.neu6.edu.cn/getIP.php<br></code></pre></td></tr></table></figure>
 
-<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><p><a target="_blank" rel="noopener" href="https://docs.docker.com/engine/daemon/ipv6/">https://docs.docker.com/engine/daemon/ipv6/</a><br><a target="_blank" rel="noopener" href="https://fariszr.com/docker-ipv6-setup-with-propagation/">https://fariszr.com/docker-ipv6-setup-with-propagation/</a></p>
+<h2 id="五、参考"><a href="#五、参考" class="headerlink" title="五、参考"></a>五、参考</h2><p><a target="_blank" rel="noopener" href="https://docs.docker.com/engine/daemon/ipv6/">https://docs.docker.com/engine/daemon/ipv6/</a><br><a target="_blank" rel="noopener" href="https://fariszr.com/docker-ipv6-setup-with-propagation/">https://fariszr.com/docker-ipv6-setup-with-propagation/</a></p>
 <p>文章中说到的添加<code>default-address-pools</code>我没有配置，经测试也是可以的</p>
 
                 
@@ -380,49 +380,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>为 Docker 配置 IPv6</div>
-      <div>https://www.zshell.top/750222647.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2024年9月11日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -741,5 +698,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

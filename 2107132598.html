@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -80,7 +80,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          960 字
+          962 字
         
       </span>
     
@@ -323,13 +323,13 @@
                 <p>服务器的<code>Websocket</code>被客户端连接后，会创建一个<code>WebsocketSession</code>表示客户端连接，如想向客户端发送消息直接使用<code>WebsocketSession</code>发送即可。但是按照协议规范这个类是不是线程安全的，且发送过程是堵塞式的。</p>
 <p>在此<code>Spring</code>提供一个代理类，他能处理线程安全问题，</p>
 <p>他就是<code>org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator</code>。</p>
-<h2 id="构造方法"><a href="#构造方法" class="headerlink" title="构造方法"></a>构造方法</h2><p><code>delegate</code> 需要代理的session</p>
+<h2 id="一、构造方法"><a href="#一、构造方法" class="headerlink" title="一、构造方法"></a>一、构造方法</h2><p><code>delegate</code> 需要代理的session</p>
 <p><code>sendTimeLimit</code>  表示发送单个消息的最大时间</p>
 <p><code>bufferSizeLimit</code>  表示发送消息的队列最大字节数，不是消息的数量而是消息的总大小</p>
 <p><code>overflowStrategy</code>  表示大小超过限制时的策略，默认是断开连接，还有个选项就是丢弃最老的数据，直到大小满足</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">public</span> <span class="hljs-title function_">ConcurrentWebSocketSessionDecorator</span><span class="hljs-params">(</span><br><span class="hljs-params">		WebSocketSession delegate, <span class="hljs-type">int</span> sendTimeLimit, <span class="hljs-type">int</span> bufferSizeLimit, OverflowStrategy overflowStrategy)</span> &#123;<br><br>	<span class="hljs-built_in">super</span>(delegate);<br>	<span class="hljs-built_in">this</span>.sendTimeLimit = sendTimeLimit;<br>	<span class="hljs-built_in">this</span>.bufferSizeLimit = bufferSizeLimit;<br>	<span class="hljs-built_in">this</span>.overflowStrategy = overflowStrategy;<br>&#125;	<br></code></pre></td></tr></table></figure>
 
-<h2 id="发送方法"><a href="#发送方法" class="headerlink" title="发送方法"></a>发送方法</h2><p>这个方法允许多线程调用，每个线程调用此方法时会对两个标志位<code>limitExceeded</code> ， <code>closeInProgress</code>进行检测，第一个表示已超过最大限制（时间或总大小），第二个表示此session正在关闭中。</p>
+<h2 id="二、发送方法"><a href="#二、发送方法" class="headerlink" title="二、发送方法"></a>二、发送方法</h2><p>这个方法允许多线程调用，每个线程调用此方法时会对两个标志位<code>limitExceeded</code> ， <code>closeInProgress</code>进行检测，第一个表示已超过最大限制（时间或总大小），第二个表示此session正在关闭中。</p>
 <p>然后将数据放入队列里，调用<code>tryFlushMessageBuffer</code>发送队列里的数据。当然只有第一个到达的线程来发送数据，后面的线程因为获取不到锁，会对线队列大小和发送时间进行检测。</p>
 <p>第一个获取到发送锁的线程，每次从队列里拿到一个消息，每次发送完检测标志位，因为发送过程是堵塞的，在发送期间，如果其他线程发现超时了，并不能直接打断它，而是设置<code>limitExceeded</code> 标志位为true，等待发送线程自己判断，并停止发送。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">sendMessage</span><span class="hljs-params">(WebSocketMessage&lt;?&gt; message)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>	<span class="hljs-comment">//检测标志位</span><br>    <span class="hljs-keyword">if</span> (shouldNotSend()) &#123;<br>		<span class="hljs-keyword">return</span>;<br>	&#125;<br>	<span class="hljs-comment">//放入队列，增加大小</span><br>	<span class="hljs-built_in">this</span>.buffer.add(message);<br>	<span class="hljs-built_in">this</span>.bufferSize.addAndGet(message.getPayloadLength());<br><br>	<span class="hljs-keyword">do</span> &#123;<br>        <span class="hljs-comment">//尝试发送消息，因为要加锁，只有一个线程负责发送所有消息</span><br>		<span class="hljs-keyword">if</span> (!tryFlushMessageBuffer()) &#123;<br>			<span class="hljs-keyword">if</span> (logger.isTraceEnabled()) &#123;<br>				logger.trace(String.format(<span class="hljs-string">&quot;Another send already in progress: &quot;</span> +<br>						<span class="hljs-string">&quot;session id &#x27;%s&#x27;:, \&quot;in-progress\&quot; send time %d (ms), buffer size %d bytes&quot;</span>,<br>						getId(), getTimeSinceSendStarted(), getBufferSize()));<br>			&#125;<br>            <span class="hljs-comment">//没获取锁的线程，对当前buffer和时间检测</span><br>			checkSessionLimits();<br>			<span class="hljs-keyword">break</span>;<br>		&#125;<br>	&#125;<br>	<span class="hljs-keyword">while</span> (!<span class="hljs-built_in">this</span>.buffer.isEmpty() &amp;&amp; !shouldNotSend());<br>&#125;<br><br><span class="hljs-keyword">private</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">shouldNotSend</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-keyword">return</span> (<span class="hljs-built_in">this</span>.limitExceeded || <span class="hljs-built_in">this</span>.closeInProgress);<br>&#125;<br><br><br><span class="hljs-keyword">private</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">tryFlushMessageBuffer</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>    <br>   	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.flushLock.tryLock()) &#123;<br>        <span class="hljs-keyword">try</span> &#123;<br>            <span class="hljs-comment">//死循环发送消息</span><br>            <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) &#123;<br>                <span class="hljs-type">WebSocketMessage</span>&lt;?&gt; <span class="hljs-variable">message</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.buffer.poll();<br>                <span class="hljs-comment">//每次发送消息前，先检测是否允许发送</span><br>                <span class="hljs-keyword">if</span> (message == <span class="hljs-literal">null</span> || shouldNotSend()) &#123;<br>                    <span class="hljs-keyword">break</span>;<br>                &#125;<br>                <span class="hljs-built_in">this</span>.bufferSize.addAndGet(-message.getPayloadLength());<br>                <span class="hljs-built_in">this</span>.sendStartTime = System.currentTimeMillis();<br>                getDelegate().sendMessage(message);<br>                <span class="hljs-built_in">this</span>.sendStartTime = <span class="hljs-number">0</span>;<br>            &#125;<br>        &#125;<br>        <span class="hljs-keyword">finally</span> &#123;<br>            <span class="hljs-built_in">this</span>.sendStartTime = <span class="hljs-number">0</span>;<br>            <span class="hljs-built_in">this</span>.flushLock.unlock();<br>        &#125;<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<br>&#125;<br><br><span class="hljs-comment">//检查是否超时，是否超过队列限制的部分</span><br><span class="hljs-keyword">private</span> <span class="hljs-type">void</span> <span class="hljs-title function_">checkSessionLimits</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-keyword">if</span> (!shouldNotSend() &amp;&amp; <span class="hljs-built_in">this</span>.closeLock.tryLock()) &#123;<br>        <span class="hljs-keyword">try</span> &#123;<br>            <span class="hljs-comment">//检测是否发送超时</span><br>            <span class="hljs-keyword">if</span> (getTimeSinceSendStarted() &gt; getSendTimeLimit()) &#123;<br>                <span class="hljs-type">String</span> <span class="hljs-variable">format</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;Send time %d (ms) for session &#x27;%s&#x27; exceeded the allowed limit %d&quot;</span>;<br>                <span class="hljs-type">String</span> <span class="hljs-variable">reason</span> <span class="hljs-operator">=</span> String.format(format, getTimeSinceSendStarted(), getId(), getSendTimeLimit());<br>                limitExceeded(reason);<br>            &#125;<br>            <span class="hljs-comment">//检测buffer大小，根据策略要么抛异常，要么丢弃数据</span><br>            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (getBufferSize() &gt; getBufferSizeLimit()) &#123;<br>                <span class="hljs-keyword">switch</span> (<span class="hljs-built_in">this</span>.overflowStrategy) &#123;<br>                    <span class="hljs-keyword">case</span> TERMINATE:<br>                        <span class="hljs-type">String</span> <span class="hljs-variable">format</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;Buffer size %d bytes for session &#x27;%s&#x27; exceeds the allowed limit %d&quot;</span>;<br>                        <span class="hljs-type">String</span> <span class="hljs-variable">reason</span> <span class="hljs-operator">=</span> String.format(format, getBufferSize(), getId(), getBufferSizeLimit());<br>                        limitExceeded(reason);<br>                        <span class="hljs-keyword">break</span>;<br>                    <span class="hljs-keyword">case</span> DROP:<br>                        <span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;<br>                        <span class="hljs-keyword">while</span> (getBufferSize() &gt; getBufferSizeLimit()) &#123;<br>                            <span class="hljs-type">WebSocketMessage</span>&lt;?&gt; <span class="hljs-variable">message</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.buffer.poll();<br>                            <span class="hljs-keyword">if</span> (message == <span class="hljs-literal">null</span>) &#123;<br>                                <span class="hljs-keyword">break</span>;<br>                            &#125;<br>                            <span class="hljs-built_in">this</span>.bufferSize.addAndGet(-message.getPayloadLength());<br>                            i++;<br>                        &#125;<br>                        <span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>                            logger.debug(<span class="hljs-string">&quot;Dropped &quot;</span> + i + <span class="hljs-string">&quot; messages, buffer size: &quot;</span> + getBufferSize());<br>                        &#125;<br>                        <span class="hljs-keyword">break</span>;<br>                    <span class="hljs-keyword">default</span>:<br>                        <span class="hljs-comment">// Should never happen..</span><br>                        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">IllegalStateException</span>(<span class="hljs-string">&quot;Unexpected OverflowStrategy: &quot;</span> + <span class="hljs-built_in">this</span>.overflowStrategy);<br>                &#125;<br>            &#125;<br>        &#125;<br>        <span class="hljs-keyword">finally</span> &#123;<br>            <span class="hljs-built_in">this</span>.closeLock.unlock();<br>        &#125;<br>    &#125;<br>&#125;<br><br><span class="hljs-comment">//超过限制则抛异常</span><br><span class="hljs-keyword">private</span> <span class="hljs-type">void</span> <span class="hljs-title function_">limitExceeded</span><span class="hljs-params">(String reason)</span> &#123;<br>    <span class="hljs-built_in">this</span>.limitExceeded = <span class="hljs-literal">true</span>;<br>    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">SessionLimitExceededException</span>(reason,CloseStatus.SESSION_NOT_RELIABLE);<br>&#125;<br><br></code></pre></td></tr></table></figure>
@@ -387,49 +387,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Spring 并发发送 WebSocket 消息</div>
-      <div>https://www.zshell.top/2107132598.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2020年6月7日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -748,5 +705,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

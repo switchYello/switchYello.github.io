@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -80,7 +80,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -320,8 +320,8 @@
             
               <div class="markdown-body">
                 
-                <h2 id="1-观察者模式-监听者模式"><a href="#1-观察者模式-监听者模式" class="headerlink" title="1. 观察者模式&#x2F;监听者模式"></a>1. 观察者模式&#x2F;监听者模式</h2><p>这个模式大家应该很熟悉，也经常被使用。但是如果我们使用的是<code>Spring</code>框架，其实它内置了一个好用的观察者模式的实现，用法也很简单。</p>
-<h2 id="2-用法示例"><a href="#2-用法示例" class="headerlink" title="2. 用法示例"></a>2. 用法示例</h2><p>下面的代码，首先在类里自动注入了<code>ApplicationEventPublisher</code>，这个也就是我们的<code>ApplicationCOntext</code>，它实现了这个接口。</p>
+                <h2 id="一、观察者模式-监听者模式"><a href="#一、观察者模式-监听者模式" class="headerlink" title="一、观察者模式&#x2F;监听者模式"></a>一、观察者模式&#x2F;监听者模式</h2><p>这个模式大家应该很熟悉，也经常被使用。但是如果我们使用的是<code>Spring</code>框架，其实它内置了一个好用的观察者模式的实现，用法也很简单。</p>
+<h2 id="二、用法示例"><a href="#二、用法示例" class="headerlink" title="二、用法示例"></a>二、用法示例</h2><p>下面的代码，首先在类里自动注入了<code>ApplicationEventPublisher</code>，这个也就是我们的<code>ApplicationCOntext</code>，它实现了这个接口。</p>
 <p>再在post方法里，发送一条消息，这个消息其实就是一个类的实力。这样这条消息就会发送给监听器。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">// 1.自动注入ApplicationEventPublisher</span><br><span class="hljs-meta">@Autowired</span><br><span class="hljs-keyword">private</span> ApplicationEventPublisher applicationEventPublisher;<br><br><span class="hljs-comment">// 2.在类里面发送消息</span><br><span class="hljs-meta">@PostConstruct</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">post</span><span class="hljs-params">()</span>&#123;<br>	applicationEventPublisher.publishEvent(<span class="hljs-keyword">new</span> <span class="hljs-title class_">UserCreateMessage</span>(<span class="hljs-string">&quot;张三&quot;</span>));<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserCreateMessage</span>&#123;<br>	<span class="hljs-type">public</span> <span class="hljs-title function_">UserCreateMessage</span><span class="hljs-params">(String name)</span> &#123;<br>		<span class="hljs-built_in">this</span>.name = name;<br>	&#125;<br><br>	<span class="hljs-keyword">private</span> String name;<br>	<span class="hljs-keyword">private</span> Date createTime;<br>&#125;<br></code></pre></td></tr></table></figure>
 
@@ -330,7 +330,7 @@
 
 <p>这就是最简单的用法，要保证上面的注解类会被注册到Spring里才行哦。</p>
 <p>还有就是调用监听者是同步的，在监听方法里抛异常或堵塞都会影响发送消息的方法。</p>
-<h2 id="3-原理"><a href="#3-原理" class="headerlink" title="3. 原理"></a>3. 原理</h2><p>其实上面添加<code>@EventListener</code>注解的方法被包装成了<code>ApplicationListener</code>对象，上面的类似于下面这种写法，这个应该比较好理解。</p>
+<h2 id="三、原理"><a href="#三、原理" class="headerlink" title="三、原理"></a>三、原理</h2><p>其实上面添加<code>@EventListener</code>注解的方法被包装成了<code>ApplicationListener</code>对象，上面的类似于下面这种写法，这个应该比较好理解。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Component</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">MyListener</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">ApplicationListener</span>&lt;PayloadApplicationEvent&lt;WebApplication.UserCreateMessage&gt;&gt; &#123;<br>	<br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">onApplicationEvent</span><span class="hljs-params">(PayloadApplicationEvent&lt;WebApplication.UserCreateMessage&gt; event)</span> &#123;<br>		WebApplication.<span class="hljs-type">UserCreateMessage</span> <span class="hljs-variable">payload</span> <span class="hljs-operator">=</span> event.getPayload();<br>		System.out.println(payload);<br>	&#125;<br>	<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>那么Spring是什么时候做这件事的呢？</p>
@@ -350,7 +350,7 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br></pre></td><td class="code"><pre><code class="hljs java">	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">afterSingletonsInstantiated</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-type">ConfigurableListableBeanFactory</span> <span class="hljs-variable">beanFactory</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.beanFactory;<br>		Assert.state(<span class="hljs-built_in">this</span>.beanFactory != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;No ConfigurableListableBeanFactory set&quot;</span>);<br>		<span class="hljs-type">String</span>[] <span class="hljs-variable">beanNames</span> <span class="hljs-operator">=</span> beanFactory.getBeanNamesForType(Object.class);<br>		<span class="hljs-keyword">for</span> (String beanName : beanNames) &#123;<br>			<span class="hljs-keyword">if</span> (!ScopedProxyUtils.isScopedTarget(beanName)) &#123;<br>				<span class="hljs-type">Class</span>&lt;?&gt; <span class="hljs-variable">type</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;<br>				<span class="hljs-keyword">try</span> &#123;<br>					type = AutoProxyUtils.determineTargetClass(beanFactory, beanName);<br>				&#125;<br>				<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>					<span class="hljs-comment">// An unresolvable bean type, probably from a lazy bean - let&#x27;s ignore it.</span><br>					<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>						logger.debug(<span class="hljs-string">&quot;Could not resolve target class for bean with name &#x27;&quot;</span> + beanName + <span class="hljs-string">&quot;&#x27;&quot;</span>, ex);<br>					&#125;<br>				&#125;<br>				<span class="hljs-keyword">if</span> (type != <span class="hljs-literal">null</span>) &#123;<br>					<span class="hljs-keyword">if</span> (ScopedObject.class.isAssignableFrom(type)) &#123;<br>						<span class="hljs-keyword">try</span> &#123;<br>							<span class="hljs-type">Class</span>&lt;?&gt; <span class="hljs-variable">targetClass</span> <span class="hljs-operator">=</span> AutoProxyUtils.determineTargetClass(<br>									beanFactory, ScopedProxyUtils.getTargetBeanName(beanName));<br>							<span class="hljs-keyword">if</span> (targetClass != <span class="hljs-literal">null</span>) &#123;<br>								type = targetClass;<br>							&#125;<br>						&#125;<br>						<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>							<span class="hljs-comment">// An invalid scoped proxy arrangement - let&#x27;s ignore it.</span><br>							<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>								logger.debug(<span class="hljs-string">&quot;Could not resolve target bean for scoped proxy &#x27;&quot;</span> + beanName + <span class="hljs-string">&quot;&#x27;&quot;</span>, ex);<br>							&#125;<br>						&#125;<br>					&#125;<br>					<span class="hljs-keyword">try</span> &#123;<br>						processBean(beanName, type);<br>					&#125;<br>					<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>						<span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BeanInitializationException</span>(<span class="hljs-string">&quot;Failed to process @EventListener &quot;</span> +<br>								<span class="hljs-string">&quot;annotation on bean with name &#x27;&quot;</span> + beanName + <span class="hljs-string">&quot;&#x27;&quot;</span>, ex);<br>					&#125;<br>				&#125;<br>			&#125;<br>		&#125;<br>	&#125;<br><br><br><br><br><span class="hljs-keyword">private</span> <span class="hljs-type">void</span> <span class="hljs-title function_">processBean</span><span class="hljs-params">(<span class="hljs-keyword">final</span> String beanName, <span class="hljs-keyword">final</span> Class&lt;?&gt; targetType)</span> &#123;<br>		<span class="hljs-keyword">if</span> (!<span class="hljs-built_in">this</span>.nonAnnotatedClasses.contains(targetType) &amp;&amp;<br>				!targetType.getName().startsWith(<span class="hljs-string">&quot;java&quot;</span>) &amp;&amp;<br>				!isSpringContainerClass(targetType)) &#123;<br><br>			<span class="hljs-type">Map</span>&lt;Method, EventListener&gt; <span class="hljs-variable">annotatedMethods</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;<br>			<span class="hljs-keyword">try</span> &#123;<br>				annotatedMethods = MethodIntrospector.selectMethods(targetType,<br>						(MethodIntrospector.MetadataLookup&lt;EventListener&gt;) method -&gt;<br>								AnnotatedElementUtils.findMergedAnnotation(method, EventListener.class));<br>			&#125;<br>			<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>				<span class="hljs-comment">// An unresolvable type in a method signature, probably from a lazy bean - let&#x27;s ignore it.</span><br>				<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>					logger.debug(<span class="hljs-string">&quot;Could not resolve methods for bean with name &#x27;&quot;</span> + beanName + <span class="hljs-string">&quot;&#x27;&quot;</span>, ex);<br>				&#125;<br>			&#125;<br><br>			<span class="hljs-keyword">if</span> (CollectionUtils.isEmpty(annotatedMethods)) &#123;<br>				<span class="hljs-built_in">this</span>.nonAnnotatedClasses.add(targetType);<br>				<span class="hljs-keyword">if</span> (logger.isTraceEnabled()) &#123;<br>					logger.trace(<span class="hljs-string">&quot;No @EventListener annotations found on bean class: &quot;</span> + targetType.getName());<br>				&#125;<br>			&#125;<br>			<span class="hljs-keyword">else</span> &#123;<br>				<span class="hljs-comment">// Non-empty set of methods</span><br>				<span class="hljs-type">ConfigurableApplicationContext</span> <span class="hljs-variable">context</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.applicationContext;<br>				Assert.state(context != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;No ApplicationContext set&quot;</span>);<br>				<span class="hljs-type">List</span>&lt;EventListenerFactory&gt; <span class="hljs-variable">factories</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.eventListenerFactories;<br>				Assert.state(factories != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;EventListenerFactory List not initialized&quot;</span>);<br>				<span class="hljs-keyword">for</span> (Method method : annotatedMethods.keySet()) &#123;<br>					<span class="hljs-keyword">for</span> (EventListenerFactory factory : factories) &#123;<br>						<span class="hljs-keyword">if</span> (factory.supportsMethod(method)) &#123;<br>							<span class="hljs-type">Method</span> <span class="hljs-variable">methodToUse</span> <span class="hljs-operator">=</span> AopUtils.selectInvocableMethod(method, context.getType(beanName));<br>							<span class="hljs-type">ApplicationListener</span>&lt;?&gt; <span class="hljs-variable">applicationListener</span> <span class="hljs-operator">=</span><br>									factory.createApplicationListener(beanName, targetType, methodToUse);<br>							<span class="hljs-keyword">if</span> (applicationListener <span class="hljs-keyword">instanceof</span> ApplicationListenerMethodAdapter) &#123;<br>								((ApplicationListenerMethodAdapter) applicationListener).init(context, <span class="hljs-built_in">this</span>.evaluator);<br>							&#125;<br>							context.addApplicationListener(applicationListener);<br>							<span class="hljs-keyword">break</span>;<br>						&#125;<br>					&#125;<br>				&#125;<br>				<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>					logger.debug(annotatedMethods.size() + <span class="hljs-string">&quot; @EventListener methods processed on bean &#x27;&quot;</span> +<br>							beanName + <span class="hljs-string">&quot;&#x27;: &quot;</span> + annotatedMethods);<br>				&#125;<br>			&#125;<br>		&#125;<br>	&#125;<br></code></pre></td></tr></table></figure>
 
 <p>由方法生成<code>Listener</code>的逻辑由<code>EventListenerFactory</code>完成的，这又分为两种，一种是普通的<code>@EventLintener</code>  另一种是<code>@TransactionalEventListener</code> ，是由两个工厂处理的。</p>
-<h2 id="4-总结"><a href="#4-总结" class="headerlink" title="4. 总结"></a>4. 总结</h2><p>上面介绍了<code>@EventListener</code>的原理，其实上面方法里还有一个<code>@TransactionalEventListener</code>注解，其实原理是一模一样的，只是这个监听者可以选择在事务完成后才会被执行，事务执行失败就不会被执行。</p>
+<h2 id="四、总结"><a href="#四、总结" class="headerlink" title="四、总结"></a>四、总结</h2><p>上面介绍了<code>@EventListener</code>的原理，其实上面方法里还有一个<code>@TransactionalEventListener</code>注解，其实原理是一模一样的，只是这个监听者可以选择在事务完成后才会被执行，事务执行失败就不会被执行。</p>
 <p>这两个注解的逻辑是一模一样的，并且<code>@TransactionalEventListener</code>本身就被标记有<code>@EventListener</code>，</p>
 <p>只是最后生成监听器时所用的工厂不一样而已。</p>
 
@@ -405,49 +405,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Spring Boot 中 @EventListener 的用法与原理</div>
-      <div>https://www.zshell.top/1233211011.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2020年8月8日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -766,5 +723,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

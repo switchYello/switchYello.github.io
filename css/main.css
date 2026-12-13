@@ -564,10 +564,10 @@ sup > a::before,
 }
 #nprogress .bar {
   height: 3px !important;
-  background-color: #29d !important;
+  background-color: #5CC8C5 !important;
 }
 #nprogress .peg {
-  box-shadow: 0 0 14px #29d, 0 0 8px #29d !important;
+  box-shadow: 0 0 14px #5CC8C5, 0 0 8px #5CC8C5 !important;
 }
 @media (max-width: 575px) {
   #nprogress .bar {
@@ -835,54 +835,54 @@ i.iconfont {
 }
 :root {
   --color-mode: "light";
-  --body-bg-color: #eee;
-  --board-bg-color: #fff;
-  --text-color: #3c4858;
-  --sec-text-color: #718096;
-  --post-text-color: #2c3e50;
-  --post-heading-color: #1a202c;
-  --post-link-color: #0366d6;
-  --link-hover-color: #30a9de;
-  --link-hover-bg-color: #f8f9fa;
-  --line-color: #eaecef;
-  --navbar-bg-color: #2f4154;
-  --navbar-text-color: #fff;
-  --subtitle-color: #fff;
-  --scrollbar-color: #c4c6c9;
-  --scrollbar-hover-color: #a6a6a6;
+  --body-bg-color: #F4F6F9;
+  --board-bg-color: #FFFFFF;
+  --text-color: #374151;
+  --sec-text-color: #64748B;
+  --post-text-color: #374151;
+  --post-heading-color: #1E293B;
+  --post-link-color: #087E83;
+  --link-hover-color: #056166;
+  --link-hover-bg-color: #EFF7F7;
+  --line-color: #E5EAF0;
+  --navbar-bg-color: #24364B;
+  --navbar-text-color: #F8FAFC;
+  --subtitle-color: #FFFFFF;
+  --scrollbar-color: #C4CFDA;
+  --scrollbar-hover-color: #899BAE;
   --button-bg-color: transparent;
-  --button-hover-bg-color: #f2f3f5;
+  --button-hover-bg-color: #EFF7F7;
   --highlight-bg-color: #f6f8fa;
   --inlinecode-bg-color: rgba(175,184,193,0.2);
-  --fold-title-color: #3c4858;
-  --fold-border-color: #eaecef;
+  --fold-title-color: #374151;
+  --fold-border-color: #E5EAF0;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --color-mode: "dark";
   }
   :root:not([data-user-color-scheme]) {
-    --body-bg-color: #181c27;
-    --board-bg-color: #252d38;
-    --text-color: #c4c6c9;
-    --sec-text-color: #a7a9ad;
-    --post-text-color: #c4c6c9;
-    --post-heading-color: #c4c6c9;
-    --post-link-color: #1589e9;
-    --link-hover-color: #30a9de;
-    --link-hover-bg-color: #364151;
-    --line-color: #435266;
-    --navbar-bg-color: #1f3144;
-    --navbar-text-color: #d0d0d0;
-    --subtitle-color: #d0d0d0;
-    --scrollbar-color: #687582;
-    --scrollbar-hover-color: #9da8b3;
+    --body-bg-color: #161B22;
+    --board-bg-color: #1E2630;
+    --text-color: #C9D1D9;
+    --sec-text-color: #9AA9BC;
+    --post-text-color: #C9D1D9;
+    --post-heading-color: #E6EDF3;
+    --post-link-color: #5CC8C5;
+    --link-hover-color: #85DEDA;
+    --link-hover-bg-color: #253A42;
+    --line-color: #303C49;
+    --navbar-bg-color: #182332;
+    --navbar-text-color: #E6EDF3;
+    --subtitle-color: #E6EDF3;
+    --scrollbar-color: #49596A;
+    --scrollbar-hover-color: #8396AA;
     --button-bg-color: transparent;
-    --button-hover-bg-color: #46647e;
+    --button-hover-bg-color: #253A42;
     --highlight-bg-color: #303030;
     --inlinecode-bg-color: rgba(99,110,123,0.4);
-    --fold-title-color: #c4c6c9;
-    --fold-border-color: #435266;
+    --fold-title-color: #C9D1D9;
+    --fold-border-color: #303C49;
   }
   :root:not([data-user-color-scheme]) img {
     -webkit-filter: brightness(0.9);
@@ -900,27 +900,27 @@ i.iconfont {
 }
 @media not print {
   [data-user-color-scheme="dark"] {
-    --body-bg-color: #181c27;
-    --board-bg-color: #252d38;
-    --text-color: #c4c6c9;
-    --sec-text-color: #a7a9ad;
-    --post-text-color: #c4c6c9;
-    --post-heading-color: #c4c6c9;
-    --post-link-color: #1589e9;
-    --link-hover-color: #30a9de;
-    --link-hover-bg-color: #364151;
-    --line-color: #435266;
-    --navbar-bg-color: #1f3144;
-    --navbar-text-color: #d0d0d0;
-    --subtitle-color: #d0d0d0;
-    --scrollbar-color: #687582;
-    --scrollbar-hover-color: #9da8b3;
+    --body-bg-color: #161B22;
+    --board-bg-color: #1E2630;
+    --text-color: #C9D1D9;
+    --sec-text-color: #9AA9BC;
+    --post-text-color: #C9D1D9;
+    --post-heading-color: #E6EDF3;
+    --post-link-color: #5CC8C5;
+    --link-hover-color: #85DEDA;
+    --link-hover-bg-color: #253A42;
+    --line-color: #303C49;
+    --navbar-bg-color: #182332;
+    --navbar-text-color: #E6EDF3;
+    --subtitle-color: #E6EDF3;
+    --scrollbar-color: #49596A;
+    --scrollbar-hover-color: #8396AA;
     --button-bg-color: transparent;
-    --button-hover-bg-color: #46647e;
+    --button-hover-bg-color: #253A42;
     --highlight-bg-color: #303030;
     --inlinecode-bg-color: rgba(99,110,123,0.4);
-    --fold-title-color: #c4c6c9;
-    --fold-border-color: #435266;
+    --fold-title-color: #C9D1D9;
+    --fold-border-color: #303C49;
   }
   [data-user-color-scheme="dark"] img {
     -webkit-filter: brightness(0.9);

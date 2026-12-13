@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -79,7 +79,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -319,14 +319,14 @@
             
               <div class="markdown-body">
                 
-                <h2 id="事务遇到的问题"><a href="#事务遇到的问题" class="headerlink" title="事务遇到的问题"></a>事务遇到的问题</h2><p>数据库的隔离级别会遇到下面三个问题，分别是脏读，不可重复读，幻读。</p>
+                <h2 id="一、事务遇到的问题"><a href="#一、事务遇到的问题" class="headerlink" title="一、事务遇到的问题"></a>一、事务遇到的问题</h2><p>数据库的隔离级别会遇到下面三个问题，分别是脏读，不可重复读，幻读。</p>
 <p><strong>脏读</strong>：</p>
 <p>事务A读取到事务B尚未提交的数据，这是不能接受的，如果事务B后面回滚了，事务A就相当于读取到了不存在的脏数据。</p>
 <p><strong>不可重复读</strong>：</p>
 <p>指事务A读取一条数据 “name&#x3D;张三”，然后事务B修改了该条数据“update name&#x3D;李四”并提交，事务A再次读取时发现name被修改了。这在有些情况下是能接受的，有些情况下是不能接收的，要根据业务需求来。</p>
 <p><strong>幻读</strong>：</p>
 <p>与不可重复读类似，A先读取“where id &gt; 10”查询出2条数据，此时B插入一条数据并提交，然后A再次读取时发现读取到了三条数据，读取到了<code>幻行</code>，和不可重复读类似，只是关注的点不一样，一个关注数据内容的变化，一个关注数据数量的变化。</p>
-<h2 id="事务隔离级别"><a href="#事务隔离级别" class="headerlink" title="事务隔离级别"></a>事务隔离级别</h2><p>上面描述的问题在有的业务场景下不允许发生，但在有的业务场景下确是允许发生的，所以mysql提供了四种事务隔离级别，能够由程序员自己根据业务需求配置mysql，选择哪种隔离级别。</p>
+<h2 id="二、事务隔离级别"><a href="#二、事务隔离级别" class="headerlink" title="二、事务隔离级别"></a>二、事务隔离级别</h2><p>上面描述的问题在有的业务场景下不允许发生，但在有的业务场景下确是允许发生的，所以mysql提供了四种事务隔离级别，能够由程序员自己根据业务需求配置mysql，选择哪种隔离级别。</p>
 <p>四种隔离级别分别是，读未提交，读已提交，可重复读，序列化。</p>
 <p><strong>读未提交级别Read Uncommitted</strong>：</p>
 <p>允许读取其他事务未提交的数据，也就是允许上面那三种现象的发生。</p>
@@ -336,11 +336,11 @@
 <p>不允许读取到其他事务已提交的数据，第一次读取时建立当前数据的快照，下次读取仍读取该快照，这样读取到的内容就不会受其他事务插入或修改的数据影响了。</p>
 <p><strong>串行化Serializable</strong>：</p>
 <p>事务的提交串行化，可以解决上面所有的问题。</p>
-<h2 id="mvcc快照原理"><a href="#mvcc快照原理" class="headerlink" title="mvcc快照原理"></a>mvcc快照原理</h2><p>每行数据保存两个隐藏的列，分别是创建时的版本号和删除时的版本号。</p>
+<h2 id="三、mvcc快照原理"><a href="#三、mvcc快照原理" class="headerlink" title="三、mvcc快照原理"></a>三、mvcc快照原理</h2><p>每行数据保存两个隐藏的列，分别是创建时的版本号和删除时的版本号。</p>
 <p>进行查询时只查询创建版本号小于等于当前事务，且删除版本号为空或大于当前事务的数据。</p>
 <p>进行更新时将数据的删除版本号设置为当前值，并复制一条数据进行更新，将创建版本号设为当前事务的</p>
 <p>删除时将删除版本号设置当前事务</p>
-<h2 id="行锁和间隙锁"><a href="#行锁和间隙锁" class="headerlink" title="行锁和间隙锁"></a>行锁和间隙锁</h2><p>如果当前数据库数据如下（id添加主键索引，number添加普通索引）：</p>
+<h2 id="四、行锁和间隙锁"><a href="#四、行锁和间隙锁" class="headerlink" title="四、行锁和间隙锁"></a>四、行锁和间隙锁</h2><p>如果当前数据库数据如下（id添加主键索引，number添加普通索引）：</p>
 <table>
 <thead>
 <tr>
@@ -382,13 +382,13 @@
 <p>那么如果number&lt;&#x3D;1 或者 number &gt;5就能正常修改吗，当然也不一定。还需要满足id的限制。因为number作为二级索引，其下层是以一对多的形式存储主键id的，这里gap锁的左端记录是（1，1），右边数据是（5，5），不仅要求number满足范围条件，也需要id满足条件。</p>
 <p>如果number &lt;&#x3D;1，虽然number的锁满足了，但需要id在区间（-max , 1]</p>
 <p>如果number&gt;5 则需要id在区间 （5 , max）</p>
-<h3 id="再看一个间隙锁的例子"><a href="#再看一个间隙锁的例子" class="headerlink" title="再看一个间隙锁的例子"></a>再看一个间隙锁的例子</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs mysql">CREATE TABLE `ttt` (<br>  `uid` varchar(18) NOT NULL DEFAULT &#x27;&#x27;,<br>  `gap` int NOT NULL ,<br>	`name` VARCHAR(10),<br>  PRIMARY KEY (`uid`),<br>  KEY `gap` (`gap`)<br>) ENGINE=InnoDB;<br><br>insert into `ttt` values (&#x27;11111&#x27;,1,&#x27;a1&#x27;);<br>insert into `ttt` values (&#x27;11113&#x27;,3,&#x27;a3&#x27;);<br>insert into `ttt` values (&#x27;11115&#x27;,5,&#x27;a5&#x27;);<br>insert into `ttt` values (&#x27;11117&#x27;,7,&#x27;a7&#x27;);<br>insert into `ttt` values (&#x27;11119&#x27;,9,&#x27;a9&#x27;);<br><br>##锁定gap = 3 的记录<br>BEGIN;<br>select * from `ttt` where `gap`=3  for update;<br><br><br></code></pre></td></tr></table></figure>
+<h3 id="1-再看一个间隙锁的例子"><a href="#1-再看一个间隙锁的例子" class="headerlink" title="1. 再看一个间隙锁的例子"></a>1. 再看一个间隙锁的例子</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs mysql">CREATE TABLE `ttt` (<br>  `uid` varchar(18) NOT NULL DEFAULT &#x27;&#x27;,<br>  `gap` int NOT NULL ,<br>	`name` VARCHAR(10),<br>  PRIMARY KEY (`uid`),<br>  KEY `gap` (`gap`)<br>) ENGINE=InnoDB;<br><br>insert into `ttt` values (&#x27;11111&#x27;,1,&#x27;a1&#x27;);<br>insert into `ttt` values (&#x27;11113&#x27;,3,&#x27;a3&#x27;);<br>insert into `ttt` values (&#x27;11115&#x27;,5,&#x27;a5&#x27;);<br>insert into `ttt` values (&#x27;11117&#x27;,7,&#x27;a7&#x27;);<br>insert into `ttt` values (&#x27;11119&#x27;,9,&#x27;a9&#x27;);<br><br>##锁定gap = 3 的记录<br>BEGIN;<br>select * from `ttt` where `gap`=3  for update;<br><br><br></code></pre></td></tr></table></figure>
 
 <p>锁定gap&#x3D;3的记录后，同时加在gap上的间隙锁是 (1,5],加在id上的间隙锁是(11111,11115],即其他事务插入的记录必须在 （1，11111）左边或 （5，11115）右边，一下是测试结果。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs mysql">insert into `ttt` values (&#x27;11110&#x27;,0,&#x27;a6&#x27;);  ##success 因为在（1，11111）左边<br>insert into `ttt` values (&#x27;11110&#x27;,1,&#x27;a6&#x27;);  ##success 因为在（1，11111）左边<br>insert into `ttt` values (&#x27;11112&#x27;,1,&#x27;a6&#x27;);  ##block   因为在（1，11111）（5，11115）区间内<br><br>insert into `ttt` values (&#x27;11110&#x27;,2,&#x27;a6&#x27;);  ##block   因为在（1，11111）（5，11115）区间内<br><br>insert into `ttt` values (&#x27;11114&#x27;,5,&#x27;a6&#x27;);  ##block   因为在（1，11111）（5，11115）区间内<br>insert into `ttt` values (&#x27;11116&#x27;,5,&#x27;a6&#x27;);  ##success 因为在（5，11115）右边 <br></code></pre></td></tr></table></figure>
 
 <p>从这个例子中能清楚的展示，二级索引的next-lock，不是只锁定二级索引对应的字段，而是更加细分到具体id，即使二级索引字段在gap锁范围内，但id在范围外也是可以的。</p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>mysql使用next-lock解决尽量小范围内加锁问题，加锁后被锁定的范围就不能被修改和新增。</p>
+<h2 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h2><p>mysql使用next-lock解决尽量小范围内加锁问题，加锁后被锁定的范围就不能被修改和新增。</p>
 <p>使用mvcc解决不可重复读和幻读问题，这里与锁无关，通过事务版本号和删除版本号，这样就不能读取后面事务做的修改了，但是仅限于快照读，如果发生当前读仍然会读取其他事务做的修改。</p>
 <p>这种特性有时还蛮坑的，需要注意。</p>
 <p>   例1，比如事务1查询 age &#x3D; 10 的记录共10条，事务2修改了其中一条的age，这时快照读读到的仍是10条，当前读读到的就是9条，如果按照age更新就只能更新9条，此时再次当前读还是10条会发现有一条不会被更新。</p>
@@ -436,49 +436,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>MySQL 事务隔离级别与实现原理</div>
-      <div>https://www.zshell.top/305128508.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2020年10月21日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -797,5 +754,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

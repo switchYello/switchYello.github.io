@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -79,7 +79,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -327,7 +327,7 @@
 <li>onErrorContinue</li>
 <li>onErrorStop</li>
 </ul>
-<h2 id="三个是用来处理上游传递的错误信号"><a href="#三个是用来处理上游传递的错误信号" class="headerlink" title="三个是用来处理上游传递的错误信号"></a>三个是用来处理上游传递的错误信号</h2><p>这三个是一组的，他们原理类似，分别是：</p>
+<h2 id="一、三个是用来处理上游传递的错误信号"><a href="#一、三个是用来处理上游传递的错误信号" class="headerlink" title="一、三个是用来处理上游传递的错误信号"></a>一、三个是用来处理上游传递的错误信号</h2><p>这三个是一组的，他们原理类似，分别是：</p>
 <ul>
 <li>onErrorMap</li>
 <li>onErrorReturn</li>
@@ -340,7 +340,7 @@
 <p>这三个的实现原理如下：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">//当上游传递错误信号时		</span><br><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">onError</span><span class="hljs-params">(Throwable t)</span> &#123;<br>    <span class="hljs-keyword">if</span> (!second) &#123;<br>        second = <span class="hljs-literal">true</span>;<br><br>        Publisher&lt;? <span class="hljs-keyword">extends</span> <span class="hljs-title class_">T</span>&gt; p;<br><br>        <span class="hljs-comment">//使用给定的Function创建一个新的生产者</span><br>        <span class="hljs-keyword">try</span> &#123;<br>            p = Objects.requireNonNull(nextFactory.apply(t),<br>                                       <span class="hljs-string">&quot;The nextFactory returned a null Publisher&quot;</span>);<br>        &#125;<br>        <span class="hljs-keyword">catch</span> (Throwable e) &#123;<br>            <span class="hljs-type">Throwable</span> <span class="hljs-variable">_e</span> <span class="hljs-operator">=</span> Operators.onOperatorError(e, actual.currentContext());<br>            _e = Exceptions.addSuppressed(_e, t);<br>            actual.onError(_e);<br>            <span class="hljs-keyword">return</span>;<br>        &#125;<br>        <span class="hljs-comment">//继续订阅新的生产者。对下游来说没有感知到发生了错误信号</span><br>        p.subscribe(<span class="hljs-built_in">this</span>);<br>    &#125;<br>    <span class="hljs-keyword">else</span> &#123;<br>        actual.onError(t);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="两个用来指示上游如何处理发生的错误"><a href="#两个用来指示上游如何处理发生的错误" class="headerlink" title="两个用来指示上游如何处理发生的错误"></a>两个用来指示上游如何处理发生的错误</h2><p>这两个是一组，他们与上面三个原理不同。</p>
+<h2 id="二、两个用来指示上游如何处理发生的错误"><a href="#二、两个用来指示上游如何处理发生的错误" class="headerlink" title="二、两个用来指示上游如何处理发生的错误"></a>二、两个用来指示上游如何处理发生的错误</h2><p>这两个是一组，他们与上面三个原理不同。</p>
 <ul>
 <li>onErrorContinue</li>
 <li>onErrorStop</li>
@@ -361,7 +361,7 @@
 <p>默认我们不配置任何策略时，处理策略是 <code>OnNextFailureStrategy.STOP</code>，即取消订阅upStream，并将错误向下传递。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">OnNextFailureStrategy</span> <span class="hljs-title function_">onNextErrorStrategy</span><span class="hljs-params">(Context context)</span> &#123;<br>	<span class="hljs-type">OnNextFailureStrategy</span> <span class="hljs-variable">strategy</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;<br>	<span class="hljs-type">BiFunction</span>&lt;? <span class="hljs-built_in">super</span> Throwable, Object, ? extends Throwable&gt; <span class="hljs-variable">fn</span> <span class="hljs-operator">=</span> context.getOrDefault(<br>			OnNextFailureStrategy.KEY_ON_NEXT_ERROR_STRATEGY, <span class="hljs-literal">null</span>);<br>	<span class="hljs-keyword">if</span> (fn <span class="hljs-keyword">instanceof</span> OnNextFailureStrategy) &#123;<br>		strategy = (OnNextFailureStrategy) fn;<br>	&#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (fn != <span class="hljs-literal">null</span>) &#123;<br>		strategy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">OnNextFailureStrategy</span>.LambdaOnNextErrorStrategy(fn);<br>	&#125;<br>	<span class="hljs-keyword">if</span> (strategy == <span class="hljs-literal">null</span>) strategy = Hooks.onNextErrorHook;<br>	<span class="hljs-keyword">if</span> (strategy == <span class="hljs-literal">null</span>) strategy = OnNextFailureStrategy.STOP;<br>	<span class="hljs-keyword">return</span> strategy;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>onErrorMap</p>
+<h2 id="三、总结"><a href="#三、总结" class="headerlink" title="三、总结"></a>三、总结</h2><p>onErrorMap</p>
 <p>onErrorResume</p>
 <p>onErrorReturn</p>
 <p>onErrorContinue</p>
@@ -420,49 +420,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Project Reactor 的 onError 系列操作符</div>
-      <div>https://www.zshell.top/479676580.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2022年3月17日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -781,5 +738,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

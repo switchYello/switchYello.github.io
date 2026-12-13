@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -79,7 +79,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          489 字
+          487 字
         
       </span>
     
@@ -319,10 +319,10 @@
             
               <div class="markdown-body">
                 
-                <h2 id="1-模板内置了一些方法，比如格式化时间的"><a href="#1-模板内置了一些方法，比如格式化时间的" class="headerlink" title="1. 模板内置了一些方法，比如格式化时间的"></a>1. 模板内置了一些方法，比如格式化时间的</h2><pre><code class="hljs">$&#123;#dates.format(article.date,&#39;yyyy-MM-dd HH:mm&#39;)&#125;
+                <h2 id="一、模板内置了一些方法，比如格式化时间的"><a href="#一、模板内置了一些方法，比如格式化时间的" class="headerlink" title="一、模板内置了一些方法，比如格式化时间的"></a>一、模板内置了一些方法，比如格式化时间的</h2><pre><code class="hljs">$&#123;#dates.format(article.date,&#39;yyyy-MM-dd HH:mm&#39;)&#125;
 </code></pre>
 <p>但有时候不满足我们的需求，需要自定义方法。</p>
-<h2 id="2-需求，遍历list，拼接list中对象的某个字段，以逗号分隔"><a href="#2-需求，遍历list，拼接list中对象的某个字段，以逗号分隔" class="headerlink" title="2. 需求，遍历list，拼接list中对象的某个字段，以逗号分隔"></a>2. 需求，遍历list，拼接list中对象的某个字段，以逗号分隔</h2><pre><code class="hljs">如：
+<h2 id="二、需求，遍历list，拼接list中对象的某个字段，以逗号分隔"><a href="#二、需求，遍历list，拼接list中对象的某个字段，以逗号分隔" class="headerlink" title="二、需求，遍历list，拼接list中对象的某个字段，以逗号分隔"></a>二、需求，遍历list，拼接list中对象的某个字段，以逗号分隔</h2><pre><code class="hljs">如：
 List&lt;People&gt; list = new ArrayList&lt;&gt;();
 list.add(new People(1,&quot;小明&quot;));
 list.add(new People(2,&quot;小李&quot;));
@@ -332,13 +332,13 @@ list.add(new People(4,&quot;小张&quot;));
 现在想在页面上得到 “小明，小李，小红，小张” 这样拼接的字符串
 在内置函数是无法做到这一点的
 </code></pre>
-<h2 id="3-解决方法"><a href="#3-解决方法" class="headerlink" title="3. 解决方法"></a>3. 解决方法</h2><h3 id="3-1-写静态方法"><a href="#3-1-写静态方法" class="headerlink" title="3.1 写静态方法"></a>3.1 写静态方法</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-comment">/*遍历集合，找到name对应的字段，并用 separator 拼接成字符串*/</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">IString</span> &#123;<br><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">joinObjects</span><span class="hljs-params">(List&lt;Object&gt; list, String name, String separator)</span> &#123;<br>		<span class="hljs-type">List</span>&lt;String&gt; <span class="hljs-variable">tempList</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(list.size());<br>		<span class="hljs-keyword">for</span> (Object o : list) &#123;<br>			<span class="hljs-keyword">try</span> &#123;<br>				<span class="hljs-type">String</span> <span class="hljs-variable">property</span> <span class="hljs-operator">=</span> BeanUtils.getSimpleProperty(o, name);<br>				<span class="hljs-keyword">if</span> (StringUtils.isNotBlank(property)) &#123;<br>					tempList.add(property);<br>				&#125;<br>			&#125; <span class="hljs-keyword">catch</span> (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) &#123;<br>				e.printStackTrace();<br>			&#125;<br>		&#125;<br>		<span class="hljs-keyword">return</span> StringUtils.join(tempList.iterator(), separator);<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+<h2 id="三、解决方法"><a href="#三、解决方法" class="headerlink" title="三、解决方法"></a>三、解决方法</h2><h3 id="1-写静态方法"><a href="#1-写静态方法" class="headerlink" title="1. 写静态方法"></a>1. 写静态方法</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-comment">/*遍历集合，找到name对应的字段，并用 separator 拼接成字符串*/</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">IString</span> &#123;<br><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">joinObjects</span><span class="hljs-params">(List&lt;Object&gt; list, String name, String separator)</span> &#123;<br>		<span class="hljs-type">List</span>&lt;String&gt; <span class="hljs-variable">tempList</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(list.size());<br>		<span class="hljs-keyword">for</span> (Object o : list) &#123;<br>			<span class="hljs-keyword">try</span> &#123;<br>				<span class="hljs-type">String</span> <span class="hljs-variable">property</span> <span class="hljs-operator">=</span> BeanUtils.getSimpleProperty(o, name);<br>				<span class="hljs-keyword">if</span> (StringUtils.isNotBlank(property)) &#123;<br>					tempList.add(property);<br>				&#125;<br>			&#125; <span class="hljs-keyword">catch</span> (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) &#123;<br>				e.printStackTrace();<br>			&#125;<br>		&#125;<br>		<span class="hljs-keyword">return</span> StringUtils.join(tempList.iterator(), separator);<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h3 id="3-2-写一个表达式配置工厂，这个类对于多个表达式可以通用"><a href="#3-2-写一个表达式配置工厂，这个类对于多个表达式可以通用" class="headerlink" title="3.2 写一个表达式配置工厂，这个类对于多个表达式可以通用"></a>3.2 写一个表达式配置工厂，这个类对于多个表达式可以通用</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">IExpressionFactory</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">IExpressionObjectFactory</span> &#123;<br><br>	<span class="hljs-comment">//缓存下</span><br>	<span class="hljs-keyword">private</span> Map&lt;String, Object&gt; map;<br><br>	<span class="hljs-type">public</span> <span class="hljs-title function_">IExpressionFactory</span><span class="hljs-params">(Map&lt;String, Object&gt; map)</span> &#123;<br>		<span class="hljs-built_in">this</span>.map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;(map);<br>	&#125;<br><br>	<span class="hljs-comment">/*获取表达式名字set集合*/</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Set</span>&lt;String&gt; <span class="hljs-title function_">getAllExpressionObjectNames</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-keyword">return</span> map.keySet();<br>	&#125;<br>	<span class="hljs-comment">/*根据表达式名字获取表达式对象*/</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Object</span> <span class="hljs-title function_">buildObject</span><span class="hljs-params">(IExpressionContext context, String expressionObjectName)</span> &#123;<br>		<span class="hljs-keyword">return</span> map.get(expressionObjectName);<br>	&#125;<br>	<span class="hljs-comment">//是否允许缓存</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">isCacheable</span><span class="hljs-params">(String expressionObjectName)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>	&#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+<h3 id="2-写一个表达式配置工厂，这个类对于多个表达式可以通用"><a href="#2-写一个表达式配置工厂，这个类对于多个表达式可以通用" class="headerlink" title="2. 写一个表达式配置工厂，这个类对于多个表达式可以通用"></a>2. 写一个表达式配置工厂，这个类对于多个表达式可以通用</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">IExpressionFactory</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">IExpressionObjectFactory</span> &#123;<br><br>	<span class="hljs-comment">//缓存下</span><br>	<span class="hljs-keyword">private</span> Map&lt;String, Object&gt; map;<br><br>	<span class="hljs-type">public</span> <span class="hljs-title function_">IExpressionFactory</span><span class="hljs-params">(Map&lt;String, Object&gt; map)</span> &#123;<br>		<span class="hljs-built_in">this</span>.map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;(map);<br>	&#125;<br><br>	<span class="hljs-comment">/*获取表达式名字set集合*/</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Set</span>&lt;String&gt; <span class="hljs-title function_">getAllExpressionObjectNames</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-keyword">return</span> map.keySet();<br>	&#125;<br>	<span class="hljs-comment">/*根据表达式名字获取表达式对象*/</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Object</span> <span class="hljs-title function_">buildObject</span><span class="hljs-params">(IExpressionContext context, String expressionObjectName)</span> &#123;<br>		<span class="hljs-keyword">return</span> map.get(expressionObjectName);<br>	&#125;<br>	<span class="hljs-comment">//是否允许缓存</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">isCacheable</span><span class="hljs-params">(String expressionObjectName)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>	&#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
 
 <h3 id="3-3-将上面的表达式工厂配置到springboot中"><a href="#3-3-将上面的表达式工厂配置到springboot中" class="headerlink" title="3.3 将上面的表达式工厂配置到springboot中"></a>3.3 将上面的表达式工厂配置到springboot中</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-meta">@Component</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">IExpressionFactoryDialect</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">AbstractDialect</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">IExpressionObjectDialect</span> &#123;<br><br>	<span class="hljs-comment">//表达式配置工厂</span><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> IExpressionObjectFactory iExpressionFactory;<br><br>	<span class="hljs-type">public</span> <span class="hljs-title function_">IExpressionFactoryDialect</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-built_in">super</span>(<span class="hljs-string">&quot;hcyExpression&quot;</span>);<br>		<span class="hljs-comment">//map中可以多个</span><br>		<span class="hljs-type">Map</span>&lt;String, Object&gt; <span class="hljs-variable">map</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();<br><br>		<span class="hljs-comment">//配置我们刚才写的工具类，key为页面上引用的名字</span><br>		map.put(<span class="hljs-string">&quot;iStrings&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">IString</span>());<br>		iExpressionFactory = <span class="hljs-keyword">new</span> <span class="hljs-title class_">IExpressionFactory</span>(map);<br>	&#125;<br><br>	<span class="hljs-comment">/*返回工厂*/</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">IExpressionObjectFactory</span> <span class="hljs-title function_">getExpressionObjectFactory</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-keyword">return</span> iExpressionFactory;<br>	&#125;<br><br>&#125;<br><br></code></pre></td></tr></table></figure>
 
-<h3 id="3-3-使用"><a href="#3-3-使用" class="headerlink" title="3.3 使用"></a>3.3 使用</h3><pre><code class="hljs">$&#123;#iStrings.joinObjects(articles,&#39;title&#39;,&#39;,&#39;) &#125;
+<h3 id="3-使用"><a href="#3-使用" class="headerlink" title="3. 使用"></a>3. 使用</h3><pre><code class="hljs">$&#123;#iStrings.joinObjects(articles,&#39;title&#39;,&#39;,&#39;) &#125;
 
 页面上采用 #iStrings的方式引用该对象，传递参数（list，name，分隔符） ，可以获取获取list中对象的title字段 拼接得到的字符串
 </code></pre>
@@ -392,49 +392,6 @@ list.add(new People(4,&quot;小张&quot;));
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Thymeleaf 自定义表达式与静态方法调用</div>
-      <div>https://www.zshell.top/2860358226.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2019年7月24日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -753,5 +710,27 @@ list.add(new People(4,&quot;小张&quot;));
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

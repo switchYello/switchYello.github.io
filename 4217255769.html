@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -82,7 +82,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -269,7 +269,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          986 字
+          994 字
         
       </span>
     
@@ -323,41 +323,41 @@
               <div class="markdown-body">
                 
                 <p>本文将<code>springGateway</code>的重要类提出来，从宏观角度理解下这个框架。</p>
-<h2 id="1-HttpHandler"><a href="#1-HttpHandler" class="headerlink" title="1. HttpHandler"></a>1. HttpHandler</h2><p>底层reactor将netty解析好的request封装成request，response交给此类处理。这是最原始的处理请求的接口，最接近底层netty的。</p>
+<h2 id="一、HttpHandler"><a href="#一、HttpHandler" class="headerlink" title="一、HttpHandler"></a>一、HttpHandler</h2><p>底层reactor将netty解析好的request封装成request，response交给此类处理。这是最原始的处理请求的接口，最接近底层netty的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">HttpHandler</span> &#123;<br>	<span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerHttpRequest request, ServerHttpResponse response)</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="2-WebHandler"><a href="#2-WebHandler" class="headerlink" title="2. WebHandler"></a>2. WebHandler</h2><p>HttpHandler的另一个抽象，参数exchange包装了request + response。此类类比于j2ee里面的servlet。</p>
+<h2 id="二、WebHandler"><a href="#二、WebHandler" class="headerlink" title="二、WebHandler"></a>二、WebHandler</h2><p>HttpHandler的另一个抽象，参数exchange包装了request + response。此类类比于j2ee里面的servlet。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">WebHandler</span> &#123;<br><br>	<span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerWebExchange exchange)</span>;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="3-WebFilter"><a href="#3-WebFilter" class="headerlink" title="3. WebFilter"></a>3. WebFilter</h2><p>配合WebHandler使用，提供拦截器功能，此类类比于j2ee里面的filter</p>
+<h2 id="三、WebFilter"><a href="#三、WebFilter" class="headerlink" title="三、WebFilter"></a>三、WebFilter</h2><p>配合WebHandler使用，提供拦截器功能，此类类比于j2ee里面的filter</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">WebFilter</span> &#123;<br><br>	<span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">filter</span><span class="hljs-params">(ServerWebExchange exchange, WebFilterChain chain)</span>;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="4-WebHandlerDecorator"><a href="#4-WebHandlerDecorator" class="headerlink" title="4. WebHandlerDecorator"></a>4. WebHandlerDecorator</h2><p>WebHandler的代理类，全部委托给代理类执行。仍然实现WebHandler接口。</p>
+<h2 id="四、WebHandlerDecorator"><a href="#四、WebHandlerDecorator" class="headerlink" title="四、WebHandlerDecorator"></a>四、WebHandlerDecorator</h2><p>WebHandler的代理类，全部委托给代理类执行。仍然实现WebHandler接口。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">WebHandlerDecorator</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">WebHandler</span> &#123;<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> WebHandler delegate;<br>    <br>	<span class="hljs-type">public</span> <span class="hljs-title function_">WebHandlerDecorator</span><span class="hljs-params">(WebHandler delegate)</span> &#123;<br>		<span class="hljs-built_in">this</span>.delegate = delegate;<br>	&#125;<br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerWebExchange exchange)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>.delegate.handle(exchange);<br>	&#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
 
-<h2 id="5-FilteringWebHandler"><a href="#5-FilteringWebHandler" class="headerlink" title="5. FilteringWebHandler"></a>5. FilteringWebHandler</h2><p>将WebFilter和WebHandler组合在一起，变成一个WebHandler，执行此WebHandler之前会先经过WebFilter链。</p>
+<h2 id="五、FilteringWebHandler"><a href="#五、FilteringWebHandler" class="headerlink" title="五、FilteringWebHandler"></a>五、FilteringWebHandler</h2><p>将WebFilter和WebHandler组合在一起，变成一个WebHandler，执行此WebHandler之前会先经过WebFilter链。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">FilteringWebHandler</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">WebHandlerDecorator</span> &#123;<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> DefaultWebFilterChain chain;<br><br><br>	<span class="hljs-type">public</span> <span class="hljs-title function_">FilteringWebHandler</span><span class="hljs-params">(WebHandler handler, List&lt;WebFilter&gt; filters)</span> &#123;<br>		<span class="hljs-built_in">super</span>(handler);<br>		<span class="hljs-built_in">this</span>.chain = <span class="hljs-keyword">new</span> <span class="hljs-title class_">DefaultWebFilterChain</span>(handler, filters);<br>	&#125;<br><br><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerWebExchange exchange)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>.chain.filter(exchange);<br>	&#125;<br><br>&#125;<br><br></code></pre></td></tr></table></figure>
 
-<h2 id="6-WebExceptionHandler"><a href="#6-WebExceptionHandler" class="headerlink" title="6. WebExceptionHandler"></a>6. WebExceptionHandler</h2><p>异常处理，可以配置多个异常处理，如果已经处理完成则返回Mono<VOid>，否则返回Mono<Exception>，这样轮到下一个WebExceptionHandler处理。</p>
+<h2 id="六、WebExceptionHandler"><a href="#六、WebExceptionHandler" class="headerlink" title="六、WebExceptionHandler"></a>六、WebExceptionHandler</h2><p>异常处理，可以配置多个异常处理，如果已经处理完成则返回Mono<VOid>，否则返回Mono<Exception>，这样轮到下一个WebExceptionHandler处理。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">WebExceptionHandler</span> &#123;<br><br>	<span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerWebExchange exchange, Throwable ex)</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="7-ExceptionHandlingWebHandler"><a href="#7-ExceptionHandlingWebHandler" class="headerlink" title="7. ExceptionHandlingWebHandler"></a>7. ExceptionHandlingWebHandler</h2><p>仍然是WebHandler的代理类，使用try catch包住执行逻辑，抛异常时使用exceptionHandlers处理异常。</p>
+<h2 id="七、ExceptionHandlingWebHandler"><a href="#七、ExceptionHandlingWebHandler" class="headerlink" title="七、ExceptionHandlingWebHandler"></a>七、ExceptionHandlingWebHandler</h2><p>仍然是WebHandler的代理类，使用try catch包住执行逻辑，抛异常时使用exceptionHandlers处理异常。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ExceptionHandlingWebHandler</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">WebHandlerDecorator</span> &#123;<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> List&lt;WebExceptionHandler&gt; exceptionHandlers;<br><br><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerWebExchange exchange)</span> &#123;<br>		Mono&lt;Void&gt; completion;<br>		<span class="hljs-keyword">try</span> &#123;<br>			completion = <span class="hljs-built_in">super</span>.handle(exchange);<br>		&#125;<br>		<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>			completion = Mono.error(ex);<br>		&#125;<br><br>		<span class="hljs-keyword">for</span> (WebExceptionHandler handler : <span class="hljs-built_in">this</span>.exceptionHandlers) &#123;<br>			completion = completion.onErrorResume(ex -&gt; handler.handle(exchange, ex));<br>		&#125;<br>		<span class="hljs-keyword">return</span> completion;<br>	&#125;<br><br>&#125;<br><br></code></pre></td></tr></table></figure>
 
-<h2 id="8-HttpWebHandlerAdapter"><a href="#8-HttpWebHandlerAdapter" class="headerlink" title="8. HttpWebHandlerAdapter"></a>8. HttpWebHandlerAdapter</h2><p>同时实现了WebHandler 和 HttpHandler接口，提供适配转换功能，将WebHandler适配成HttpHandler供底层调用，因为netty底层需要的是HttpHandler实现类，我们框架是以WebHandler作为基础开发的。</p>
+<h2 id="八、HttpWebHandlerAdapter"><a href="#八、HttpWebHandlerAdapter" class="headerlink" title="八、HttpWebHandlerAdapter"></a>八、HttpWebHandlerAdapter</h2><p>同时实现了WebHandler 和 HttpHandler接口，提供适配转换功能，将WebHandler适配成HttpHandler供底层调用，因为netty底层需要的是HttpHandler实现类，我们框架是以WebHandler作为基础开发的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">HttpWebHandlerAdapter</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">WebHandlerDecorator</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">HttpHandler</span> &#123;<br><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerHttpRequest request, ServerHttpResponse response)</span> &#123;<br>		<span class="hljs-type">ServerWebExchange</span> <span class="hljs-variable">exchange</span> <span class="hljs-operator">=</span> createExchange(request, response);<br>		<span class="hljs-keyword">return</span> getDelegate().handle(exchange)<br>				.doOnSuccess(aVoid -&gt; logResponse(exchange))<br>				.onErrorResume(ex -&gt; handleUnresolvedError(exchange, ex))<br>				.then(Mono.defer(response::setComplete));<br>	&#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="9-DispatcherHandler"><a href="#9-DispatcherHandler" class="headerlink" title="9. DispatcherHandler"></a>9. DispatcherHandler</h2><p>实现了WebHandler接口，类似于springMvc的DispatcherServlet一样，先是通过handlerMapping查找mapping，在通过handlerAdapter执行mapping，再通过<code>HandlerResultHandler</code>处理返回结果。</p>
+<h2 id="九、DispatcherHandler"><a href="#九、DispatcherHandler" class="headerlink" title="九、DispatcherHandler"></a>九、DispatcherHandler</h2><p>实现了WebHandler接口，类似于springMvc的DispatcherServlet一样，先是通过handlerMapping查找mapping，在通过handlerAdapter执行mapping，再通过<code>HandlerResultHandler</code>处理返回结果。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">DispatcherHandler</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">WebHandler</span>, ApplicationContextAware &#123;<br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerWebExchange exchange)</span> &#123;<br>		<span class="hljs-keyword">return</span> Flux.fromIterable(<span class="hljs-built_in">this</span>.handlerMappings)<br>				.concatMap(mapping -&gt; mapping.getHandler(exchange))<br>				.next()<br>				.switchIfEmpty(createNotFoundError())<br>				.flatMap(handler -&gt; invokeHandler(exchange, handler))<br>				.flatMap(result -&gt; handleResult(exchange, result));<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="10-GlobalFilter"><a href="#10-GlobalFilter" class="headerlink" title="10. GlobalFilter"></a>10. GlobalFilter</h2><p>这是gateway独有的filter，签名和WebFilter一样，内置十个GloblFilter用来做路由功能。</p>
+<h2 id="十、GlobalFilter"><a href="#十、GlobalFilter" class="headerlink" title="十、GlobalFilter"></a>十、GlobalFilter</h2><p>这是gateway独有的filter，签名和WebFilter一样，内置十个GloblFilter用来做路由功能。</p>
 <p>一般不需要创建GlobalFilter。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">GlobalFilter</span> &#123;<br><br>	<span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">filter</span><span class="hljs-params">(ServerWebExchange exchange, GatewayFilterChain chain)</span>;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="11-GatewayFilter"><a href="#11-GatewayFilter" class="headerlink" title="11. GatewayFilter"></a>11. GatewayFilter</h2><p>也是gateway独有的，签名和GlobalFilter一样，为了区分是系统默认的还是用户自定义了，我们写gateway的filter通常实现此接口。</p>
+<h2 id="十一、GatewayFilter"><a href="#十一、GatewayFilter" class="headerlink" title="十一、GatewayFilter"></a>十一、GatewayFilter</h2><p>也是gateway独有的，签名和GlobalFilter一样，为了区分是系统默认的还是用户自定义了，我们写gateway的filter通常实现此接口。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">GatewayFilter</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">ShortcutConfigurable</span> &#123;<br><br>	<span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">filter</span><span class="hljs-params">(ServerWebExchange exchange, GatewayFilterChain chain)</span>;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="12-Route"><a href="#12-Route" class="headerlink" title="12. Route"></a>12. Route</h2><p>gateway独有的类，系类相当于数据类，只是用来将路由相关的类，整理在一起。</p>
+<h2 id="十二、Route"><a href="#十二、Route" class="headerlink" title="十二、Route"></a>十二、Route</h2><p>gateway独有的类，系类相当于数据类，只是用来将路由相关的类，整理在一起。</p>
 <ul>
 <li><p>uri 标识目标地址</p>
 </li>
@@ -368,18 +368,18 @@
 </ul>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Route</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Ordered</span> &#123;<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> String id;<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> URI uri;<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">int</span> order;<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> AsyncPredicate&lt;ServerWebExchange&gt; predicate;<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> List&lt;GatewayFilter&gt; gatewayFilters;<br><br></code></pre></td></tr></table></figure>
 
-<h2 id="13-RouteLocator"><a href="#13-RouteLocator" class="headerlink" title="13. RouteLocator"></a>13. RouteLocator</h2><p>gateway独有的类，使用Flux封装多个Route，提供Route的存储功能。</p>
+<h2 id="十三、RouteLocator"><a href="#十三、RouteLocator" class="headerlink" title="十三、RouteLocator"></a>十三、RouteLocator</h2><p>gateway独有的类，使用Flux封装多个Route，提供Route的存储功能。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">RouteLocator</span> &#123;<br><br>	<span class="hljs-type">Flux</span>&lt;Route&gt; <span class="hljs-title function_">getRoutes</span><span class="hljs-params">()</span>;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="14-FilteringWebHandler"><a href="#14-FilteringWebHandler" class="headerlink" title="14. FilteringWebHandler"></a>14. FilteringWebHandler</h2><p>gateway独有的类，和上面webFlux也有这个类，只是重名了而已。</p>
+<h2 id="十四、FilteringWebHandler"><a href="#十四、FilteringWebHandler" class="headerlink" title="十四、FilteringWebHandler"></a>十四、FilteringWebHandler</h2><p>gateway独有的类，和上面webFlux也有这个类，只是重名了而已。</p>
 <p>此类实现了WebHandler接口，但实际执行逻辑是多个GatewayFIlter组成的FIlter链。</p>
 <p>构造方法里传入globalFilters，handler方法里，从route上获取GatewayFilter，将用户Filter和全局FIlter合并成FilterChain，再执行。</p>
 <p>此类可以看成在tomcat环境下，只有filter链，没有servlet。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">FilteringWebHandler</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">WebHandler</span> &#123;<br><br>	<span class="hljs-keyword">protected</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">Log</span> <span class="hljs-variable">logger</span> <span class="hljs-operator">=</span> LogFactory.getLog(FilteringWebHandler.class);<br><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> List&lt;GatewayFilter&gt; globalFilters;<br><br>	<span class="hljs-type">public</span> <span class="hljs-title function_">FilteringWebHandler</span><span class="hljs-params">(List&lt;GlobalFilter&gt; globalFilters)</span> &#123;<br>		<span class="hljs-built_in">this</span>.globalFilters = loadFilters(globalFilters);<br>	&#125;<br><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerWebExchange exchange)</span> &#123;<br>		<span class="hljs-type">Route</span> <span class="hljs-variable">route</span> <span class="hljs-operator">=</span> exchange.getRequiredAttribute(GATEWAY_ROUTE_ATTR);<br>		<span class="hljs-type">List</span>&lt;GatewayFilter&gt; <span class="hljs-variable">gatewayFilters</span> <span class="hljs-operator">=</span> route.getFilters();<br><br>		<span class="hljs-type">List</span>&lt;GatewayFilter&gt; <span class="hljs-variable">combined</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(<span class="hljs-built_in">this</span>.globalFilters);<br>		combined.addAll(gatewayFilters);<br>		<span class="hljs-comment">// <span class="hljs-doctag">TODO:</span> needed or cached?</span><br>		AnnotationAwareOrderComparator.sort(combined);<br><br>		<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>			logger.debug(<span class="hljs-string">&quot;Sorted gatewayFilterFactories: &quot;</span> + combined);<br>		&#125;<br><br>		<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">DefaultGatewayFilterChain</span>(combined).filter(exchange);<br>	&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="15-RoutePredicateHandlerMapping"><a href="#15-RoutePredicateHandlerMapping" class="headerlink" title="15. RoutePredicateHandlerMapping"></a>15. RoutePredicateHandlerMapping</h2><p>gateway独有的，实现了HandlerMapping接口，查找handler时，将查找RouteLocator里面的匹配的Route，将route存入exchange里面，用于构造FilteringWebHandler。</p>
-<h2 id="16-逻辑图"><a href="#16-逻辑图" class="headerlink" title="16. 逻辑图"></a>16. 逻辑图</h2><p><img src="/4217255769/springGateway.svg" srcset="/img/loading.gif" lazyload alt="springGateway"></p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>以上就是gateway使用到的主要类，因为gateway是基于springWebFlux实现的，所以流程还是webFlux的流程，gateway对其进行扩充，使用十个globleFilter实现了网关功能。</p>
+<h2 id="十五、RoutePredicateHandlerMapping"><a href="#十五、RoutePredicateHandlerMapping" class="headerlink" title="十五、RoutePredicateHandlerMapping"></a>十五、RoutePredicateHandlerMapping</h2><p>gateway独有的，实现了HandlerMapping接口，查找handler时，将查找RouteLocator里面的匹配的Route，将route存入exchange里面，用于构造FilteringWebHandler。</p>
+<h2 id="十六、逻辑图"><a href="#十六、逻辑图" class="headerlink" title="十六、逻辑图"></a>十六、逻辑图</h2><p><img src="/4217255769/springGateway.svg" srcset="/img/loading.gif" lazyload alt="springGateway"></p>
+<h2 id="十七、总结"><a href="#十七、总结" class="headerlink" title="十七、总结"></a>十七、总结</h2><p>以上就是gateway使用到的主要类，因为gateway是基于springWebFlux实现的，所以流程还是webFlux的流程，gateway对其进行扩充，使用十个globleFilter实现了网关功能。</p>
 
                 
               </div>
@@ -432,49 +432,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Spring Cloud Gateway 常用类分析</div>
-      <div>https://www.zshell.top/4217255769.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2020年9月4日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -793,5 +750,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

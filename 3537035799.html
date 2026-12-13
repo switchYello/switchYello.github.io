@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -79,7 +79,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          402 字
+          408 字
         
       </span>
     
@@ -319,14 +319,14 @@
             
               <div class="markdown-body">
                 
-                <h2 id="Mysql-开启远程登录"><a href="#Mysql-开启远程登录" class="headerlink" title="Mysql 开启远程登录"></a>Mysql 开启远程登录</h2><hr>
-<h2 id="1-连接mysql"><a href="#1-连接mysql" class="headerlink" title="1. 连接mysql"></a>1. 连接mysql</h2><pre><code class="hljs">mysql -uroot -p
+                <h2 id="一、Mysql-开启远程登录"><a href="#一、Mysql-开启远程登录" class="headerlink" title="一、Mysql 开启远程登录"></a>一、Mysql 开启远程登录</h2><hr>
+<h2 id="二、连接mysql"><a href="#二、连接mysql" class="headerlink" title="二、连接mysql"></a>二、连接mysql</h2><pre><code class="hljs">mysql -uroot -p
 </code></pre>
-<h2 id="2-切换到mysql数据库"><a href="#2-切换到mysql数据库" class="headerlink" title="2. 切换到mysql数据库"></a>2. 切换到mysql数据库</h2><pre><code class="hljs">use mysql
+<h2 id="三、切换到mysql数据库"><a href="#三、切换到mysql数据库" class="headerlink" title="三、切换到mysql数据库"></a>三、切换到mysql数据库</h2><pre><code class="hljs">use mysql
 </code></pre>
-<h2 id="3-查看当前root用户-其实就是user表的一条记录"><a href="#3-查看当前root用户-其实就是user表的一条记录" class="headerlink" title="3. 查看当前root用户,(其实就是user表的一条记录)"></a>3. 查看当前root用户,(其实就是user表的一条记录)</h2><pre><code class="hljs">select user,host from user
+<h2 id="四、查看当前root用户-其实就是user表的一条记录"><a href="#四、查看当前root用户-其实就是user表的一条记录" class="headerlink" title="四、查看当前root用户,(其实就是user表的一条记录)"></a>四、查看当前root用户,(其实就是user表的一条记录)</h2><pre><code class="hljs">select user,host from user
 </code></pre>
-<h3 id="3-1-初始化密码（刚安装可能是没有密码的）"><a href="#3-1-初始化密码（刚安装可能是没有密码的）" class="headerlink" title="3.1 初始化密码（刚安装可能是没有密码的）"></a>3.1 初始化密码（刚安装可能是没有密码的）</h3><pre><code class="hljs">#如果没有初始化mysql密码的，可以使用下面语句
+<h3 id="1-初始化密码（刚安装可能是没有密码的）"><a href="#1-初始化密码（刚安装可能是没有密码的）" class="headerlink" title="1. 初始化密码（刚安装可能是没有密码的）"></a>1. 初始化密码（刚安装可能是没有密码的）</h3><pre><code class="hljs">#如果没有初始化mysql密码的，可以使用下面语句
 
 #旧版本
 update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;
@@ -334,26 +334,26 @@ update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;
 #5.7以后的版本删除了password字段，改为authentication_string
 update user set authentication_string=password(&#39;123456&#39;) where user=&#39;root&#39; ;
 </code></pre>
-<h2 id="4-查看root这个用户的host是不是-‘-’-，如果不是则修改为"><a href="#4-查看root这个用户的host是不是-‘-’-，如果不是则修改为" class="headerlink" title="4. 查看root这个用户的host是不是 ‘%’ ，如果不是则修改为%"></a>4. 查看root这个用户的host是不是 ‘%’ ，如果不是则修改为%</h2><pre><code class="hljs">#将root用户的host列修改为 ‘%’ ，表示不限制远程连接的ip
+<h2 id="五、查看root这个用户的host是不是-‘-’-，如果不是则修改为"><a href="#五、查看root这个用户的host是不是-‘-’-，如果不是则修改为" class="headerlink" title="五、查看root这个用户的host是不是 ‘%’ ，如果不是则修改为%"></a>五、查看root这个用户的host是不是 ‘%’ ，如果不是则修改为%</h2><pre><code class="hljs">#将root用户的host列修改为 ‘%’ ，表示不限制远程连接的ip
 
 update user set host = &#39;%&#39; where user = &#39;root&#39;
 
 # 这里修改如果报“Duplicate entry &#39;%-root&#39; for key &#39;PRIMARY&#39;”的话，请查看表中是不是有多个root用户，可以删除只保留一个root 用户
 </code></pre>
-<h2 id="5-修改root用户的权限"><a href="#5-修改root用户的权限" class="headerlink" title="5. 修改root用户的权限"></a>5. 修改root用户的权限</h2><pre><code class="hljs">#添加所有权限
+<h2 id="六、修改root用户的权限"><a href="#六、修改root用户的权限" class="headerlink" title="六、修改root用户的权限"></a>六、修改root用户的权限</h2><pre><code class="hljs">#添加所有权限
 GRANT ALL PRIVILEGES ON *.* TO &#39;root&#39;@&#39;%&#39;IDENTIFIED BY &#39;mypassword&#39; WITH GRANT OPTION;
 
 #刷新权限表
 FLUSH PRIVILEGES;
 </code></pre>
-<h2 id="6-开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口"><a href="#6-开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口" class="headerlink" title="6. 开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口"></a>6. 开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口</h2><h2 id="7-修改-vi-etc-mysql-my-conf"><a href="#7-修改-vi-etc-mysql-my-conf" class="headerlink" title="7. 修改 vi &#x2F;etc&#x2F;mysql&#x2F;my.conf"></a>7. 修改 vi &#x2F;etc&#x2F;mysql&#x2F;my.conf</h2><pre><code class="hljs">#如果存在这一行就删除掉，或者将绑定的ip改成0.0.0.0，
+<h2 id="七、开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口"><a href="#七、开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口" class="headerlink" title="七、开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口"></a>七、开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口</h2><h2 id="八、修改-vi-etc-mysql-my-conf"><a href="#八、修改-vi-etc-mysql-my-conf" class="headerlink" title="八、修改 vi &#x2F;etc&#x2F;mysql&#x2F;my.conf"></a>八、修改 vi &#x2F;etc&#x2F;mysql&#x2F;my.conf</h2><pre><code class="hljs">#如果存在这一行就删除掉，或者将绑定的ip改成0.0.0.0，
 #如果没有此配置，看一下 /etc/mysql/mysql.conf.d/mysqld.cnf 这个里面
 删除 bind-address = 127.0.0.1
 </code></pre>
-<h3 id="7-1-如果是5-7版本的mysql，请看一下"><a href="#7-1-如果是5-7版本的mysql，请看一下" class="headerlink" title="7.1 如果是5.7版本的mysql，请看一下"></a>7.1 如果是5.7版本的mysql，请看一下</h3><pre><code class="hljs">#如果还是不行，请修改以下这个配置文件，找到bind-address
+<h3 id="1-如果是5-7版本的mysql，请看一下"><a href="#1-如果是5-7版本的mysql，请看一下" class="headerlink" title="1. 如果是5.7版本的mysql，请看一下"></a>1. 如果是5.7版本的mysql，请看一下</h3><pre><code class="hljs">#如果还是不行，请修改以下这个配置文件，找到bind-address
 /etc/mysql/mysql.conf.d/mysqld.cnf
 </code></pre>
-<h2 id="8-重启mysql"><a href="#8-重启mysql" class="headerlink" title="8. 重启mysql"></a>8. 重启mysql</h2><pre><code class="hljs">启动mysql：
+<h2 id="九、重启mysql"><a href="#九、重启mysql" class="headerlink" title="九、重启mysql"></a>九、重启mysql</h2><pre><code class="hljs">启动mysql：
 方式一：sudo /etc/init.d/mysql start 
 方式二：sudo service mysql start
 
@@ -408,58 +408,15 @@ FLUSH PRIVILEGES;
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>MySQL 远程登录与密码设置</div>
-      <div>https://www.zshell.top/3537035799.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2019年6月3日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2618678352.html" title="忘记 MySQL 密码后的处理记录">
+                      <a href="/1321738366.html" title="Apache Commons Lang：为空值提供默认值">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">忘记 MySQL 密码后的处理记录</span>
+                        <span class="hidden-mobile">Apache Commons Lang：为空值提供默认值</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -467,8 +424,8 @@ FLUSH PRIVILEGES;
                   <article class="post-next col-6">
                     
                     
-                      <a href="/169366740.html" title="用 OpenSSL 生成证书并配置 Nginx">
-                        <span class="hidden-mobile">用 OpenSSL 生成证书并配置 Nginx</span>
+                      <a href="/2618678352.html" title="忘记 MySQL 密码后的处理记录">
+                        <span class="hidden-mobile">忘记 MySQL 密码后的处理记录</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -769,5 +726,27 @@ FLUSH PRIVILEGES;
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

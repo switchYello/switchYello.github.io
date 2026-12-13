@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -79,7 +79,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          2.6k 字
+          2.7k 字
         
       </span>
     
@@ -319,13 +319,13 @@
             
               <div class="markdown-body">
                 
-                <h2 id="1-原生的事务控制是这样的"><a href="#1-原生的事务控制是这样的" class="headerlink" title="1. 原生的事务控制是这样的"></a>1. 原生的事务控制是这样的</h2><p>原生的事务是这样使用的，需要将连接设为非自动提交，执行完sql语句后，可以选择提交或者回滚。</p>
+                <h2 id="一、原生的事务控制是这样的"><a href="#一、原生的事务控制是这样的" class="headerlink" title="一、原生的事务控制是这样的"></a>一、原生的事务控制是这样的</h2><p>原生的事务是这样使用的，需要将连接设为非自动提交，执行完sql语句后，可以选择提交或者回滚。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">test</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> SQLException &#123;<br>    <span class="hljs-type">Connection</span> <span class="hljs-variable">connection</span> <span class="hljs-operator">=</span> dataSource.getConnection();<br>    <span class="hljs-keyword">try</span> &#123;<br>        connection.setAutoCommit(<span class="hljs-literal">false</span>);<br>        connection.createStatement().executeQuery(<span class="hljs-string">&quot;select * from user where id = 1&quot;</span>);<br>        connection.createStatement().executeQuery(<span class="hljs-string">&quot;select * from user where id = 2&quot;</span>);<br>        connection.commit();<br>    &#125; <span class="hljs-keyword">catch</span> (Exception e) &#123;<br>        connection.rollback();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>除了直接提交外，还可以设置savepoint，可以回滚到指定的savepoint。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">test2</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> SQLException &#123;<br>    <span class="hljs-type">Connection</span> <span class="hljs-variable">connection</span> <span class="hljs-operator">=</span> dataSource.getConnection();<br>    <span class="hljs-keyword">try</span> &#123;<br>        connection.setAutoCommit(<span class="hljs-literal">false</span>);<br>        connection.createStatement().executeQuery(<span class="hljs-string">&quot;select * from user where id = 1&quot;</span>);<br>        <span class="hljs-comment">//执行出错时，可以回滚到保存点</span><br>        <span class="hljs-type">Savepoint</span> <span class="hljs-variable">savepoint</span> <span class="hljs-operator">=</span> connection.setSavepoint();<br>        <span class="hljs-keyword">try</span> &#123;<br>            connection.createStatement().executeQuery(<span class="hljs-string">&quot;select * from user where id = 2&quot;</span>);<br>        &#125; <span class="hljs-keyword">catch</span> (Exception e) &#123;<br>            connection.rollback(savepoint);<br>        &#125;<br>        connection.releaseSavepoint(savepoint);<br>        connection.commit();<br>    &#125; <span class="hljs-keyword">catch</span> (Exception e) &#123;<br>        connection.rollback();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="2-spring的事务控制"><a href="#2-spring的事务控制" class="headerlink" title="2. spring的事务控制"></a>2. spring的事务控制</h2><p>spring的事务传播级别有七种，分为三类</p>
+<h2 id="二、spring的事务控制"><a href="#二、spring的事务控制" class="headerlink" title="二、spring的事务控制"></a>二、spring的事务控制</h2><p>spring的事务传播级别有七种，分为三类</p>
 <p>1.必须要在事务里运行的</p>
 <table>
 <thead>
@@ -391,36 +391,36 @@
 <p>如果使用的是<code>MyBatis</code>，<code>Mybatis</code>获取连接的是使用<code>Transaction</code>对象获取连接的。整合Spring时使用的是<code>SpringManagedTransaction</code>对象，其会按照Spring的规范，使用DataSourceUtils获取连接。</p>
 <p>如果使用的是<code>JdbcTemplate</code>，此对象获取连接方法也是使用的DataSourceUtils工具类。</p>
 <p>其他orm框架要想使用Spring的事务管理，都需要使用DataSourceUtils工具类获取连接，这样才能被Spring管理。</p>
-<h3 id="下面是DataSourceUtils工具类获取连接的实现逻辑"><a href="#下面是DataSourceUtils工具类获取连接的实现逻辑" class="headerlink" title="下面是DataSourceUtils工具类获取连接的实现逻辑"></a>下面是DataSourceUtils工具类获取连接的实现逻辑</h3><p>先从ThreadLocal上获取，没有再从连接池上获取的逻辑就是工具类DataSourceUtils实现的。</p>
+<h3 id="1-下面是DataSourceUtils工具类获取连接的实现逻辑"><a href="#1-下面是DataSourceUtils工具类获取连接的实现逻辑" class="headerlink" title="1. 下面是DataSourceUtils工具类获取连接的实现逻辑"></a>1. 下面是DataSourceUtils工具类获取连接的实现逻辑</h3><p>先从ThreadLocal上获取，没有再从连接池上获取的逻辑就是工具类DataSourceUtils实现的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">Connection</span> <span class="hljs-title function_">doGetConnection</span><span class="hljs-params">(DataSource dataSource)</span> <span class="hljs-keyword">throws</span> SQLException &#123;<br>	<span class="hljs-comment">//从ThreadLocal上获取连接，委托给TransactionSynchronizationManager</span><br>	<span class="hljs-type">ConnectionHolder</span> <span class="hljs-variable">conHolder</span> <span class="hljs-operator">=</span> (ConnectionHolder) TransactionSynchronizationManager.getResource(dataSource);<br>       <br>       <span class="hljs-comment">//如果存在则返回</span><br>	<span class="hljs-keyword">if</span> (conHolder != <span class="hljs-literal">null</span> &amp;&amp; (conHolder.hasConnection() || conHolder.isSynchronizedWithTransaction())) &#123;<br>		conHolder.requested();<br>		<span class="hljs-keyword">if</span> (!conHolder.hasConnection()) &#123;<br>			logger.debug(<span class="hljs-string">&quot;Fetching resumed JDBC Connection from DataSource&quot;</span>);<br>			conHolder.setConnection(dataSource.getConnection());<br>		&#125;<br>		<span class="hljs-keyword">return</span> conHolder.getConnection();<br>	&#125;<br>	<br>       <span class="hljs-comment">//否则从连接池获取连接</span><br>	<span class="hljs-type">Connection</span> <span class="hljs-variable">con</span> <span class="hljs-operator">=</span> dataSource.getConnection();<br><br>       <span class="hljs-comment">//如果开启了事物，则设置到ThreadLocal上供下次使用，否则不设置</span><br>	<span class="hljs-keyword">if</span> (TransactionSynchronizationManager.isSynchronizationActive()) &#123;<br>		<span class="hljs-type">ConnectionHolder</span> <span class="hljs-variable">holderToUse</span> <span class="hljs-operator">=</span> conHolder;<br>		<span class="hljs-keyword">if</span> (holderToUse == <span class="hljs-literal">null</span>) &#123;<br>			holderToUse = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ConnectionHolder</span>(con);<br>		&#125;<br>		<span class="hljs-keyword">else</span> &#123;<br>			holderToUse.setConnection(con);<br>		&#125;<br>		holderToUse.requested();<br>		TransactionSynchronizationManager.registerSynchronization(<br>				<span class="hljs-keyword">new</span> <span class="hljs-title class_">ConnectionSynchronization</span>(holderToUse, dataSource));<br>		holderToUse.setSynchronizedWithTransaction(<span class="hljs-literal">true</span>);<br>		<span class="hljs-keyword">if</span> (holderToUse != conHolder) &#123;<br>			TransactionSynchronizationManager.bindResource(dataSource, holderToUse);<br>		&#125;<br>	&#125;<br>	<span class="hljs-keyword">return</span> con;<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>无论使用的是什么orm框架，只要执行Sql时使用的是ThreadLocal里面的连接，就能被Spring的事务管理器管理。</p>
 <hr>
-<h2 id="3-事务传播属性的影响"><a href="#3-事务传播属性的影响" class="headerlink" title="3. 事务传播属性的影响"></a>3. 事务传播属性的影响</h2><p>例如下面这样有一个TestController，调用TestService的方法。Controller 和 Service都开启了事务。</p>
+<h2 id="三、事务传播属性的影响"><a href="#三、事务传播属性的影响" class="headerlink" title="三、事务传播属性的影响"></a>三、事务传播属性的影响</h2><p>例如下面这样有一个TestController，调用TestService的方法。Controller 和 Service都开启了事务。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs java">  <span class="hljs-comment">//controller 存在事务</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TestController</span> &#123;<br>       <span class="hljs-meta">@Autowired</span><br>       <span class="hljs-keyword">private</span> TestService testService;<br><br>       <span class="hljs-meta">@RequestMapping(&quot;test&quot;)</span><br>       <span class="hljs-meta">@Transactional</span><br>       <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">test</span><span class="hljs-params">()</span>&#123;<br>           sqlSession.selectList(<span class="hljs-string">&quot;com.item.dao.selectById&quot;</span>, <span class="hljs-number">1</span>);<br>           testService.getItem();<br>       &#125;<br>&#125;<br><br><br><br><span class="hljs-comment">//service 存在事务</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TestService</span>&#123;<br>       <br>       <span class="hljs-meta">@Transactional</span><br>       <span class="hljs-keyword">public</span> <span class="hljs-type">Item</span> <span class="hljs-title function_">getItem</span><span class="hljs-params">()</span> &#123;<br>           sqlSession.selectList(<span class="hljs-string">&quot;com.item.dao.selectById&quot;</span>, <span class="hljs-number">1</span>);<br>           <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>       &#125;<br>   &#125;<br></code></pre></td></tr></table></figure>
 
-<h3 id="如果getItem事务传播级别是-REQUIRED"><a href="#如果getItem事务传播级别是-REQUIRED" class="headerlink" title="如果getItem事务传播级别是 REQUIRED"></a>如果getItem事务传播级别是 REQUIRED</h3><p><code>getItem</code>方法会加入当前事务，共享同一条连接，加入之前会先调用<code>connection.savePoint()</code>保存调用点，<code>getItem</code>里面回滚不会回滚整个事务，而是回滚到<code>savePoint</code>。<code>getItem</code>执行完成<code>commit</code>也不会提交事务，而是清除<code>savePoint</code>。</p>
-<h3 id="如果getItem事务传播级别是MANDATORY"><a href="#如果getItem事务传播级别是MANDATORY" class="headerlink" title="如果getItem事务传播级别是MANDATORY"></a>如果getItem事务传播级别是MANDATORY</h3><p>同REQUIRED，加入当前事务</p>
-<h3 id="如果getItem事务传播级别是-SUPPORTS"><a href="#如果getItem事务传播级别是-SUPPORTS" class="headerlink" title="如果getItem事务传播级别是 SUPPORTS"></a>如果getItem事务传播级别是 SUPPORTS</h3><p>同REQUIRED，加入当前事务。</p>
-<h3 id="如果getItem事务传播级别是-REQUIRES-NEW"><a href="#如果getItem事务传播级别是-REQUIRES-NEW" class="headerlink" title="如果getItem事务传播级别是 REQUIRES_NEW"></a>如果getItem事务传播级别是 REQUIRES_NEW</h3><p>先将当前ThreadLocal里的连接存储起来，如 oldConnection &#x3D; ThreadLocal.get()，再清空ThreadLocal。</p>
+<h3 id="1-如果getItem事务传播级别是-REQUIRED"><a href="#1-如果getItem事务传播级别是-REQUIRED" class="headerlink" title="1. 如果getItem事务传播级别是 REQUIRED"></a>1. 如果getItem事务传播级别是 REQUIRED</h3><p><code>getItem</code>方法会加入当前事务，共享同一条连接，加入之前会先调用<code>connection.savePoint()</code>保存调用点，<code>getItem</code>里面回滚不会回滚整个事务，而是回滚到<code>savePoint</code>。<code>getItem</code>执行完成<code>commit</code>也不会提交事务，而是清除<code>savePoint</code>。</p>
+<h3 id="2-如果getItem事务传播级别是MANDATORY"><a href="#2-如果getItem事务传播级别是MANDATORY" class="headerlink" title="2. 如果getItem事务传播级别是MANDATORY"></a>2. 如果getItem事务传播级别是MANDATORY</h3><p>同REQUIRED，加入当前事务</p>
+<h3 id="3-如果getItem事务传播级别是-SUPPORTS"><a href="#3-如果getItem事务传播级别是-SUPPORTS" class="headerlink" title="3. 如果getItem事务传播级别是 SUPPORTS"></a>3. 如果getItem事务传播级别是 SUPPORTS</h3><p>同REQUIRED，加入当前事务。</p>
+<h3 id="4-如果getItem事务传播级别是-REQUIRES-NEW"><a href="#4-如果getItem事务传播级别是-REQUIRES-NEW" class="headerlink" title="4. 如果getItem事务传播级别是 REQUIRES_NEW"></a>4. 如果getItem事务传播级别是 REQUIRES_NEW</h3><p>先将当前ThreadLocal里的连接存储起来，如 oldConnection &#x3D; ThreadLocal.get()，再清空ThreadLocal。</p>
 <p>执行getItem时，因为此时ThreadLocal上已经没有连接了，会新建一个连接。</p>
 <p><code>getItem</code>执行完成提交或者回滚后，将刚才存储再临时变量oldConnection的连接重新设置到ThreadLocal。</p>
 <p>这样将ThreadLocal连接转移到临时变量里，就叫做对该连接<strong>挂起</strong>。</p>
-<h3 id="如果getItem事务传播级别是-NESTED"><a href="#如果getItem事务传播级别是-NESTED" class="headerlink" title="如果getItem事务传播级别是 NESTED"></a>如果getItem事务传播级别是 NESTED</h3><p>开启嵌套事务。</p>
-<h3 id="如果getItem事务传播级别是-NOT-SUPPORTED"><a href="#如果getItem事务传播级别是-NOT-SUPPORTED" class="headerlink" title="如果getItem事务传播级别是 NOT_SUPPORTED"></a>如果getItem事务传播级别是 NOT_SUPPORTED</h3><p>从线程池里获取新连接，使用新连接执行。</p>
-<h3 id="如果getItem事务传播级别是-NEVER"><a href="#如果getItem事务传播级别是-NEVER" class="headerlink" title="如果getItem事务传播级别是 NEVER"></a>如果getItem事务传播级别是 NEVER</h3><p>因为当前已经存在事务，抛出<code>**Existing transaction found for transaction marked with propagation &#39;never&#39;</code>异常。</p>
+<h3 id="5-如果getItem事务传播级别是-NESTED"><a href="#5-如果getItem事务传播级别是-NESTED" class="headerlink" title="5. 如果getItem事务传播级别是 NESTED"></a>5. 如果getItem事务传播级别是 NESTED</h3><p>开启嵌套事务。</p>
+<h3 id="6-如果getItem事务传播级别是-NOT-SUPPORTED"><a href="#6-如果getItem事务传播级别是-NOT-SUPPORTED" class="headerlink" title="6. 如果getItem事务传播级别是 NOT_SUPPORTED"></a>6. 如果getItem事务传播级别是 NOT_SUPPORTED</h3><p>从线程池里获取新连接，使用新连接执行。</p>
+<h3 id="7-如果getItem事务传播级别是-NEVER"><a href="#7-如果getItem事务传播级别是-NEVER" class="headerlink" title="7. 如果getItem事务传播级别是 NEVER"></a>7. 如果getItem事务传播级别是 NEVER</h3><p>因为当前已经存在事务，抛出<code>**Existing transaction found for transaction marked with propagation &#39;never&#39;</code>异常。</p>
 <p>如果Controller上没有事务，只是Service上有事务</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs java">  <br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TestController</span> &#123;<br>       <span class="hljs-meta">@Autowired</span><br>       <span class="hljs-keyword">private</span> TestService testService;<br><br>       <span class="hljs-meta">@RequestMapping(&quot;test&quot;)</span><br>       <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">test</span><span class="hljs-params">()</span>&#123;<br>           sqlSession.selectList(<span class="hljs-string">&quot;com.item.dao.selectById&quot;</span>, <span class="hljs-number">1</span>);<br>           testService.getItem();<br>       &#125;<br>&#125;<br><br><br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TestService</span>&#123;<br>       <br>       <span class="hljs-meta">@Transactional</span><br>       <span class="hljs-keyword">public</span> <span class="hljs-type">Item</span> <span class="hljs-title function_">getItem</span><span class="hljs-params">()</span> &#123;<br>           sqlSession.selectList(<span class="hljs-string">&quot;com.item.dao.selectById&quot;</span>, <span class="hljs-number">1</span>);<br>           <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>       &#125;<br>   &#125;<br></code></pre></td></tr></table></figure>
 
-<h3 id="如果getItem事务传播级别是REQUIRES"><a href="#如果getItem事务传播级别是REQUIRES" class="headerlink" title="如果getItem事务传播级别是REQUIRES"></a>如果getItem事务传播级别是REQUIRES</h3><p>因为当前ThreadLocal不存在连接，会开启新事务连接。</p>
-<h3 id="如果getItem事务传播级别是REQUIRES-NEW"><a href="#如果getItem事务传播级别是REQUIRES-NEW" class="headerlink" title="如果getItem事务传播级别是REQUIRES_NEW"></a>如果getItem事务传播级别是REQUIRES_NEW</h3><p>会开启新事务连接。</p>
-<h3 id="如果getItem事务传播级别是-NESTED-1"><a href="#如果getItem事务传播级别是-NESTED-1" class="headerlink" title="如果getItem事务传播级别是 NESTED"></a>如果getItem事务传播级别是 NESTED</h3><p>会开启新事务连接。</p>
-<h3 id="如果getItem事务传播级别是-MANDATORY"><a href="#如果getItem事务传播级别是-MANDATORY" class="headerlink" title="如果getItem事务传播级别是 MANDATORY"></a>如果getItem事务传播级别是 MANDATORY</h3><p>当前没有事务连接，会抛出<code>No existing transaction found for transaction marked with propagation &#39;mandatory&#39;</code>异常。</p>
-<h3 id="如果getItem事务传播级别是-NOT-SUPPORTED-1"><a href="#如果getItem事务传播级别是-NOT-SUPPORTED-1" class="headerlink" title="如果getItem事务传播级别是 NOT_SUPPORTED"></a>如果getItem事务传播级别是 NOT_SUPPORTED</h3><p>从连接池里拿到新的连接执行（没有事务管理）。</p>
-<h3 id="如果getItem事务传播级别是-NEVER-1"><a href="#如果getItem事务传播级别是-NEVER-1" class="headerlink" title="如果getItem事务传播级别是 NEVER"></a>如果getItem事务传播级别是 NEVER</h3><p>从连接池里拿到新的连接执行（没有事务管理）。</p>
-<h3 id="如果getItem事务传播级别是-SUPPORTS-1"><a href="#如果getItem事务传播级别是-SUPPORTS-1" class="headerlink" title="如果getItem事务传播级别是 SUPPORTS"></a>如果getItem事务传播级别是 SUPPORTS</h3><p>从连接池里拿到新的连接执行（没有事务管理）。</p>
+<h3 id="8-如果getItem事务传播级别是REQUIRES"><a href="#8-如果getItem事务传播级别是REQUIRES" class="headerlink" title="8. 如果getItem事务传播级别是REQUIRES"></a>8. 如果getItem事务传播级别是REQUIRES</h3><p>因为当前ThreadLocal不存在连接，会开启新事务连接。</p>
+<h3 id="9-如果getItem事务传播级别是REQUIRES-NEW"><a href="#9-如果getItem事务传播级别是REQUIRES-NEW" class="headerlink" title="9. 如果getItem事务传播级别是REQUIRES_NEW"></a>9. 如果getItem事务传播级别是REQUIRES_NEW</h3><p>会开启新事务连接。</p>
+<h3 id="10-如果getItem事务传播级别是-NESTED"><a href="#10-如果getItem事务传播级别是-NESTED" class="headerlink" title="10. 如果getItem事务传播级别是 NESTED"></a>10. 如果getItem事务传播级别是 NESTED</h3><p>会开启新事务连接。</p>
+<h3 id="11-如果getItem事务传播级别是-MANDATORY"><a href="#11-如果getItem事务传播级别是-MANDATORY" class="headerlink" title="11. 如果getItem事务传播级别是 MANDATORY"></a>11. 如果getItem事务传播级别是 MANDATORY</h3><p>当前没有事务连接，会抛出<code>No existing transaction found for transaction marked with propagation &#39;mandatory&#39;</code>异常。</p>
+<h3 id="12-如果getItem事务传播级别是-NOT-SUPPORTED"><a href="#12-如果getItem事务传播级别是-NOT-SUPPORTED" class="headerlink" title="12. 如果getItem事务传播级别是 NOT_SUPPORTED"></a>12. 如果getItem事务传播级别是 NOT_SUPPORTED</h3><p>从连接池里拿到新的连接执行（没有事务管理）。</p>
+<h3 id="13-如果getItem事务传播级别是-NEVER"><a href="#13-如果getItem事务传播级别是-NEVER" class="headerlink" title="13. 如果getItem事务传播级别是 NEVER"></a>13. 如果getItem事务传播级别是 NEVER</h3><p>从连接池里拿到新的连接执行（没有事务管理）。</p>
+<h3 id="14-如果getItem事务传播级别是-SUPPORTS"><a href="#14-如果getItem事务传播级别是-SUPPORTS" class="headerlink" title="14. 如果getItem事务传播级别是 SUPPORTS"></a>14. 如果getItem事务传播级别是 SUPPORTS</h3><p>从连接池里拿到新的连接执行（没有事务管理）。</p>
 <hr>
-<h2 id="原理分析"><a href="#原理分析" class="headerlink" title="原理分析"></a>原理分析</h2><p>核心原理就是Spring事先从连接池获取连接，与线程绑定，代码里要使用DataSourceUtils来获取连接，这样能保证获取的连接就是Spring管理的那一条连接。这样Spring就可以在方法执行完成后执行commit 或者捕获到特定的异常时rollback。</p>
+<h2 id="四、原理分析"><a href="#四、原理分析" class="headerlink" title="四、原理分析"></a>四、原理分析</h2><p>核心原理就是Spring事先从连接池获取连接，与线程绑定，代码里要使用DataSourceUtils来获取连接，这样能保证获取的连接就是Spring管理的那一条连接。这样Spring就可以在方法执行完成后执行commit 或者捕获到特定的异常时rollback。</p>
 <p>对于事务传播属性，就是定义事务方法和事务方法之间，或非事务方法和事务方法之间的调用处理逻辑。</p>
 <p>再重复下上面的那张表</p>
 <table>
@@ -489,11 +489,11 @@
 <p>这是提交或回滚后清理各种资源你的方法，如果<code>SuspendedResources</code>不为空的话，说明现在还有一个事务被挂起呢，将获取<code>SuspendedResources</code>，将其还原回去。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">org.springframework.transaction.support.AbstractPlatformTransactionManager#cleanupAfterCompletion<br></code></pre></td></tr></table></figure>
 
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>以上就是我对Spring事务的看法，逻辑不复杂，但代码分支太多，可以先从整体把握，再逐渐看细节。</p>
+<h2 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h2><p>以上就是我对Spring事务的看法，逻辑不复杂，但代码分支太多，可以先从整体把握，再逐渐看细节。</p>
 <p>再重复一遍简单的原理：</p>
 <p>使用Aop对方法调用前，调用后进行拦截，调用前获取连接设置到ThreadLocal上，调用后将ThreadLocal上的连接回滚或提交。</p>
 <p>遇到需要开启新事务的，将当前事务挂起，处理新事务，新事务提交后，还原当前事务连接。</p>
-<h2 id="更新"><a href="#更新" class="headerlink" title="更新"></a>更新</h2><p>AbstractPlatformTransactionManager类上有一个setTransactionSynchronization方法。它可以控制，如果方法受事务管理器管理，但是不需要开启事务的场景下，是否共用同一条jdbc链接。</p>
+<h2 id="六、更新"><a href="#六、更新" class="headerlink" title="六、更新"></a>六、更新</h2><p>AbstractPlatformTransactionManager类上有一个setTransactionSynchronization方法。它可以控制，如果方法受事务管理器管理，但是不需要开启事务的场景下，是否共用同一条jdbc链接。</p>
 <p>即一个方法添加了注解，受事务管理，但不需要开启新事务，方法内的若干个请求是否使用同一条数据库连接。默认是开启的，可通过上面那个方法进行控制。</p>
 <p>举个例子，如果事务传播级别为NEVER，且外层没有开启事务。这时因为是NEVER级别所以不会开启新的事务，但是方法内执行的多个sql语句是被限制使用同一个sql连接的。</p>
 <p>同理NOT_SUPPORTED也可以达成这种条件。</p>
@@ -548,49 +548,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>Spring 事务与事务传播行为</div>
-      <div>https://www.zshell.top/300000547.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2020年9月9日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -909,5 +866,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

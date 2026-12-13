@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -79,7 +79,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          527 字
+          535 字
         
       </span>
     
@@ -320,7 +320,7 @@
               <div class="markdown-body">
                 
                 <p>本文演示如何使用<code>linux</code>的<code>crontab</code>功能定时执行脚本。</p>
-<h2 id="cron表达式"><a href="#cron表达式" class="headerlink" title="cron表达式"></a>cron表达式</h2><p><code>linux</code>使用的是五段的<code>cron</code>表达式，分别是：</p>
+<h2 id="一、cron表达式"><a href="#一、cron表达式" class="headerlink" title="一、cron表达式"></a>一、cron表达式</h2><p><code>linux</code>使用的是五段的<code>cron</code>表达式，分别是：</p>
 <p>分钟，小时，天，月，星期</p>
 <blockquote>
 <p> 可选值</p>
@@ -330,26 +330,26 @@
 <p>天 			1 - 31</p>
 <p>月   		  1 - 12</p>
 <p>星期		 1-6 0 表示周日</p>
-<h2 id="输入-crontab-help-查看"><a href="#输入-crontab-help-查看" class="headerlink" title="输入 crontab --help 查看"></a>输入 <code>crontab --help</code> 查看</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs shell">usage:	crontab [-u user] file<br>	crontab [ -u user ] [ -i ] &#123; -e | -l | -r &#125;<br>		(default operation is replace, per 1003.2)<br>	-e	(edit user&#x27;s crontab)<br>	-l	(list user&#x27;s crontab)<br>	-r	(delete user&#x27;s crontab)<br>	-i	(prompt before deleting user&#x27;s crontab)<br></code></pre></td></tr></table></figure>
+<h2 id="二、输入-crontab-help-查看"><a href="#二、输入-crontab-help-查看" class="headerlink" title="二、输入 crontab --help 查看"></a>二、输入 <code>crontab --help</code> 查看</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs shell">usage:	crontab [-u user] file<br>	crontab [ -u user ] [ -i ] &#123; -e | -l | -r &#125;<br>		(default operation is replace, per 1003.2)<br>	-e	(edit user&#x27;s crontab)<br>	-l	(list user&#x27;s crontab)<br>	-r	(delete user&#x27;s crontab)<br>	-i	(prompt before deleting user&#x27;s crontab)<br></code></pre></td></tr></table></figure>
 
 <p>可见这个命令比较简单，分别是编辑<code>crontab</code>，列出<code>crontab</code>，删除<code>crontab</code>。</p>
-<h2 id="编辑一个测试任务"><a href="#编辑一个测试任务" class="headerlink" title="编辑一个测试任务"></a>编辑一个测试任务</h2><p>初次使用时是不存在<code>crontab</code>文件的，输入命令<code>crontab -e</code>系统让选择一个编辑器打开任务表文件，在里面输入</p>
+<h2 id="三、编辑一个测试任务"><a href="#三、编辑一个测试任务" class="headerlink" title="三、编辑一个测试任务"></a>三、编辑一个测试任务</h2><p>初次使用时是不存在<code>crontab</code>文件的，输入命令<code>crontab -e</code>系统让选择一个编辑器打开任务表文件，在里面输入</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">* * * * * echo cron exec success &gt;&gt; /home/hcy/cron.log<br></code></pre></td></tr></table></figure>
 
 <p>这表示每分钟执行一次命令,将输出添加到<code>/home/hcy/cron.log</code>文件内,查看此文件内每分钟输出日志，表明我们的定时任务执行成功。</p>
-<h2 id="打开系统默认log输出"><a href="#打开系统默认log输出" class="headerlink" title="打开系统默认log输出"></a>打开系统默认log输出</h2><p><code>ubuntu</code>默认是关闭系统<code>cron  log</code>输出的，找打<code>/etc/rsyslog.d/50-default.conf</code>找到其中的<code>#cron.* /var/log/cron.log</code> 将前面的<code>#</code>移除，然后重启 <code>service rsyslog restart</code>。</p>
+<h2 id="四、打开系统默认log输出"><a href="#四、打开系统默认log输出" class="headerlink" title="四、打开系统默认log输出"></a>四、打开系统默认log输出</h2><p><code>ubuntu</code>默认是关闭系统<code>cron  log</code>输出的，找打<code>/etc/rsyslog.d/50-default.conf</code>找到其中的<code>#cron.* /var/log/cron.log</code> 将前面的<code>#</code>移除，然后重启 <code>service rsyslog restart</code>。</p>
 <p>日志文件就在</p>
 <p>Ubuntu：<code>/var/log/cron.log </code></p>
 <p>CentOS：<code>/var/log/cron</code></p>
 <p>在里面能看到每分钟执行的命令的日志，查看日志需要root用户才能查看。</p>
-<h2 id="定时执行脚本"><a href="#定时执行脚本" class="headerlink" title="定时执行脚本"></a>定时执行脚本</h2><p>假设有脚本在<code>/home/hcy/autoRun.sh</code>,我们想每半小时执行一次</p>
+<h2 id="五、定时执行脚本"><a href="#五、定时执行脚本" class="headerlink" title="五、定时执行脚本"></a>五、定时执行脚本</h2><p>假设有脚本在<code>/home/hcy/autoRun.sh</code>,我们想每半小时执行一次</p>
 <p><code>crontab -e</code> 编辑定时任务表</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">0,30 * * * * sh/home/hcy/autoRun.sh &gt;&gt; /home/hcy/autoRun.log 2&gt;&amp;1<br></code></pre></td></tr></table></figure>
 
 <p>这表明每0分和30分执行一次脚本，将输出到<code>autoRun.log</code>内。</p>
-<h2 id="其他方式执行定时任务"><a href="#其他方式执行定时任务" class="headerlink" title="其他方式执行定时任务"></a>其他方式执行定时任务</h2><p>执行 <code>ls /etc/cron.*.ly</code></p>
+<h2 id="六、其他方式执行定时任务"><a href="#六、其他方式执行定时任务" class="headerlink" title="六、其他方式执行定时任务"></a>六、其他方式执行定时任务</h2><p>执行 <code>ls /etc/cron.*.ly</code></p>
 <p>可以看到etc下有一个<code>cron.*ly</code>的文件夹，如果想让脚本每小时执行一次，将它放在<code>cron.hourly</code>文件夹内即可。</p>
-<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><ul>
+<h2 id="七、注意事项"><a href="#七、注意事项" class="headerlink" title="七、注意事项"></a>七、注意事项</h2><ul>
 <li><p>定时任务的输出默认情况下会存储在用户邮件目录下，所以一般要么将输出重定向到指定的文件里，或者重定向到<code>/dev/null</code>里。</p>
 </li>
 <li><p>如果服务器关机了，<code>crontab</code>时间错过了，则定时任务此次就不会执行了。</p>
@@ -405,49 +405,6 @@
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>用 crontab 设置 Linux 定时任务</div>
-      <div>https://www.zshell.top/866610002.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2020年3月22日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
@@ -766,5 +723,27 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>

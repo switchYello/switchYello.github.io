@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#24364B">
   <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
@@ -79,7 +79,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          282 字
+          288 字
         
       </span>
     
@@ -319,12 +319,12 @@
             
               <div class="markdown-body">
                 
-                <h2 id="openssl生成证书，配置nginx"><a href="#openssl生成证书，配置nginx" class="headerlink" title="openssl生成证书，配置nginx"></a>openssl生成证书，配置nginx</h2><hr>
-<h2 id="所有文件和解释"><a href="#所有文件和解释" class="headerlink" title="所有文件和解释"></a>所有文件和解释</h2><pre><code class="hljs">.key  私钥
+                <h2 id="一、openssl生成证书，配置nginx"><a href="#一、openssl生成证书，配置nginx" class="headerlink" title="一、openssl生成证书，配置nginx"></a>一、openssl生成证书，配置nginx</h2><hr>
+<h2 id="二、所有文件和解释"><a href="#二、所有文件和解释" class="headerlink" title="二、所有文件和解释"></a>二、所有文件和解释</h2><pre><code class="hljs">.key  私钥
 .crt  证书文件
 .csr  证书申请时会用到的记录信息的文件
 </code></pre>
-<h2 id="生成key-和-csr"><a href="#生成key-和-csr" class="headerlink" title="生成key 和 csr"></a>生成key 和 csr</h2><pre><code class="hljs">#openssl 在系统当前目录生成 key 和 csr文件
+<h2 id="三、生成key-和-csr"><a href="#三、生成key-和-csr" class="headerlink" title="三、生成key 和 csr"></a>三、生成key 和 csr</h2><pre><code class="hljs">#openssl 在系统当前目录生成 key 和 csr文件
 openssl req -new -newkey rsa:2048 -sha256 -nodes -out example_com.csr -keyout example_com.key -subj &quot;/C=CN/ST=ShenZhen/L=ShenZhen/O=Example Inc./OU=Web Security/CN=example.com&quot;
 
 C：Country ，单位所在国家，为两位数的国家缩写，如： CN 就是中国
@@ -334,9 +334,9 @@ O 字段： Organization ，此网站的单位名称;
 OU 字段： Organization Unit，下属部门名称;也常常用于显示其他证书相关信息，如证书类型，证书产品名称或身份验证类型或验证内容等;
 CN 字段： Common Name ，网站的域名;
 </code></pre>
-<h2 id="签署csr文件得到crt证书，就可以拿着crt证书和key-配置nginx了"><a href="#签署csr文件得到crt证书，就可以拿着crt证书和key-配置nginx了" class="headerlink" title="签署csr文件得到crt证书，就可以拿着crt证书和key 配置nginx了"></a>签署csr文件得到crt证书，就可以拿着crt证书和key 配置nginx了</h2><pre><code class="hljs">生成 csr 文件后，提供给 CA 机构，签署成功后，就会得到一個 example.crt 证书文件
+<h2 id="四、签署csr文件得到crt证书，就可以拿着crt证书和key-配置nginx了"><a href="#四、签署csr文件得到crt证书，就可以拿着crt证书和key-配置nginx了" class="headerlink" title="四、签署csr文件得到crt证书，就可以拿着crt证书和key 配置nginx了"></a>四、签署csr文件得到crt证书，就可以拿着crt证书和key 配置nginx了</h2><pre><code class="hljs">生成 csr 文件后，提供给 CA 机构，签署成功后，就会得到一個 example.crt 证书文件
 </code></pre>
-<h2 id="如果只是测试使用可以自签名"><a href="#如果只是测试使用可以自签名" class="headerlink" title="如果只是测试使用可以自签名"></a>如果只是测试使用可以自签名</h2><pre><code class="hljs"># 使用下面命令，可以自签名证书
+<h2 id="五、如果只是测试使用可以自签名"><a href="#五、如果只是测试使用可以自签名" class="headerlink" title="五、如果只是测试使用可以自签名"></a>五、如果只是测试使用可以自签名</h2><pre><code class="hljs"># 使用下面命令，可以自签名证书
 
 openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.key -days 3650
 </code></pre>
@@ -390,58 +390,15 @@ openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.
 
 
               
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>用 OpenSSL 生成证书并配置 Nginx</div>
-      <div>https://www.zshell.top/169366740.html</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>黄朝雨</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2019年6月3日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
 
               
                 <div class="post-prevnext my-3">
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3537035799.html" title="MySQL 远程登录与密码设置">
+                      <a href="/2618678352.html" title="忘记 MySQL 密码后的处理记录">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">MySQL 远程登录与密码设置</span>
+                        <span class="hidden-mobile">忘记 MySQL 密码后的处理记录</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -751,5 +708,27 @@ openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-</body>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>
