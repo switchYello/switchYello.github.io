@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Boot Actuator 使用笔记","description":"记录项目接入 Actuator 后如何查看应用状态，以及它与监控组件的配合方式。","mainEntityOfPage":"https://www.zshell.top/344497220.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-08-24T16:00:00.000Z","dateModified":"2020-08-24T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Boot","item":"https://www.zshell.top/categories/后端开发/Spring-Boot/"},{"@type":"ListItem","position":4,"name":"Spring Boot Actuator 使用笔记","item":"https://www.zshell.top/344497220.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Boot Actuator 使用笔记","description":"记录项目接入 Actuator 后如何查看应用状态，以及它与监控组件的配合方式。","mainEntityOfPage":"https://www.zshell.top/344497220.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-08-24T16:00:00.000Z","dateModified":"2020-08-24T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Boot","item":"https://www.zshell.top/categories/后端开发/Spring-Boot/"},{"@type":"ListItem","position":4,"name":"Spring Boot Actuator 使用笔记","item":"https://www.zshell.top/344497220.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-08-24，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Spring-Boot/">Spring Boot</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Spring Boot Actuator 使用笔记</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/">Spring Boot</a></nav>
+  <aside class="version-note">本文最后更新于 2020-08-24，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、Spring-Boot-Actuator-的基本用法"><a href="#一、Spring-Boot-Actuator-的基本用法" class="headerlink" title="一、Spring Boot Actuator 的基本用法"></a>一、Spring Boot Actuator 的基本用法</h2><h2 id="二、启用-actuator-功能"><a href="#二、启用-actuator-功能" class="headerlink" title="二、启用 actuator 功能"></a>二、启用 actuator 功能</h2><p>这个是<code>Springboot</code>提供的分析软件，他能提供一些指数供我们参考，因为他已经内置在<code>Springboot</code>里面了，要使用它非常简单，我们只需添加如下依赖在项目下。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework.boot<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-boot-starter-actuator<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>2.3.0<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
@@ -457,16 +459,16 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/958846089.html">Spring Boot 的 Jackson 默认配置</a></li><li><a href="/3448019156.html">Spring Boot 注册多个 Filter 时为什么只有一个生效？</a></li><li><a href="/3977069685.html">Spring Boot 中如何配置 Spring MVC？</a></li><li><a href="/1233211011.html">Spring Boot 中 @EventListener 的用法与原理</a></li><li><a href="/3087924092.html">Spring Boot 使用 WebSocket 的经验总结</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/4217255769.html" title="Spring Cloud Gateway 常用类分析">
+                      <a href="/521069115.html" title="Spring Security 集成 JWT">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Spring Cloud Gateway 常用类分析</span>
+                        <span class="hidden-mobile">Spring Security 集成 JWT</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -474,8 +476,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/521069115.html" title="Spring Security 集成 JWT">
-                        <span class="hidden-mobile">Spring Security 集成 JWT</span>
+                      <a href="/3977069685.html" title="Spring Boot 中如何配置 Spring MVC？">
+                        <span class="hidden-mobile">Spring Boot 中如何配置 Spring MVC？</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -776,27 +778,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

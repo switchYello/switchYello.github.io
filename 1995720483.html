@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"用 Jenkins 自动编译、发布和运行项目","description":"把平时手动执行的编译、发布和启动步骤串成一个 Jenkins 构建任务。","mainEntityOfPage":"https://www.zshell.top/1995720483.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-10-14T16:00:00.000Z","dateModified":"2019-10-14T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"Jenkins","item":"https://www.zshell.top/categories/运维部署/Jenkins/"},{"@type":"ListItem","position":4,"name":"用 Jenkins 自动编译、发布和运行项目","item":"https://www.zshell.top/1995720483.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"用 Jenkins 自动编译、发布和运行项目","description":"把平时手动执行的编译、发布和启动步骤串成一个 Jenkins 构建任务。","mainEntityOfPage":"https://www.zshell.top/1995720483.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-10-14T16:00:00.000Z","dateModified":"2019-10-14T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"Jenkins","item":"https://www.zshell.top/categories/运维部署/Jenkins/"},{"@type":"ListItem","position":4,"name":"用 Jenkins 自动编译、发布和运行项目","item":"https://www.zshell.top/1995720483.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-10-14，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/">运维部署</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/Jenkins/">Jenkins</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">用 Jenkins 自动编译、发布和运行项目</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/">运维部署</a><span aria-hidden="true"> / </span><a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Jenkins/">Jenkins</a></nav>
+  <aside class="version-note">本文最后更新于 2019-10-14，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、Jenkins-自动构建与发布流程"><a href="#一、Jenkins-自动构建与发布流程" class="headerlink" title="一、Jenkins 自动构建与发布流程"></a>一、Jenkins 自动构建与发布流程</h2><h2 id="二、目的"><a href="#二、目的" class="headerlink" title="二、目的"></a>二、目的</h2><pre><code class="hljs">检测svn/git项目改动，如果改动则自动拉出源码，编译好，上传到服务器上，关闭服务器上运行的项目，并启动新编译的项目
 </code></pre>
 <h2 id="三、条件"><a href="#三、条件" class="headerlink" title="三、条件"></a>三、条件</h2><pre><code class="hljs">项目由svn或git管理
@@ -405,7 +407,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/1595091183.html">Jenkins 自动构建并发布到 Maven 私服</a></li><li><a href="/4237278774.html">Jenkins 拉取 Git 代码时报 Host key verification failed</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -724,27 +726,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

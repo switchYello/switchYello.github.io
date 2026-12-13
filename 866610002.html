@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"用 crontab 设置 Linux 定时任务","description":"通过任务示例说明时间表达式的写法，以及怎样让脚本按计划执行。","mainEntityOfPage":"https://www.zshell.top/866610002.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-03-21T16:00:00.000Z","dateModified":"2020-03-21T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"Linux","item":"https://www.zshell.top/categories/运维部署/Linux/"},{"@type":"ListItem","position":4,"name":"用 crontab 设置 Linux 定时任务","item":"https://www.zshell.top/866610002.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"用 crontab 设置 Linux 定时任务","description":"通过任务示例说明时间表达式的写法，以及怎样让脚本按计划执行。","mainEntityOfPage":"https://www.zshell.top/866610002.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-03-21T16:00:00.000Z","dateModified":"2020-03-21T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"Linux","item":"https://www.zshell.top/categories/运维部署/Linux/"},{"@type":"ListItem","position":4,"name":"用 crontab 设置 Linux 定时任务","item":"https://www.zshell.top/866610002.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-03-21，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/">运维部署</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/Linux/">Linux</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">用 crontab 设置 Linux 定时任务</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/">运维部署</a><span aria-hidden="true"> / </span><a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Linux/">Linux</a></nav>
+  <aside class="version-note">本文最后更新于 2020-03-21，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>本文演示如何使用<code>linux</code>的<code>crontab</code>功能定时执行脚本。</p>
 <h2 id="一、Cron-表达式"><a href="#一、Cron-表达式" class="headerlink" title="一、Cron 表达式"></a>一、Cron 表达式</h2><p><code>linux</code>使用的是五段的<code>cron</code>表达式，分别是：</p>
 <p>分钟，小时，天，月，星期</p>
@@ -406,7 +408,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/3242209425.html">systemd 的两个系统服务目录有什么区别？</a></li><li><a href="/3931547153.html">Linux 程序卡在随机数生成环节</a></li><li><a href="/98126778.html">Linux 下 ls 输出不再显示颜色的排查与修复</a></li><li><a href="/2527058159.html">在 Linux 服务器上启用 BBR</a></li><li><a href="/1981756926.html">在 Linux 中设置开机自启动</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -725,27 +727,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

@@ -118,8 +118,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring @Lazy 注解的用法","description":"对照不同位置上的 @Lazy 注解，观察依赖对象究竟在什么时候初始化。","mainEntityOfPage":"https://www.zshell.top/3264249864.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2022-05-10T16:00:00.000Z","dateModified":"2022-05-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring","item":"https://www.zshell.top/categories/后端开发/Spring/"},{"@type":"ListItem","position":4,"name":"Spring @Lazy 注解的用法","item":"https://www.zshell.top/3264249864.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring @Lazy 注解的用法","description":"对照不同位置上的 @Lazy 注解，观察依赖对象究竟在什么时候初始化。","mainEntityOfPage":"https://www.zshell.top/3264249864.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2022-05-10T16:00:00.000Z","dateModified":"2022-05-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring","item":"https://www.zshell.top/categories/后端开发/Spring/"},{"@type":"ListItem","position":4,"name":"Spring @Lazy 注解的用法","item":"https://www.zshell.top/3264249864.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -316,12 +316,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2022-05-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Spring/">Spring</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Spring @Lazy 注解的用法</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/">Spring</a></nav>
+  <aside class="version-note">本文最后更新于 2022-05-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、Spring-Lazy-注解的用法"><a href="#一、Spring-Lazy-注解的用法" class="headerlink" title="一、Spring @Lazy 注解的用法"></a>一、Spring @Lazy 注解的用法</h2><p>在spring中@lazy注解表达延迟的含义，但在不同情况下，这里的延迟并不是同一层意思。下面将描述我发现的两层含义。</p>
 <h2 id="二、延迟初始化-Bean"><a href="#二、延迟初始化-Bean" class="headerlink" title="二、延迟初始化 Bean"></a>二、延迟初始化 Bean</h2><p>首先我们知道，容器启动之前会扫描所有的class文件，并将需要加载到容器中的类，整理成BeanDefinition存储。容器启动时将依次将BeanDefinition构建成bean，构建过程中同时解决依赖注入和循环引用的问题。</p>
 <p>但并不是所有的BeanDefinition都会被构建成bean，观察源码中下面方法 <code>org.springframework.beans.factory.support.DefaultListableBeanFactory#preInstantiateSingletons</code></p>
@@ -403,7 +405,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/1947246411.html">Spring 中的非单例 Bean</a></li><li><a href="/1170055610.html">Spring @Qualifier 注解的用法</a></li><li><a href="/2725444583.html">Spring 中的 ObjectFactory、ObjectProvider 与 FactoryBean</a></li><li><a href="/1446921230.html">Spring Bean 的初始化过程</a></li><li><a href="/2685439725.html">在 Spring XML 中配置枚举值</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -722,27 +724,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

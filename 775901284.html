@@ -118,8 +118,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"MyBatis 如何实现 MySQL 流式查询？","description":"处理大结果集时，仅仅逐条消费记录还不够，还要确认驱动是否真的分批取数。","mainEntityOfPage":"https://www.zshell.top/775901284.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2022-01-10T16:00:00.000Z","dateModified":"2022-01-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"MyBatis","item":"https://www.zshell.top/categories/后端开发/MyBatis/"},{"@type":"ListItem","position":4,"name":"MyBatis 如何实现 MySQL 流式查询？","item":"https://www.zshell.top/775901284.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"MyBatis 如何实现 MySQL 流式查询？","description":"处理大结果集时，仅仅逐条消费记录还不够，还要确认驱动是否真的分批取数。","mainEntityOfPage":"https://www.zshell.top/775901284.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2022-01-10T16:00:00.000Z","dateModified":"2022-01-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"MyBatis","item":"https://www.zshell.top/categories/后端开发/MyBatis/"},{"@type":"ListItem","position":4,"name":"MyBatis 如何实现 MySQL 流式查询？","item":"https://www.zshell.top/775901284.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -316,12 +316,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2022-01-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/MyBatis/">MyBatis</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">MyBatis 如何实现 MySQL 流式查询？</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/MyBatis/">MyBatis</a></nav>
+  <aside class="version-note">本文最后更新于 2022-01-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、MyBatis-实现-MySQL-流式查询的原理"><a href="#一、MyBatis-实现-MySQL-流式查询的原理" class="headerlink" title="一、MyBatis 实现 MySQL 流式查询的原理"></a>一、MyBatis 实现 MySQL 流式查询的原理</h2><h2 id="二、背景"><a href="#二、背景" class="headerlink" title="二、背景"></a>二、背景</h2><p>如果使用mybatis查询mysql，查询结果集非常大时，可能发生oom，我们可以使用mysql的流式查询，按需逐行查询每条数据，实现低内存占用。<br>下面分析其原理。</p>
 <h2 id="三、JDBC-驱动如何支持流式查询？"><a href="#三、JDBC-驱动如何支持流式查询？" class="headerlink" title="三、JDBC 驱动如何支持流式查询？"></a>三、JDBC 驱动如何支持流式查询？</h2><h3 id="1-JDBC-驱动的工作原理"><a href="#1-JDBC-驱动的工作原理" class="headerlink" title="1. JDBC 驱动的工作原理"></a>1. JDBC 驱动的工作原理</h3><p>  jdbc驱动与mysql之间建立tcp连接，将sql语句发送到mysql服务端后，并从mysql服务端读取数据，并封装成resultSet的形式返回。</p>
 <h3 id="2-resultSet"><a href="#2-resultSet" class="headerlink" title="2. resultSet"></a>2. resultSet</h3><p>我们使用resultSet时，调用resultSet的next方法是否存在下一行数据，resultSet内部包装了ResultsetRows对象，他将请求委托给ResultsetRows对象来处理。resultSet本身只是一个包装类，本质还是被委托到ResultsetRows对象。</p>
@@ -406,7 +408,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/1804476068.html">MyBatis-Plus 拼接 SQL 的三种方式</a></li><li><a href="/3230586475.html">用 MyBatis Dynamic SQL 查询指定字段</a></li><li><a href="/875549236.html">MyBatis Generator 如何区分不同数据库中的同名表？</a></li><li><a href="/3441268053.html">MyBatis 找不到映射语句的排查记录</a></li><li><a href="/1777974459.html">用 MyBatis 读写 MySQL 中的 Emoji</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -725,27 +727,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

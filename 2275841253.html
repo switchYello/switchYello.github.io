@@ -118,8 +118,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Android USB 网络共享导致 Windows 10 任务栏卡顿","description":"手机热点不稳定，改用 USB 共享网络后任务栏却卡住了。记录这次排查经历。","mainEntityOfPage":"https://www.zshell.top/2275841253.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-02-12T16:00:00.000Z","dateModified":"2020-02-12T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"Android USB 网络共享导致 Windows 10 任务栏卡顿","item":"https://www.zshell.top/2275841253.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Android USB 网络共享导致 Windows 10 任务栏卡顿","description":"手机热点不稳定，改用 USB 共享网络后任务栏却卡住了。记录这次排查经历。","mainEntityOfPage":"https://www.zshell.top/2275841253.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-02-12T16:00:00.000Z","dateModified":"2020-02-12T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"Android USB 网络共享导致 Windows 10 任务栏卡顿","item":"https://www.zshell.top/2275841253.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -316,12 +316,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-02-12，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/">运维部署</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Android USB 网络共享导致 Windows 10 任务栏卡顿</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/">运维部署</a></nav>
+  <aside class="version-note">本文最后更新于 2020-02-12，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <p>家里网络不好，手机开热点不稳定，所以使用手机的usb共享网络供电脑上网，但在Windows 10下会导致底部状态栏卡死的现象，使用下面的方法能够解决问题。</p>
 <p><img src="/2275841253/image-20200213230329377.png" srcset="/img/loading.gif" lazyload alt="image-20200213230329377"></p>
 
@@ -368,7 +370,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/327884795.html">Microsoft-HTTPAPI/2.0 占用 80 端口</a></li><li><a href="/1058900669.html">Windows 批处理：脚本目录与工作目录的区别</a></li><li><a href="/2299053426.html">用优启通制作移动硬盘 PE 启动盘</a></li><li><a href="/2645512854.html">用 ADB 模拟手机屏幕滑动</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -687,27 +689,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

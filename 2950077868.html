@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"MySQL 密码算法笔记","description":"记录不同版本 MySQL 在密码处理方式上的变化及当时的学习笔记。","mainEntityOfPage":"https://www.zshell.top/2950077868.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2022-05-10T16:00:00.000Z","dateModified":"2022-05-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"数据库","item":"https://www.zshell.top/categories/数据库/"},{"@type":"ListItem","position":3,"name":"MySQL 密码算法笔记","item":"https://www.zshell.top/2950077868.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"MySQL 密码算法笔记","description":"记录不同版本 MySQL 在密码处理方式上的变化及当时的学习笔记。","mainEntityOfPage":"https://www.zshell.top/2950077868.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2022-05-10T16:00:00.000Z","dateModified":"2022-05-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"数据库","item":"https://www.zshell.top/categories/数据库/"},{"@type":"ListItem","position":3,"name":"MySQL 密码算法笔记","item":"https://www.zshell.top/2950077868.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -268,7 +268,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          265 字
+          255 字
         
       </span>
     
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2022-05-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/数据库/">数据库</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">MySQL 密码算法笔记</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a></nav>
+  <aside class="version-note">本文最后更新于 2022-05-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <p>mysql 5.x版本后，密码算法有变更，在此记录下来。</p>
 <p>首先看mysql连接时，服务端发送的握手报文，这里主要是保存两个salt</p>
 <p><img src="/2950077868/image-20220511150444355.png" srcset="/img/loading.gif" lazyload alt="image-20220511150444355"></p>
@@ -328,10 +330,10 @@
 <p><img src="/2950077868/image-20220511150621224.png" srcset="/img/loading.gif" lazyload alt="image-20220511150621224"></p>
 <p>下面看如何根据上面的信息构建密码。</p>
 <p>其中pass为真实密码，salt为两个salt相加。</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">byte</span>[] <span class="hljs-title function_">scramble</span><span class="hljs-params">(<span class="hljs-type">byte</span>[] pass, <span class="hljs-type">byte</span>[] salt)</span> &#123;<br>    <span class="hljs-keyword">try</span> &#123;<br>        <span class="hljs-type">MessageDigest</span> <span class="hljs-variable">md</span> <span class="hljs-operator">=</span> MessageDigest.getInstance(<span class="hljs-string">&quot;SHA-1&quot;</span>); <span class="hljs-comment">//sha1(password)</span><br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">passwdShar1</span> <span class="hljs-operator">=</span> md.digest(pass);<br>        md.reset();<br><br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d2</span> <span class="hljs-operator">=</span> md.digest(passwdShar1); <span class="hljs-comment">// sha1(sha1(password))</span><br>        md.reset();<br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d3</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">byte</span>[salt.length + d2.length]; <span class="hljs-comment">//salt + sha1(sha1(password))</span><br>        System.arraycopy(salt, <span class="hljs-number">0</span>, d3, <span class="hljs-number">0</span>, salt.length);<br>        System.arraycopy(d2, <span class="hljs-number">0</span>, d3, salt.length, d2.length);<br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d4</span> <span class="hljs-operator">=</span> md.digest(d3); <span class="hljs-comment">//sha1(salt &lt;concat&gt; sha1(sha1(password)))</span><br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; passwdShar1.length; i++) &#123;   <span class="hljs-comment">// XOR</span><br>            passwdShar1[i] = (<span class="hljs-type">byte</span>) (passwdShar1[i] ^ d4[i]);<br>        &#125;<br>        <span class="hljs-keyword">return</span> passwdShar1;<br>    &#125; <span class="hljs-keyword">catch</span> (NoSuchAlgorithmException e) &#123;<br>        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RuntimeException</span>(e);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">byte</span>[] <span class="hljs-title function_">scramble</span><span class="hljs-params">(<span class="hljs-type">byte</span>[] pass, <span class="hljs-type">byte</span>[] salt)</span> {<br>    <span class="hljs-keyword">try</span> {<br>        <span class="hljs-type">MessageDigest</span> <span class="hljs-variable">md</span> <span class="hljs-operator">=</span> MessageDigest.getInstance(<span class="hljs-string">"SHA-1"</span>); <span class="hljs-comment">//sha1(password)</span><br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">passwdShar1</span> <span class="hljs-operator">=</span> md.digest(pass);<br>        md.reset();<br><br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d2</span> <span class="hljs-operator">=</span> md.digest(passwdShar1); <span class="hljs-comment">// sha1(sha1(password))</span><br>        md.reset();<br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d3</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">byte</span>[salt.length + d2.length]; <span class="hljs-comment">//salt + sha1(sha1(password))</span><br>        System.arraycopy(salt, <span class="hljs-number">0</span>, d3, <span class="hljs-number">0</span>, salt.length);<br>        System.arraycopy(d2, <span class="hljs-number">0</span>, d3, salt.length, d2.length);<br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d4</span> <span class="hljs-operator">=</span> md.digest(d3); <span class="hljs-comment">//sha1(salt &lt;concat&gt; sha1(sha1(password)))</span><br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; passwdShar1.length; i++) {   <span class="hljs-comment">// XOR</span><br>            passwdShar1[i] = (<span class="hljs-type">byte</span>) (passwdShar1[i] ^ d4[i]);<br>        }<br>        <span class="hljs-keyword">return</span> passwdShar1;<br>    } <span class="hljs-keyword">catch</span> (NoSuchAlgorithmException e) {<br>        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RuntimeException</span>(e);<br>    }<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>伪代码为：</p>
-<p>SHA1( password ) XOR  SHA1(“20-bytes random data from server” <concat> SHA1( SHA1( password ) ) )</p>
+<p>SHA1( password ) XOR  SHA1(“20-bytes random data from server” <concat> SHA1( SHA1( password ) ) )</concat></p>
 <p>当然该算法在5.7版本试验成功，其他旧版本或新版本均没试过，已抓包结果为准。</p>
 <p>参考链接</p>
 <p><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/48477121/wireshark-password-capture-of-mysql-traffic">https://stackoverflow.com/questions/48477121/wireshark-password-capture-of-mysql-traffic</a></p>
@@ -377,7 +379,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/3537035799.html">MySQL 远程登录与密码设置</a></li><li><a href="/2618678352.html">忘记 MySQL 密码后的处理记录</a></li><li><a href="/1509978234.html">在 MySQL 中用更新时间实现乐观锁</a></li><li><a href="/305128508.html">MySQL 事务隔离级别与实现原理</a></li><li><a href="/1777974459.html">用 MyBatis 读写 MySQL 中的 Emoji</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -696,27 +698,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

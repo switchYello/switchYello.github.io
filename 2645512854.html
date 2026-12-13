@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"用 ADB 模拟手机屏幕滑动","description":"记录 Android 屏幕滑动命令，以及起点、终点等参数的写法。","mainEntityOfPage":"https://www.zshell.top/2645512854.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-07-08T16:00:00.000Z","dateModified":"2019-07-08T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"开发工具","item":"https://www.zshell.top/categories/开发工具/"},{"@type":"ListItem","position":3,"name":"用 ADB 模拟手机屏幕滑动","item":"https://www.zshell.top/2645512854.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"用 ADB 模拟手机屏幕滑动","description":"记录 Android 屏幕滑动命令，以及起点、终点等参数的写法。","mainEntityOfPage":"https://www.zshell.top/2645512854.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-07-08T16:00:00.000Z","dateModified":"2019-07-08T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"开发工具","item":"https://www.zshell.top/categories/开发工具/"},{"@type":"ListItem","position":3,"name":"用 ADB 模拟手机屏幕滑动","item":"https://www.zshell.top/2645512854.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-07-08，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/开发工具/">开发工具</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">用 ADB 模拟手机屏幕滑动</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/">开发工具</a></nav>
+  <aside class="version-note">本文最后更新于 2019-07-08，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、滑动屏幕"><a href="#一、滑动屏幕" class="headerlink" title="一、滑动屏幕"></a>一、滑动屏幕</h2><pre><code class="hljs">adb shell input touchscreen swipe 930 880 930 380 //向上滑
 adb shell input touchscreen swipe 930 880 330 880 //向左滑
 adb shell input touchscreen swipe 330 880 930 880 //向右滑
@@ -370,7 +372,7 @@ adb shell input touchscreen swipe 930 380 930 880 //向下滑
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/2275841253.html">Android USB 网络共享导致 Windows 10 任务栏卡顿</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -689,27 +691,5 @@ adb shell input touchscreen swipe 930 380 930 880 //向下滑
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

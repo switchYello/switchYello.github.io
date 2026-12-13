@@ -118,8 +118,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Boot 注册过滤器、Servlet、监听器和拦截器","description":"把四类 Web 组件的注册方式放在一起对照，区分各自的配置入口。","mainEntityOfPage":"https://www.zshell.top/1155163571.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-10-09T16:00:00.000Z","dateModified":"2019-10-09T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Boot","item":"https://www.zshell.top/categories/后端开发/Spring-Boot/"},{"@type":"ListItem","position":4,"name":"Spring Boot 注册过滤器、Servlet、监听器和拦截器","item":"https://www.zshell.top/1155163571.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Boot 注册过滤器、Servlet、监听器和拦截器","description":"把四类 Web 组件的注册方式放在一起对照，区分各自的配置入口。","mainEntityOfPage":"https://www.zshell.top/1155163571.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-10-09T16:00:00.000Z","dateModified":"2019-10-09T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Boot","item":"https://www.zshell.top/categories/后端开发/Spring-Boot/"},{"@type":"ListItem","position":4,"name":"Spring Boot 注册过滤器、Servlet、监听器和拦截器","item":"https://www.zshell.top/1155163571.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -316,12 +316,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-10-09，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Spring-Boot/">Spring Boot</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Spring Boot 注册过滤器、Servlet、监听器和拦截器</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/">Spring Boot</a></nav>
+  <aside class="version-note">本文最后更新于 2019-10-09，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>开发阶段需要添加一个过滤器来做一些log，方便调试，如打印方法执行时间，方法参数等信息</p>
 <h2 id="一、添加过滤器"><a href="#一、添加过滤器" class="headerlink" title="一、添加过滤器"></a>一、添加过滤器</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-meta">@Configuration</span><br>public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">FilterConfig</span> </span>&#123;<br><br>	<span class="hljs-comment">//配置filter，默认filter的顺序是最后执行的，可以修改，这里不进行修改</span><br>	<span class="hljs-comment">//springboot 默认会添加一些编码相关的filter在最前面，如果该顺序不要改太小，OrderedCharacterEncodingFilter的顺序是 `Ordered.HIGHEST_PRECEDENCE`</span><br>	<span class="hljs-comment">//这里使用默认顺序</span><br>	<span class="hljs-comment">//注意UrlPatterns不是ant路径模式，不要写成了 `/**`否则不生效</span><br>    <span class="hljs-meta">@Bean</span><br>    public <span class="hljs-title class_">FilterRegistrationBean</span> <span class="hljs-title function_">filterRegistrationBean</span>() &#123;<br>        <span class="hljs-title class_">FilterRegistrationBean</span>&lt;<span class="hljs-title class_">Filter</span>&gt; register = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FilterRegistrationBean</span>&lt;&gt;();<br>        register.<span class="hljs-title function_">setFilter</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">TimeFilter</span>());<br>        register.<span class="hljs-title function_">addUrlPatterns</span>(<span class="hljs-string">&quot;/*&quot;</span>);<br>        <span class="hljs-keyword">return</span> register;<br>    &#125;<br><br><br>	<span class="hljs-comment">//过滤器器打印请求路径和参数，方法执行完成统计执行毫秒值</span><br>    private <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">TimeFilter</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">Filter</span> </span>&#123;<br>        private <span class="hljs-keyword">static</span> <span class="hljs-title class_">Logger</span> log = <span class="hljs-title class_">LoggerFactory</span>.<span class="hljs-title function_">getLogger</span>(<span class="hljs-title class_">TimeFilter</span>.<span class="hljs-keyword">class</span>);<br><br>        <span class="hljs-meta">@Override</span><br>        public <span class="hljs-keyword">void</span> <span class="hljs-title function_">doFilter</span>(<span class="hljs-title class_">ServletRequest</span> request, <span class="hljs-title class_">ServletResponse</span> response, <span class="hljs-title class_">FilterChain</span> chain) throws <span class="hljs-title class_">IOException</span>, <span class="hljs-title class_">ServletException</span> &#123;<br>            <span class="hljs-title class_">HttpServletRequest</span> req = (<span class="hljs-title class_">HttpServletRequest</span>) request;<br>            long start = <span class="hljs-title class_">System</span>.<span class="hljs-title function_">currentTimeMillis</span>();<br>            log.<span class="hljs-title function_">info</span>(<span class="hljs-string">&quot;&#123;&#125; &#123;&#125;&quot;</span>, req.<span class="hljs-title function_">getServletPath</span>(), <span class="hljs-title class_">JSONObject</span>.<span class="hljs-title function_">toJSONString</span>(request.<span class="hljs-title function_">getParameterMap</span>()));<br>            chain.<span class="hljs-title function_">doFilter</span>(request, response);<br>            log.<span class="hljs-title function_">info</span>(<span class="hljs-string">&quot;&#123;&#125; &#123;&#125;ms&quot;</span>, req.<span class="hljs-title function_">getServletPath</span>(), <span class="hljs-title class_">System</span>.<span class="hljs-title function_">currentTimeMillis</span>() - start);<br>        &#125;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
 
@@ -378,16 +380,16 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/3448019156.html">Spring Boot 注册多个 Filter 时为什么只有一个生效？</a></li><li><a href="/3775026240.html">Spring Boot 访问静态文件的几种方式</a></li><li><a href="/2261257528.html">Spring Boot 使用 DefaultServlet 下载文件</a></li><li><a href="/958846089.html">Spring Boot 的 Jackson 默认配置</a></li><li><a href="/344497220.html">Spring Boot Actuator 使用笔记</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2261257528.html" title="Spring Boot 使用 DefaultServlet 下载文件">
+                      <a href="/602288951.html" title="Spring Boot 启动时的 Log4j 报错">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Spring Boot 使用 DefaultServlet 下载文件</span>
+                        <span class="hidden-mobile">Spring Boot 启动时的 Log4j 报错</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -395,8 +397,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/602288951.html" title="Spring Boot 启动时的 Log4j 报错">
-                        <span class="hidden-mobile">Spring Boot 启动时的 Log4j 报错</span>
+                      <a href="/3232883387.html" title="Maven resources 标签用法">
+                        <span class="hidden-mobile">Maven resources 标签用法</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -697,27 +699,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

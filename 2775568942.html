@@ -118,8 +118,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Cloud OpenFeign 的调用原理","description":"声明一个接口后就能发起远程调用，跟着代理对象的创建与执行过程理解其中的机制。","mainEntityOfPage":"https://www.zshell.top/2775568942.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-08-10T16:00:00.000Z","dateModified":"2020-08-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Cloud","item":"https://www.zshell.top/categories/后端开发/Spring-Cloud/"},{"@type":"ListItem","position":4,"name":"Spring Cloud OpenFeign 的调用原理","item":"https://www.zshell.top/2775568942.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Cloud OpenFeign 的调用原理","description":"声明一个接口后就能发起远程调用，跟着代理对象的创建与执行过程理解其中的机制。","mainEntityOfPage":"https://www.zshell.top/2775568942.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-08-10T16:00:00.000Z","dateModified":"2020-08-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Cloud","item":"https://www.zshell.top/categories/后端开发/Spring-Cloud/"},{"@type":"ListItem","position":4,"name":"Spring Cloud OpenFeign 的调用原理","item":"https://www.zshell.top/2775568942.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -316,12 +316,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-08-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Spring-Cloud/">Spring Cloud</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Spring Cloud OpenFeign 的调用原理</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Cloud/">Spring Cloud</a></nav>
+  <aside class="version-note">本文最后更新于 2020-08-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>本文讲解<code>spring-cloud</code>环境下的<code>openFeign</code>的用法，探究<code>spring-cloud</code>是如何让<code>openfeign</code>开箱即用的。本文会假设读者已经熟练使用<code>openfeign</code>，对<code>openFeign</code>源码已有了解。</p>
 <h2 id="一、启动示例项目"><a href="#一、启动示例项目" class="headerlink" title="一、启动示例项目"></a>一、启动示例项目</h2><p>新建<code>spring-cloud</code>项目，添加如下依赖</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework.cloud<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-cloud-starter-openfeign<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
@@ -440,7 +442,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/2239800896.html">Spring Cloud LoadBalancer 源码解读</a></li><li><a href="/4217255769.html">Spring Cloud Gateway 常用类分析</a></li><li><a href="/1448015480.html">Spring Cloud Gateway 配置注意事项</a></li><li><a href="/3460669771.html">用 Feign 发送不同类型的 POST 请求</a></li><li><a href="/1305379791.html">Feign 进阶：参数注解与请求构造</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -759,27 +761,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

@@ -118,8 +118,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Emby 无法删除文件的权限问题","description":"文件在媒体库中可见却删不掉，先确认 Emby 的运行用户，再核对目录权限。","mainEntityOfPage":"https://www.zshell.top/2055878545.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2024-09-03T16:00:00.000Z","dateModified":"2024-09-03T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"搞事情","item":"https://www.zshell.top/categories/搞事情/"},{"@type":"ListItem","position":3,"name":"Emby 无法删除文件的权限问题","item":"https://www.zshell.top/2055878545.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Emby 无法删除文件的权限问题","description":"文件在媒体库中可见却删不掉，先确认 Emby 的运行用户，再核对目录权限。","mainEntityOfPage":"https://www.zshell.top/2055878545.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2024-09-03T16:00:00.000Z","dateModified":"2024-09-03T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"搞事情","item":"https://www.zshell.top/categories/搞事情/"},{"@type":"ListItem","position":3,"name":"Emby 无法删除文件的权限问题","item":"https://www.zshell.top/2055878545.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -316,12 +316,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/搞事情/">搞事情</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Emby 无法删除文件的权限问题</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E6%90%9E%E4%BA%8B%E6%83%85/">搞事情</a></nav>
+  
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>emby不能删除文件就是权限问题。  </p>
 <h2 id="一、检查运行用户与文件权限"><a href="#一、检查运行用户与文件权限" class="headerlink" title="一、检查运行用户与文件权限"></a>一、检查运行用户与文件权限</h2><p>查看emby是哪个用户执行的，要么把emby的执行用户改成文件的用户，要么把文件改为emby执行的用户。<br>只要有权限肯定能删掉的  </p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">1. 首先进入容器内部</span><br>docker exec -it emby /bin/sh<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">2. 查看emby服务使用哪个用户执行的，可以看到emby是由bin用户执行的</span><br><span class="hljs-meta prompt_">/# </span><span class="language-bash">ps  ps -ef</span> <br>PID   USER     TIME  COMMAND<br>    1 root      0:00 s6-svscan -t0 /var/run/s6/services<br>   32 root      0:00 s6-supervise s6-fdholderd<br>  171 root      0:00 s6-supervise emby-server<br>  174 root      0:00 sh ./run<br>  196 bin       0:14 /system/EmbyServer -programdata /config -ffdetect /bin/ffdetect -ffmpeg /bin/ffmpeg -ffprobe /bin/ffprobe -restartexitcode 3<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">3. 回到宿主机，查看镜像看为啥使用bin执行呢</span><br>docker image inspect lovechen/embyserver<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_">#</span><span class="language-bash">4. 结果太多我就不全部粘贴了，在Env下面可以看到镜像指定了 UID=2，GID=2,而2在我的系统里就是用户bin</span><br> &quot;Env&quot;: [<br> &quot;PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin&quot;,<br> &quot;LANG=en_US.UTF-8&quot;,<br> &quot;HOME=/tmp&quot;,<br> &quot;AMDGPU_IDS=/share/libdrm/amdgpu.ids&quot;,<br> &quot;FONTCONFIG_PATH=/etc/fonts&quot;,<br> &quot;LD_LIBRARY_PATH=/lib:/system&quot;,<br> &quot;LIBVA_DRIVERS_PATH=/lib/dri&quot;,<br> &quot;OCL_ICD_VENDORS=/etc/OpenCL/vendors&quot;,<br> &quot;PCI_IDS_PATH=/share/hwdata/pci.ids&quot;,<br> &quot;SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt&quot;,<br> &quot;UID=2&quot;,<br> &quot;GID=2&quot;,<br> &quot;GIDLIST=2&quot;,<br> &quot;NVIDIA_VISIBLE_DEVICES=all&quot;,<br> &quot;NVIDIA_DRIVER_CAPABILITIES=compute,video,utility&quot;,<br> &quot;XDG_CACHE_HOME=/config/cache&quot;<br>],<br></code></pre></td></tr></table></figure>
@@ -376,7 +378,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/1253497344.html">自建 Gitea 服务</a></li><li><a href="/3943455212.html">用指定用户挂载 Samba 共享目录</a></li><li><a href="/1745260155.html">如何删除 Syncthing 中已忽略的文件？</a></li><li><a href="/2141418386.html">用 Docker Compose 安装 ZeroTier 客户端</a></li><li><a href="/2266882737.html">rclone 与 AList 的文件加密问题</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -695,27 +697,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

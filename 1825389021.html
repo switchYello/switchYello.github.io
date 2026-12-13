@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Netty 应该怎样处理异常？","description":"沿着 ChannelPipeline 观察异常如何传递，以及处理器应该在哪里接手。","mainEntityOfPage":"https://www.zshell.top/1825389021.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-11-07T16:00:00.000Z","dateModified":"2019-11-07T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Netty","item":"https://www.zshell.top/categories/后端开发/Netty/"},{"@type":"ListItem","position":4,"name":"Netty 应该怎样处理异常？","item":"https://www.zshell.top/1825389021.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Netty 应该怎样处理异常？","description":"沿着 ChannelPipeline 观察异常如何传递，以及处理器应该在哪里接手。","mainEntityOfPage":"https://www.zshell.top/1825389021.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-11-07T16:00:00.000Z","dateModified":"2019-11-07T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Netty","item":"https://www.zshell.top/categories/后端开发/Netty/"},{"@type":"ListItem","position":4,"name":"Netty 应该怎样处理异常？","item":"https://www.zshell.top/1825389021.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-11-07，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Netty/">Netty</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Netty 应该怎样处理异常？</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/">Netty</a></nav>
+  <aside class="version-note">本文最后更新于 2019-11-07，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、exceptionCaught-的调用时机"><a href="#一、exceptionCaught-的调用时机" class="headerlink" title="一、exceptionCaught 的调用时机"></a>一、exceptionCaught 的调用时机</h2><p>netty 在ChannelInboundHandler中为我们提供了exceptionCaught()方法，看下源码来看看他在什么情况下会被调用</p>
 <p>首先点开 <code>ctx.fireChannelRead(msg);</code>的源码查看,发现</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br>   <span class="hljs-keyword">public</span> <span class="hljs-type">ChannelHandlerContext</span> <span class="hljs-title function_">fireChannelRead</span><span class="hljs-params">(<span class="hljs-keyword">final</span> Object msg)</span> &#123;<br>       invokeChannelRead(findContextInbound(MASK_CHANNEL_READ), msg);<br>       <span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>;<br>   &#125;<br><br>   <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">invokeChannelRead</span><span class="hljs-params">(<span class="hljs-keyword">final</span> AbstractChannelHandlerContext next, Object msg)</span> &#123;<br>       <span class="hljs-keyword">final</span> <span class="hljs-type">Object</span> <span class="hljs-variable">m</span> <span class="hljs-operator">=</span> next.pipeline.touch(ObjectUtil.checkNotNull(msg, <span class="hljs-string">&quot;msg&quot;</span>), next);<br>       <span class="hljs-type">EventExecutor</span> <span class="hljs-variable">executor</span> <span class="hljs-operator">=</span> next.executor();<br>       <span class="hljs-keyword">if</span> (executor.inEventLoop()) &#123;<br>           next.invokeChannelRead(m);<br>       &#125; <span class="hljs-keyword">else</span> &#123;<br>           executor.execute(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Runnable</span>() &#123;<br>               <span class="hljs-meta">@Override</span><br>               <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">run</span><span class="hljs-params">()</span> &#123;<br>                   next.invokeChannelRead(m);<br>               &#125;<br>           &#125;);<br>       &#125;<br>   &#125;<br><br>   <span class="hljs-keyword">private</span> <span class="hljs-type">void</span> <span class="hljs-title function_">invokeChannelRead</span><span class="hljs-params">(Object msg)</span> &#123;<br>       <span class="hljs-keyword">if</span> (invokeHandler()) &#123;<br>           <span class="hljs-keyword">try</span> &#123;<br>               ((ChannelInboundHandler) handler()).channelRead(<span class="hljs-built_in">this</span>, msg);<br>           &#125; <span class="hljs-keyword">catch</span> (Throwable t) &#123;<br>               notifyHandlerException(t);<br>           &#125;<br>       &#125; <span class="hljs-keyword">else</span> &#123;<br>           fireChannelRead(msg);<br>       &#125;<br>   &#125;<br><br><br></code></pre></td></tr></table></figure>
@@ -380,7 +382,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/1878396521.html">不要在 Netty Future 监听器的回调中抛出异常</a></li><li><a href="/416866345.html">Netty ByteBuf 释放问题排查手记：暂时无解</a></li><li><a href="/887461231.html">Netty ChannelHandler 的方法何时被调用？</a></li><li><a href="/2868684685.html">用 Netty IdleStateHandler 实现心跳检测</a></li><li><a href="/3083647988.html">如何配置 Netty Channel 的自动读取功能？</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -699,27 +701,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

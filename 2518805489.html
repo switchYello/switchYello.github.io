@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"费曼学习法","description":"试着用自己的话把学过的内容讲清楚，从讲不明白的地方找出理解上的缺口。","mainEntityOfPage":"https://www.zshell.top/2518805489.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2024-10-16T16:00:00.000Z","dateModified":"2024-10-16T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://www.zshell.top/categories/随笔/"},{"@type":"ListItem","position":3,"name":"费曼学习法","item":"https://www.zshell.top/2518805489.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"费曼学习法","description":"试着用自己的话把学过的内容讲清楚，从讲不明白的地方找出理解上的缺口。","mainEntityOfPage":"https://www.zshell.top/2518805489.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2024-10-16T16:00:00.000Z","dateModified":"2024-10-16T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://www.zshell.top/categories/随笔/"},{"@type":"ListItem","position":3,"name":"费曼学习法","item":"https://www.zshell.top/2518805489.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/随笔/">随笔</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">费曼学习法</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></nav>
+  
                 <h2 id="一、前言"><a href="#一、前言" class="headerlink" title="一、前言"></a>一、前言</h2><p> <code>费曼</code>是一个获取过诺贝尔奖的人，他讲述了一种学习方法，通过这种方法可以让你比别人对事物的学习更快更透彻。  </p>
 <h2 id="二、方法描述"><a href="#二、方法描述" class="headerlink" title="二、方法描述"></a>二、方法描述</h2><p>  费曼学习法可以简化为四个单词: Concept （概念）、Review （回顾）、Simplify （简化）、Teach （教给别人）。  </p>
 <h2 id="三、方法步骤"><a href="#三、方法步骤" class="headerlink" title="三、方法步骤"></a>三、方法步骤</h2><h3 id="1-尝试把知识讲给孩子听"><a href="#1-尝试把知识讲给孩子听" class="headerlink" title="1. 尝试把知识讲给孩子听"></a>1. 尝试把知识讲给孩子听</h3><p>  拿一张白纸，在上面过写下你想要学习的主题。想一下，如果要把它教给一个孩子，你会讲哪些并写下来。这里你要教授的对象不是那些聪明的年轻人而是一个8岁的孩子，他的词汇量和知识是不能够理解那些行话和标准术语的。  </p>
@@ -376,7 +378,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/1880172858.html">最近的反思</a></li><li><a href="/387928542.html">在上海领取医保卡和社保卡</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -695,27 +697,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

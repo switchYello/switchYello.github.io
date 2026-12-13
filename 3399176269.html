@@ -119,8 +119,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Maven 打包 Spring Boot 项目时丢失依赖","description":"多模块项目生成的 JAR 只有自身的 class 文件，换个目录却正常。问题线索藏在父 POM 里。","mainEntityOfPage":"https://www.zshell.top/3399176269.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-02-18T16:00:00.000Z","dateModified":"2020-02-18T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Boot","item":"https://www.zshell.top/categories/后端开发/Spring-Boot/"},{"@type":"ListItem","position":4,"name":"Maven 打包 Spring Boot 项目时丢失依赖","item":"https://www.zshell.top/3399176269.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Maven 打包 Spring Boot 项目时丢失依赖","description":"多模块项目生成的 JAR 只有自身的 class 文件，换个目录却正常。问题线索藏在父 POM 里。","mainEntityOfPage":"https://www.zshell.top/3399176269.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-02-18T16:00:00.000Z","dateModified":"2020-02-18T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Boot","item":"https://www.zshell.top/categories/后端开发/Spring-Boot/"},{"@type":"ListItem","position":4,"name":"Maven 打包 Spring Boot 项目时丢失依赖","item":"https://www.zshell.top/3399176269.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -317,12 +317,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-02-18，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Spring-Boot/">Spring Boot</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Maven 打包 Spring Boot 项目时丢失依赖</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/">Spring Boot</a></nav>
+  <aside class="version-note">本文最后更新于 2020-02-18，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、打包异常"><a href="#一、打包异常" class="headerlink" title="一、打包异常"></a>一、打包异常</h2><p>今天使用<code>maven</code>命令打包<code>springboot</code>项目成可执行<code>jar</code>，总是无法成功。表现为打包的jar包只有项目本身的<code>Class</code>，不包含依赖。</p>
 <p>但是把项目文件复制到其他目录就能正常使用。后来发现原因是这样的。</p>
 <h2 id="二、检查父子模块的插件配置"><a href="#二、检查父子模块的插件配置" class="headerlink" title="二、检查父子模块的插件配置"></a>二、检查父子模块的插件配置</h2><p>项目是一个多Module项目，父pom中这样写的。</p>
@@ -389,7 +391,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/3448019156.html">Spring Boot 注册多个 Filter 时为什么只有一个生效？</a></li><li><a href="/736025888.html">Spring Boot 已配置跨域，为什么浏览器仍然报错？</a></li><li><a href="/602288951.html">Spring Boot 启动时的 Log4j 报错</a></li><li><a href="/958846089.html">Spring Boot 的 Jackson 默认配置</a></li><li><a href="/344497220.html">Spring Boot Actuator 使用笔记</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -708,27 +710,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

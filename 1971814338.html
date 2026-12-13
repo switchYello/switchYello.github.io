@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Xshell 6 与 Xftp 6 强制升级问题记录","description":"记录旧版 Xshell 和 Xftp 启动时遇到的强制升级提示。","mainEntityOfPage":"https://www.zshell.top/1971814338.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-07-10T16:00:00.000Z","dateModified":"2019-07-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"开发工具","item":"https://www.zshell.top/categories/开发工具/"},{"@type":"ListItem","position":3,"name":"Xshell 6 与 Xftp 6 强制升级问题记录","item":"https://www.zshell.top/1971814338.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Xshell 6 与 Xftp 6 强制升级问题记录","description":"记录旧版 Xshell 和 Xftp 启动时遇到的强制升级提示。","mainEntityOfPage":"https://www.zshell.top/1971814338.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-07-10T16:00:00.000Z","dateModified":"2019-07-10T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"开发工具","item":"https://www.zshell.top/categories/开发工具/"},{"@type":"ListItem","position":3,"name":"Xshell 6 与 Xftp 6 强制升级问题记录","item":"https://www.zshell.top/1971814338.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-07-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/开发工具/">开发工具</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Xshell 6 与 Xftp 6 强制升级问题记录</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/">开发工具</a></nav>
+  <aside class="version-note">本文最后更新于 2019-07-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、Xshell-6-与-Xftp-6-的更新要求"><a href="#一、Xshell-6-与-Xftp-6-的更新要求" class="headerlink" title="一、Xshell 6 与 Xftp 6 的更新要求"></a>一、Xshell 6 与 Xftp 6 的更新要求</h2><hr>
 <h2 id="二、问题现象"><a href="#二、问题现象" class="headerlink" title="二、问题现象"></a>二、问题现象</h2><p>今天打开xftp，发现不让用了，<code>要继续使用此程序，您必须应用最新的更新或使用新版本</code>，必须强制升级，网上找到了xshell5去除强制升级的方法，但是把原文分享的文件替换，却打不开了，应该是xshell5 和sehll6 不兼容导致的.</p>
 <h2 id="三、操作步骤"><a href="#三、操作步骤" class="headerlink" title="三、操作步骤"></a>三、操作步骤</h2><p>按照反编译操作，发现能解决问题，下面将步骤和文件放出</p>
@@ -699,27 +701,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

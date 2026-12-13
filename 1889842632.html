@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Security 限制同一账号的并发登录","description":"记录同一用户在多处登录时的会话管理需求，以及项目中的并发会话配置。","mainEntityOfPage":"https://www.zshell.top/1889842632.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-07-19T16:00:00.000Z","dateModified":"2020-07-19T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Security","item":"https://www.zshell.top/categories/后端开发/Spring-Security/"},{"@type":"ListItem","position":4,"name":"Spring Security 限制同一账号的并发登录","item":"https://www.zshell.top/1889842632.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Security 限制同一账号的并发登录","description":"记录同一用户在多处登录时的会话管理需求，以及项目中的并发会话配置。","mainEntityOfPage":"https://www.zshell.top/1889842632.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-07-19T16:00:00.000Z","dateModified":"2020-07-19T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Security","item":"https://www.zshell.top/categories/后端开发/Spring-Security/"},{"@type":"ListItem","position":4,"name":"Spring Security 限制同一账号的并发登录","item":"https://www.zshell.top/1889842632.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-07-19，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Spring-Security/">Spring Security</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Spring Security 限制同一账号的并发登录</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/">Spring Security</a></nav>
+  <aside class="version-note">本文最后更新于 2020-07-19，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>限制用户多次登录的原理就是，每次用户登录时，将用户的<code>sessionId</code>存储起来，下次在登录时检查已经存在的<code>sessionId</code>列表里此用户登录了几次，就能据此做处理了。</p>
 <h2 id="一、限制并发会话数"><a href="#一、限制并发会话数" class="headerlink" title="一、限制并发会话数"></a>一、限制并发会话数</h2><p>最简单的就像这样设置，这样做以后后面登录的会将前面最近未使用的session挤掉。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">http.sessionManagement().maximumSessions(<span class="hljs-number">1</span>);<br></code></pre></td></tr></table></figure>
@@ -391,7 +393,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/521069115.html">Spring Security 集成 JWT</a></li><li><a href="/4256921896.html">Spring Security 认证管理器的工作流程</a></li><li><a href="/218147151.html">Spring Security 退出登录流程</a></li><li><a href="/1766048619.html">Spring Security 的两种 Remember Me 实现</a></li><li><a href="/327144437.html">Spring Security 配置类笔记</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -710,27 +712,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

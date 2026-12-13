@@ -118,8 +118,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Project Reactor 切换线程时的内存溢出问题","description":"上游生成的对象很大，即使减少了预取数量，切换线程后仍可能占用大量内存。用示例追踪缓存的位置。","mainEntityOfPage":"https://www.zshell.top/2533120135.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2025-12-01T16:00:00.000Z","dateModified":"2025-12-01T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"响应式编程","item":"https://www.zshell.top/categories/后端开发/响应式编程/"},{"@type":"ListItem","position":4,"name":"Project Reactor 切换线程时的内存溢出问题","item":"https://www.zshell.top/2533120135.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Project Reactor 切换线程时的内存溢出问题","description":"上游生成的对象很大，即使减少了预取数量，切换线程后仍可能占用大量内存。用示例追踪缓存的位置。","mainEntityOfPage":"https://www.zshell.top/2533120135.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2025-12-01T16:00:00.000Z","dateModified":"2025-12-01T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"响应式编程","item":"https://www.zshell.top/categories/后端开发/响应式编程/"},{"@type":"ListItem","position":4,"name":"Project Reactor 切换线程时的内存溢出问题","item":"https://www.zshell.top/2533120135.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -316,12 +316,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/响应式编程/">响应式编程</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Project Reactor 切换线程时的内存溢出问题</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E5%93%8D%E5%BA%94%E5%BC%8F%E7%BC%96%E7%A8%8B/">响应式编程</a></nav>
+  
                 <h2 id="一、线程切换与预取"><a href="#一、线程切换与预取" class="headerlink" title="一、线程切换与预取"></a>一、线程切换与预取</h2><p>reactor会在很多地方使用到缓存，或者称为预取功能。但当上游生产的对象比较大想要减少预取的数量时可能会踩到坑，需要格外注意。</p>
 <h2 id="二、示例代码"><a href="#二、示例代码" class="headerlink" title="二、示例代码"></a>二、示例代码</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br>    Flux.range(<span class="hljs-number">0</span>, <span class="hljs-number">10000</span>)<br>            .buffer(<span class="hljs-number">1</span>)<br>            <span class="hljs-comment">// 问题在这里</span><br>	    .parallel(<span class="hljs-number">5</span>, <span class="hljs-number">1</span>)<br>            .runOn(Schedulers.boundedElastic())<br>            .doOnNext(list -&gt; &#123;<br>                System.out.println(<span class="hljs-string">&quot;处理数据:&quot;</span> + list.size());<br>                <span class="hljs-comment">//模拟耗时</span><br>                <span class="hljs-keyword">try</span> &#123;<br>                    Thread.sleep(<span class="hljs-number">5000</span>);<br>                &#125; <span class="hljs-keyword">catch</span> (InterruptedException e) &#123;<br>                &#125;<br>            &#125;)<br>            .checkpoint()<br>            .then()<br>            .block();<br>&#125;<br></code></pre></td></tr></table></figure>
 
@@ -389,7 +391,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/3972953360.html">Project Reactor 中的 Mono.from 系列操作符</a></li><li><a href="/479676580.html">Project Reactor 的 onError 系列操作符</a></li><li><a href="/2205464017.html">Flux.parallel 的用法</a></li><li><a href="/933416019.html">Project Reactor 中的线程池</a></li><li><a href="/416866345.html">Netty ByteBuf 释放问题排查手记：暂时无解</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -708,27 +710,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

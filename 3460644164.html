@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Netty 启动报错：重复使用非共享 Handler","description":"异常提示 Handler 没有标记为可共享，但代码里看不出哪里复用了实例，顺着初始化过程查找原因。","mainEntityOfPage":"https://www.zshell.top/3460644164.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-02-18T16:00:00.000Z","dateModified":"2020-02-18T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Netty","item":"https://www.zshell.top/categories/后端开发/Netty/"},{"@type":"ListItem","position":4,"name":"Netty 启动报错：重复使用非共享 Handler","item":"https://www.zshell.top/3460644164.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Netty 启动报错：重复使用非共享 Handler","description":"异常提示 Handler 没有标记为可共享，但代码里看不出哪里复用了实例，顺着初始化过程查找原因。","mainEntityOfPage":"https://www.zshell.top/3460644164.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-02-18T16:00:00.000Z","dateModified":"2020-02-18T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Netty","item":"https://www.zshell.top/categories/后端开发/Netty/"},{"@type":"ListItem","position":4,"name":"Netty 启动报错：重复使用非共享 Handler","item":"https://www.zshell.top/3460644164.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-02-18，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Netty/">Netty</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Netty 启动报错：重复使用非共享 Handler</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/">Netty</a></nav>
+  <aside class="version-note">本文最后更新于 2020-02-18，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、启动异常"><a href="#一、启动异常" class="headerlink" title="一、启动异常"></a>一、启动异常</h2><p>启动netty报如下异常，根据异常提示能确定重复使用Handler导致的，但我检查了代码不知道是哪里重复使用的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs java">io.netty.channel.ChannelPipelineException: com.hcy.FrpsHandler is not a <span class="hljs-meta">@Sharable</span> handler, so can<span class="hljs-string">&#x27;t be added or removed multiple times.</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.checkMultiplicity(DefaultChannelPipeline.java:600)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.addLast(DefaultChannelPipeline.java:202)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.addLast(DefaultChannelPipeline.java:381)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.addLast(DefaultChannelPipeline.java:370)</span><br><span class="hljs-string">	at io.netty.bootstrap.ServerBootstrap$ServerBootstrapAcceptor.channelRead(ServerBootstrap.java:203)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:377)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:363)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1410)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:377)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:363)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:919)</span><br><span class="hljs-string">	at io.netty.channel.nio.AbstractNioMessageChannel$NioMessageUnsafe.read(AbstractNioMessageChannel.java:93)</span><br><span class="hljs-string">	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:714)</span><br><span class="hljs-string">	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:650)</span><br><span class="hljs-string">	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:576)</span><br><span class="hljs-string">	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:493)</span><br><span class="hljs-string">	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:989)</span><br><span class="hljs-string">	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)</span><br><span class="hljs-string">	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)</span><br><span class="hljs-string">	at java.lang.Thread.run(Thread.java:748)</span><br></code></pre></td></tr></table></figure>
 
@@ -376,7 +378,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/2543870335.html">Netty 本地测试正常，上云后却无法访问</a></li><li><a href="/416866345.html">Netty ByteBuf 释放问题排查手记：暂时无解</a></li><li><a href="/887461231.html">Netty ChannelHandler 的方法何时被调用？</a></li><li><a href="/2868684685.html">用 Netty IdleStateHandler 实现心跳检测</a></li><li><a href="/3083647988.html">如何配置 Netty Channel 的自动读取功能？</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -695,27 +697,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

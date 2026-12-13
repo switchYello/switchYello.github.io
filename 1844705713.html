@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Netty MessageToByteEncoder 使用注意事项","description":"记录自定义编码器时遇到的问题，以及消息写入缓冲区时需要留意的行为。","mainEntityOfPage":"https://www.zshell.top/1844705713.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-11-20T16:00:00.000Z","dateModified":"2019-11-20T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Netty","item":"https://www.zshell.top/categories/后端开发/Netty/"},{"@type":"ListItem","position":4,"name":"Netty MessageToByteEncoder 使用注意事项","item":"https://www.zshell.top/1844705713.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Netty MessageToByteEncoder 使用注意事项","description":"记录自定义编码器时遇到的问题，以及消息写入缓冲区时需要留意的行为。","mainEntityOfPage":"https://www.zshell.top/1844705713.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2019-11-20T16:00:00.000Z","dateModified":"2019-11-20T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Netty","item":"https://www.zshell.top/categories/后端开发/Netty/"},{"@type":"ListItem","position":4,"name":"Netty MessageToByteEncoder 使用注意事项","item":"https://www.zshell.top/1844705713.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-11-20，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Netty/">Netty</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Netty MessageToByteEncoder 使用注意事项</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/">Netty</a></nav>
+  <aside class="version-note">本文最后更新于 2019-11-20，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><pre><code class="hljs">这个encoder会将message解析成byteBuffer，但要注意的一点是如果传入encode方法的message没有被消耗会没有被完全消耗，
 剩余没消耗完成的部分会被丢弃掉的从而导致encode出来的数据不全。
 </code></pre>
@@ -374,7 +376,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/2868684685.html">用 Netty IdleStateHandler 实现心跳检测</a></li><li><a href="/3083647988.html">如何配置 Netty Channel 的自动读取功能？</a></li><li><a href="/416866345.html">Netty ByteBuf 释放问题排查手记：暂时无解</a></li><li><a href="/887461231.html">Netty ChannelHandler 的方法何时被调用？</a></li><li><a href="/2543870335.html">Netty 本地测试正常，上云后却无法访问</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -693,27 +695,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

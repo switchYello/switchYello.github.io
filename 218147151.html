@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Security 退出登录流程","description":"从退出请求进入过滤器开始，追踪 LogoutFilter 如何完成后续处理。","mainEntityOfPage":"https://www.zshell.top/218147151.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-07-14T16:00:00.000Z","dateModified":"2020-07-14T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Security","item":"https://www.zshell.top/categories/后端开发/Spring-Security/"},{"@type":"ListItem","position":4,"name":"Spring Security 退出登录流程","item":"https://www.zshell.top/218147151.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Security 退出登录流程","description":"从退出请求进入过滤器开始，追踪 LogoutFilter 如何完成后续处理。","mainEntityOfPage":"https://www.zshell.top/218147151.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-07-14T16:00:00.000Z","dateModified":"2020-07-14T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Security","item":"https://www.zshell.top/categories/后端开发/Spring-Security/"},{"@type":"ListItem","position":4,"name":"Spring Security 退出登录流程","item":"https://www.zshell.top/218147151.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-07-14，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Spring-Security/">Spring Security</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Spring Security 退出登录流程</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/">Spring Security</a></nav>
+  <aside class="version-note">本文最后更新于 2020-07-14，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>这个<code>filter</code>比较简单，它要做的事情就是拦截退出登录的请求，执行退出逻辑，执行退出完成逻辑。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">doFilter</span><span class="hljs-params">(ServletRequest req, ServletResponse res, FilterChain chain)</span><br>		<span class="hljs-keyword">throws</span> IOException, ServletException &#123;<br>	<span class="hljs-type">HttpServletRequest</span> <span class="hljs-variable">request</span> <span class="hljs-operator">=</span> (HttpServletRequest) req;<br>	<span class="hljs-type">HttpServletResponse</span> <span class="hljs-variable">response</span> <span class="hljs-operator">=</span> (HttpServletResponse) res;<br>	<span class="hljs-comment">//匹配到是退出请求，默认是/logout</span><br>	<span class="hljs-keyword">if</span> (requiresLogout(request, response)) &#123;<br>		<span class="hljs-type">Authentication</span> <span class="hljs-variable">auth</span> <span class="hljs-operator">=</span> SecurityContextHolder.getContext().getAuthentication();<br><br>		<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>			logger.debug(<span class="hljs-string">&quot;Logging out user &#x27;&quot;</span> + auth<br>					+ <span class="hljs-string">&quot;&#x27; and transferring to logout destination&quot;</span>);<br>		&#125;<br>		<span class="hljs-comment">//执行退出逻辑</span><br>		<span class="hljs-built_in">this</span>.handler.logout(request, response, auth);<br>           <span class="hljs-comment">//执行退出完成成功，回掉逻辑</span><br>		logoutSuccessHandler.onLogoutSuccess(request, response, auth);<br><br>		<span class="hljs-keyword">return</span>;<br>	&#125;<br><br>	chain.doFilter(request, response);<br>&#125;<br><br></code></pre></td></tr></table></figure>
 
@@ -418,7 +420,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/521069115.html">Spring Security 集成 JWT</a></li><li><a href="/4256921896.html">Spring Security 认证管理器的工作流程</a></li><li><a href="/1889842632.html">Spring Security 限制同一账号的并发登录</a></li><li><a href="/1766048619.html">Spring Security 的两种 Remember Me 实现</a></li><li><a href="/327144437.html">Spring Security 配置类笔记</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -737,27 +739,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>

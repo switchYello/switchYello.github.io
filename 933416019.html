@@ -117,8 +117,8 @@
 
 
 
-  
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Project Reactor 中的线程池","description":"梳理 Reactor 调度器与底层线程池的关系，区分任务调度和线程实际执行的位置。","mainEntityOfPage":"https://www.zshell.top/933416019.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2022-01-16T16:00:00.000Z","dateModified":"2022-01-16T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"响应式编程","item":"https://www.zshell.top/categories/后端开发/响应式编程/"},{"@type":"ListItem","position":4,"name":"Project Reactor 中的线程池","item":"https://www.zshell.top/933416019.html"}]}]}</script></head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Project Reactor 中的线程池","description":"梳理 Reactor 调度器与底层线程池的关系，区分任务调度和线程实际执行的位置。","mainEntityOfPage":"https://www.zshell.top/933416019.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2022-01-16T16:00:00.000Z","dateModified":"2022-01-16T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"响应式编程","item":"https://www.zshell.top/categories/后端开发/响应式编程/"},{"@type":"ListItem","position":4,"name":"Project Reactor 中的线程池","item":"https://www.zshell.top/933416019.html"}]}]}</script>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -315,12 +315,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2022-01-16，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/响应式编程/">响应式编程</a></nav>
+          <article class="post-content mx-auto">
             <h1 id="seo-header">Project Reactor 中的线程池</h1>
             
             
               <div class="markdown-body">
                 
+    <nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E5%93%8D%E5%BA%94%E5%BC%8F%E7%BC%96%E7%A8%8B/">响应式编程</a></nav>
+  <aside class="version-note">本文最后更新于 2022-01-16，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
                 <h2 id="一、DelegateServiceScheduler"><a href="#一、DelegateServiceScheduler" class="headerlink" title="一、DelegateServiceScheduler"></a>一、DelegateServiceScheduler</h2><p>将任务委托给底层单个线程池，和直接使用线程池无本质区别。</p>
 <h2 id="二、SingleScheduler"><a href="#二、SingleScheduler" class="headerlink" title="二、SingleScheduler"></a>二、SingleScheduler</h2><p>单线程的scheduler，和java自带的一致。</p>
 <h2 id="三、ImmediateScheduler"><a href="#三、ImmediateScheduler" class="headerlink" title="三、ImmediateScheduler"></a>三、ImmediateScheduler</h2><p>在主线程执行的scheduler。</p>
@@ -381,7 +383,7 @@
 </div>
 
 
-              
+              <nav class="related-posts" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="/2205464017.html">Flux.parallel 的用法</a></li><li><a href="/2533120135.html">Project Reactor 切换线程时的内存溢出问题</a></li><li><a href="/3972953360.html">Project Reactor 中的 Mono.from 系列操作符</a></li><li><a href="/479676580.html">Project Reactor 的 onError 系列操作符</a></li><li><a href="/2107132598.html">Spring 并发发送 WebSocket 消息</a></li></ul></nav>
 
               
                 <div class="post-prevnext my-3">
@@ -700,27 +702,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script>
-(() => {
-  const brand = document.querySelector('#navbar .navbar-brand');
-  const heading = document.querySelector('#subtitle');
-  if (!brand || !heading) return;
-  const title = heading.dataset.typedText || heading.textContent.trim();
-  if (!title) return;
-
-  const label = document.createElement('span');
-  label.className = 'reading-title';
-  label.textContent = label.title = title;
-  brand.after(label);
-  const nav = brand.closest('nav');
-  const update = () => {
-    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-})();
-</script><!-- hexo injector body_end end --></body>
+<!-- hexo injector body_end start --><script src="/js/reading-title.js" defer></script><!-- hexo injector body_end end --></body>
 </html>
