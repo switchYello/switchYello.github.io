@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          915 字
+          918 字
         
       </span>
     
@@ -341,7 +341,7 @@
 <h2 id="五、路由顺序"><a href="#五、路由顺序" class="headerlink" title="五、路由顺序"></a>五、路由顺序</h2><p>生成RouteLocator是没有顺序的，不会按照最佳匹配来处理，要想让生成的RouteLocator排在前面可以使用<code>@Order</code>注解，添加注解的一定优先于不加注解的，注解里面填的数字越小越优先。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Bean</span><br><span class="hljs-meta">@Order(-1)</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">RouteLocator</span> <span class="hljs-title function_">test</span><span class="hljs-params">(RouteLocatorBuilder builder)</span> &#123;<br>	<span class="hljs-keyword">return</span> builder.routes()<br>			.route(ps -&gt; ps.path(<span class="hljs-string">&quot;/test&quot;</span>)<br>					.uri(<span class="hljs-string">&quot;lb://server&quot;</span>)<br>			)<br>			.build();<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="六、添加filter的方式"><a href="#六、添加filter的方式" class="headerlink" title="六、添加filter的方式"></a>六、添加filter的方式</h2><p>下面两种添加filter的方式有什么区别吗？</p>
+<h2 id="六、添加过滤器的方式"><a href="#六、添加过滤器的方式" class="headerlink" title="六、添加过滤器的方式"></a>六、添加过滤器的方式</h2><p>下面两种添加filter的方式有什么区别吗？</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">RouteLocator</span> <span class="hljs-title function_">test</span><span class="hljs-params">(RouteLocatorBuilder builder)</span> &#123;<br>    <span class="hljs-keyword">return</span> builder.routes()<br>        .route(ps -&gt; ps.path(<span class="hljs-string">&quot;/aaa&quot;</span>)<br>               .filters(sp -&gt; sp.filter((ex, chain) -&gt; chain.filter(ex)))<br>               .uri(<span class="hljs-string">&quot;lb://server&quot;</span>)<br>              )<br>        <br>        .route(ps -&gt; ps.path(<span class="hljs-string">&quot;/bbb&quot;</span>)<br>               .uri(<span class="hljs-string">&quot;lb://server&quot;</span>)<br>               .filter((ex, chain) -&gt; chain.filter(ex))<br>              )<br>        .build();<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>答:</p>

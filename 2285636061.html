@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          477 字
+          478 字
         
       </span>
     
@@ -324,7 +324,7 @@
 </code></pre>
 <h2 id="二、解决思路"><a href="#二、解决思路" class="headerlink" title="二、解决思路"></a>二、解决思路</h2><pre><code class="hljs">让nginx 解析url，匹配出所有的 `www.example.com/page*.html` 形式的url，统统返回给前端相同的页面。
 </code></pre>
-<h2 id="三、nginx-配置"><a href="#三、nginx-配置" class="headerlink" title="三、nginx 配置"></a>三、nginx 配置</h2><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs nginx">// 这是以前的配置，所有静态页面从指定文件夹寻找<br><span class="hljs-section">location</span> / &#123;<br>	<span class="hljs-attribute">root</span> /home/html/;<br>&#125;<br>		<br></code></pre></td></tr></table></figure>
+<h2 id="三、Nginx-配置"><a href="#三、Nginx-配置" class="headerlink" title="三、Nginx 配置"></a>三、Nginx 配置</h2><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs nginx">// 这是以前的配置，所有静态页面从指定文件夹寻找<br><span class="hljs-section">location</span> / &#123;<br>	<span class="hljs-attribute">root</span> /home/html/;<br>&#125;<br>		<br></code></pre></td></tr></table></figure>
 
 <figure class="highlight jboss-cli"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs jboss-cli"><span class="hljs-string">//</span> 修改后的配置如下<br>location / &#123;<br>	rewrite <span class="hljs-string">/page</span><span class="hljs-params">([0-9]+?)</span>\<span class="hljs-string">.html</span> <span class="hljs-string">/article.html</span> break;<br>	root <span class="hljs-string">/home/html/</span>;<br>&#125;<br>		<br></code></pre></td></tr></table></figure>
 
@@ -332,7 +332,7 @@
 在匹配资源时将所有rewrite第一个参数正则匹配的链接，替换成第二个参数指定的地址。
 我这里是将 /page(若干个数字).html 替换成 /article.html ，这样就符合要求了
 </code></pre>
-<h2 id="五、标识的类型和解释"><a href="#五、标识的类型和解释" class="headerlink" title="五、标识的类型和解释"></a>五、标识的类型和解释</h2><p>标识可取以下几种类型</p>
+<h2 id="五、标识符的类型与含义"><a href="#五、标识符的类型与含义" class="headerlink" title="五、标识符的类型与含义"></a>五、标识符的类型与含义</h2><p>标识可取以下几种类型</p>
 <table>
 <thead>
 <tr>
@@ -420,9 +420,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3278664172.html" title="让图片从模糊到清晰逐步加载">
+                      <a href="/3278664172.html" title="图片渐进式加载：从模糊预览到清晰原图">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">让图片从模糊到清晰逐步加载</span>
+                        <span class="hidden-mobile">图片渐进式加载：从模糊预览到清晰原图</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

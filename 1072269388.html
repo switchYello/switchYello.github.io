@@ -328,7 +328,7 @@
 
 <h2 id="一、两种运行模式"><a href="#一、两种运行模式" class="headerlink" title="一、两种运行模式"></a>一、两种运行模式</h2><p>纯内存模式，类比于java的<code>HashMap</code></p>
 <p>嵌入模式，类比于Redis（开启实时保存到本地）</p>
-<h2 id="二、先启动起来再说"><a href="#二、先启动起来再说" class="headerlink" title="二、先启动起来再说"></a>二、先启动起来再说</h2><p>首先引入maven</p>
+<h2 id="二、启动-H2-数据库"><a href="#二、启动-H2-数据库" class="headerlink" title="二、启动 H2 数据库"></a>二、启动 H2 数据库</h2><p>首先引入maven</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>com.h2database<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>h2<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.4.200<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
 <p>然后在测试类里面写一个main方法</p>
@@ -346,7 +346,7 @@
 <p>网页内容如上，我们正确填写了<code> jdbc url</code>，<code>用户名</code>，<code>密码</code>，这些就是创建数据库时一致的，就能进入管理后台。</p>
 <p><img src="/1072269388/image-20200226215137165.png" srcset="/img/loading.gif" lazyload alt="image-20200226215137165"></p>
 <p>这也很好理解，第一次我们使用<code>DriverManager</code>获取连接时，<code>h2</code>为我们在指定位置生成了一个<code>test.db</code>文件，这个文件就是我们的数据库，且使用给定的用户名密码加密了。第二次我们启动了一个<code>WebServer</code>，通过网页我们可以告诉<code>WebServer</code>去哪里查找数据库，使用的用户名密码是什么，这样我们第二次启动的程序就能再把<code>test.db</code>加载到内存里，读写它。</p>
-<h2 id="四、tcp服务模式"><a href="#四、tcp服务模式" class="headerlink" title="四、tcp服务模式"></a>四、tcp服务模式</h2><p>如果我们想要程序A开启一个嵌入数据库，程序B通过<code>jdbc</code>连接上来读取数据，那该怎么办呢？</p>
+<h2 id="四、TCP-服务模式"><a href="#四、TCP-服务模式" class="headerlink" title="四、TCP 服务模式"></a>四、TCP 服务模式</h2><p>如果我们想要程序A开启一个嵌入数据库，程序B通过<code>jdbc</code>连接上来读取数据，那该怎么办呢？</p>
 <p>我们可以在程序A中开启一个TcpServer，提供一个服务出去供其他程序访问，比如我们在A程序中</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> SQLException &#123;<br>    Server.createTcpServer().start();<br>&#125;<br></code></pre></td></tr></table></figure>
 
@@ -354,7 +354,7 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs java">Class.forName(<span class="hljs-string">&quot;org.h2.Driver&quot;</span>);<br><span class="hljs-type">Connection</span> <span class="hljs-variable">conn</span> <span class="hljs-operator">=</span> DriverManager.getConnection(<span class="hljs-string">&quot;jdbc:h2:tcp:localhost:9092/~/test&quot;</span>, <span class="hljs-string">&quot;sa&quot;</span>, <span class="hljs-string">&quot;&quot;</span>);<br></code></pre></td></tr></table></figure>
 
 <p>注意<code>url</code>变了，这样我们就能在程序B里面获取A开启的9092端口的监听，程序B里面做的数据库操作或通过Tcp传送到A上，最终反映到数据库上，A就成了一个B的代理。</p>
-<h2 id="五、PG服务模式"><a href="#五、PG服务模式" class="headerlink" title="五、PG服务模式"></a>五、PG服务模式</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> SQLException &#123;<br>    Server.createPgServer().start()<br>&#125;<br></code></pre></td></tr></table></figure>
+<h2 id="五、PG-服务模式"><a href="#五、PG-服务模式" class="headerlink" title="五、PG 服务模式"></a>五、PG 服务模式</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> SQLException &#123;<br>    Server.createPgServer().start()<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>支持PostgreSQL客户端，我没试。</p>
 <h2 id="六、总结"><a href="#六、总结" class="headerlink" title="六、总结"></a>六、总结</h2><p>h2还为我们提供了简单的连接池，使用方式如:</p>

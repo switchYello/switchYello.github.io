@@ -353,14 +353,14 @@
 <p><img src="/1272392355/image-20210701181926632.png" srcset="/img/loading.gif" lazyload alt="image-20210701181926632"></p>
 <p>执行通过了。</p>
 <p><img src="/1272392355/image-20210701182059634.png" srcset="/img/loading.gif" lazyload alt="image-20210701182059634"></p>
-<h2 id="五、还有哪些代码块"><a href="#五、还有哪些代码块" class="headerlink" title="五、还有哪些代码块"></a>五、还有哪些代码块</h2><p>上面我们看到，我们在when 中执行我们的逻辑，在then中验证我们的逻辑。除此之外还有下面几个块</p>
+<h2 id="五、Spock-支持的其他代码块"><a href="#五、Spock-支持的其他代码块" class="headerlink" title="五、Spock 支持的其他代码块"></a>五、Spock 支持的其他代码块</h2><p>上面我们看到，我们在when 中执行我们的逻辑，在then中验证我们的逻辑。除此之外还有下面几个块</p>
 <p><img src="/1272392355/image-20210701182812721.png" srcset="/img/loading.gif" lazyload alt="image-20210701182812721"></p>
 <p>首先</p>
 <p>1 处given，一般是第一个代码块，我们在此准备需要验证的数据</p>
 <p>2 处的when 和 3处的then 是必须配合使用的，when用来执行操作，then用来验证操作</p>
 <p>4 处的and用来分隔，一般写点注释性语句</p>
 <p>5 处的expect相当于 when 和 then 的结合，独立出现，可以在里面执行一些语句，如果语句返回值是boolean，则会被当作断言进行判断。</p>
-<h2 id="六、更强大的where块"><a href="#六、更强大的where块" class="headerlink" title="六、更强大的where块"></a>六、更强大的where块</h2><p>有时我们想测试多组数据，如我们想测试四组数据</p>
+<h2 id="六、使用-where-块进行数据驱动测试"><a href="#六、使用-where-块进行数据驱动测试" class="headerlink" title="六、使用 where 块进行数据驱动测试"></a>六、使用 where 块进行数据驱动测试</h2><p>有时我们想测试多组数据，如我们想测试四组数据</p>
 <p>2 &#x3D;&#x3D; Math.max(1,2)</p>
 <p>5 &#x3D;&#x3D; Math.max(4,5)</p>
 <p>10 &#x3D;&#x3D; Math.max(10,5)</p>
@@ -373,7 +373,7 @@
 </ol>
 <p>执行结果也明确表示，第四条测试没通过：</p>
 <p><img src="/1272392355/image-20210701183909934.png" srcset="/img/loading.gif" lazyload alt="image-20210701183909934"></p>
-<h2 id="七、配合springboot-进行测试"><a href="#七、配合springboot-进行测试" class="headerlink" title="七、配合springboot 进行测试"></a>七、配合springboot 进行测试</h2><p>在上面基础上，添加spring-boot-starter-test的依赖，排除掉<code>junit-vintage-engine</code>，因为我们需要junit5版本的依赖，而这个是junit4版本的，我们将其排除掉。</p>
+<h2 id="七、在-Spring-Boot-中使用-Spock"><a href="#七、在-Spring-Boot-中使用-Spock" class="headerlink" title="七、在 Spring Boot 中使用 Spock"></a>七、在 Spring Boot 中使用 Spock</h2><p>在上面基础上，添加spring-boot-starter-test的依赖，排除掉<code>junit-vintage-engine</code>，因为我们需要junit5版本的依赖，而这个是junit4版本的，我们将其排除掉。</p>
 <p>spock2需要junit5，springboot2自带的就是junit5，spock1需要junit4，springboot1自带的就是junit4。</p>
 <p>如果需要交叉版本使用，需要自己处理好依赖版本关系。我这里使用的是spock2+springboot2的组合</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework.boot<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-boot-starter-test<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">exclusions</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">exclusion</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.hamcrest<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>hamcrest-core<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">exclusion</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">exclusion</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.junit.vintage<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>junit-vintage-engine<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">exclusion</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">exclusions</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
@@ -445,9 +445,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1509978234.html" title="MySQL 用更新时间实现乐观锁">
+                      <a href="/1509978234.html" title="在 MySQL 中用更新时间实现乐观锁">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">MySQL 用更新时间实现乐观锁</span>
+                        <span class="hidden-mobile">在 MySQL 中用更新时间实现乐观锁</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

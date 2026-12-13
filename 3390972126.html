@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、Java的-CopyOnWriteArrayList"><a href="#一、Java的-CopyOnWriteArrayList" class="headerlink" title="一、Java的 CopyOnWriteArrayList"></a>一、Java的 CopyOnWriteArrayList</h2><p><code>CopyOnWriteArrayList</code>会在每次更新时更换底层数组，这样你使用增强for循环或者iterator遍历时，遍历的数组一定和你第一次获取的数组相同，不会出现遍历过程中修改<code>List</code>，导致<code>List</code>混乱的问题。</p>
+                <h2 id="一、Java-的-CopyOnWriteArrayList"><a href="#一、Java-的-CopyOnWriteArrayList" class="headerlink" title="一、Java 的 CopyOnWriteArrayList"></a>一、Java 的 CopyOnWriteArrayList</h2><p><code>CopyOnWriteArrayList</code>会在每次更新时更换底层数组，这样你使用增强for循环或者iterator遍历时，遍历的数组一定和你第一次获取的数组相同，不会出现遍历过程中修改<code>List</code>，导致<code>List</code>混乱的问题。</p>
 <p>查看下<code>CopyOnWriteArrayList的forEach()</code>方法：</p>
 <p>这个方法会获取底层数组作为局部变量保存，然后遍历此数组，并且不担心遍历期间数组被修改。</p>
 <p>因为底层数组是只读的，每次修改都会创建新的代替。</p>

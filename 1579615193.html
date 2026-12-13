@@ -320,7 +320,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、Springmvc全局异常处理-实现原理"><a href="#一、Springmvc全局异常处理-实现原理" class="headerlink" title="一、Springmvc全局异常处理,实现原理"></a>一、Springmvc全局异常处理,实现原理</h2><p><code>Springmvc</code>的异常处理是由下面这个接口提供的，只有一个方法，用来处理异常。称之为<code>异常处理器</code>。</p>
+                <h2 id="一、Spring-MVC-全局异常处理原理"><a href="#一、Spring-MVC-全局异常处理原理" class="headerlink" title="一、Spring MVC 全局异常处理原理"></a>一、Spring MVC 全局异常处理原理</h2><p><code>Springmvc</code>的异常处理是由下面这个接口提供的，只有一个方法，用来处理异常。称之为<code>异常处理器</code>。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">HandlerExceptionResolver</span> &#123;<br><br>	<span class="hljs-type">ModelAndView</span> <span class="hljs-title function_">resolveException</span><span class="hljs-params">(</span><br><span class="hljs-params">			HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex)</span>;<br><br>&#125;<br><br></code></pre></td></tr></table></figure>
 
 <p><code>DispatcherServlet</code>在初始化时，会调用下面这个方法，在这里初始化所有的异常处理器。这里的逻辑是如果容器内存在该类型的实例，就用容器内的，如果不存在就使用默认<code>spring.factories</code>文件里写的默认值。</p>

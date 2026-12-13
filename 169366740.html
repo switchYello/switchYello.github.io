@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          288 字
+          283 字
         
       </span>
     
@@ -319,12 +319,12 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、openssl生成证书，配置nginx"><a href="#一、openssl生成证书，配置nginx" class="headerlink" title="一、openssl生成证书，配置nginx"></a>一、openssl生成证书，配置nginx</h2><hr>
-<h2 id="二、所有文件和解释"><a href="#二、所有文件和解释" class="headerlink" title="二、所有文件和解释"></a>二、所有文件和解释</h2><pre><code class="hljs">.key  私钥
+                <h2 id="一、OpenSSL-证书与-Nginx-配置"><a href="#一、OpenSSL-证书与-Nginx-配置" class="headerlink" title="一、OpenSSL 证书与 Nginx 配置"></a>一、OpenSSL 证书与 Nginx 配置</h2><hr>
+<h2 id="二、证书相关文件及其用途"><a href="#二、证书相关文件及其用途" class="headerlink" title="二、证书相关文件及其用途"></a>二、证书相关文件及其用途</h2><pre><code class="hljs">.key  私钥
 .crt  证书文件
 .csr  证书申请时会用到的记录信息的文件
 </code></pre>
-<h2 id="三、生成key-和-csr"><a href="#三、生成key-和-csr" class="headerlink" title="三、生成key 和 csr"></a>三、生成key 和 csr</h2><pre><code class="hljs">#openssl 在系统当前目录生成 key 和 csr文件
+<h2 id="三、生成私钥与证书签名请求（CSR）"><a href="#三、生成私钥与证书签名请求（CSR）" class="headerlink" title="三、生成私钥与证书签名请求（CSR）"></a>三、生成私钥与证书签名请求（CSR）</h2><pre><code class="hljs">#openssl 在系统当前目录生成 key 和 csr文件
 openssl req -new -newkey rsa:2048 -sha256 -nodes -out example_com.csr -keyout example_com.key -subj &quot;/C=CN/ST=ShenZhen/L=ShenZhen/O=Example Inc./OU=Web Security/CN=example.com&quot;
 
 C：Country ，单位所在国家，为两位数的国家缩写，如： CN 就是中国
@@ -334,9 +334,9 @@ O 字段： Organization ，此网站的单位名称;
 OU 字段： Organization Unit，下属部门名称;也常常用于显示其他证书相关信息，如证书类型，证书产品名称或身份验证类型或验证内容等;
 CN 字段： Common Name ，网站的域名;
 </code></pre>
-<h2 id="四、签署csr文件得到crt证书，就可以拿着crt证书和key-配置nginx了"><a href="#四、签署csr文件得到crt证书，就可以拿着crt证书和key-配置nginx了" class="headerlink" title="四、签署csr文件得到crt证书，就可以拿着crt证书和key 配置nginx了"></a>四、签署csr文件得到crt证书，就可以拿着crt证书和key 配置nginx了</h2><pre><code class="hljs">生成 csr 文件后，提供给 CA 机构，签署成功后，就会得到一個 example.crt 证书文件
+<h2 id="四、签发证书并配置-Nginx"><a href="#四、签发证书并配置-Nginx" class="headerlink" title="四、签发证书并配置 Nginx"></a>四、签发证书并配置 Nginx</h2><pre><code class="hljs">生成 csr 文件后，提供给 CA 机构，签署成功后，就会得到一個 example.crt 证书文件
 </code></pre>
-<h2 id="五、如果只是测试使用可以自签名"><a href="#五、如果只是测试使用可以自签名" class="headerlink" title="五、如果只是测试使用可以自签名"></a>五、如果只是测试使用可以自签名</h2><pre><code class="hljs"># 使用下面命令，可以自签名证书
+<h2 id="五、为测试环境生成自签名证书"><a href="#五、为测试环境生成自签名证书" class="headerlink" title="五、为测试环境生成自签名证书"></a>五、为测试环境生成自签名证书</h2><pre><code class="hljs"># 使用下面命令，可以自签名证书
 
 openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.key -days 3650
 </code></pre>

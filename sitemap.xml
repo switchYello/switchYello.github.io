@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://www.zshell.top/series/index.html</loc>
+    <loc>https://www.zshell.top/about/index.html</loc>
     
     <lastmod>2026-12-13</lastmod>
     
@@ -11,7 +11,7 @@
   </url>
   
   <url>
-    <loc>https://www.zshell.top/about/index.html</loc>
+    <loc>https://www.zshell.top/series/index.html</loc>
     
     <lastmod>2026-12-13</lastmod>
     
@@ -1771,13 +1771,6 @@
   </url>
   
   <url>
-    <loc>https://www.zshell.top/tags/%E8%BF%87%E6%BB%A4%E5%99%A8/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://www.zshell.top/tags/Jenkins/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -1793,6 +1786,13 @@
   
   <url>
     <loc>https://www.zshell.top/tags/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.zshell.top/tags/%E8%BF%87%E6%BB%A4%E5%99%A8/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

@@ -327,7 +327,7 @@
 <li>onErrorContinue</li>
 <li>onErrorStop</li>
 </ul>
-<h2 id="一、三个是用来处理上游传递的错误信号"><a href="#一、三个是用来处理上游传递的错误信号" class="headerlink" title="一、三个是用来处理上游传递的错误信号"></a>一、三个是用来处理上游传递的错误信号</h2><p>这三个是一组的，他们原理类似，分别是：</p>
+<h2 id="一、处理上游错误信号的三个操作符"><a href="#一、处理上游错误信号的三个操作符" class="headerlink" title="一、处理上游错误信号的三个操作符"></a>一、处理上游错误信号的三个操作符</h2><p>这三个是一组的，他们原理类似，分别是：</p>
 <ul>
 <li>onErrorMap</li>
 <li>onErrorReturn</li>
@@ -340,7 +340,7 @@
 <p>这三个的实现原理如下：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">//当上游传递错误信号时		</span><br><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">onError</span><span class="hljs-params">(Throwable t)</span> &#123;<br>    <span class="hljs-keyword">if</span> (!second) &#123;<br>        second = <span class="hljs-literal">true</span>;<br><br>        Publisher&lt;? <span class="hljs-keyword">extends</span> <span class="hljs-title class_">T</span>&gt; p;<br><br>        <span class="hljs-comment">//使用给定的Function创建一个新的生产者</span><br>        <span class="hljs-keyword">try</span> &#123;<br>            p = Objects.requireNonNull(nextFactory.apply(t),<br>                                       <span class="hljs-string">&quot;The nextFactory returned a null Publisher&quot;</span>);<br>        &#125;<br>        <span class="hljs-keyword">catch</span> (Throwable e) &#123;<br>            <span class="hljs-type">Throwable</span> <span class="hljs-variable">_e</span> <span class="hljs-operator">=</span> Operators.onOperatorError(e, actual.currentContext());<br>            _e = Exceptions.addSuppressed(_e, t);<br>            actual.onError(_e);<br>            <span class="hljs-keyword">return</span>;<br>        &#125;<br>        <span class="hljs-comment">//继续订阅新的生产者。对下游来说没有感知到发生了错误信号</span><br>        p.subscribe(<span class="hljs-built_in">this</span>);<br>    &#125;<br>    <span class="hljs-keyword">else</span> &#123;<br>        actual.onError(t);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="二、两个用来指示上游如何处理发生的错误"><a href="#二、两个用来指示上游如何处理发生的错误" class="headerlink" title="二、两个用来指示上游如何处理发生的错误"></a>二、两个用来指示上游如何处理发生的错误</h2><p>这两个是一组，他们与上面三个原理不同。</p>
+<h2 id="二、控制上游错误处理方式的两个操作符"><a href="#二、控制上游错误处理方式的两个操作符" class="headerlink" title="二、控制上游错误处理方式的两个操作符"></a>二、控制上游错误处理方式的两个操作符</h2><p>这两个是一组，他们与上面三个原理不同。</p>
 <ul>
 <li>onErrorContinue</li>
 <li>onErrorStop</li>
@@ -436,8 +436,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3230586475.html" title="MyBatis Dynamic SQL 查询指定字段">
-                        <span class="hidden-mobile">MyBatis Dynamic SQL 查询指定字段</span>
+                      <a href="/3230586475.html" title="用 MyBatis Dynamic SQL 查询指定字段">
+                        <span class="hidden-mobile">用 MyBatis Dynamic SQL 查询指定字段</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

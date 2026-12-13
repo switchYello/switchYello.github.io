@@ -349,12 +349,12 @@
 <li>集成mybatis generator gui界面</li>
 </ul>
 <p><img src="/4271254320/image-20191211114318462.png" srcset="/img/loading.gif" lazyload alt="image-20191211114318462"></p>
-<h3 id="1-功能1：快速从代码跳转到mapper及从mapper返回代码"><a href="#1-功能1：快速从代码跳转到mapper及从mapper返回代码" class="headerlink" title="1. 功能1：快速从代码跳转到mapper及从mapper返回代码"></a>1. 功能1：快速从代码跳转到mapper及从mapper返回代码</h3><p>这是我们最熟悉的功能，他会在我们的mapper.xml文件的select，delete，update等语句左边提供一个箭头</p>
+<h3 id="1-在-Java-代码与-Mapper-映射文件之间跳转"><a href="#1-在-Java-代码与-Mapper-映射文件之间跳转" class="headerlink" title="1. 在 Java 代码与 Mapper 映射文件之间跳转"></a>1. 在 Java 代码与 Mapper 映射文件之间跳转</h3><p>这是我们最熟悉的功能，他会在我们的mapper.xml文件的select，delete，update等语句左边提供一个箭头</p>
 <p><img src="/4271254320/image-20191211114749395.png" srcset="/img/loading.gif" lazyload alt="image-20191211114749395"></p>
 <p>点击它就能跳转到与<code>namespace</code>对应的mapper接口的相应方法上，方便我们快速定位。</p>
-<h3 id="2-功能2：mybatis自动补全及语法错误提示"><a href="#2-功能2：mybatis自动补全及语法错误提示" class="headerlink" title="2. 功能2：mybatis自动补全及语法错误提示"></a>2. 功能2：mybatis自动补全及语法错误提示</h3><p>我们写sql时，弹出的代码提示就是它做的，也是十分的好用。</p>
+<h3 id="2-MyBatis-代码补全与语法检查"><a href="#2-MyBatis-代码补全与语法检查" class="headerlink" title="2. MyBatis 代码补全与语法检查"></a>2. MyBatis 代码补全与语法检查</h3><p>我们写sql时，弹出的代码提示就是它做的，也是十分的好用。</p>
 <p><img src="/4271254320/image-20191211115058016.png" srcset="/img/loading.gif" lazyload alt="image-20191211115058016"></p>
-<h3 id="3-功能3，4：集成了mybatis-generator-gui，自动生成代码但比原生的generator更好用"><a href="#3-功能3，4：集成了mybatis-generator-gui，自动生成代码但比原生的generator更好用" class="headerlink" title="3. 功能3，4：集成了mybatis generator gui，自动生成代码但比原生的generator更好用"></a>3. 功能3，4：集成了<code>mybatis generator gui</code>，自动生成代码但比原生的<code>generator</code>更好用</h3><p>idea内置了管理数据库的工具，此插件配合数据库管理工具，可以获取到数据库的连接，表，字段等信息，通过这些信息，此插件就能generator 出对应的mapper，dao，entity等。</p>
+<h3 id="3-使用-MyBatis-Generator-图形界面生成代码"><a href="#3-使用-MyBatis-Generator-图形界面生成代码" class="headerlink" title="3. 使用 MyBatis Generator 图形界面生成代码"></a>3. 使用 MyBatis Generator 图形界面生成代码</h3><p>idea内置了管理数据库的工具，此插件配合数据库管理工具，可以获取到数据库的连接，表，字段等信息，通过这些信息，此插件就能generator 出对应的mapper，dao，entity等。</p>
 <ul>
 <li>首先打开idea的 <code>database</code>窗口，此窗口一班在最右边，和maven同列。</li>
 </ul>
@@ -379,7 +379,7 @@
 </ul>
 <p>点击确定，项目文件夹下生成了如下文件</p>
 <p><img src="/4271254320/image-20191211121202896.png" srcset="/img/loading.gif" lazyload alt="image-20191211121202896"></p>
-<h2 id="二、option中配置选项"><a href="#二、option中配置选项" class="headerlink" title="二、option中配置选项"></a>二、option中配置选项</h2><p><img src="/4271254320/image-20191211121332700.png" srcset="/img/loading.gif" lazyload alt="image-20191211121332700"></p>
+<h2 id="二、代码生成选项"><a href="#二、代码生成选项" class="headerlink" title="二、代码生成选项"></a>二、代码生成选项</h2><p><img src="/4271254320/image-20191211121332700.png" srcset="/img/loading.gif" lazyload alt="image-20191211121332700"></p>
 <h3 id="1-分页"><a href="#1-分页" class="headerlink" title="1. 分页"></a>1. 分页</h3><p>单独勾选此选项是没效果的，还需要勾选第五列第二个，生成 example来配合使用才行</p>
 <p>查看生成的example中，多了如下代码，可以设置limit和offset</p>
 <p><img src="/4271254320/image-20191211121609488.png" srcset="/img/loading.gif" lazyload alt="image-20191211121609488"></p>
@@ -391,7 +391,7 @@
 <hr>
 <h3 id="3-Overwrite-Xml-Overwrite-Java"><a href="#3-Overwrite-Xml-Overwrite-Java" class="headerlink" title="3. Overwrite-Xml , Overwrite-Java"></a>3. Overwrite-Xml , Overwrite-Java</h3><p>这两个选项，是生成的代码会覆盖掉原来的代码</p>
 <hr>
-<h3 id="4-toString-hashcode-equals"><a href="#4-toString-hashcode-equals" class="headerlink" title="4. toString&#x2F;hashcode&#x2F;equals"></a>4. toString&#x2F;hashcode&#x2F;equals</h3><p>会在实体类中自动生成上面三个方法</p>
+<h3 id="4-toString、hashCode-与-equals"><a href="#4-toString、hashCode-与-equals" class="headerlink" title="4. toString、hashCode 与 equals"></a>4. toString、hashCode 与 equals</h3><p>会在实体类中自动生成上面三个方法</p>
 <hr>
 <h3 id="5-User-Schema"><a href="#5-User-Schema" class="headerlink" title="5. User-Schema"></a>5. User-Schema</h3><p>按字面意思是使用数据库名的前缀，我没发现使用这个哪里改变了。</p>
 <hr>
@@ -407,7 +407,7 @@
 <p><img src="/4271254320/image-20191211122902877.png" srcset="/img/loading.gif" lazyload alt="image-20191211122902877"></p>
 <p><img src="/4271254320/image-20191211122914657.png" srcset="/img/loading.gif" lazyload alt="image-20191211122914657"></p>
 <hr>
-<h3 id="9-jsr310-data-and-time-api"><a href="#9-jsr310-data-and-time-api" class="headerlink" title="9. jsr310:data and time api"></a>9. jsr310:data and time api</h3><p>勾选这个，生成实体类中的Data类型会被LocalDateTime代替。</p>
+<h3 id="9-JSR-310：日期与时间-API"><a href="#9-JSR-310：日期与时间-API" class="headerlink" title="9. JSR 310：日期与时间 API"></a>9. JSR 310：日期与时间 API</h3><p>勾选这个，生成实体类中的Data类型会被LocalDateTime代替。</p>
 <hr>
 <h3 id="10-jpa-Annotation"><a href="#10-jpa-Annotation" class="headerlink" title="10. jpa-Annotation"></a>10. jpa-Annotation</h3><p>如图，添加jpa的注解</p>
 <p><img src="/4271254320/image-20191211123320861.png" srcset="/img/loading.gif" lazyload alt="image-20191211123320861"></p>
@@ -419,7 +419,7 @@
 <hr>
 <h3 id="13-Use-Example"><a href="#13-Use-Example" class="headerlink" title="13. Use-Example"></a>13. Use-Example</h3><p>上面讲过了，勾选这个才会生成example，且需要example才能完成的功能，也要勾选这个</p>
 <hr>
-<h3 id="14-Use-Lombox"><a href="#14-Use-Lombox" class="headerlink" title="14. Use-Lombox"></a>14. Use-Lombox</h3><p>生成的实体类上自动加上Lombox的注解，这样就不会自动生成 get set方法了</p>
+<h3 id="14-Use-Lombok"><a href="#14-Use-Lombok" class="headerlink" title="14. Use-Lombok"></a>14. Use-Lombok</h3><p>生成的实体类上自动加上Lombox的注解，这样就不会自动生成 get set方法了</p>
 <hr>
 <h2 id="三、默认配置"><a href="#三、默认配置" class="headerlink" title="三、默认配置"></a>三、默认配置</h2><p>上面勾选选项，每张表都要重选一次很麻烦，在<code>file-&gt;settings-&gt;tools-&gt;mybatis generator setting</code>选项里面，配置的设置，下次使用时会默认选上的，可以设置自己习惯的选项在这上面即可。</p>
 <h2 id="四、总结"><a href="#四、总结" class="headerlink" title="四、总结"></a>四、总结</h2><p>以上就是free-mybatis-plugin插件的用法了。这个插件真的挺强大的，启用别名查询，添加分页，添加注释，添加jpa，都是挺有用的，节省我们手动处理的时间。</p>

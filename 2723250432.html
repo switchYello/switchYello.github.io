@@ -335,14 +335,14 @@
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">UUID=09ef634f-5af8-f24e-9497-b668e4fbc413    /mnt/sharefile    ext4    defaults,nofail    0    0<br></code></pre></td></tr></table></figure>
 
 <p>配置完成后先将上面测试用的挂载去掉<br>    umount &#x2F;mnt&#x2F;sharefile<br>然后执行：<br>    mount -a<br>如果没有报错，并且 lsblk 命令再次查看能够挂载成功则说明我们配置的 fstab是没错的。如果报错了或者没有成功则说明fstab配置的有问题，请将备份配置文件还原回去，再检查下是不是配错了，不然可能导致重启后启动不起来。<br>成功后，重启机器磁盘就可以自动挂载上去了。</p>
-<h2 id="四、配置系统"><a href="#四、配置系统" class="headerlink" title="四、配置系统"></a>四、配置系统</h2><h3 id="1-配置apt"><a href="#1-配置apt" class="headerlink" title="1. 配置apt"></a>1. 配置apt</h3><p>编辑 ‘&#x2F;etc&#x2F;apt&#x2F;sources.list’文件，修改为清华apt源,将下面内容替换进去即可，一共四行<br>这里是debian提供的各个国家的镜像站，将地址替换为中国的即可 <code>https://www.debian.org/mirror/list</code></p>
+<h2 id="四、配置系统"><a href="#四、配置系统" class="headerlink" title="四、配置系统"></a>四、配置系统</h2><h3 id="1-配置-apt"><a href="#1-配置-apt" class="headerlink" title="1. 配置 apt"></a>1. 配置 apt</h3><p>编辑 ‘&#x2F;etc&#x2F;apt&#x2F;sources.list’文件，修改为清华apt源,将下面内容替换进去即可，一共四行<br>这里是debian提供的各个国家的镜像站，将地址替换为中国的即可 <code>https://www.debian.org/mirror/list</code></p>
 <p><strong>bullseye 版本使用这个</strong></p>
 <figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs 1c">deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bullseye main contrib non-free</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bullseye-updates main contrib non-free</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bullseye-backports main contrib non-free</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian/debian-security bullseye-security main contrib non-free</span><br></code></pre></td></tr></table></figure>
 
 <p><strong>bookworm 使用这个</strong></p>
 <figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs 1c">deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bookworm main contrib non-free non-free-firmware</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bookworm-updates main contrib non-free non-free-firmware</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bookworm-backports main contrib non-free non-free-firmware</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian/debian-security bookworm-security main contrib non-free non-free-firmware</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="2-安装docker"><a href="#2-安装docker" class="headerlink" title="2. 安装docker"></a>2. 安装docker</h3><p>软件源更新后下载速度是很快的，<strong>切换到root用户然后执行下面命令</strong>：<br>docker我们按照官方教程新增docker的apt源，然后使用apt命令就能安装。为什么要添加官方源而不是使用debian的apt源呢，因为debian的源不是最新的。</p>
+<h3 id="2-安装-Docker"><a href="#2-安装-Docker" class="headerlink" title="2. 安装 Docker"></a>2. 安装 Docker</h3><p>软件源更新后下载速度是很快的，<strong>切换到root用户然后执行下面命令</strong>：<br>docker我们按照官方教程新增docker的apt源，然后使用apt命令就能安装。为什么要添加官方源而不是使用debian的apt源呢，因为debian的源不是最新的。</p>
 <p><strong>1. 卸载docker旧的包</strong></p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do sudo apt-get remove $pkg; done  <br></code></pre></td></tr></table></figure>
 
@@ -362,7 +362,7 @@
 <p>命令提示,安装这个软件：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">apt install bash-completion &amp; <span class="hljs-built_in">source</span> /etc/bash_completion<br></code></pre></td></tr></table></figure>
 
-<h3 id="4-配置ssh端口"><a href="#4-配置ssh端口" class="headerlink" title="4. 配置ssh端口"></a>4. 配置ssh端口</h3><p>  使用默认的ssh 22端口不太安全，更换成高端口号更不容易被扫描。</p>
+<h3 id="4-配置-SSH-端口"><a href="#4-配置-SSH-端口" class="headerlink" title="4. 配置 SSH 端口"></a>4. 配置 SSH 端口</h3><p>  使用默认的ssh 22端口不太安全，更换成高端口号更不容易被扫描。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /etc/ssh<br>vi sshd_config<br></code></pre></td></tr></table></figure>
 
 <ol>
@@ -371,9 +371,9 @@
 <li>再开一个端口连接5000 如果能正常连接进去说明配置生效，按照上面的方法将22端口注释掉</li>
 </ol>
 <p>另外debian12以上时，会使用systemd监听了sshd的端口并做的转发，而不是直接用sshd服务，不需要的可以关闭掉。</p>
-<h3 id="5-开启ssh认证日志"><a href="#5-开启ssh认证日志" class="headerlink" title="5. 开启ssh认证日志"></a>5. 开启ssh认证日志</h3><p>ssh连接的日志会输出到 <code>/var/log/auth.log</code>文件下的，后面要安装的fail2ban也是依赖该文件判定登录是否成功、失败的次数，如果你没有这个文件可能是缺少了系统日志服务。</p>
+<h3 id="5-开启-SSH-认证日志"><a href="#5-开启-SSH-认证日志" class="headerlink" title="5. 开启 SSH 认证日志"></a>5. 开启 SSH 认证日志</h3><p>ssh连接的日志会输出到 <code>/var/log/auth.log</code>文件下的，后面要安装的fail2ban也是依赖该文件判定登录是否成功、失败的次数，如果你没有这个文件可能是缺少了系统日志服务。</p>
 <p>使用命令 <code>ps -ef |grep rsyslogd</code> 查看 rsyslogd是否存在<br>如果不存在 使用 <code>apt install rsyslogd</code> 安装<br>启动服务 <code>systemctl start rsyslog</code><br>这样就可以输出登录认证日志了</p>
-<h3 id="6-安装fail2ban"><a href="#6-安装fail2ban" class="headerlink" title="6. 安装fail2ban"></a>6. 安装fail2ban</h3><p>  fail2ban可以有效的方式暴力破解的方式，他会监听ssh的登录日志，就是上面说的 <code>/var/log/auth.log</code>如果密码错误超过一定次数直接封禁ip。建议安装在宿主机上而不是docker里，过程如下。</p>
+<h3 id="6-安装-fail2ban"><a href="#6-安装-fail2ban" class="headerlink" title="6. 安装 fail2ban"></a>6. 安装 fail2ban</h3><p>  fail2ban可以有效的方式暴力破解的方式，他会监听ssh的登录日志，就是上面说的 <code>/var/log/auth.log</code>如果密码错误超过一定次数直接封禁ip。建议安装在宿主机上而不是docker里，过程如下。</p>
 <ol>
 <li>安装 <code>apt install fail2ban</code></li>
 <li>启动 <code>systemctl start fail2ban</code></li>
@@ -397,7 +397,7 @@
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">sudo dpkg-reconfigure locales<br></code></pre></td></tr></table></figure>
 
 <p>然后退出重新登录</p>
-<h3 id="8-安装samba"><a href="#8-安装samba" class="headerlink" title="8. 安装samba"></a>8. 安装samba</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">安装samba</span><br>apt install samba<br><span class="hljs-meta prompt_"># </span><span class="language-bash">编辑samba配置文件</span><br>nano /etc/samba/smb.conf<br><span class="hljs-meta prompt_">#</span><span class="language-bash">[usb1]是显示的共享名字，path = /mnt/usb1是准备共享出来的目录</span><br>[usb1] <br>comment = myshare<br>path = /mnt/sharefile<br>writable = yes  <br>create mask = 0755<br>directory mask = 0755<br></code></pre></td></tr></table></figure>
+<h3 id="8-安装-Samba"><a href="#8-安装-Samba" class="headerlink" title="8. 安装 Samba"></a>8. 安装 Samba</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">安装samba</span><br>apt install samba<br><span class="hljs-meta prompt_"># </span><span class="language-bash">编辑samba配置文件</span><br>nano /etc/samba/smb.conf<br><span class="hljs-meta prompt_">#</span><span class="language-bash">[usb1]是显示的共享名字，path = /mnt/usb1是准备共享出来的目录</span><br>[usb1] <br>comment = myshare<br>path = /mnt/sharefile<br>writable = yes  <br>create mask = 0755<br>directory mask = 0755<br></code></pre></td></tr></table></figure>
 
 <p>安装完成后,配置账号密码</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs shell">touch /etc/samba/smbpasswd<br><br>smbpasswd -a root #配置用户名和密码,sabma的密码和ssh的密码是独立的,用户名共享<br><br>service smbd restart # 重启服务<br></code></pre></td></tr></table></figure>

@@ -320,8 +320,8 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、spring-lazy注解的使用"><a href="#一、spring-lazy注解的使用" class="headerlink" title="一、spring  @lazy注解的使用"></a>一、spring  @lazy注解的使用</h2><p>在spring中@lazy注解表达延迟的含义，但在不同情况下，这里的延迟并不是同一层意思。下面将描述我发现的两层含义。</p>
-<h2 id="二、延迟初始化bean"><a href="#二、延迟初始化bean" class="headerlink" title="二、延迟初始化bean"></a>二、延迟初始化bean</h2><p>首先我们知道，容器启动之前会扫描所有的class文件，并将需要加载到容器中的类，整理成BeanDefinition存储。容器启动时将依次将BeanDefinition构建成bean，构建过程中同时解决依赖注入和循环引用的问题。</p>
+                <h2 id="一、Spring-Lazy-注解的用法"><a href="#一、Spring-Lazy-注解的用法" class="headerlink" title="一、Spring @Lazy 注解的用法"></a>一、Spring @Lazy 注解的用法</h2><p>在spring中@lazy注解表达延迟的含义，但在不同情况下，这里的延迟并不是同一层意思。下面将描述我发现的两层含义。</p>
+<h2 id="二、延迟初始化-Bean"><a href="#二、延迟初始化-Bean" class="headerlink" title="二、延迟初始化 Bean"></a>二、延迟初始化 Bean</h2><p>首先我们知道，容器启动之前会扫描所有的class文件，并将需要加载到容器中的类，整理成BeanDefinition存储。容器启动时将依次将BeanDefinition构建成bean，构建过程中同时解决依赖注入和循环引用的问题。</p>
 <p>但并不是所有的BeanDefinition都会被构建成bean，观察源码中下面方法 <code>org.springframework.beans.factory.support.DefaultListableBeanFactory#preInstantiateSingletons</code></p>
 <p>此为容器启动过程时，从BeanDefinition构建成bean的入口。这里有三种情况不会进行初始化，</p>
 <ol>

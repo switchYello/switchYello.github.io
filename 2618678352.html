@@ -321,11 +321,11 @@
                 
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><pre><code class="hljs">如果密码不小心忘记了，需要重置密码，请按照一下步骤来
 </code></pre>
-<h2 id="一、vim-etc-my-cnf-加入skip-grant-tables"><a href="#一、vim-etc-my-cnf-加入skip-grant-tables" class="headerlink" title="一、vim &#x2F;etc&#x2F;my.cnf 加入skip-grant-tables"></a>一、vim &#x2F;etc&#x2F;my.cnf 加入skip-grant-tables</h2><pre><code class="hljs">注意5.7版本以上可能是 /etc/mysql/mysql.conf.d/mysqld.cnf 文件
+<h2 id="一、vim-etc-my-cnf-加入-skip-grant-tables"><a href="#一、vim-etc-my-cnf-加入-skip-grant-tables" class="headerlink" title="一、vim &#x2F;etc&#x2F;my.cnf 加入 skip-grant-tables"></a>一、vim &#x2F;etc&#x2F;my.cnf 加入 skip-grant-tables</h2><pre><code class="hljs">注意5.7版本以上可能是 /etc/mysql/mysql.conf.d/mysqld.cnf 文件
 </code></pre>
 <h2 id="二、重启-MySQL-使配置生效"><a href="#二、重启-MySQL-使配置生效" class="headerlink" title="二、重启 MySQL 使配置生效"></a>二、重启 MySQL 使配置生效</h2><pre><code class="hljs">/etc/init.d/mysql restart
 </code></pre>
-<h2 id="三、无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）"><a href="#三、无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）" class="headerlink" title="三、无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）"></a>三、无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）</h2><pre><code class="hljs">mysql -uroot -p
+<h2 id="三、无密码登录-MySQL-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）"><a href="#三、无密码登录-MySQL-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）" class="headerlink" title="三、无密码登录 MySQL,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）"></a>三、无密码登录 MySQL,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）</h2><pre><code class="hljs">mysql -uroot -p
 use mysql
 
 #旧版本
@@ -336,7 +336,7 @@ update user set authentication_string=password(&#39;123456&#39;) where user=&#39
 
 #如果还不可以请百度搜索 mysql5.7 修改密码
 </code></pre>
-<h2 id="四、删除添加的skip-grant-tables-这一行"><a href="#四、删除添加的skip-grant-tables-这一行" class="headerlink" title="四、删除添加的skip-grant-tables 这一行"></a>四、删除添加的skip-grant-tables 这一行</h2><h2 id="五、重启-MySQL-恢复正常登录"><a href="#五、重启-MySQL-恢复正常登录" class="headerlink" title="五、重启 MySQL 恢复正常登录"></a>五、重启 MySQL 恢复正常登录</h2>
+<h2 id="四、删除添加的-skip-grant-tables-这一行"><a href="#四、删除添加的-skip-grant-tables-这一行" class="headerlink" title="四、删除添加的 skip-grant-tables 这一行"></a>四、删除添加的 skip-grant-tables 这一行</h2><h2 id="五、重启-MySQL-恢复正常登录"><a href="#五、重启-MySQL-恢复正常登录" class="headerlink" title="五、重启 MySQL 恢复正常登录"></a>五、重启 MySQL 恢复正常登录</h2>
                 
               </div>
             

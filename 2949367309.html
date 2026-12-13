@@ -269,7 +269,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          584 字
+          586 字
         
       </span>
     
@@ -324,10 +324,10 @@
                 
                 <h2 id="一、前言"><a href="#一、前言" class="headerlink" title="一、前言"></a>一、前言</h2><p>最近把博客从jelly迁移到hexo了,个人感觉页面美观了很多。并且插件也多了很多，下面将我操作的过程记录下来。</p>
 <p>hexo是使用node开发的，事先安装好node，版本尽量高一些。</p>
-<h2 id="二、安装hexo"><a href="#二、安装hexo" class="headerlink" title="二、安装hexo"></a>二、安装hexo</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">npm install hexo<br></code></pre></td></tr></table></figure>
+<h2 id="二、安装-Hexo"><a href="#二、安装-Hexo" class="headerlink" title="二、安装 Hexo"></a>二、安装 Hexo</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">npm install hexo<br></code></pre></td></tr></table></figure>
 
 <p>这里我没有选择安装到全局</p>
-<h2 id="三、初始化blog"><a href="#三、初始化blog" class="headerlink" title="三、初始化blog"></a>三、初始化blog</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell">npx hexo init blog<br>cd blog<br>npm install<br></code></pre></td></tr></table></figure>
+<h2 id="三、初始化博客"><a href="#三、初始化博客" class="headerlink" title="三、初始化博客"></a>三、初始化博客</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell">npx hexo init blog<br>cd blog<br>npm install<br></code></pre></td></tr></table></figure>
 
 <h2 id="四、文章迁移"><a href="#四、文章迁移" class="headerlink" title="四、文章迁移"></a>四、文章迁移</h2><p>  将文章和图片复制到_post中，同时修改_config.yml配置文件中这行配置，指定文章命名格式</p>
 <blockquote>
@@ -342,7 +342,7 @@
 <h2 id="七、创建关于页"><a href="#七、创建关于页" class="headerlink" title="七、创建关于页"></a>七、创建关于页</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">npx hexo new page about<br></code></pre></td></tr></table></figure>
 
 <h2 id="八、启动预览"><a href="#八、启动预览" class="headerlink" title="八、启动预览"></a>八、启动预览</h2><p>执行 <code>npx hexo clean; npx hexo g; npx hexo s;</code> 编译运行，打开本地4000端口预览下是否能够展示出来，<br>按照fluid主题的配置指南调整博客细节，比如说更换title，更换首页图片等</p>
-<h2 id="九、推送到github"><a href="#九、推送到github" class="headerlink" title="九、推送到github"></a>九、推送到github</h2><p><a target="_blank" rel="noopener" href="https://hexo.io/docs/">官方文档发布页</a>中描述了两种方式部署到github,<br>一种是将整个项目推送到github,使用github action编译成博客，<br>一种是将本地编译好的html (整个public目录)推送到github,源码保存在本地。</p>
+<h2 id="九、推送到-GitHub"><a href="#九、推送到-GitHub" class="headerlink" title="九、推送到 GitHub"></a>九、推送到 GitHub</h2><p><a target="_blank" rel="noopener" href="https://hexo.io/docs/">官方文档发布页</a>中描述了两种方式部署到github,<br>一种是将整个项目推送到github,使用github action编译成博客，<br>一种是将本地编译好的html (整个public目录)推送到github,源码保存在本地。</p>
 <p>我是用了第二种方式,因为我不想将原始的md文件暴露出去,选择安装了 <code>hexo deploy</code>插件,通过执行 <code>npx hexo clean; npx hexo g; npx hexo deploy</code>命令,直接清理\编译\推送一步搞定。</p>
 <h2 id="十、实用插件"><a href="#十、实用插件" class="headerlink" title="十、实用插件"></a>十、实用插件</h2><p><a target="_blank" rel="noopener" href="https://hexo.io/plugins/">官方插件页</a>提供了很多插件可以使用,每个插件的文档都比较详细,选择自己需要的即可。我这里用到了</p>
 <ul>
@@ -400,9 +400,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/416866345.html" title="和解了，Netty ByteBuf 释放问题暂时还没解决">
+                      <a href="/416866345.html" title="Netty ByteBuf 释放问题排查手记：暂时无解">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">和解了，Netty ByteBuf 释放问题暂时还没解决</span>
+                        <span class="hidden-mobile">Netty ByteBuf 释放问题排查手记：暂时无解</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

@@ -321,7 +321,7 @@
                 
                 <hr>
 <h2 id="一、安装目录"><a href="#一、安装目录" class="headerlink" title="一、安装目录"></a>一、安装目录</h2><p>假设nginx 安装目录 &#x2F;usr&#x2F;local&#x2F;nginx</p>
-<h2 id="二、重新配置nginx"><a href="#二、重新配置nginx" class="headerlink" title="二、重新配置nginx"></a>二、重新配置nginx</h2><pre><code class="hljs">#上篇介绍，解压编译nginx的目录不要删除，从新进入那个目录
+<h2 id="二、重新配置-Nginx"><a href="#二、重新配置-Nginx" class="headerlink" title="二、重新配置 Nginx"></a>二、重新配置 Nginx</h2><pre><code class="hljs">#上篇介绍，解压编译nginx的目录不要删除，从新进入那个目录
 #配置，再原来的基础上，又添加了新的配置，这里是ssl模块
 以前的配置 ./configure --prefix=/usr/local/nginx
 新配置 ./configure --prefix=/usr/local/nginx --with-http_ssl_module
@@ -338,7 +338,7 @@ cp /usr/local/nginx/sbin/nginx /usr/local/nginx/sbin/nginx.bak
 #复制新的nginx
 cp /usr/local/nginx-1.17.0/objs/nginx /usr/local/nginx/sbin/nginx
 </code></pre>
-<h2 id="三、启动nginx"><a href="#三、启动nginx" class="headerlink" title="三、启动nginx"></a>三、启动nginx</h2><pre><code class="hljs">/usr/local/nginx/sbin/nginx
+<h2 id="三、启动-Nginx"><a href="#三、启动-Nginx" class="headerlink" title="三、启动 Nginx"></a>三、启动 Nginx</h2><pre><code class="hljs">/usr/local/nginx/sbin/nginx
 </code></pre>
 <h2 id="四、验证新模块"><a href="#四、验证新模块" class="headerlink" title="四、验证新模块"></a>四、验证新模块</h2><p>新模块已生效，可以进行对应的配置，我这里添加了ssl模块，就可以修改配置文件，启用ssl了</p>
 

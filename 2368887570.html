@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          359 字
+          356 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、抽象类内部的静态内部类会被spring扫描到吗？"><a href="#一、抽象类内部的静态内部类会被spring扫描到吗？" class="headerlink" title="一、抽象类内部的静态内部类会被spring扫描到吗？"></a>一、抽象类内部的静态内部类会被spring扫描到吗？</h2><p>如下面的例子,B会被spring扫描到吗？</p>
+                <h2 id="一、Spring-会扫描抽象类中的静态内部类吗？"><a href="#一、Spring-会扫描抽象类中的静态内部类吗？" class="headerlink" title="一、Spring 会扫描抽象类中的静态内部类吗？"></a>一、Spring 会扫描抽象类中的静态内部类吗？</h2><p>如下面的例子,B会被spring扫描到吗？</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">abstract</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span> &#123;<br><br>    <span class="hljs-meta">@Component</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">B</span>&#123;<br>        <br>    &#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 <p>答案是会的<br>因为静态内部类在编译完成后会产生两个文件，spring扫描时是按照文件扫描的，所以写在抽象类内部的静态类会被扫描到。<br>可以把静态内部类当成一个独立的类看待，和外部类没什么关系。</p>
 <h2 id="二、两个类的全限定名相同时，Spring-如何处理？"><a href="#二、两个类的全限定名相同时，Spring-如何处理？" class="headerlink" title="二、两个类的全限定名相同时，Spring 如何处理？"></a>二、两个类的全限定名相同时，Spring 如何处理？</h2><p>如果正式代码里和测试代码里存在同样路径，同名的类，spring是如何处理的，他会加载哪个？</p>

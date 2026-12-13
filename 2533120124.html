@@ -23,7 +23,7 @@
   
     <meta name="description" content="希望容器像局域网中的独立设备一样拥有自己的地址，记录 macvlan 网络的配置方式。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="用 Docker macvlan 给容器分配独立 IP">
+<meta property="og:title" content="使用 Docker macvlan 为容器分配独立 IP">
 <meta property="og:url" content="https://www.zshell.top/2533120124.html">
 <meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="希望容器像局域网中的独立设备一样拥有自己的地址，记录 macvlan 网络的配置方式。">
@@ -37,7 +37,7 @@
   
   
   
-  <title>用 Docker macvlan 给容器分配独立 IP - 黄朝雨的个人博客</title>
+  <title>使用 Docker macvlan 为容器分配独立 IP - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -116,7 +116,7 @@
 
 
   
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"用 Docker macvlan 给容器分配独立 IP","description":"希望容器像局域网中的独立设备一样拥有自己的地址，记录 macvlan 网络的配置方式。","mainEntityOfPage":"https://www.zshell.top/2533120124.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2025-05-13T16:00:00.000Z","dateModified":"2025-05-13T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"Docker","item":"https://www.zshell.top/categories/运维部署/Docker/"},{"@type":"ListItem","position":4,"name":"用 Docker macvlan 给容器分配独立 IP","item":"https://www.zshell.top/2533120124.html"}]}]}</script></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"使用 Docker macvlan 为容器分配独立 IP","description":"希望容器像局域网中的独立设备一样拥有自己的地址，记录 macvlan 网络的配置方式。","mainEntityOfPage":"https://www.zshell.top/2533120124.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2025-05-13T16:00:00.000Z","dateModified":"2025-05-13T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"Docker","item":"https://www.zshell.top/categories/运维部署/Docker/"},{"@type":"ListItem","position":4,"name":"使用 Docker macvlan 为容器分配独立 IP","item":"https://www.zshell.top/2533120124.html"}]}]}</script></head>
 
 
 <body>
@@ -243,7 +243,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="用 Docker macvlan 给容器分配独立 IP"></span>
+            <span id="subtitle" data-typed-text="使用 Docker macvlan 为容器分配独立 IP"></span>
           
         </div>
 
@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          705 字
+          709 字
         
       </span>
     
@@ -314,7 +314,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto"><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/">运维部署</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/Docker/">Docker</a></nav>
-            <h1 id="seo-header">用 Docker macvlan 给容器分配独立 IP</h1>
+            <h1 id="seo-header">使用 Docker macvlan 为容器分配独立 IP</h1>
             
             
               <div class="markdown-body">
@@ -333,7 +333,7 @@
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">docker run --network=macvlan-net --rm --ip=192.168.1.200 --name=my-container -it alpine:latest /bin/sh<br></code></pre></td></tr></table></figure>
 
 <p>上述两条命令执行完成后，容器启动起来后，可以测试网络是正常的。<br>同时打开路由器或光猫后台，能够看到192.168.1.200 作为一台独立的设备连接进来了。</p>
-<h2 id="二、解决与宿主机不通的问题"><a href="#二、解决与宿主机不通的问题" class="headerlink" title="二、解决与宿主机不通的问题"></a>二、解决与宿主机不通的问题</h2><p>不过，基于安全考虑在Linux上macvlan与宿主机之间是不互通的。假设宿主机ip是 192.168.1.2他和 192.168.1.200之间相关ping不通。  </p>
+<h2 id="二、解决容器与宿主机无法通信的问题"><a href="#二、解决容器与宿主机无法通信的问题" class="headerlink" title="二、解决容器与宿主机无法通信的问题"></a>二、解决容器与宿主机无法通信的问题</h2><p>不过，基于安全考虑在Linux上macvlan与宿主机之间是不互通的。假设宿主机ip是 192.168.1.2他和 192.168.1.200之间相关ping不通。  </p>
 <p>但是两个macvlan之间是互通的，因此我们可以这么做。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">使用linux命令创建一个macvlan-shim，同样绑定的物理网卡上</span><br>sudo ip link add macvlan-shim link enp2s0 type macvlan mode bridge<br><span class="hljs-meta prompt_"># </span><span class="language-bash">为macvlan-shim绑定一个ip，要求ip没有被使用过，并且与上面docker创建的不同</span><br>sudo ip addr add 192.168.1.210 dev macvlan-shim<br><span class="hljs-meta prompt_"># </span><span class="language-bash">启动该macvlan</span><br>sudo ip link set macvlan-shim up<br></code></pre></td></tr></table></figure>
 
@@ -350,7 +350,7 @@
 <h2 id="三、拆除"><a href="#三、拆除" class="headerlink" title="三、拆除"></a>三、拆除</h2><p>不想要了把上面的配置都还原。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">移除宿主机的macvlan</span><br>sudo ip link set macvlan-shim down  # 下线接口<br>sudo ip addr delete 192.168.1.210/32 dev macvlan-shim #移除ip<br>sudo ip link delete macvlan-shim  #移除macvlan<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">移除docker的macvlan</span><br>docker stop &lt;xxx&gt;  # 停止容器<br>docker network ls  #查看网络接口<br>docker network rm macvlan-net #移除docker的macvlan<br></code></pre></td></tr></table></figure>
 
-<h2 id="四、docker-compose配置"><a href="#四、docker-compose配置" class="headerlink" title="四、docker compose配置"></a>四、docker compose配置</h2><p>使用compose方式配置network，可以按照下面模板做修改。</p>
+<h2 id="四、Docker-compose-配置"><a href="#四、Docker-compose-配置" class="headerlink" title="四、Docker compose 配置"></a>四、Docker compose 配置</h2><p>使用compose方式配置network，可以按照下面模板做修改。</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">services:</span><br>  <span class="hljs-attr">my_debian:</span><br>    <span class="hljs-attr">container_name:</span> <span class="hljs-string">my_debian</span><br>    <span class="hljs-attr">image:</span> <span class="hljs-string">debian:latest</span><br>    <span class="hljs-attr">privileged:</span> <span class="hljs-literal">true</span><br>    <span class="hljs-attr">restart:</span> <span class="hljs-string">unless-stopped</span><br>    <span class="hljs-attr">tty:</span> <span class="hljs-literal">true</span><br>    <span class="hljs-attr">networks:</span><br>      <span class="hljs-attr">macvlan_network:</span><br>        <span class="hljs-attr">ipv4_address:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.200</span> <br><span class="hljs-attr">networks:</span><br>  <span class="hljs-attr">macvlan_network:</span><br>    <span class="hljs-attr">driver:</span> <span class="hljs-string">macvlan</span><br>    <span class="hljs-attr">driver_opts:</span><br>      <span class="hljs-attr">parent:</span> <span class="hljs-string">enp2s0</span><br>    <span class="hljs-attr">ipam:</span><br>      <span class="hljs-attr">config:</span><br>        <span class="hljs-bullet">-</span> <span class="hljs-attr">subnet:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.0</span><span class="hljs-string">/24</span><br>          <span class="hljs-attr">gateway:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.1</span><br></code></pre></td></tr></table></figure>
 
                 

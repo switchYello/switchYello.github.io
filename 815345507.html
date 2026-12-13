@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、Buffer类"><a href="#一、Buffer类" class="headerlink" title="一、Buffer类"></a>一、Buffer类</h2><pre><code class="hljs">vertx的Buffer接口实现类 BufferImpl 对netty的ByteBuf进行封装，隐藏了复杂的读写指针操作，改写了一些基本操作进行改写，如
+                <h2 id="一、Buffer-类"><a href="#一、Buffer-类" class="headerlink" title="一、Buffer 类"></a>一、Buffer 类</h2><pre><code class="hljs">vertx的Buffer接口实现类 BufferImpl 对netty的ByteBuf进行封装，隐藏了复杂的读写指针操作，改写了一些基本操作进行改写，如
 
 	read 操作  -&gt; 移除了
 	write 操作 -&gt; append
@@ -342,7 +342,7 @@ appendIntLE 表示将 int 的bit反着插入buffer中，
 appendUnsignedInt 表示插入无符号位的int，将int符号位当成普通bit使用	
 这样getUnsignedInt就必须以long类型来接受了。
 </code></pre>
-<h2 id="三、创建buffer"><a href="#三、创建buffer" class="headerlink" title="三、创建buffer"></a>三、创建buffer</h2><pre><code class="hljs">创建buffer 由Buffer接口的静态方法实现。	有以下几个
+<h2 id="三、创建-Buffer"><a href="#三、创建-Buffer" class="headerlink" title="三、创建 Buffer"></a>三、创建 Buffer</h2><pre><code class="hljs">创建buffer 由Buffer接口的静态方法实现。	有以下几个
 
 构造工厂方法：
 Buffer.buffer()；  默认大小为 integer.max的空buffer

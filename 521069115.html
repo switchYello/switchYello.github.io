@@ -334,7 +334,7 @@
 <p>方案1 本质上的有状态的，只是状态是共享的。需要使用用户唯一标识来获取用户存储的数据，此标识可以存储在<code>Cookie</code>里也可以存储在<code>localStorage</code>由前台主动发送，这是对原始<code>cookie session</code>功能的改进，只是将<code>session</code>由单机变成分布式而已。</p>
 <p>方案2 无法解决负载均衡下的多实例问题。</p>
 <p>方案3 将信息下发送到前端，每个实例处理请求是拿到前端的信息，就能得到数据，不需要第三方存储，但是需要一种方案验证信息的有效性，且不宜过大。</p>
-<h2 id="三、jwt以及变种"><a href="#三、jwt以及变种" class="headerlink" title="三、jwt以及变种"></a>三、jwt以及变种</h2><p><code>jwt</code>就属于方案三，在登录时将用户信息存储到前台，下次访问时在重新解析出信息就能判断用户是谁，权限是什么，是否登录。</p>
+<h2 id="三、JWT-及其变体"><a href="#三、JWT-及其变体" class="headerlink" title="三、JWT 及其变体"></a>三、JWT 及其变体</h2><p><code>jwt</code>就属于方案三，在登录时将用户信息存储到前台，下次访问时在重新解析出信息就能判断用户是谁，权限是什么，是否登录。</p>
 <p>标准的<code>jwt</code>规范是使用<code>json</code>存储数据。除了使用<code>json</code>外，也可以使用其他变种格式，比如用逗号分隔，都是可以的。</p>
 <p><code>SpringSecurity</code>里自带了<code>RememberMeService</code>，这个原始用法是为了实现记住我功能，用户<code>session</code>关闭后下次访问能自动登录。如果用户压根没有<code>session</code>，那么每次登录都是自动登录，以此来验证用户身份也是可以的。</p>
 <p>标准的<code>TokenBasedRememberMeServices</code>会将『用户名，过期时间，密码，盐』加一起进行md5，自动登录时进行同样的运算，如果获取的签名一致则允许自动登录，但是查询密码时仍然需要查询数据库，我们可以简化这一步，使他恒返回一个唯一的密码，因为有盐的存在，签名仍然是安全的，只不过用户改密码后<code>jwt</code>不会失效，不过<code>jwt</code>就是如此。</p>

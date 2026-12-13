@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          666 字
+          667 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、RequestBodyAdvice-ResponseBodyAdvice增强类"><a href="#一、RequestBodyAdvice-ResponseBodyAdvice增强类" class="headerlink" title="一、RequestBodyAdvice ResponseBodyAdvice增强类"></a>一、RequestBodyAdvice ResponseBodyAdvice增强类</h2><p>RequestBodyAdvice类和ResponseBodyAdvice是spring提供的接口，它可以在请求参数解析前，和响应输出前对controller的返回值<br>进行拦截，替换。</p>
+                <h2 id="一、RequestBodyAdvice-与-ResponseBodyAdvice-的作用"><a href="#一、RequestBodyAdvice-与-ResponseBodyAdvice-的作用" class="headerlink" title="一、RequestBodyAdvice 与 ResponseBodyAdvice 的作用"></a>一、RequestBodyAdvice 与 ResponseBodyAdvice 的作用</h2><p>RequestBodyAdvice类和ResponseBodyAdvice是spring提供的接口，它可以在请求参数解析前，和响应输出前对controller的返回值<br>进行拦截，替换。</p>
 <p>先看RequestBodyAdvice的Api，它可以在从流中读取参数前，读取参数后进行拦截</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">RequestBodyAdvice</span> &#123;<br><br>	<span class="hljs-type">boolean</span> <span class="hljs-title function_">supports</span><span class="hljs-params">(MethodParameter methodParameter, Type targetType,</span><br><span class="hljs-params">			Class&lt;? extends HttpMessageConverter&lt;?&gt;&gt; converterType)</span>;<br><br>	<span class="hljs-type">HttpInputMessage</span> <span class="hljs-title function_">beforeBodyRead</span><span class="hljs-params">(HttpInputMessage inputMessage, MethodParameter parameter,</span><br><span class="hljs-params">			Type targetType, Class&lt;? extends HttpMessageConverter&lt;?&gt;&gt; converterType)</span> <span class="hljs-keyword">throws</span> IOException;<br><br>	<span class="hljs-type">Object</span> <span class="hljs-title function_">afterBodyRead</span><span class="hljs-params">(Object body, HttpInputMessage inputMessage, MethodParameter parameter,</span><br><span class="hljs-params">			Type targetType, Class&lt;? extends HttpMessageConverter&lt;?&gt;&gt; converterType)</span>;<br><br>	<span class="hljs-meta">@Nullable</span><br>	<span class="hljs-type">Object</span> <span class="hljs-title function_">handleEmptyBody</span><span class="hljs-params">(<span class="hljs-meta">@Nullable</span> Object body, HttpInputMessage inputMessage, MethodParameter parameter,</span><br><span class="hljs-params">			Type targetType, Class&lt;? extends HttpMessageConverter&lt;?&gt;&gt; converterType)</span>;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 

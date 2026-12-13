@@ -282,7 +282,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          931 字
+          921 字
         
       </span>
     
@@ -335,7 +335,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、场景1，多用户对同一远程仓库进行提交"><a href="#一、场景1，多用户对同一远程仓库进行提交" class="headerlink" title="一、场景1，多用户对同一远程仓库进行提交"></a>一、场景1，多用户对同一远程仓库进行提交</h2><p>A，B同时从仓库pull下来代码，此时两人代码是一样的。</p>
+                <h2 id="一、多人向同一远程仓库提交代码"><a href="#一、多人向同一远程仓库提交代码" class="headerlink" title="一、多人向同一远程仓库提交代码"></a>一、多人向同一远程仓库提交代码</h2><p>A，B同时从仓库pull下来代码，此时两人代码是一样的。</p>
 <p>首先是A，进行了修改</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell">//修改文件a.txt<br>git add a.txt<br>git commit -m &quot;修复bug1&quot;<br></code></pre></td></tr></table></figure>
 
@@ -360,7 +360,7 @@
 <p><img src="/806832644/image-20200629145328469.png" srcset="/img/loading.gif" lazyload alt="image-20200629145328469"></p>
 <p>通过对比上面的提交日志，可以看到<code>修复bug1</code>变成基于<code>修复bug3</code>那次提交，而不是原来那个提交了。这样就解决了分叉。</p>
 <p><strong>rebase 后面跟的分支名，意思是将当前分支的基线，变成指定的分支。</strong></p>
-<h2 id="二、场景2，多分支之间的冲突"><a href="#二、场景2，多分支之间的冲突" class="headerlink" title="二、场景2，多分支之间的冲突"></a>二、场景2，多分支之间的冲突</h2><p>A的本地初始版本是这样的</p>
+<h2 id="二、处理分支之间的冲突"><a href="#二、处理分支之间的冲突" class="headerlink" title="二、处理分支之间的冲突"></a>二、处理分支之间的冲突</h2><p>A的本地初始版本是这样的</p>
 <p><img src="/806832644/image-20200629145915238.png" srcset="/img/loading.gif" lazyload alt="image-20200629145915238"></p>
 <p>A想创建一个dev分支进行开发，于是</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs shell">git checkout -b dev<br><br>git add a.txt<br>git commit -m &quot;正常开发1&quot;<br><br>git add a.txt<br>git commit -m &quot;正常开发1&quot;<br><br></code></pre></td></tr></table></figure>
@@ -384,7 +384,7 @@
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs shell">git checkout master<br>git merge dev<br></code></pre></td></tr></table></figure>
 
 <p><img src="/806832644/image-20200629152216064.png" srcset="/img/loading.gif" lazyload alt="image-20200629152216064"></p>
-<h2 id="三、场景3，合并多次提交记录为一次"><a href="#三、场景3，合并多次提交记录为一次" class="headerlink" title="三、场景3，合并多次提交记录为一次"></a>三、场景3，合并多次提交记录为一次</h2><p>解决一个问题可能进行了多次提交，但每次提交更改的都比较少，或者是经过反复修改，想在想要将多次提交合并成一个可以这么做。</p>
+<h2 id="三、将多次提交合并为一次"><a href="#三、将多次提交合并为一次" class="headerlink" title="三、将多次提交合并为一次"></a>三、将多次提交合并为一次</h2><p>解决一个问题可能进行了多次提交，但每次提交更改的都比较少，或者是经过反复修改，想在想要将多次提交合并成一个可以这么做。</p>
 <p>起初日志是这样的:</p>
 <p><img src="/806832644/image-20200629154137050.png" srcset="/img/loading.gif" lazyload alt="image-20200629154137050"></p>
 <p>然后问题解决了提交记录就成了这样，中间两次提交都是没有意义的。</p>
@@ -448,9 +448,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3799814089.html" title="Maven 在 Git Bash 的 UTF-8 控制台中输出乱码">
+                      <a href="/3799814089.html" title="Git Bash 使用 UTF-8 时 Maven 输出乱码的解决方法">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Maven 在 Git Bash 的 UTF-8 控制台中输出乱码</span>
+                        <span class="hidden-mobile">Git Bash 使用 UTF-8 时 Maven 输出乱码的解决方法</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          319 字
+          324 字
         
       </span>
     
@@ -319,8 +319,8 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、spring，文件读取"><a href="#一、spring，文件读取" class="headerlink" title="一、spring，文件读取"></a>一、spring，文件读取</h2><p>spring内置了不错的文件读取工具类，下面讲一下其用法</p>
-<h2 id="二、读取classpath下文件"><a href="#二、读取classpath下文件" class="headerlink" title="二、读取classpath下文件"></a>二、读取classpath下文件</h2><p>   文件路径以classpath:开头，这种方式可以读取resources文件夹下的资源</p>
+                <h2 id="一、Spring-读取文件的三种路径"><a href="#一、Spring-读取文件的三种路径" class="headerlink" title="一、Spring 读取文件的三种路径"></a>一、Spring 读取文件的三种路径</h2><p>spring内置了不错的文件读取工具类，下面讲一下其用法</p>
+<h2 id="二、读取-classpath-下的文件"><a href="#二、读取-classpath-下的文件" class="headerlink" title="二、读取 classpath 下的文件"></a>二、读取 classpath 下的文件</h2><p>   文件路径以classpath:开头，这种方式可以读取resources文件夹下的资源</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs java"><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">filePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;classpath:aa.properties&quot;</span>;<br>        org.springframework.core.io.<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileSystemResourceLoader</span>().getResource(filePath);<br>        <br>        System.out.println(resource.exists());<br>        System.out.println(resource.getInputStream());<br>    &#125;<br><br>```    <br><br>## 三、读取项目相对路径下的文件<br><br>路径直接写相对路径即可，相对于项目执行路径<br><br>```java<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">filePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;./1.txt&quot;</span>;<br>        org.springframework.core.io.<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileSystemResourceLoader</span>().getResource(filePath);<br><br>        System.out.println(resource.exists());<br>        System.out.println(resource.getInputStream());<br>    &#125;<br></code></pre></td></tr></table></figure>
 
 <h2 id="四、读取绝对路径下的文件"><a href="#四、读取绝对路径下的文件" class="headerlink" title="四、读取绝对路径下的文件"></a>四、读取绝对路径下的文件</h2><p>读取绝对路径时，路径以file:开头，下面两个示例分别是window和linux的操作方式</p>
@@ -395,8 +395,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1388974441.html" title="如何理解 Prometheus 查询函数">
-                        <span class="hidden-mobile">如何理解 Prometheus 查询函数</span>
+                      <a href="/1388974441.html" title="Prometheus 查询函数详解：rate、sum 与 histogram_quantile">
+                        <span class="hidden-mobile">Prometheus 查询函数详解：rate、sum 与 histogram_quantile</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

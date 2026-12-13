@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          269 字
+          266 字
         
       </span>
     
@@ -329,7 +329,7 @@
 <p>  要想让springmvc支持put + x-www-urlencoded形式的请求，<br>  1.要么配置tomcat让tomcat帮忙解析，<br>  2.要么添加<code>HttpPutFormContentFilter</code>拦截器（新版的叫做<code>FormContentFilter</code>支持delete请求），<br>  该拦截器做的事情是从request.getInputStream读取数据，解析成键值对封装到request中。</p>
 </li>
 </ul>
-<h2 id="二、对于application-json形式的请求"><a href="#二、对于application-json形式的请求" class="headerlink" title="二、对于application&#x2F;json形式的请求"></a>二、对于application&#x2F;json形式的请求</h2><pre><code class="hljs">这种请求tomcat也是不帮助解析的，但springMvc自带了很多messageCovery解析这种形式的参数。
+<h2 id="二、处理-application-json-请求"><a href="#二、处理-application-json-请求" class="headerlink" title="二、处理 application&#x2F;json 请求"></a>二、处理 application&#x2F;json 请求</h2><pre><code class="hljs">这种请求tomcat也是不帮助解析的，但springMvc自带了很多messageCovery解析这种形式的参数。
 
 原理是框架碰到了带有@RequestBody注解的参数，会尝试从request.getInputStream中读取数据
 然后使用自带的messageCovery进行解析从流中读取到的内容为参数

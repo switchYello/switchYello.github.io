@@ -23,7 +23,7 @@
   
     <meta name="description" content="结合监控指标和查询结果，记录自己理解 PromQL 函数含义的过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="如何理解 Prometheus 查询函数">
+<meta property="og:title" content="Prometheus 查询函数详解：rate、sum 与 histogram_quantile">
 <meta property="og:url" content="https://www.zshell.top/1388974441.html">
 <meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="结合监控指标和查询结果，记录自己理解 PromQL 函数含义的过程。">
@@ -37,7 +37,7 @@
   
   
   
-  <title>如何理解 Prometheus 查询函数 - 黄朝雨的个人博客</title>
+  <title>Prometheus 查询函数详解：rate、sum 与 histogram_quantile - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -116,7 +116,7 @@
 
 
   
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"如何理解 Prometheus 查询函数","description":"结合监控指标和查询结果，记录自己理解 PromQL 函数含义的过程。","mainEntityOfPage":"https://www.zshell.top/1388974441.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2021-04-30T16:00:00.000Z","dateModified":"2021-04-30T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"监控","item":"https://www.zshell.top/categories/运维部署/监控/"},{"@type":"ListItem","position":4,"name":"如何理解 Prometheus 查询函数","item":"https://www.zshell.top/1388974441.html"}]}]}</script></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Prometheus 查询函数详解：rate、sum 与 histogram_quantile","description":"结合监控指标和查询结果，记录自己理解 PromQL 函数含义的过程。","mainEntityOfPage":"https://www.zshell.top/1388974441.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2021-04-30T16:00:00.000Z","dateModified":"2021-04-30T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"运维部署","item":"https://www.zshell.top/categories/运维部署/"},{"@type":"ListItem","position":3,"name":"监控","item":"https://www.zshell.top/categories/运维部署/监控/"},{"@type":"ListItem","position":4,"name":"Prometheus 查询函数详解：rate、sum 与 histogram_quantile","item":"https://www.zshell.top/1388974441.html"}]}]}</script></head>
 
 
 <body>
@@ -243,7 +243,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="如何理解 Prometheus 查询函数"></span>
+            <span id="subtitle" data-typed-text="Prometheus 查询函数详解：rate、sum 与 histogram_quantile"></span>
           
         </div>
 
@@ -314,15 +314,15 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2021-04-30，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/">运维部署</a><span aria-hidden="true"> / </span><a href="/categories/运维部署/监控/">监控</a></nav>
-            <h1 id="seo-header">如何理解 Prometheus 查询函数</h1>
+            <h1 id="seo-header">Prometheus 查询函数详解：rate、sum 与 histogram_quantile</h1>
             
             
               <div class="markdown-body">
                 
                 <h2 id="一、Prometheus-常用函数"><a href="#一、Prometheus-常用函数" class="headerlink" title="一、Prometheus 常用函数"></a>一、Prometheus 常用函数</h2><p>最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录一下，给以后的自己看</p>
-<h3 id="1-rate-函数"><a href="#1-rate-函数" class="headerlink" title="1. rate()函数"></a>1. rate()函数</h3><p>这个函数接受一个范围counter序列，他能返回每秒钟的qps，因为counter是单调递增的，我才他是将最后一个记录的值减去第一个记录的值，再除以时间段的总秒数<br>得到一个浮点型数字，表示每秒增长的数量。这个函数只能返回每秒的数量，如果需要每分钟的可以自己乘以60，因为是浮点类型的，所以精度应该还可以接受。</p>
+<h3 id="1-rate-函数"><a href="#1-rate-函数" class="headerlink" title="1. rate() 函数"></a>1. rate() 函数</h3><p>这个函数接受一个范围counter序列，他能返回每秒钟的qps，因为counter是单调递增的，我才他是将最后一个记录的值减去第一个记录的值，再除以时间段的总秒数<br>得到一个浮点型数字，表示每秒增长的数量。这个函数只能返回每秒的数量，如果需要每分钟的可以自己乘以60，因为是浮点类型的，所以精度应该还可以接受。</p>
 <p>与之对应的还有一个increase()函数，他能求出参数指定的counter序列的首尾数值只差，但他其实是先计算出rate(),再乘以时间段的秒数得出来的。<br>相当于给rate()函数包一层。官方推荐得到的值只用于人工查看时方便阅读使用。</p>
-<h3 id="2-sum-函数"><a href="#2-sum-函数" class="headerlink" title="2. sum()函数"></a>2. sum()函数</h3><p>他的用法如下</p>
+<h3 id="2-sum-函数"><a href="#2-sum-函数" class="headerlink" title="2. sum() 函数"></a>2. sum() 函数</h3><p>他的用法如下</p>
 <blockquote>
 <p>sum by (label_a,label_b) (query)</p>
 </blockquote>
@@ -339,10 +339,10 @@
 </blockquote>
 <p>他的原理是先将最近五分钟的数据拿出来，计算出每秒钟的平均次数，其实就是一秒内的数量，使用一秒内的增长值作为直方图，用于计算响应时间。</p>
 <p>我考虑过为什么可以拿一秒钟的次数而不是拿五分钟或十分钟的差值做计算，后来想既然rate()函数也是根据指定范围内的差值除以时间秒数得到的，<br>且结果是浮点小数，只要再乘以时间秒数 （相当于是increase()），就能得到原来的五分钟的时间差值了，所以用一秒钟的数据也不会导致精度损失。</p>
-<h3 id="4-关于-瞬时向量和区间向量"><a href="#4-关于-瞬时向量和区间向量" class="headerlink" title="4. 关于 瞬时向量和区间向量"></a>4. 关于 瞬时向量和区间向量</h3><p>有点类似于python里面的数组切片，<br>query 表示一个瞬时向量<br>query[1m] 表示一个当前时间一分钟前到现在这一分钟长度的区间向量。</p>
-<h3 id="5-end"><a href="#5-end" class="headerlink" title="5. end"></a>5. end</h3><p><a target="_blank" rel="noopener" href="https://grafana.com/docs/grafana/latest/datasources/prometheus/">grafana文档</a></p>
+<h3 id="4-瞬时向量与区间向量"><a href="#4-瞬时向量与区间向量" class="headerlink" title="4. 瞬时向量与区间向量"></a>4. 瞬时向量与区间向量</h3><p>有点类似于python里面的数组切片，<br>query 表示一个瞬时向量<br>query[1m] 表示一个当前时间一分钟前到现在这一分钟长度的区间向量。</p>
+<h3 id="5-参考文档"><a href="#5-参考文档" class="headerlink" title="5. 参考文档"></a>5. 参考文档</h3><p><a target="_blank" rel="noopener" href="https://grafana.com/docs/grafana/latest/datasources/prometheus/">grafana文档</a></p>
 <p><a target="_blank" rel="noopener" href="https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile">prometheus文档</a></p>
-<h2 id="二、补充-grafana一些细节"><a href="#二、补充-grafana一些细节" class="headerlink" title="二、补充 grafana一些细节"></a>二、补充 grafana一些细节</h2><h3 id="1-定义变量"><a href="#1-定义变量" class="headerlink" title="1. 定义变量"></a>1. 定义变量</h3><p>定义常量类型的变量，将Type设为Constant<br>常用的变量类型是Query表示从prometheus中查询结果作为变量，还可以从查询的结果中使用正则表达式切割出想要的字符串作为变量</p>
+<h2 id="二、Grafana-变量的定义与使用"><a href="#二、Grafana-变量的定义与使用" class="headerlink" title="二、Grafana 变量的定义与使用"></a>二、Grafana 变量的定义与使用</h2><h3 id="1-定义变量"><a href="#1-定义变量" class="headerlink" title="1. 定义变量"></a>1. 定义变量</h3><p>定义常量类型的变量，将Type设为Constant<br>常用的变量类型是Query表示从prometheus中查询结果作为变量，还可以从查询的结果中使用正则表达式切割出想要的字符串作为变量</p>
 <p>如下</p>
 <p><strong>name</strong> 表示指标的名称，这里使用正则表达式匹配满足名称为<code>PaymentSubmitChannel[0-9a-zA-Z]*_bucket</code> 且job等于变量job的指标。<br>再使用正则表达式，将中间的变量部分分组出来<br>这样出来的结果就是我们想要的中间变化的部分了。</p>
 <p>Gragana的正则表达式写法，与js正则相似，需要使用两个斜线将正则表达式包起来</p>

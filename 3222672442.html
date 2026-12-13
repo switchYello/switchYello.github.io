@@ -23,7 +23,7 @@
   
     <meta name="description" content="从控制器返回对象说起，追踪 Spring Boot 为 JSON 响应配置消息转换器的过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter">
+<meta property="og:title" content="Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter？">
 <meta property="og:url" content="https://www.zshell.top/3222672442.html">
 <meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="从控制器返回对象说起，追踪 Spring Boot 为 JSON 响应配置消息转换器的过程。">
@@ -38,7 +38,7 @@
   
   
   
-  <title>Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter - 黄朝雨的个人博客</title>
+  <title>Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter？ - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -117,7 +117,7 @@
 
 
   
-<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter","description":"从控制器返回对象说起，追踪 Spring Boot 为 JSON 响应配置消息转换器的过程。","mainEntityOfPage":"https://www.zshell.top/3222672442.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-02-14T16:00:00.000Z","dateModified":"2020-02-14T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Boot","item":"https://www.zshell.top/categories/后端开发/Spring-Boot/"},{"@type":"ListItem","position":4,"name":"Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter","item":"https://www.zshell.top/3222672442.html"}]}]}</script></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter？","description":"从控制器返回对象说起，追踪 Spring Boot 为 JSON 响应配置消息转换器的过程。","mainEntityOfPage":"https://www.zshell.top/3222672442.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2020-02-14T16:00:00.000Z","dateModified":"2020-02-14T16:00:00.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://www.zshell.top/categories/后端开发/"},{"@type":"ListItem","position":3,"name":"Spring Boot","item":"https://www.zshell.top/categories/后端开发/Spring-Boot/"},{"@type":"ListItem","position":4,"name":"Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter？","item":"https://www.zshell.top/3222672442.html"}]}]}</script></head>
 
 
 <body>
@@ -244,7 +244,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter"></span>
+            <span id="subtitle" data-typed-text="Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter？"></span>
           
         </div>
 
@@ -278,7 +278,7 @@
         
         
         
-          18 分钟
+          19 分钟
         
       </span>
     
@@ -315,13 +315,13 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-02-14，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/">后端开发</a><span aria-hidden="true"> / </span><a href="/categories/后端开发/Spring-Boot/">Spring Boot</a></nav>
-            <h1 id="seo-header">Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter</h1>
+            <h1 id="seo-header">Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter？</h1>
             
             
               <div class="markdown-body">
                 
                 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p><code>springboot</code>开箱即用，写一个<code>Controller</code>，再配合<code>RestController</code>，无需其他配置，就能直接返回<code>Json</code>到前台，那他是怎么做到的呢?，如何定制它?，因为只靠默认是不能满足我们的需求的，花了点时间看下源码，进行如下总结。</p>
-<h2 id="一、springmvc如何将返回值转成json的"><a href="#一、springmvc如何将返回值转成json的" class="headerlink" title="一、springmvc如何将返回值转成json的"></a>一、springmvc如何将返回值转成json的</h2><p>我们知道，当请求到达<code>DispatchServlet</code>时，该<code>servlet</code>会查找到对应的<code>HandlerMapper</code>，然后查找与之适配的<code>HandlerAdapter</code>。使用<code>HandlerAdapter.handler(request,response)</code>来处理请求。</p>
+<h2 id="一、Spring-MVC-如何将返回值转换为-JSON？"><a href="#一、Spring-MVC-如何将返回值转换为-JSON？" class="headerlink" title="一、Spring MVC 如何将返回值转换为 JSON？"></a>一、Spring MVC 如何将返回值转换为 JSON？</h2><p>我们知道，当请求到达<code>DispatchServlet</code>时，该<code>servlet</code>会查找到对应的<code>HandlerMapper</code>，然后查找与之适配的<code>HandlerAdapter</code>。使用<code>HandlerAdapter.handler(request,response)</code>来处理请求。</p>
 <p>下面看<code>HandlerAdapter</code>里的<code>invokeHandlerMethod</code>方法是如何处理请求的</p>
 <blockquote>
 <p>org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandler#invokeHandlerMethod</p>
@@ -345,7 +345,7 @@
 <p>他在<code>afterPropertiesSet</code>方法里被初始化，这个方法是<code>InitializingBean</code>接口的方法，从名字可以看出这个方法在类属性设置完成后被<code>Spring</code>回掉，所以在这里创建了多个<code>returnValueHandlers</code>存在在list里，我们要注意的是，其中有一个<code>RequestResponseBodyMethodProcessor</code>，创建它时将<code>HandlerAdapter</code>里面的所有<code>MessageConverter</code>都传进去了。</p>
 <p>他是如何处理返回值的？</p>
 <p>他是使用构造参数传入的<code>MessageConverter</code>处理的，其中有一个<code>MessageConverter</code>就是<code>MappingJackson2HttpMessageConverter</code>，这个类很熟悉，就是他将返回值转成<code>Json</code>的。</p>
-<h2 id="二、看看MappingJackson2HttpMessageConverter什么时候设置进HandlerAdapter里面的"><a href="#二、看看MappingJackson2HttpMessageConverter什么时候设置进HandlerAdapter里面的" class="headerlink" title="二、看看MappingJackson2HttpMessageConverter什么时候设置进HandlerAdapter里面的"></a>二、看看MappingJackson2HttpMessageConverter什么时候设置进HandlerAdapter里面的</h2><p>既然知道返回值是何时被转成<code>Json</code>的，又有了新疑问，那就是<code>HandlerAdapter</code>里面的<code>MessageConverter</code>是什么时候被设置的？，以及<code>MappingJackson2HttpMessageConverter</code>是什么时候被设置的？</p>
+<h2 id="二、HandlerAdapter-何时注册-MappingJackson2HttpMessageConverter？"><a href="#二、HandlerAdapter-何时注册-MappingJackson2HttpMessageConverter？" class="headerlink" title="二、HandlerAdapter 何时注册 MappingJackson2HttpMessageConverter？"></a>二、HandlerAdapter 何时注册 MappingJackson2HttpMessageConverter？</h2><p>既然知道返回值是何时被转成<code>Json</code>的，又有了新疑问，那就是<code>HandlerAdapter</code>里面的<code>MessageConverter</code>是什么时候被设置的？，以及<code>MappingJackson2HttpMessageConverter</code>是什么时候被设置的？</p>
 <p>我们找到了<code>WebMvcAutoConfiguration</code>这个类，这里我们看到了自动初始化<code>RequestMappingHandlerAdapter</code>的方法，进入方法内部查看，我们找到了设置<code>HttpMessageConverter</code>的过程。</p>
 <blockquote>
 <p>创建RequestMappingHandlerAdapter的方法</p>
@@ -398,7 +398,7 @@
 
 <p>这就解释了为什么<code>HandlerAdapter</code>里面会有<code>MappingJackson2HttpMessageConverter</code>了。</p>
 <p>原来是创建<code>HandlerAdapter</code>时的<code>getHandlerMessages</code>方法做了这些工作。</p>
-<h2 id="三、定制MappingJackson2HttpMessageConverter"><a href="#三、定制MappingJackson2HttpMessageConverter" class="headerlink" title="三、定制MappingJackson2HttpMessageConverter"></a>三、定制MappingJackson2HttpMessageConverter</h2><p>上面解释了<code>HandlerAdapter</code>里面的<code>HandlerMessage</code>是怎么来的。</p>
+<h2 id="三、定制-MappingJackson2HttpMessageConverter"><a href="#三、定制-MappingJackson2HttpMessageConverter" class="headerlink" title="三、定制 MappingJackson2HttpMessageConverter"></a>三、定制 MappingJackson2HttpMessageConverter</h2><p>上面解释了<code>HandlerAdapter</code>里面的<code>HandlerMessage</code>是怎么来的。</p>
 <p>但又有一个疑问，问什么我们在<code>Springboot</code>的配置文件里能配置<code>JacksonMessageConverter</code>工作的？</p>
 <p>我们知道<code>MappingJackson2HttpMessageConverter</code>处理的核心功能是由<code>ObjectMapper</code>提供的，所有配置都在<code>ObjectMapper</code>里，所以创建<code>MappingJackson2HttpMessageConverter</code>时传入的<code>ObjectMapper</code>是经过<code>Springboot</code>创建并根据配置文件配置过的。</p>
 <p>疑问是<code>ObjectMapper</code>是什么时候创建的？如何被配置的？</p>
@@ -406,7 +406,7 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Configuration</span><br><span class="hljs-meta">@ConditionalOnClass(Jackson2ObjectMapperBuilder.class)</span><br><span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">JacksonObjectMapperConfiguration</span> &#123;<br><br>      <span class="hljs-comment">//通过Jackson2ObjectMapperBuilder创建ObjectMapper</span><br>       <span class="hljs-meta">@Bean</span><br>       <span class="hljs-meta">@Primary</span><br>       <span class="hljs-meta">@ConditionalOnMissingBean</span><br>       <span class="hljs-keyword">public</span> <span class="hljs-type">ObjectMapper</span> <span class="hljs-title function_">jacksonObjectMapper</span><span class="hljs-params">(Jackson2ObjectMapperBuilder builder)</span> &#123;<br>		<span class="hljs-keyword">return</span> builder.createXmlMapper(<span class="hljs-literal">false</span>).build();<br>	&#125;<br><br>&#125;<br><br>	<span class="hljs-comment">//通过Jackson2ObjectMapperBuilderCustomizer创建Jackson2ObjectMapperBuilder</span><br>	<span class="hljs-meta">@Bean</span><br>	<span class="hljs-meta">@ConditionalOnMissingBean</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Jackson2ObjectMapperBuilder</span> <span class="hljs-title function_">jacksonObjectMapperBuilder</span><span class="hljs-params">(</span><br><span class="hljs-params">			List&lt;Jackson2ObjectMapperBuilderCustomizer&gt; customizers)</span> &#123;<br>		<span class="hljs-type">Jackson2ObjectMapperBuilder</span> <span class="hljs-variable">builder</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Jackson2ObjectMapperBuilder</span>();<br>		builder.applicationContext(<span class="hljs-built_in">this</span>.applicationContext);<br>		customize(builder, customizers);<br>		<span class="hljs-keyword">return</span> builder;<br>	&#125;<br>	<span class="hljs-comment">/*</span><br><span class="hljs-comment">	创建StandardJackson2ObjectMapperBuilderCustomizer的过程，使用了JacksonProperties</span><br><span class="hljs-comment">	而JacksonProperties就对应了Springboot的配置文件里面的“spring.jackson”开始的配置</span><br><span class="hljs-comment">	*/</span><br>	<span class="hljs-meta">@Bean</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">StandardJackson2ObjectMapperBuilderCustomizer</span> <span class="hljs-title function_">standardJacksonObjectMapperBuilderCustomizer</span><span class="hljs-params">(</span><br><span class="hljs-params">			ApplicationContext applicationContext, JacksonProperties jacksonProperties)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">StandardJackson2ObjectMapperBuilderCustomizer</span>(applicationContext, jacksonProperties);<br>	&#125;<br><br></code></pre></td></tr></table></figure>
 
 <p>上面<code>ObjectMapper</code>的创建过程也就能看出为什么<code>application.yml</code>里的配置能影响到<code>ObjectMapper</code>的行为了。</p>
-<h2 id="四、反向总结一下"><a href="#四、反向总结一下" class="headerlink" title="四、反向总结一下"></a>四、反向总结一下</h2><p><code>application.yml</code>中的<code>jackson</code>配置，</p>
+<h2 id="四、从-Jackson-配置回顾消息转换流程"><a href="#四、从-Jackson-配置回顾消息转换流程" class="headerlink" title="四、从 Jackson 配置回顾消息转换流程"></a>四、从 Jackson 配置回顾消息转换流程</h2><p><code>application.yml</code>中的<code>jackson</code>配置，</p>
 <p>导致<code>JacksonProperties</code>里面的属性变化，</p>
 <p>导致<code>JacksonAutoConfiguration</code>里面的<code>StandardJackson2ObjectMapperBuilderCustomizer</code>变化，</p>
 <p>导致<code>JacksonAutoConfiguration</code>里面的<code>Jackson2ObjectMapperBuilder</code>变化，</p>
@@ -415,7 +415,7 @@
 <p><code>HttpMessageConvertersAutoConfiguration</code>里面创建<code>HttpMessageConverters</code>时从<code>Spring</code>获取<code>Jakson2HttmMessageConverter</code> 。</p>
 <p><code>WebMvcAutoConfiguration</code>创建<code>RequestMappingHandlerMapperAdapter</code> 时从容器获取了<code>HttpMessageConverters</code>，然后设置到<code>RequestResponseBodyMethodProcessor</code>里面。</p>
 <p>然后<code>RequestResponseBodyMethodProcessor</code>使用<code>Jakson2HttmMessageConverter</code> 处理<code>Controller</code>的返回值，也就实现了根据配置文件来定制返回J<code>Json</code>的行为了。</p>
-<h2 id="五、完"><a href="#五、完" class="headerlink" title="五、完"></a>五、完</h2><p>但大家一定也遇到入：</p>
+<h2 id="五、尚待解答的-Jackson-配置问题"><a href="#五、尚待解答的-Jackson-配置问题" class="headerlink" title="五、尚待解答的 Jackson 配置问题"></a>五、尚待解答的 Jackson 配置问题</h2><p>但大家一定也遇到入：</p>
 <p>配置文件里配置列<code>Jackson</code>但不生效？</p>
 <p>自己手动创建<code>ObjectMapper</code>来代替<code>Springboot</code>帮我们创建的，但不生效？</p>
 <p>如何做才是最佳实践？</p>

@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          370 字
+          339 字
         
       </span>
     
@@ -277,7 +277,7 @@
         
         
         
-          4 分钟
+          3 分钟
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、需求如下"><a href="#一、需求如下" class="headerlink" title="一、需求如下"></a>一、需求如下</h2><pre><code class="hljs">数据库中 user表有字段userLevel标识用户等级
+                <h2 id="一、公告可见范围与用户等级"><a href="#一、公告可见范围与用户等级" class="headerlink" title="一、公告可见范围与用户等级"></a>一、公告可见范围与用户等级</h2><pre><code class="hljs">数据库中 user表有字段userLevel标识用户等级
 
 1 普通用户
 2 高级用户
@@ -329,7 +329,7 @@
 
 另一张公告表A，发布公告时，需要指定类型的用户能看到，如只给管理员发公告，或者 只给 普通用户，高级用户发公告，其他人看不到
 </code></pre>
-<h3 id="1-当然可以采用中间表的形式，每个公告存储该公告能访问的对应等级的user。今天我们采用另一种方法"><a href="#1-当然可以采用中间表的形式，每个公告存储该公告能访问的对应等级的user。今天我们采用另一种方法" class="headerlink" title="1. 当然可以采用中间表的形式，每个公告存储该公告能访问的对应等级的user。今天我们采用另一种方法"></a>1. 当然可以采用中间表的形式，每个公告存储该公告能访问的对应等级的user。今天我们采用另一种方法</h3><h2 id="二、二进制位法，原理如下"><a href="#二、二进制位法，原理如下" class="headerlink" title="二、二进制位法，原理如下"></a>二、二进制位法，原理如下</h2><ul>
+<h3 id="1-中间表方案与位运算方案对比"><a href="#1-中间表方案与位运算方案对比" class="headerlink" title="1. 中间表方案与位运算方案对比"></a>1. 中间表方案与位运算方案对比</h3><h2 id="二、用二进制位表示用户等级"><a href="#二、用二进制位表示用户等级" class="headerlink" title="二、用二进制位表示用户等级"></a>二、用二进制位表示用户等级</h2><ul>
 <li>设对应关系如下：</li>
 </ul>
 <table>
@@ -379,12 +379,12 @@
 <pre><code class="hljs">每种等级的用户占用一个32位int类型的一位，当发公告时，按位存储能看到该公告人的等级，如：
 想要 普通用户和高级用户看到 存储 (1&lt;&lt;0) &amp; (1&lt;&lt;2) 即 0b01 &amp; 0b10 = 0b11 = 3,这个3标识了普通用户和高级用户
 </code></pre>
-<h3 id="1-如何查询-如查询普通用户查看到的公告"><a href="#1-如何查询-如查询普通用户查看到的公告" class="headerlink" title="1. 如何查询? ,如查询普通用户查看到的公告"></a>1. 如何查询? ,如查询普通用户查看到的公告</h3><blockquote>
+<h3 id="1-查询普通用户可见的公告"><a href="#1-查询普通用户可见的公告" class="headerlink" title="1. 查询普通用户可见的公告"></a>1. 查询普通用户可见的公告</h3><blockquote>
 <p>select * from A where userLeverCode &amp; 1 !&#x3D; 0</p>
 </blockquote>
 <pre><code class="hljs">这样的sql就能查询到所有包含普通用户的公告了。
 </code></pre>
-<h3 id="2-下面的sql用于测试"><a href="#2-下面的sql用于测试" class="headerlink" title="2. 下面的sql用于测试"></a>2. 下面的sql用于测试</h3><pre><code class="hljs">select 1&amp;1
+<h3 id="2-测试-SQL"><a href="#2-测试-SQL" class="headerlink" title="2. 测试 SQL"></a>2. 测试 SQL</h3><pre><code class="hljs">select 1&amp;1
 select 1&amp;2
 select 1&amp;3
 select 4&amp;6

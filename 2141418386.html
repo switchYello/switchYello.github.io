@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          140 字
+          142 字
         
       </span>
     
@@ -320,7 +320,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、compose文件"><a href="#一、compose文件" class="headerlink" title="一、compose文件"></a>一、compose文件</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs shell">name: zerotier<br>services:<br>  zerotier-one:<br>    image: zerotier/zerotier:latest<br>    container_name: zerotier-one<br>    restart: always<br>    cap_add:<br>      - NET_ADMIN<br>      - SYS_ADMIN<br>      - CAP_SYS_RAWIO<br>    devices:<br>      - /dev/net/tun:/dev/net/tun<br>    network_mode: host<br>    volumes:<br>      - ./zerotier-one:/var/lib/zerotier-one<br></code></pre></td></tr></table></figure>
+                <h2 id="一、Docker-Compose-配置文件"><a href="#一、Docker-Compose-配置文件" class="headerlink" title="一、Docker Compose 配置文件"></a>一、Docker Compose 配置文件</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs shell">name: zerotier<br>services:<br>  zerotier-one:<br>    image: zerotier/zerotier:latest<br>    container_name: zerotier-one<br>    restart: always<br>    cap_add:<br>      - NET_ADMIN<br>      - SYS_ADMIN<br>      - CAP_SYS_RAWIO<br>    devices:<br>      - /dev/net/tun:/dev/net/tun<br>    network_mode: host<br>    volumes:<br>      - ./zerotier-one:/var/lib/zerotier-one<br></code></pre></td></tr></table></figure>
 
 <h2 id="二、启动容器"><a href="#二、启动容器" class="headerlink" title="二、启动容器"></a>二、启动容器</h2><p>上面文件同目录下执行，如果默认 docker-compose.yml 可直接执行：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">docker compose up -d<br></code></pre></td></tr></table></figure>
