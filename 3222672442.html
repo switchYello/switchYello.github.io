@@ -320,7 +320,7 @@
             
               <div class="markdown-body">
                 
-                <p><code>springboot</code>开箱即用，写一个<code>Controller</code>，再配合<code>RestController</code>，无需其他配置，就能直接返回<code>Json</code>到前台，那他是怎么做到的呢?，如何定制它?，因为只靠默认是不能满足我们的需求的，花了点时间看下源码，进行如下总结。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p><code>springboot</code>开箱即用，写一个<code>Controller</code>，再配合<code>RestController</code>，无需其他配置，就能直接返回<code>Json</code>到前台，那他是怎么做到的呢?，如何定制它?，因为只靠默认是不能满足我们的需求的，花了点时间看下源码，进行如下总结。</p>
 <h2 id="一、springmvc如何将返回值转成json的"><a href="#一、springmvc如何将返回值转成json的" class="headerlink" title="一、springmvc如何将返回值转成json的"></a>一、springmvc如何将返回值转成json的</h2><p>我们知道，当请求到达<code>DispatchServlet</code>时，该<code>servlet</code>会查找到对应的<code>HandlerMapper</code>，然后查找与之适配的<code>HandlerAdapter</code>。使用<code>HandlerAdapter.handler(request,response)</code>来处理请求。</p>
 <p>下面看<code>HandlerAdapter</code>里的<code>invokeHandlerMethod</code>方法是如何处理请求的</p>
 <blockquote>

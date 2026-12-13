@@ -320,7 +320,7 @@
             
               <div class="markdown-body">
                 
-                <p>我以前写过一个使用<code>DefaultServlet</code>实现下载的博客<a href="/2261257528.html">springboot 添加defaultServlet实现更好的文件下载功能</a> ,这篇文章是对这类问题的多种解法讲解。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>我以前写过一个使用<code>DefaultServlet</code>实现下载的博客<a href="/2261257528.html">springboot 添加defaultServlet实现更好的文件下载功能</a> ,这篇文章是对这类问题的多种解法讲解。</p>
 <h2 id="一、目的"><a href="#一、目的" class="headerlink" title="一、目的"></a>一、目的</h2><p>将图片存储在<code>f:\\test</code>文件夹或其子文件夹下，实现访问<code>http://localhost/static/1.jpg</code>网页上展示图片，访问<code>http://localhost/download/1.jpg</code>浏览器下载图片。</p>
 <h2 id="二、方法一：使用-DefaultServlet"><a href="#二、方法一：使用-DefaultServlet" class="headerlink" title="二、方法一：使用 DefaultServlet"></a>二、方法一：使用 DefaultServlet</h2><p>请参考这篇文章的实现， <a href="/2261257528.html">springboot 添加defaultServlet实现更好的文件下载功能</a>，原理是配置一个<code>DefaultServlet</code>来处理所有静态资源请求。</p>
 <h2 id="三、方法二：通过-Controller-转发请求"><a href="#三、方法二：通过-Controller-转发请求" class="headerlink" title="三、方法二：通过 Controller 转发请求"></a>三、方法二：通过 Controller 转发请求</h2><p>原理使用<code>Controller</code>拦截掉静态资源的请求，转发到<code>DefaultServlet</code>。</p>

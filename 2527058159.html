@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          297 字
+          299 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <p>首先要求服务器内核版本 &gt; 4.9,通过命令<code>uname -a</code>查看内核版本。如果内核版本小，请升级内核吧，不同发行版本升级方式不太一样，自行搜索。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>首先要求服务器内核版本 &gt; 4.9,通过命令<code>uname -a</code>查看内核版本。如果内核版本小，请升级内核吧，不同发行版本升级方式不太一样，自行搜索。</p>
 <h2 id="一、一，开启bbr"><a href="#一、一，开启bbr" class="headerlink" title="一、一，开启bbr"></a>一、一，开启bbr</h2><p>在这里前提是内核版本 &gt; 4.9, bbr是自带的，我们只要开启即可。</p>
 <p>修改系统变量：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs shell">echo &quot;net.core.default_qdisc=fq&quot; &gt;&gt; /etc/sysctl.conf<br>echo &quot;net.ipv4.tcp_congestion_control=bbr&quot; &gt;&gt; /etc/sysctl.conf<br></code></pre></td></tr></table></figure>

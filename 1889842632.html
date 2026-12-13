@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          631 字
+          633 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <p>限制用户多次登录的原理就是，每次用户登录时，将用户的<code>sessionId</code>存储起来，下次在登录时检查已经存在的<code>sessionId</code>列表里此用户登陆了几次，就能据此做处理了。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>限制用户多次登录的原理就是，每次用户登录时，将用户的<code>sessionId</code>存储起来，下次在登录时检查已经存在的<code>sessionId</code>列表里此用户登陆了几次，就能据此做处理了。</p>
 <h2 id="一、限制并发会话数"><a href="#一、限制并发会话数" class="headerlink" title="一、限制并发会话数"></a>一、限制并发会话数</h2><p>最简单的就像这样设置，这样做以后后面登录的会将前面最近未使用的session挤掉。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">http.sessionManagement().maximumSessions(<span class="hljs-number">1</span>);<br></code></pre></td></tr></table></figure>
 

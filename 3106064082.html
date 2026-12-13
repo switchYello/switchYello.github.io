@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          563 字
+          565 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <p>本文演示使用<code>maven</code>的<code>maven-shade-plugin</code>插件实现打包成<code>minijar</code>功能，并解决缺少依赖问题。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>本文演示使用<code>maven</code>的<code>maven-shade-plugin</code>插件实现打包成<code>minijar</code>功能，并解决缺少依赖问题。</p>
 <p><code>maven</code>打包成可执行<code>jar</code>包时需要将依赖的<code>jar</code>包也一同打包到<code>jar</code>包内，最终可能导致得到的可执行<code>jar</code>体积太大，</p>
 <p>但是第三方<code>jar</code>的部分<code>class</code>可能是从未使用到的，即使移除也不会影响程序运行，这样可以大大减少打包的体积。</p>
 <p>插件<code>maven-shade-plugin</code>为我们提供了这样的功能，他会自动分析<code>jar</code>包内的依赖，将不需要的<code>class</code>移除。</p>

@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          546 字
+          548 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <p>&emsp;&emsp; 现在家庭宽带基本都有公网的ipv6地址了，本篇介绍如何让容器内获取到ip6地址，这里说的ip6地址不是从路由器获取的公网地址而是由docker分配的内网地址。<br>当容器内的程序向外部发送消息时docker会进行转换，因此这个地址虽然不能被外部访问，但是可以访问外部也是有价值的。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>&emsp;&emsp; 现在家庭宽带基本都有公网的ipv6地址了，本篇介绍如何让容器内获取到ip6地址，这里说的ip6地址不是从路由器获取的公网地址而是由docker分配的内网地址。<br>当容器内的程序向外部发送消息时docker会进行转换，因此这个地址虽然不能被外部访问，但是可以访问外部也是有价值的。</p>
 <h2 id="一、检查本地的ipv6是否正确"><a href="#一、检查本地的ipv6是否正确" class="headerlink" title="一、检查本地的ipv6是否正确"></a>一、检查本地的ipv6是否正确</h2><p>使用下面命令尝试ping和curl试试能否成功，不成功代表本地的ipv6没配置好。如果宿主机都不能使用ipv6那容器获取ipv6也没用了。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs shell">ping6 ipv6.baidu.com<br>curl https://speed.neu6.edu.cn/getIP.php<br></code></pre></td></tr></table></figure>
 

@@ -323,7 +323,7 @@
             
               <div class="markdown-body">
                 
-                <p>本文聊一聊<code>netty</code>的<code>ChannelHandler</code>里面方法被调用的时机，这里面的方法大部分都是被netty回掉的，而不是我们主动调用。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>本文聊一聊<code>netty</code>的<code>ChannelHandler</code>里面方法被调用的时机，这里面的方法大部分都是被netty回掉的，而不是我们主动调用。</p>
 <p>下面的分析都是基于<code>netty4</code>来分析，<code>netty</code>将<code>ChannelHandler</code>分为的<code>in</code>和<code>out</code>两部分。下面看他们的方法签名。</p>
 <h2 id="一、方法签名"><a href="#一、方法签名" class="headerlink" title="一、方法签名"></a>一、方法签名</h2><h3 id="1-ChannelHandler："><a href="#1-ChannelHandler：" class="headerlink" title="1. ChannelHandler："></a>1. ChannelHandler：</h3><p><img src="/887461231/image-20200424133432059.png" srcset="/img/loading.gif" lazyload alt="image-20200424133432059"></p>
 <p>主要就是<code>handlerAdded</code> 和 <code>handlerRemoved</code>方法，这两个方法在将<code>handler</code>添加到<code>pipline</code>和从<code>pipline</code>上移除时调用，与数据传输无关，所以放在了这个接口里面。</p>

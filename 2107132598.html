@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          962 字
+          964 字
         
       </span>
     
@@ -320,7 +320,7 @@
             
               <div class="markdown-body">
                 
-                <p>服务器的<code>Websocket</code>被客户端连接后，会创建一个<code>WebsocketSession</code>表示客户端连接，如想向客户端发送消息直接使用<code>WebsocketSession</code>发送即可。但是按照协议规范这个类是不是线程安全的，且发送过程是堵塞式的。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>服务器的<code>Websocket</code>被客户端连接后，会创建一个<code>WebsocketSession</code>表示客户端连接，如想向客户端发送消息直接使用<code>WebsocketSession</code>发送即可。但是按照协议规范这个类是不是线程安全的，且发送过程是堵塞式的。</p>
 <p>在此<code>Spring</code>提供一个代理类，他能处理线程安全问题，</p>
 <p>他就是<code>org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator</code>。</p>
 <h2 id="一、构造方法"><a href="#一、构造方法" class="headerlink" title="一、构造方法"></a>一、构造方法</h2><p><code>delegate</code> 需要代理的session</p>

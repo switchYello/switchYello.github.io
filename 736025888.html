@@ -268,7 +268,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          329 字
+          331 字
         
       </span>
     
@@ -321,7 +321,7 @@
             
               <div class="markdown-body">
                 
-                <p><code>springboot</code>项目，后台已经配置好允许跨域，但前台仍是报跨域问题无法通过，追踪源码+debug发现原因，这里记录一下。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p><code>springboot</code>项目，后台已经配置好允许跨域，但前台仍是报跨域问题无法通过，追踪源码+debug发现原因，这里记录一下。</p>
 <h2 id="一、问题场景"><a href="#一、问题场景" class="headerlink" title="一、问题场景"></a>一、问题场景</h2><ol>
 <li>springboot项目。</li>
 <li>已重写<code>WebMvcConfigurationSupport</code>的<code>addCorsMappings(CorsRegistry registry)</code> 方法，并添加了允许跨域的逻辑。</li>

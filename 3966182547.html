@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <pre><code class="hljs">eventBus就是类似于观察这模式，我们将监听器注册到eventBus内，调用eventBus的post（object）方法，
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><pre><code class="hljs">eventBus就是类似于观察这模式，我们将监听器注册到eventBus内，调用eventBus的post（object）方法，
 将任何object对象发送到eventbus中，如果某个eventbus内的监听器对该object感兴趣，则会被回掉。并将该object作为参数传进去
 </code></pre>
 <h2 id="一、为什么使用"><a href="#一、为什么使用" class="headerlink" title="一、为什么使用"></a>一、为什么使用</h2><pre><code class="hljs">eventBus使用非常方便，效率高，且监听器只需加一个注解即可，不需要特定的方法名，不需要实现特定的接口，

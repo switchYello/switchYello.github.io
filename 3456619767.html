@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <p>dns是我们最常用的功能，他就是实现一个目的，域名转换成ip，在linux系统中如何配置最好呢。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>dns是我们最常用的功能，他就是实现一个目的，域名转换成ip，在linux系统中如何配置最好呢。</p>
 <h2 id="一、最简单的dns"><a href="#一、最简单的dns" class="headerlink" title="一、最简单的dns"></a>一、最简单的dns</h2><p>系统默认会查找 <code>/etc/resolv.conf</code> 文件查找dns，所以我只要修改该文件就能改变系统使用的dns,像下面这样</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell">[root@www ~]# vim /etc/resolv.conf<br>nameserver 168.95.1.1<br>nameserver 139.175.10.20<br></code></pre></td></tr></table></figure>
 

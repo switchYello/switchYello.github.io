@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          85 字
+          87 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <pre><code class="hljs">这个encoder会将message解析成byteBuffer，但要注意的一点是如果传入encode方法的message没有被消耗会没有被完全消耗，
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><pre><code class="hljs">这个encoder会将message解析成byteBuffer，但要注意的一点是如果传入encode方法的message没有被消耗会没有被完全消耗，
 剩余没消耗完成的部分会被丢弃掉的从而导致encode出来的数据不全。
 </code></pre>
 <h2 id="一、ByteToMessageCodec"><a href="#一、ByteToMessageCodec" class="headerlink" title="一、ByteToMessageCodec"></a>一、ByteToMessageCodec</h2><p>这个双向codec内部使用的也是MessageToByteEncoder，也有同样的问题</p>

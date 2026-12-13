@@ -269,7 +269,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          674 字
+          676 字
         
       </span>
     
@@ -322,7 +322,7 @@
             
               <div class="markdown-body">
                 
-                <p>SpringSecurity负责验证用户身份需要用到认证管理器（AuthenticationManager）。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>SpringSecurity负责验证用户身份需要用到认证管理器（AuthenticationManager）。</p>
 <p>认证管理器的接口很简单，只有一个方法，将用户名密码传入此认证器，如果不报错则为认证通过。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">AuthenticationManager</span> &#123;<br>	<span class="hljs-type">Authentication</span> <span class="hljs-title function_">authenticate</span><span class="hljs-params">(Authentication authentication)</span><br>			<span class="hljs-keyword">throws</span> AuthenticationException;<br>&#125;<br></code></pre></td></tr></table></figure>
 

@@ -269,7 +269,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          994 字
+          996 字
         
       </span>
     
@@ -322,7 +322,7 @@
             
               <div class="markdown-body">
                 
-                <p>本文将<code>springGateway</code>的重要类提出来，从宏观角度理解下这个框架。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>本文将<code>springGateway</code>的重要类提出来，从宏观角度理解下这个框架。</p>
 <h2 id="一、HttpHandler"><a href="#一、HttpHandler" class="headerlink" title="一、HttpHandler"></a>一、HttpHandler</h2><p>底层reactor将netty解析好的request封装成request，response交给此类处理。这是最原始的处理请求的接口，最接近底层netty的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">HttpHandler</span> &#123;<br>	<span class="hljs-type">Mono</span>&lt;Void&gt; <span class="hljs-title function_">handle</span><span class="hljs-params">(ServerHttpRequest request, ServerHttpResponse response)</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
 

@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          442 字
+          444 字
         
       </span>
     
@@ -320,7 +320,7 @@
             
               <div class="markdown-body">
                 
-                <ol>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><ol>
 <li><p>首先@EnableDubbo注解将DubboComponentScanRegistrar引入进来</p>
 <pre><code class="hljs">   2. DubboComponentScanRegistrar类会注册一个ServiceAnnotationBeanPostProcessor，这是一个BeanDefinitionRegistry的后置处理器。
    3. 后置处理器对BeanDefinitionRegistry进行后置处理，他会使用scan扫描EnableDubbo注解上标注的包名内的类，扫描到的同时会注册进spring。

@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          312 字
+          314 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <p>使用mybatis dynamic做查询是，通常情况下会查询所有字段，因为多查几个字段对性能影响不会很大。但是有些情况下，查询记录数量较多，多查的字段就有很大的影响了。<br>此时我们希望只查询指定的字段。</p>
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>使用mybatis dynamic做查询是，通常情况下会查询所有字段，因为多查几个字段对性能影响不会很大。但是有些情况下，查询记录数量较多，多查的字段就有很大的影响了。<br>此时我们希望只查询指定的字段。</p>
 <h2 id="一、第一种写法"><a href="#一、第一种写法" class="headerlink" title="一、第一种写法"></a>一、第一种写法</h2><p>一般写法是这样的</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java">testMapper.selectMany(MyBatis3Utils.select(columns,test, dsl-&gt;&#123;<br>            dsl.where(reconSerialNo,SqlBuilder.isEqualTo(<span class="hljs-string">&quot;xxx&quot;</span>))<br>        &#125;))<br></code></pre></td></tr></table></figure>
 
