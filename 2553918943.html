@@ -18,14 +18,14 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
   <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="hcy">
+  <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
     <meta name="description" content="把构建阶段与插件目标对应起来，理解执行一条 Maven 命令时有哪些任务参与。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Maven 生命周期与常用插件">
 <meta property="og:url" content="https://www.zshell.top/2553918943.html">
-<meta property="og:site_name" content="黄朝雨的个人BLOG">
+<meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="把构建阶段与插件目标对应起来，理解执行一条 Maven 命令时有哪些任务参与。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.zshell.top/2553918943/image-20200730205526670.png">
@@ -34,13 +34,13 @@
 <meta property="article:modified_time" content="2020-07-29T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
 <meta property="article:tag" content="Maven">
-<meta property="article:tag" content="构建工具">
+<meta property="article:tag" content="打包部署">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.zshell.top/2553918943/image-20200730205526670.png">
   
   
   
-  <title>Maven 生命周期与常用插件 - 黄朝雨的个人BLOG</title>
+  <title>Maven 生命周期与常用插件 - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -72,6 +72,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/reading.css">
 
 
 
@@ -115,7 +119,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -149,6 +153,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/series/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>专题</span>
               </a>
             </li>
           
@@ -300,7 +316,7 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto">
+          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-07-29，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
             <h1 id="seo-header">Maven 生命周期与常用插件</h1>
             
             
@@ -591,7 +607,7 @@
       
         <a href="/tags/Maven/" class="print-no-link">#Maven</a>
       
-        <a href="/tags/%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7/" class="print-no-link">#构建工具</a>
+        <a href="/tags/%E6%89%93%E5%8C%85%E9%83%A8%E7%BD%B2/" class="print-no-link">#打包部署</a>
       
     </div>
   
@@ -610,7 +626,7 @@
       
         <div class="license-meta-item">
           <div>作者</div>
-          <div>hcy</div>
+          <div>黄朝雨</div>
         </div>
       
       

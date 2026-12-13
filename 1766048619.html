@@ -18,14 +18,14 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
   <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="hcy">
+  <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
     <meta name="description" content="对比两种记住登录状态的实现方式，整理各自涉及的配置和组件。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Spring Security 的两种 Remember Me 实现">
 <meta property="og:url" content="https://www.zshell.top/1766048619.html">
-<meta property="og:site_name" content="黄朝雨的个人BLOG">
+<meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="对比两种记住登录状态的实现方式，整理各自涉及的配置和组件。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-10-29T16:00:00.000Z">
@@ -37,7 +37,7 @@
   
   
   
-  <title>Spring Security 的两种 Remember Me 实现 - 黄朝雨的个人BLOG</title>
+  <title>Spring Security 的两种 Remember Me 实现 - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -69,6 +69,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/reading.css">
 
 
 
@@ -112,7 +116,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -146,6 +150,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/series/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>专题</span>
               </a>
             </li>
           
@@ -297,7 +313,7 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto">
+          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-10-29，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
             <h1 id="seo-header">Spring Security 的两种 Remember Me 实现</h1>
             
             
@@ -305,7 +321,7 @@
                 
                 <pre><code class="hljs">springSecurity 使用RememberMeAuthenticationFilter处理记住我功能，代码逻辑
 </code></pre>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs dart">public <span class="hljs-keyword">void</span> <span class="hljs-title function_">doFilter</span>(<span class="hljs-title class_">ServletRequest</span> req, <span class="hljs-title class_">ServletResponse</span> res, <span class="hljs-title class_">FilterChain</span> chain)<br>			throws <span class="hljs-title class_">IOException</span>, <span class="hljs-title class_">ServletException</span> &#123;<br>		<span class="hljs-title class_">HttpServletRequest</span> request = (<span class="hljs-title class_">HttpServletRequest</span>) req;<br>		<span class="hljs-title class_">HttpServletResponse</span> response = (<span class="hljs-title class_">HttpServletResponse</span>) res;<br>		<span class="hljs-comment">//当前处于未登录状态</span><br>		<span class="hljs-keyword">if</span> (<span class="hljs-title class_">SecurityContextHolder</span>.<span class="hljs-title function_">getContext</span>().<span class="hljs-title function_">getAuthentication</span>() == <span class="hljs-keyword">null</span>) &#123;<br>			<span class="hljs-comment">//使用rememberMeServices进行自动登录，返回登录成功标识</span><br>			<span class="hljs-title class_">Authentication</span> rememberMeAuth = rememberMeServices.<span class="hljs-title function_">autoLogin</span>(request,response);<br><br>			<span class="hljs-keyword">if</span> (rememberMeAuth != <span class="hljs-keyword">null</span>) &#123;<br><br>				<span class="hljs-keyword">try</span> &#123;<br>					<span class="hljs-comment">//验证rememberMeAuth的key和rememberMeServices的key是否一致</span><br>					rememberMeAuth = authenticationManager.<span class="hljs-title function_">authenticate</span>(rememberMeAuth);<br><br>					<span class="hljs-comment">// Store to SecurityContextHolder</span><br>					<span class="hljs-title class_">SecurityContextHolder</span>.<span class="hljs-title function_">getContext</span>().<span class="hljs-title function_">setAuthentication</span>(rememberMeAuth);<br><br>					<span class="hljs-title function_">onSuccessfulAuthentication</span>(request, response, rememberMeAuth);<br><br>					<span class="hljs-keyword">if</span> (successHandler != <span class="hljs-keyword">null</span>) &#123;<br>						successHandler.<span class="hljs-title function_">onAuthenticationSuccess</span>(request, response,<br>								rememberMeAuth);<br><br>						<span class="hljs-keyword">return</span>;<br>					&#125;<br><br>				&#125;<br>				<span class="hljs-keyword">catch</span> (<span class="hljs-title class_">AuthenticationException</span> authenticationException) &#123;<br><br>			&#125;<br><br>			chain.<span class="hljs-title function_">doFilter</span>(request, response);<br>		&#125;<br>		<span class="hljs-keyword">else</span> &#123;<br>			chain.<span class="hljs-title function_">doFilter</span>(request, response);<br>		&#125;<br>	&#125;<br><br><br></code></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">doFilter</span><span class="hljs-params">(ServletRequest req, ServletResponse res, FilterChain chain)</span><br>			<span class="hljs-keyword">throws</span> IOException, ServletException &#123;<br>		<span class="hljs-type">HttpServletRequest</span> <span class="hljs-variable">request</span> <span class="hljs-operator">=</span> (HttpServletRequest) req;<br>		<span class="hljs-type">HttpServletResponse</span> <span class="hljs-variable">response</span> <span class="hljs-operator">=</span> (HttpServletResponse) res;<br>		<span class="hljs-comment">//当前处于未登录状态</span><br>		<span class="hljs-keyword">if</span> (SecurityContextHolder.getContext().getAuthentication() == <span class="hljs-literal">null</span>) &#123;<br>			<span class="hljs-comment">//使用rememberMeServices进行自动登录，返回登录成功标识</span><br>			<span class="hljs-type">Authentication</span> <span class="hljs-variable">rememberMeAuth</span> <span class="hljs-operator">=</span> rememberMeServices.autoLogin(request,response);<br><br>			<span class="hljs-keyword">if</span> (rememberMeAuth != <span class="hljs-literal">null</span>) &#123;<br><br>				<span class="hljs-keyword">try</span> &#123;<br>					<span class="hljs-comment">//验证rememberMeAuth的key和rememberMeServices的key是否一致</span><br>					rememberMeAuth = authenticationManager.authenticate(rememberMeAuth);<br><br>					<span class="hljs-comment">// Store to SecurityContextHolder</span><br>					SecurityContextHolder.getContext().setAuthentication(rememberMeAuth);<br><br>					onSuccessfulAuthentication(request, response, rememberMeAuth);<br><br>					<span class="hljs-keyword">if</span> (successHandler != <span class="hljs-literal">null</span>) &#123;<br>						successHandler.onAuthenticationSuccess(request, response,<br>								rememberMeAuth);<br><br>						<span class="hljs-keyword">return</span>;<br>					&#125;<br><br>				&#125;<br>				<span class="hljs-keyword">catch</span> (AuthenticationException authenticationException) &#123;<br><br>			&#125;<br><br>			chain.doFilter(request, response);<br>		&#125;<br>		<span class="hljs-keyword">else</span> &#123;<br>			chain.doFilter(request, response);<br>		&#125;<br>	&#125;<br><br><br></code></pre></td></tr></table></figure>
 
 <h3 id="springSeciruity提供的实现"><a href="#springSeciruity提供的实现" class="headerlink" title="springSeciruity提供的实现"></a>springSeciruity提供的实现</h3><pre><code class="hljs">上面的filter使用RememberMeServices来处理自动登录，
 TokenBasedRememberMeServices和PersistentTokenBasedRememberMeServices是springSecurity提供的两种处理remenberMe的实现类
@@ -384,7 +400,7 @@ TokenBasedRememberMeServices和PersistentTokenBasedRememberMeServices是springSe
       
         <div class="license-meta-item">
           <div>作者</div>
-          <div>hcy</div>
+          <div>黄朝雨</div>
         </div>
       
       

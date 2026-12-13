@@ -18,14 +18,14 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
   <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="hcy">
+  <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
     <meta name="description" content="沿着 ChannelPipeline 观察异常如何传递，以及处理器应该在哪里接手。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Netty 应该怎样处理异常？">
 <meta property="og:url" content="https://www.zshell.top/1825389021.html">
-<meta property="og:site_name" content="黄朝雨的个人BLOG">
+<meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="沿着 ChannelPipeline 观察异常如何传递，以及处理器应该在哪里接手。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-11-07T16:00:00.000Z">
@@ -37,7 +37,7 @@
   
   
   
-  <title>Netty 应该怎样处理异常？ - 黄朝雨的个人BLOG</title>
+  <title>Netty 应该怎样处理异常？ - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -69,6 +69,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/reading.css">
 
 
 
@@ -112,7 +116,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -146,6 +150,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/series/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>专题</span>
               </a>
             </li>
           
@@ -297,14 +313,14 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto">
+          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-11-07，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
             <h1 id="seo-header">Netty 应该怎样处理异常？</h1>
             
             
               <div class="markdown-body">
                 
                 <h5 id="netty-在ChannelInBouindHandler中为我们提供了exceptionCaught-方法，看下源码来看看他在什么情况下会被调用"><a href="#netty-在ChannelInBouindHandler中为我们提供了exceptionCaught-方法，看下源码来看看他在什么情况下会被调用" class="headerlink" title="netty 在ChannelInBouindHandler中为我们提供了exceptionCaught()方法，看下源码来看看他在什么情况下会被调用"></a>netty 在ChannelInBouindHandler中为我们提供了exceptionCaught()方法，看下源码来看看他在什么情况下会被调用</h5><p>首先点开 <code>ctx.fireChannelRead(msg);</code>的源码查看,发现</p>
-<figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs dns">@Override<br>   public ChannelHandlerContext fireChannelRead<span class="hljs-punctuation">(</span>final Object msg<span class="hljs-punctuation">)</span> &#123;<br>       invokeChannelRead<span class="hljs-punctuation">(</span>findContextInbound<span class="hljs-punctuation">(</span>MASK_CHANNEL_READ<span class="hljs-punctuation">)</span>, msg<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>       return this<span class="hljs-comment">;</span><br>   &#125;<br><br>   static void invokeChannelRead<span class="hljs-punctuation">(</span>final AbstractChannelHandlerContext next, Object msg<span class="hljs-punctuation">)</span> &#123;<br>       final Object m = next.pipeline.touch<span class="hljs-punctuation">(</span>ObjectUtil.checkNotNull<span class="hljs-punctuation">(</span>msg, <span class="hljs-string">&quot;msg&quot;</span><span class="hljs-punctuation">)</span>, next<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>       EventExecutor executor = next.executor<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>       if <span class="hljs-punctuation">(</span>executor.inEventLoop<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> &#123;<br>           next.invokeChannelRead<span class="hljs-punctuation">(</span>m<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>       &#125; else &#123;<br>           executor.execute<span class="hljs-punctuation">(</span>new Runnable<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span> &#123;<br>               @Override<br>               public void run<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span> &#123;<br>                   next.invokeChannelRead<span class="hljs-punctuation">(</span>m<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>               &#125;<br>           &#125;<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>       &#125;<br>   &#125;<br><br>   private void invokeChannelRead<span class="hljs-punctuation">(</span>Object msg<span class="hljs-punctuation">)</span> &#123;<br>       if <span class="hljs-punctuation">(</span>invokeHandler<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> &#123;<br>           try &#123;<br>               <span class="hljs-punctuation">(</span><span class="hljs-punctuation">(</span>ChannelInboundHandler<span class="hljs-punctuation">)</span> handler<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>.channelRead<span class="hljs-punctuation">(</span>this, msg<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>           &#125; catch <span class="hljs-punctuation">(</span>Throwable t<span class="hljs-punctuation">)</span> &#123;<br>               notifyHandlerException<span class="hljs-punctuation">(</span>t<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>           &#125;<br>       &#125; else &#123;<br>           fireChannelRead<span class="hljs-punctuation">(</span>msg<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>       &#125;<br>   &#125;<br><br><br></code></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br>   <span class="hljs-keyword">public</span> <span class="hljs-type">ChannelHandlerContext</span> <span class="hljs-title function_">fireChannelRead</span><span class="hljs-params">(<span class="hljs-keyword">final</span> Object msg)</span> &#123;<br>       invokeChannelRead(findContextInbound(MASK_CHANNEL_READ), msg);<br>       <span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>;<br>   &#125;<br><br>   <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">invokeChannelRead</span><span class="hljs-params">(<span class="hljs-keyword">final</span> AbstractChannelHandlerContext next, Object msg)</span> &#123;<br>       <span class="hljs-keyword">final</span> <span class="hljs-type">Object</span> <span class="hljs-variable">m</span> <span class="hljs-operator">=</span> next.pipeline.touch(ObjectUtil.checkNotNull(msg, <span class="hljs-string">&quot;msg&quot;</span>), next);<br>       <span class="hljs-type">EventExecutor</span> <span class="hljs-variable">executor</span> <span class="hljs-operator">=</span> next.executor();<br>       <span class="hljs-keyword">if</span> (executor.inEventLoop()) &#123;<br>           next.invokeChannelRead(m);<br>       &#125; <span class="hljs-keyword">else</span> &#123;<br>           executor.execute(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Runnable</span>() &#123;<br>               <span class="hljs-meta">@Override</span><br>               <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">run</span><span class="hljs-params">()</span> &#123;<br>                   next.invokeChannelRead(m);<br>               &#125;<br>           &#125;);<br>       &#125;<br>   &#125;<br><br>   <span class="hljs-keyword">private</span> <span class="hljs-type">void</span> <span class="hljs-title function_">invokeChannelRead</span><span class="hljs-params">(Object msg)</span> &#123;<br>       <span class="hljs-keyword">if</span> (invokeHandler()) &#123;<br>           <span class="hljs-keyword">try</span> &#123;<br>               ((ChannelInboundHandler) handler()).channelRead(<span class="hljs-built_in">this</span>, msg);<br>           &#125; <span class="hljs-keyword">catch</span> (Throwable t) &#123;<br>               notifyHandlerException(t);<br>           &#125;<br>       &#125; <span class="hljs-keyword">else</span> &#123;<br>           fireChannelRead(msg);<br>       &#125;<br>   &#125;<br><br><br></code></pre></td></tr></table></figure>
 <p>上面代码会在pinline中查找下一个inHandler，并回掉他的ChannelRead方法,且用try catch处理回掉过程。<br>如果报错会调用<code>notifyHandlerException(t)</code>方法</p>
 <figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><code class="hljs dns">private void notifyHandlerException<span class="hljs-punctuation">(</span>Throwable cause<span class="hljs-punctuation">)</span> &#123;<br>       if <span class="hljs-punctuation">(</span>inExceptionCaught<span class="hljs-punctuation">(</span>cause<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> &#123;<br>           if <span class="hljs-punctuation">(</span>logger.isWarnEnabled<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> &#123;<br>               logger.warn<span class="hljs-punctuation">(</span><br>                       <span class="hljs-string">&quot;An exception was thrown by a user handler &quot;</span> +<br>                               <span class="hljs-string">&quot;while handling an exceptionCaught event&quot;</span>, cause<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>           &#125;<br>           return<span class="hljs-comment">;</span><br>       &#125;<br><br>       invokeExceptionCaught<span class="hljs-punctuation">(</span>cause<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>   &#125;<br><br>   private void invokeExceptionCaught<span class="hljs-punctuation">(</span>final Throwable cause<span class="hljs-punctuation">)</span> &#123;<br>       if <span class="hljs-punctuation">(</span>invokeHandler<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> &#123;<br>           try &#123;<br>               handler<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span>.exceptionCaught<span class="hljs-punctuation">(</span>this, cause<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>           &#125; catch <span class="hljs-punctuation">(</span>Throwable error<span class="hljs-punctuation">)</span> &#123;<br>               if <span class="hljs-punctuation">(</span>logger.isDebugEnabled<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> &#123;<br>                   logger.debug<span class="hljs-punctuation">(</span><br>                       <span class="hljs-string">&quot;An exception &#123;&#125;&quot;</span> +<br>                       <span class="hljs-string">&quot;was thrown by a user handler&#x27;s exceptionCaught() &quot;</span> +<br>                       <span class="hljs-string">&quot;method while handling the following exception:&quot;</span>,<br>                       ThrowableUtil.stackTraceToString<span class="hljs-punctuation">(</span>error<span class="hljs-punctuation">)</span>, cause<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>               &#125; else if <span class="hljs-punctuation">(</span>logger.isWarnEnabled<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> &#123;<br>                   logger.warn<span class="hljs-punctuation">(</span><br>                       <span class="hljs-string">&quot;An exception &#x27;&#123;&#125;&#x27; [enable DEBUG level for full stacktrace] &quot;</span> +<br>                       <span class="hljs-string">&quot;was thrown by a user handler&#x27;s exceptionCaught() &quot;</span> +<br>                       <span class="hljs-string">&quot;method while handling the following exception:&quot;</span>, error, cause<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>               &#125;<br>           &#125;<br>       &#125; else &#123;<br>           fireExceptionCaught<span class="hljs-punctuation">(</span>cause<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>       &#125;<br>   &#125;<br></code></pre></td></tr></table></figure>
 
@@ -373,7 +389,7 @@
       
         <div class="license-meta-item">
           <div>作者</div>
-          <div>hcy</div>
+          <div>黄朝雨</div>
         </div>
       
       

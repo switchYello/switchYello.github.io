@@ -18,26 +18,26 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
   <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="hcy">
+  <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
     <meta name="description" content="从事件的注册和发布入手，看看 EventBus 怎样把消息交给订阅者。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Guava EventBus 的用法与实现">
 <meta property="og:url" content="https://www.zshell.top/3966182547.html">
-<meta property="og:site_name" content="黄朝雨的个人BLOG">
+<meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="从事件的注册和发布入手，看看 EventBus 怎样把消息交给订阅者。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-08-08T16:00:00.000Z">
 <meta property="article:modified_time" content="2019-08-08T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="Guava">
+<meta property="article:tag" content="Java">
 <meta property="article:tag" content="事件机制">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>Guava EventBus 的用法与实现 - 黄朝雨的个人BLOG</title>
+  <title>Guava EventBus 的用法与实现 - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -69,6 +69,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/reading.css">
 
 
 
@@ -112,7 +116,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -146,6 +150,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/series/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>专题</span>
               </a>
             </li>
           
@@ -297,7 +313,7 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto">
+          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2019-08-08，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
             <h1 id="seo-header">Guava EventBus 的用法与实现</h1>
             
             
@@ -322,7 +338,7 @@
 
 <h3 id="取消注册观察者"><a href="#取消注册观察者" class="headerlink" title="取消注册观察者"></a>取消注册观察者</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs dart"> <span class="hljs-keyword">void</span> <span class="hljs-title function_">unregister</span>(<span class="hljs-title class_">Object</span> listener) &#123;<br><br><span class="hljs-comment">//通过反射获取该class及父类的的所有方法，检索带有 `@Subscribe`注解的方法</span><br><span class="hljs-comment">//键为Subscriber注解方法的参数类型，值为同为此类型的所有method，包装成Subscriber对象</span><br>   <span class="hljs-title class_">Multimap</span>&lt;<span class="hljs-title class_">Class</span>&lt;?&gt;, <span class="hljs-title class_">Subscriber</span>&gt; listenerMethods = <span class="hljs-title function_">findAllSubscribers</span>(listener);<br><br><span class="hljs-comment">//遍历map，从总的观察者集合中移除这些观察者，每个观察者等同于一个带注解的方法</span><br>   <span class="hljs-keyword">for</span> (<span class="hljs-title class_">Entry</span>&lt;<span class="hljs-title class_">Class</span>&lt;?&gt;, <span class="hljs-title class_">Collection</span>&lt;<span class="hljs-title class_">Subscriber</span>&gt;&gt; entry : listenerMethods.<span class="hljs-title function_">asMap</span>().<span class="hljs-title function_">entrySet</span>()) &#123;<br>     <span class="hljs-title class_">Class</span>&lt;?&gt; eventType = entry.<span class="hljs-title function_">getKey</span>();<br>     <span class="hljs-title class_">Collection</span>&lt;<span class="hljs-title class_">Subscriber</span>&gt; listenerMethodsForType = entry.<span class="hljs-title function_">getValue</span>();<br><br>     <span class="hljs-title class_">CopyOnWriteArraySet</span>&lt;<span class="hljs-title class_">Subscriber</span>&gt; currentSubscribers = subscribers.<span class="hljs-title function_">get</span>(eventType);<br>     <span class="hljs-keyword">if</span> (currentSubscribers == <span class="hljs-keyword">null</span> || !currentSubscribers.<span class="hljs-title function_">removeAll</span>(listenerMethodsForType)) &#123;<br>       <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">IllegalArgumentException</span>(<br>           <span class="hljs-string">&quot;missing event subscriber for an annotated method. Is &quot;</span> + listener + <span class="hljs-string">&quot; registered?&quot;</span>);<br>     &#125;<br><br>     <span class="hljs-comment">// don&#x27;t try to remove the set if it&#x27;s empty; that can&#x27;t be done safely without a lock</span><br>     <span class="hljs-comment">// anyway, if the set is empty it&#x27;ll just be wrapping an array of length 0</span><br>   &#125;<br> &#125;<br><br></code></pre></td></tr></table></figure>
 
-<h3 id="发布消息"><a href="#发布消息" class="headerlink" title="发布消息"></a>发布消息</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs dart"> public <span class="hljs-keyword">void</span> <span class="hljs-title function_">post</span>(<span class="hljs-title class_">Object</span> event) &#123;<br><span class="hljs-comment">//根据消息类型，和消息的祖先类型，获取对应的观察者    </span><br><span class="hljs-title class_">Iterator</span>&lt;<span class="hljs-title class_">Subscriber</span>&gt; eventSubscribers = subscribers.<span class="hljs-title function_">getSubscribers</span>(event);<br>   <span class="hljs-comment">//至少有一个观察者，则循环回掉他们的方法，否则，发送一个DeadEvent，可以写一个观察者观察DeadEvent类，这样如果有某种类型的事件没有观察者可以检测到</span><br><span class="hljs-keyword">if</span> (eventSubscribers.<span class="hljs-title function_">hasNext</span>()) &#123;<br>     dispatcher.<span class="hljs-title function_">dispatch</span>(event, eventSubscribers);<br>   &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (!(event instanceof <span class="hljs-title class_">DeadEvent</span>)) &#123;<br>     <span class="hljs-comment">// the event had no subscribers and was not itself a DeadEvent</span><br>     <span class="hljs-title function_">post</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">DeadEvent</span>(<span class="hljs-keyword">this</span>, event));<br>   &#125;<br> &#125;<br><br></code></pre></td></tr></table></figure>
+<h3 id="发布消息"><a href="#发布消息" class="headerlink" title="发布消息"></a>发布消息</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs java"> <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">post</span><span class="hljs-params">(Object event)</span> &#123;<br><span class="hljs-comment">//根据消息类型，和消息的祖先类型，获取对应的观察者    </span><br><span class="hljs-type">Iterator</span>&lt;Subscriber&gt; <span class="hljs-variable">eventSubscribers</span> <span class="hljs-operator">=</span> subscribers.getSubscribers(event);<br>   <span class="hljs-comment">//至少有一个观察者，则循环回掉他们的方法，否则，发送一个DeadEvent，可以写一个观察者观察DeadEvent类，这样如果有某种类型的事件没有观察者可以检测到</span><br><span class="hljs-keyword">if</span> (eventSubscribers.hasNext()) &#123;<br>     dispatcher.dispatch(event, eventSubscribers);<br>   &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (!(event <span class="hljs-keyword">instanceof</span> DeadEvent)) &#123;<br>     <span class="hljs-comment">// the event had no subscribers and was not itself a DeadEvent</span><br>     post(<span class="hljs-keyword">new</span> <span class="hljs-title class_">DeadEvent</span>(<span class="hljs-built_in">this</span>, event));<br>   &#125;<br> &#125;<br><br></code></pre></td></tr></table></figure>
 
 <h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><pre><code class="hljs">注册时会将对象的父类，父父类等的带注解的方法统统注册进来，得到一个参数类型为键，实际method为值的map ，即 map&lt;class,Set&lt;Method&gt;&gt;
 
@@ -373,7 +389,7 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/Guava/" class="print-no-link">#Guava</a>
+        <a href="/tags/Java/" class="print-no-link">#Java</a>
       
         <a href="/tags/%E4%BA%8B%E4%BB%B6%E6%9C%BA%E5%88%B6/" class="print-no-link">#事件机制</a>
       
@@ -394,7 +410,7 @@
       
         <div class="license-meta-item">
           <div>作者</div>
-          <div>hcy</div>
+          <div>黄朝雨</div>
         </div>
       
       

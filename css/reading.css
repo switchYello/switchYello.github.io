@@ -1,0 +1,4 @@
+.markdown-body { overflow-wrap: anywhere; min-width: 0; }
+.markdown-body pre, .markdown-body .highlight { overflow-x: auto; max-width: 100%; }
+.markdown-body > table { display: block; max-width: 100%; overflow-x: auto; }
+.post-content .version-note { border-left: 3px solid #b68536; padding: .6em 1em; margin-bottom: 1.4em; background: rgba(190,145,52,.1); font-size: .92em; }

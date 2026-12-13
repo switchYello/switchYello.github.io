@@ -18,14 +18,14 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
   <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="hcy">
+  <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
     <meta name="description" content="处理大结果集时，仅仅逐条消费记录还不够，还要确认驱动是否真的分批取数。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MyBatis 如何实现 MySQL 流式查询？">
 <meta property="og:url" content="https://www.zshell.top/775901284.html">
-<meta property="og:site_name" content="黄朝雨的个人BLOG">
+<meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="处理大结果集时，仅仅逐条消费记录还不够，还要确认驱动是否真的分批取数。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-01-10T16:00:00.000Z">
@@ -33,12 +33,12 @@
 <meta property="article:author" content="黄朝雨">
 <meta property="article:tag" content="MySQL">
 <meta property="article:tag" content="MyBatis">
-<meta property="article:tag" content="流式查询">
+<meta property="article:tag" content="数据库">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>MyBatis 如何实现 MySQL 流式查询？ - 黄朝雨的个人BLOG</title>
+  <title>MyBatis 如何实现 MySQL 流式查询？ - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -70,6 +70,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/reading.css">
 
 
 
@@ -113,7 +117,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -147,6 +151,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/series/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>专题</span>
               </a>
             </li>
           
@@ -298,7 +314,7 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto">
+          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2022-01-10，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
             <h1 id="seo-header">MyBatis 如何实现 MySQL 流式查询？</h1>
             
             
@@ -381,7 +397,7 @@
       
         <a href="/tags/MyBatis/" class="print-no-link">#MyBatis</a>
       
-        <a href="/tags/%E6%B5%81%E5%BC%8F%E6%9F%A5%E8%AF%A2/" class="print-no-link">#流式查询</a>
+        <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="print-no-link">#数据库</a>
       
     </div>
   
@@ -400,7 +416,7 @@
       
         <div class="license-meta-item">
           <div>作者</div>
-          <div>hcy</div>
+          <div>黄朝雨</div>
         </div>
       
       

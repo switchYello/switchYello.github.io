@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>黄朝雨的个人博客</title><id>https://www.zshell.top/</id>
+<link href="https://www.zshell.top/"/><link rel="self" href="https://www.zshell.top/atom.xml"/>
+<author><name>黄朝雨</name></author><updated>2025-12-01T16:00:00.000Z</updated>
+<entry><title>Project Reactor 切换线程时的内存溢出问题</title><id>https://www.zshell.top/2533120135.html</id><link href="https://www.zshell.top/2533120135.html"/>
+      <published>2025-12-01T16:00:00.000Z</published><updated>2025-12-01T16:00:00.000Z</updated>
+      <summary>上游生成的对象很大，即使减少了预取数量，切换线程后仍可能占用大量内存。用示例追踪缓存的位置。</summary></entry>
+<entry><title>用 Docker macvlan 给容器分配独立 IP</title><id>https://www.zshell.top/2533120124.html</id><link href="https://www.zshell.top/2533120124.html"/>
+      <published>2025-05-13T16:00:00.000Z</published><updated>2025-05-13T16:00:00.000Z</updated>
+      <summary>希望容器像局域网中的独立设备一样拥有自己的地址，记录 macvlan 网络的配置方式。</summary></entry>
+<entry><title>如何删除 Syncthing 中已忽略的文件？</title><id>https://www.zshell.top/1745260155.html</id><link href="https://www.zshell.top/1745260155.html"/>
+      <published>2025-04-29T16:00:00.000Z</published><updated>2025-04-29T16:00:00.000Z</updated>
+      <summary>同步规则忽略文件后，磁盘上的旧文件仍然存在。记录处理这些残留文件的经历。</summary></entry>
+<entry><title>systemd 两个系统服务目录有什么区别？</title><id>https://www.zshell.top/3242209425.html</id><link href="https://www.zshell.top/3242209425.html"/>
+      <published>2025-04-29T16:00:00.000Z</published><updated>2025-04-29T16:00:00.000Z</updated>
+      <summary>对比 /etc/systemd/system 和 /lib/systemd/system，区分本地服务配置与软件包提供的单元文件。</summary></entry>
+<entry><title>最近的反思</title><id>https://www.zshell.top/1880172858.html</id><link href="https://www.zshell.top/1880172858.html"/>
+      <published>2024-10-17T16:00:00.000Z</published><updated>2024-10-17T16:00:00.000Z</updated>
+      <summary>白天精神不济，晚上回家却迟迟不睡。回顾最近的作息和工作状态，给自己列出几项改变。</summary></entry>
+<entry><title>费曼学习法</title><id>https://www.zshell.top/2518805489.html</id><link href="https://www.zshell.top/2518805489.html"/>
+      <published>2024-10-16T16:00:00.000Z</published><updated>2024-10-16T16:00:00.000Z</updated>
+      <summary>试着用自己的话把学过的内容讲清楚，从讲不明白的地方找出理解上的缺口。</summary></entry>
+<entry><title>Sharding-JDBC 4.x 数据源初始化过程</title><id>https://www.zshell.top/227567824.html</id><link href="https://www.zshell.top/227567824.html"/>
+      <published>2024-10-08T16:00:00.000Z</published><updated>2024-10-08T16:00:00.000Z</updated>
+      <summary>跟踪应用启动时的数据源创建过程，梳理分片配置和实际数据源之间的关系。</summary></entry>
+<entry><title>Linux 中的 DNS 解析</title><id>https://www.zshell.top/3456619767.html</id><link href="https://www.zshell.top/3456619767.html"/>
+      <published>2024-09-11T16:00:00.000Z</published><updated>2024-09-11T16:00:00.000Z</updated>
+      <summary>从常用的域名解析过程说起，整理 Linux 系统中的 DNS 配置和相关工具。</summary></entry>
+<entry><title>为 Docker 配置 IPv6</title><id>https://www.zshell.top/750222647.html</id><link href="https://www.zshell.top/750222647.html"/>
+      <published>2024-09-10T16:00:00.000Z</published><updated>2024-09-10T16:00:00.000Z</updated>
+      <summary>家庭宽带已经能使用公网 IPv6，接下来尝试让 Docker 中的服务也用上它。</summary></entry>
+<entry><title>用 Docker Compose 安装 ZeroTier 客户端</title><id>https://www.zshell.top/2141418386.html</id><link href="https://www.zshell.top/2141418386.html"/>
+      <published>2024-09-09T16:00:00.000Z</published><updated>2024-09-09T16:00:00.000Z</updated>
+      <summary>整理家庭网络中运行 ZeroTier 客户端时使用的 Compose 文件与容器配置。</summary></entry>
+<entry><title>Emby 无法删除文件的权限问题</title><id>https://www.zshell.top/2055878545.html</id><link href="https://www.zshell.top/2055878545.html"/>
+      <published>2024-09-03T16:00:00.000Z</published><updated>2024-09-03T16:00:00.000Z</updated>
+      <summary>文件在媒体库中可见却删不掉，先确认 Emby 的运行用户，再核对目录权限。</summary></entry>
+<entry><title>自建 Gitea 服务</title><id>https://www.zshell.top/1253497344.html</id><link href="https://www.zshell.top/1253497344.html"/>
+      <published>2024-08-29T16:00:00.000Z</published><updated>2024-08-29T16:00:00.000Z</updated>
+      <summary>想给本地代码多留一份备份，于是自己搭建 Git 服务，记录安装和配置过程。</summary></entry>
+<entry><title>和解了，Netty ByteBuf 释放问题暂时还没解决</title><id>https://www.zshell.top/416866345.html</id><link href="https://www.zshell.top/416866345.html"/>
+      <published>2024-08-27T16:00:00.000Z</published><updated>2024-08-27T16:00:00.000Z</updated>
+      <summary>回顾项目里一直没能彻底解决的缓冲区释放问题，记下目前的排查进展和疑问。</summary></entry>
+<entry><title>从 Jekyll 迁移到 Hexo</title><id>https://www.zshell.top/2949367309.html</id><link href="https://www.zshell.top/2949367309.html"/>
+      <published>2024-08-18T16:00:00.000Z</published><updated>2024-08-18T16:00:00.000Z</updated>
+      <summary>把个人博客换到 Hexo，记录搭建环境、迁移文章和调整博客配置的过程。</summary></entry>
+<entry><title>rclone 与 AList 的文件加密问题</title><id>https://www.zshell.top/2266882737.html</id><link href="https://www.zshell.top/2266882737.html"/>
+      <published>2024-08-15T16:00:00.000Z</published><updated>2024-08-15T16:00:00.000Z</updated>
+      <summary>希望本地和 NAS 上的文件加密保存，记录 rclone 与 AList 配合时遇到的问题。</summary></entry>
+<entry><title>shadowsocks-rust 安装笔记</title><id>https://www.zshell.top/3256892802.html</id><link href="https://www.zshell.top/3256892802.html"/>
+      <published>2024-08-15T16:00:00.000Z</published><updated>2024-08-15T16:00:00.000Z</updated>
+      <summary>为了在外面访问家中局域网，记录当时选用的软件和家庭网络环境。</summary></entry>
+<entry><title>用指定用户挂载 Samba 共享目录</title><id>https://www.zshell.top/3943455212.html</id><link href="https://www.zshell.top/3943455212.html"/>
+      <published>2024-08-13T16:00:00.000Z</published><updated>2024-08-13T16:00:00.000Z</updated>
+      <summary>默认挂载后文件归 root 所有，希望普通用户也能正常使用，记录用户映射配置。</summary></entry>
+<entry><title>折腾斐讯 N1 盒子</title><id>https://www.zshell.top/2723250432.html</id><link href="https://www.zshell.top/2723250432.html"/>
+      <published>2024-08-04T16:00:00.000Z</published><updated>2024-08-04T16:00:00.000Z</updated>
+      <summary>买来一台 N1 盒子，记录围绕 Armbian 和 Debian 的系统折腾经历。</summary></entry>
+<entry><title>Git 通过代理拉取代码（转载）</title><id>https://www.zshell.top/2538332822.html</id><link href="https://www.zshell.top/2538332822.html"/>
+      <published>2024-07-13T16:00:00.000Z</published><updated>2024-07-13T16:00:00.000Z</updated>
+      <summary>整理 Git 命令行中与代理有关的配置方式，保留原文的转载说明。</summary></entry>
+<entry><title>MyBatis-Plus 拼接 SQL 的三种方式</title><id>https://www.zshell.top/1804476068.html</id><link href="https://www.zshell.top/1804476068.html"/>
+      <published>2024-06-05T16:00:00.000Z</published><updated>2024-06-05T16:00:00.000Z</updated>
+      <summary>把三种构造 SQL 的写法放在一起，比较项目中表达查询条件的不同方式。</summary></entry>
+</feed>

@@ -18,14 +18,14 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
   <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="hcy">
+  <meta name="author" content="黄朝雨">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
     <meta name="description" content="多模块项目生成的 JAR 只有自身的 class 文件，换个目录却正常。问题线索藏在父 POM 里。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Maven 打包 Spring Boot 项目时丢失依赖">
 <meta property="og:url" content="https://www.zshell.top/3399176269.html">
-<meta property="og:site_name" content="黄朝雨的个人BLOG">
+<meta property="og:site_name" content="黄朝雨的个人博客">
 <meta property="og:description" content="多模块项目生成的 JAR 只有自身的 class 文件，换个目录却正常。问题线索藏在父 POM 里。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-18T16:00:00.000Z">
@@ -39,7 +39,7 @@
   
   
   
-  <title>Maven 打包 Spring Boot 项目时丢失依赖 - 黄朝雨的个人BLOG</title>
+  <title>Maven 打包 Spring Boot 项目时丢失依赖 - 黄朝雨的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -71,6 +71,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/reading.css">
 
 
 
@@ -114,7 +118,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
 <body>
@@ -148,6 +152,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/series/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>专题</span>
               </a>
             </li>
           
@@ -299,7 +315,7 @@
     <div class="col-lg-8 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto">
+          <article class="post-content mx-auto"><aside class="version-note">本文最后更新于 2020-02-18，距今已超过三年。配置和 API 可能有变化，请先核对软件版本。</aside>
             <h1 id="seo-header">Maven 打包 Spring Boot 项目时丢失依赖</h1>
             
             
@@ -317,7 +333,7 @@
 <p><code>&lt;skip&gt;true&lt;/skip&gt;</code>，这个选项的意思是忽略<code>execution</code>，这样插件就不会执行。</p>
 <p>被坑了，弄了好久才注意到父pom这个选项。</p>
 <p>打包命令,顺便跳过测试</p>
-<figure class="highlight actionscript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs actionscript">mvn clean <span class="hljs-keyword">package</span> -Dmaven.test.skip=<span class="hljs-literal">true</span><br></code></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">mvn clean package -Dmaven.test.skip=<span class="hljs-literal">true</span><br></code></pre></td></tr></table></figure>
 
                 
               </div>
@@ -383,7 +399,7 @@
       
         <div class="license-meta-item">
           <div>作者</div>
-          <div>hcy</div>
+          <div>黄朝雨</div>
         </div>
       
       
