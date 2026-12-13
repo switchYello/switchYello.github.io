@@ -1,0 +1,796 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
+  <link rel="icon" href="/img/favicon.ico">
+  
+    <link rel="canonical" href="https://www.zshell.top/2489813793.html"/>
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#24364B">
+  <meta name="author" content="黄朝雨">
+  <meta name="keywords" content="黄朝雨,huangchaoyu">
+  
+    <meta name="description" content="使用 nvm 管理 Node.js，通过 npm 安装指定版本的 Claude Code CLI，并关闭自动更新">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code CLI 安装">
+<meta property="og:url" content="https://www.zshell.top/2489813793.html">
+<meta property="og:site_name" content="黄朝雨的个人博客">
+<meta property="og:description" content="使用 nvm 管理 Node.js，通过 npm 安装指定版本的 Claude Code CLI，并关闭自动更新">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.zshell.top/img/covers/claude-code-cli.svg">
+<meta property="article:published_time" content="2026-12-13T14:56:24.000Z">
+<meta property="article:modified_time" content="2026-12-13T14:56:24.000Z">
+<meta property="article:author" content="黄朝雨">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Node.js">
+<meta property="article:tag" content="nvm">
+<meta property="article:tag" content="npm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.zshell.top/img/covers/claude-code-cli.svg">
+  
+  
+  
+  <title>Claude Code CLI 安装 - 黄朝雨的个人博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/reading.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"www.zshell.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"always","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#5CC8C5","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":8},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":false,"baidu":"bc2eb9e74cd29c345afc8b53d2cb49fe","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?bc2eb9e74cd29c345afc8b53d2cb49fe";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start --><link rel="alternate" type="application/atom+xml" href="/atom.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Claude Code CLI 安装","description":"使用 nvm 管理 Node.js，通过 npm 安装指定版本的 Claude Code CLI，并关闭自动更新","mainEntityOfPage":"https://www.zshell.top/2489813793.html","author":{"@type":"Person","name":"黄朝雨","url":"https://www.zshell.top/about/"},"datePublished":"2026-12-13T14:56:24.000Z","dateModified":"2026-12-13T14:56:24.000Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.zshell.top/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://www.zshell.top/categories/工具/"},{"@type":"ListItem","position":3,"name":"Claude Code CLI 安装","item":"https://www.zshell.top/2489813793.html"}]}]}</script></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>绅士</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/series/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>专题</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" false
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Claude Code CLI 安装"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-13 22:56" pubdate>
+          2026年12月13日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          10 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto"><nav class="post-crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><a href="/categories/工具/">工具</a></nav>
+            <h1 id="seo-header">Claude Code CLI 安装</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>Claude Code CLI 可以通过 npm 安装。用 nvm 管理 Node.js，再用 npm 安装指定版本的 Claude Code，这样版本可控、切换方便，也方便关闭自动更新、固定在一个稳定版本上。</p>
+<span id="more"></span>
+
+<h2 id="一、nvm-的安装与镜像配置"><a href="#一、nvm-的安装与镜像配置" class="headerlink" title="一、nvm 的安装与镜像配置"></a>一、nvm 的安装与镜像配置</h2><h3 id="1-Windows：nvm-windows"><a href="#1-Windows：nvm-windows" class="headerlink" title="1. Windows：nvm-windows"></a>1. Windows：nvm-windows</h3><ol>
+<li>如果之前装过 Node.js，先在“控制面板 → 程序和功能”里卸载，并删除残留目录（如 <code>C:\Program Files\nodejs</code>、<code>%AppData%\npm</code>），避免和 nvm 冲突。</li>
+<li>从 <a target="_blank" rel="noopener" href="https://github.com/coreybutler/nvm-windows/releases">nvm-windows Releases</a> 下载 <code>nvm-setup.exe</code> 并安装。<ul>
+<li>nvm 安装目录建议不带空格和中文，例如 <code>D:\nvm</code></li>
+<li>Node.js 链接目录（symlink）例如 <code>D:\nodejs</code></li>
+</ul>
+</li>
+<li>重新打开终端，验证：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvm version<br></code></pre></td></tr></table></figure>
+
+<h3 id="2-macOS-Linux：nvm"><a href="#2-macOS-Linux：nvm" class="headerlink" title="2. macOS &#x2F; Linux：nvm"></a>2. macOS &#x2F; Linux：nvm</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash<br><span class="hljs-comment"># 重新加载 shell 配置</span><br><span class="hljs-built_in">source</span> ~/.bashrc   <span class="hljs-comment"># zsh 用户：source ~/.zshrc</span><br>nvm --version<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-配置镜像"><a href="#3-配置镜像" class="headerlink" title="3. 配置镜像"></a>3. 配置镜像</h3><p>国内直接从 nodejs.org 下载很慢，可以换成 npmmirror 镜像。</p>
+<p><strong>Windows（nvm-windows）：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvm node_mirror https://npmmirror.com/mirrors/node/<br>nvm npm_mirror https://npmmirror.com/mirrors/npm/<br></code></pre></td></tr></table></figure>
+
+<p>这两条命令会写入 nvm 安装目录下的 <code>settings.txt</code>，也可以直接编辑该文件：</p>
+<figure class="highlight dts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs dts"><span class="hljs-symbol">root:</span> D:\nvm<br><span class="hljs-symbol">path:</span> D:\nodejs<br><span class="hljs-symbol">node_mirror:</span> https:<span class="hljs-comment">//npmmirror.com/mirrors/node/</span><br><span class="hljs-symbol">npm_mirror:</span> https:<span class="hljs-comment">//npmmirror.com/mirrors/npm/</span><br></code></pre></td></tr></table></figure>
+
+<p>如果需要走代理：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvm proxy http://127.0.0.1:7890<br><span class="hljs-comment"># 取消代理</span><br>nvm proxy none<br></code></pre></td></tr></table></figure>
+
+<p><strong>macOS &#x2F; Linux（nvm）：</strong> 在 <code>~/.bashrc</code> 或 <code>~/.zshrc</code> 中加入：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">export</span> NVM_NODEJS_ORG_MIRROR=https://npmmirror.com/mirrors/node/<br></code></pre></td></tr></table></figure>
+
+<h3 id="4-配置-npm-镜像"><a href="#4-配置-npm-镜像" class="headerlink" title="4. 配置 npm 镜像"></a>4. 配置 npm 镜像</h3><p>nvm 镜像只影响 Node.js 本身的下载，npm 安装包还需要单独配置：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com<br>npm config get registry<br></code></pre></td></tr></table></figure>
+
+<p>需要代理时：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm config <span class="hljs-built_in">set</span> proxy http://127.0.0.1:7890<br>npm config <span class="hljs-built_in">set</span> https-proxy http://127.0.0.1:7890<br><span class="hljs-comment"># 取消代理</span><br>npm config delete proxy<br>npm config delete https-proxy<br></code></pre></td></tr></table></figure>
+
+<h2 id="二、Node-js-的选择与安装"><a href="#二、Node-js-的选择与安装" class="headerlink" title="二、Node.js 的选择与安装"></a>二、Node.js 的选择与安装</h2><h3 id="1-版本选择"><a href="#1-版本选择" class="headerlink" title="1. 版本选择"></a>1. 版本选择</h3><p>Claude Code 要求 Node.js 18 及以上。建议选择 <strong>LTS（长期支持）版本</strong>，偶数主版本号进入 LTS 后更稳定；不要用奇数版本（Current 版本，生命周期短）。</p>
+<p>查看可安装的版本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Windows</span><br>nvm list available<br><br><span class="hljs-comment"># macOS / Linux</span><br>nvm ls-remote --lts<br></code></pre></td></tr></table></figure>
+
+<h3 id="2-安装与切换"><a href="#2-安装与切换" class="headerlink" title="2. 安装与切换"></a>2. 安装与切换</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 安装某个主版本的最新版</span><br>nvm install 22<br><br><span class="hljs-comment"># 也可以指定完整版本号</span><br>nvm install 22.21.1<br><br><span class="hljs-comment"># 查看已安装的版本</span><br>nvm list        <span class="hljs-comment"># macOS / Linux 也可用 nvm ls</span><br><br><span class="hljs-comment"># 切换版本</span><br>nvm use 22<br><br>node -v<br>npm -v<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>Windows 下 <code>nvm use</code> 需要创建软链接，如果报权限错误，请用管理员身份打开终端，或开启 Windows 的“开发者模式”。</p>
+</blockquote>
+<h3 id="3-配置默认版本"><a href="#3-配置默认版本" class="headerlink" title="3. 配置默认版本"></a>3. 配置默认版本</h3><ul>
+<li><strong>Windows（nvm-windows）</strong>：<code>nvm use</code> 切换的是全局软链接，切换后对所有新终端生效，执行一次即成为默认版本。</li>
+<li><strong>macOS &#x2F; Linux（nvm）</strong>：<code>nvm use</code> 只对当前终端有效，需要设置默认别名：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvm <span class="hljs-built_in">alias</span> default 22<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：全局安装的 npm 包是<strong>跟随 Node.js 版本</strong>的。切换到另一个 Node.js 版本后，需要在新版本下重新安装 Claude Code。</p>
+</blockquote>
+<h2 id="三、Claude-Code-CLI-的安装与版本管理"><a href="#三、Claude-Code-CLI-的安装与版本管理" class="headerlink" title="三、Claude Code CLI 的安装与版本管理"></a>三、Claude Code CLI 的安装与版本管理</h2><h3 id="1-查看版本列表"><a href="#1-查看版本列表" class="headerlink" title="1. 查看版本列表"></a>1. 查看版本列表</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 查看 latest / stable 等标签对应的版本</span><br>npm view @anthropic-ai/claude-code dist-tags<br><br><span class="hljs-comment"># 查看全部历史版本</span><br>npm view @anthropic-ai/claude-code versions --json<br><br><span class="hljs-comment"># 查看某个版本的发布时间</span><br>npm view @anthropic-ai/claude-code <span class="hljs-keyword">time</span> --json<br></code></pre></td></tr></table></figure>
+
+<h3 id="2-下载安装"><a href="#2-下载安装" class="headerlink" title="2. 下载安装"></a>2. 下载安装</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 安装最新版</span><br>npm install -g @anthropic-ai/claude-code@latest<br><br><span class="hljs-comment"># 安装指定版本</span><br>npm install -g @anthropic-ai/claude-code@&lt;版本号&gt;<br><br><span class="hljs-comment"># 验证</span><br>claude --version<br>claude doctor<br></code></pre></td></tr></table></figure>
+
+<p>注意事项：</p>
+<ul>
+<li><strong>不要使用 <code>sudo npm install -g</code></strong>，容易导致权限问题。用 nvm 安装的 Node.js，全局目录在用户目录下，本身不需要 sudo。</li>
+<li>升级时使用 <code>npm install -g @anthropic-ai/claude-code@latest</code>，<strong>不要用 <code>npm update -g</code></strong>，它受原始安装的 semver 范围限制，不一定会升级到最新版。</li>
+<li>回退版本时，直接安装旧版本号即可覆盖当前版本。</li>
+<li>在 Windows 上，可以直接用 CMD 或 PowerShell 安装 Claude Code，无需预先安装 Git Bash。若要使用 Bash 工具，建议安装 <a target="_blank" rel="noopener" href="https://git-scm.com/downloads/win">Git for Windows</a>。未安装 Git for Windows 时，Claude Code 会通过 PowerShell 执行命令。</li>
+</ul>
+<p>安装完成后，在项目目录中执行 <code>claude</code> 启动，首次启动按提示登录即可。</p>
+<h3 id="3-禁止自动更新"><a href="#3-禁止自动更新" class="headerlink" title="3. 禁止自动更新"></a>3. 禁止自动更新</h3><p>Claude Code 默认会在后台自动检查并更新。如果想固定在某个版本，可以在用户配置文件 <code>~/.claude/settings.json</code>（Windows 为 <code>C:\Users\&lt;用户名&gt;\.claude\settings.json</code>）的 <code>env</code> 中加入：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><br>  <span class="hljs-attr">&quot;env&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">&#123;</span><br>    <span class="hljs-attr">&quot;DISABLE_AUTOUPDATER&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><br>  <span class="hljs-punctuation">&#125;</span><br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+<p>然后执行 <code>claude doctor</code>，<code>Auto-updates</code> 一行显示为 <code>disabled (set by env: DISABLE_AUTOUPDATER)</code> 即表示生效。</p>
+<p>两个相关的环境变量：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DISABLE_AUTOUPDATER</code></td>
+<td>只关闭后台自动更新，仍可手动执行 <code>claude update</code> 升级</td>
+</tr>
+<tr>
+<td><code>DISABLE_UPDATES</code></td>
+<td>阻止所有更新途径，包括手动执行的 <code>claude update</code></td>
+</tr>
+</tbody></table>
+<p>一般使用 <code>DISABLE_AUTOUPDATER</code> 即可；需要升级时手动执行 <code>npm install -g @anthropic-ai/claude-code@&lt;版本号&gt;</code>。</p>
+<h2 id="四、命令速查"><a href="#四、命令速查" class="headerlink" title="四、命令速查"></a>四、命令速查</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># nvm</span><br>nvm list available                 <span class="hljs-comment"># Windows：可安装版本</span><br>nvm install 22                     <span class="hljs-comment"># 安装 Node.js</span><br>nvm use 22                         <span class="hljs-comment"># 切换版本</span><br>nvm <span class="hljs-built_in">alias</span> default 22               <span class="hljs-comment"># macOS / Linux：设置默认版本</span><br><br><span class="hljs-comment"># npm 镜像</span><br>npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com<br><br><span class="hljs-comment"># Claude Code</span><br>npm view @anthropic-ai/claude-code dist-tags<br>npm view @anthropic-ai/claude-code versions --json<br>npm install -g @anthropic-ai/claude-code@&lt;版本号&gt;<br>claude --version<br>claude doctor<br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%B7%A5%E5%85%B7/" class="category-chain-item">工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Claude-Code/" class="print-no-link">#Claude Code</a>
+      
+        <a href="/tags/Node-js/" class="print-no-link">#Node.js</a>
+      
+        <a href="/tags/nvm/" class="print-no-link">#nvm</a>
+      
+        <a href="/tags/npm/" class="print-no-link">#npm</a>
+      
+    </div>
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2533120135.html" title="Project Reactor 切换线程时的内存溢出问题">
+                        <span class="hidden-mobile">Project Reactor 切换线程时的内存溢出问题</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#comments', function() {
+      var light = 'github-light';
+      var dark = 'github-dark';
+      var schema = document.documentElement.getAttribute('data-user-color-scheme');
+      if (schema === 'dark') {
+        schema = dark;
+      } else {
+        schema = light;
+      }
+      window.UtterancesThemeLight = light;
+      window.UtterancesThemeDark = dark;
+      var s = document.createElement('script');
+      s.setAttribute('src', 'https://utteranc.es/client.js');
+      s.setAttribute('repo', 'switchYello/switchYello.github.io');
+      s.setAttribute('issue-term', 'url');
+      
+      s.setAttribute('label', 'utterances');
+      
+      s.setAttribute('theme', schema);
+      s.setAttribute('crossorigin', 'anonymous');
+      document.getElementById('comments').appendChild(s);
+    })
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo强力驱动</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script>
+(() => {
+  const brand = document.querySelector('#navbar .navbar-brand');
+  const heading = document.querySelector('#subtitle');
+  if (!brand || !heading) return;
+  const title = heading.dataset.typedText || heading.textContent.trim();
+  if (!title) return;
+
+  const label = document.createElement('span');
+  label.className = 'reading-title';
+  label.textContent = label.title = title;
+  brand.after(label);
+  const nav = brand.closest('nav');
+  const update = () => {
+    const pastTitle = heading.getBoundingClientRect().bottom <= nav.offsetHeight;
+    nav.classList.toggle('reading-post', pastTitle && window.scrollY > 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script><!-- hexo injector body_end end --></body>
+</html>

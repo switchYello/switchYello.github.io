@@ -4,6 +4,37 @@
   
   
   <entry>
+    <title>Claude Code CLI 安装</title>
+    <link href="/2489813793.html"/>
+    <url>/2489813793.html</url>
+    
+    <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>Claude Code CLI 可以通过 npm 安装。用 nvm 管理 Node.js，再用 npm 安装指定版本的 Claude Code，这样版本可控、切换方便，也方便关闭自动更新、固定在一个稳定版本上。</p><span id="more"></span><h2 id="一、nvm-的安装与镜像配置"><a href="#一、nvm-的安装与镜像配置" class="headerlink" title="一、nvm 的安装与镜像配置"></a>一、nvm 的安装与镜像配置</h2><h3 id="1-Windows：nvm-windows"><a href="#1-Windows：nvm-windows" class="headerlink" title="1. Windows：nvm-windows"></a>1. Windows：nvm-windows</h3><ol><li>如果之前装过 Node.js，先在“控制面板 → 程序和功能”里卸载，并删除残留目录（如 <code>C:\Program Files\nodejs</code>、<code>%AppData%\npm</code>），避免和 nvm 冲突。</li><li>从 <a href="https://github.com/coreybutler/nvm-windows/releases">nvm-windows Releases</a> 下载 <code>nvm-setup.exe</code> 并安装。<ul><li>nvm 安装目录建议不带空格和中文，例如 <code>D:\nvm</code></li><li>Node.js 链接目录（symlink）例如 <code>D:\nodejs</code></li></ul></li><li>重新打开终端，验证：</li></ol><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvm version<br></code></pre></td></tr></table></figure><h3 id="2-macOS-Linux：nvm"><a href="#2-macOS-Linux：nvm" class="headerlink" title="2. macOS &#x2F; Linux：nvm"></a>2. macOS &#x2F; Linux：nvm</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash<br><span class="hljs-comment"># 重新加载 shell 配置</span><br><span class="hljs-built_in">source</span> ~/.bashrc   <span class="hljs-comment"># zsh 用户：source ~/.zshrc</span><br>nvm --version<br></code></pre></td></tr></table></figure><h3 id="3-配置镜像"><a href="#3-配置镜像" class="headerlink" title="3. 配置镜像"></a>3. 配置镜像</h3><p>国内直接从 nodejs.org 下载很慢，可以换成 npmmirror 镜像。</p><p><strong>Windows（nvm-windows）：</strong></p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvm node_mirror https://npmmirror.com/mirrors/node/<br>nvm npm_mirror https://npmmirror.com/mirrors/npm/<br></code></pre></td></tr></table></figure><p>这两条命令会写入 nvm 安装目录下的 <code>settings.txt</code>，也可以直接编辑该文件：</p><figure class="highlight dts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs dts"><span class="hljs-symbol">root:</span> D:\nvm<br><span class="hljs-symbol">path:</span> D:\nodejs<br><span class="hljs-symbol">node_mirror:</span> https:<span class="hljs-comment">//npmmirror.com/mirrors/node/</span><br><span class="hljs-symbol">npm_mirror:</span> https:<span class="hljs-comment">//npmmirror.com/mirrors/npm/</span><br></code></pre></td></tr></table></figure><p>如果需要走代理：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvm proxy http://127.0.0.1:7890<br><span class="hljs-comment"># 取消代理</span><br>nvm proxy none<br></code></pre></td></tr></table></figure><p><strong>macOS &#x2F; Linux（nvm）：</strong> 在 <code>~/.bashrc</code> 或 <code>~/.zshrc</code> 中加入：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">export</span> NVM_NODEJS_ORG_MIRROR=https://npmmirror.com/mirrors/node/<br></code></pre></td></tr></table></figure><h3 id="4-配置-npm-镜像"><a href="#4-配置-npm-镜像" class="headerlink" title="4. 配置 npm 镜像"></a>4. 配置 npm 镜像</h3><p>nvm 镜像只影响 Node.js 本身的下载，npm 安装包还需要单独配置：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com<br>npm config get registry<br></code></pre></td></tr></table></figure><p>需要代理时：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm config <span class="hljs-built_in">set</span> proxy http://127.0.0.1:7890<br>npm config <span class="hljs-built_in">set</span> https-proxy http://127.0.0.1:7890<br><span class="hljs-comment"># 取消代理</span><br>npm config delete proxy<br>npm config delete https-proxy<br></code></pre></td></tr></table></figure><h2 id="二、Node-js-的选择与安装"><a href="#二、Node-js-的选择与安装" class="headerlink" title="二、Node.js 的选择与安装"></a>二、Node.js 的选择与安装</h2><h3 id="1-版本选择"><a href="#1-版本选择" class="headerlink" title="1. 版本选择"></a>1. 版本选择</h3><p>Claude Code 要求 Node.js 18 及以上。建议选择 <strong>LTS（长期支持）版本</strong>，偶数主版本号进入 LTS 后更稳定；不要用奇数版本（Current 版本，生命周期短）。</p><p>查看可安装的版本：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Windows</span><br>nvm list available<br><br><span class="hljs-comment"># macOS / Linux</span><br>nvm ls-remote --lts<br></code></pre></td></tr></table></figure><h3 id="2-安装与切换"><a href="#2-安装与切换" class="headerlink" title="2. 安装与切换"></a>2. 安装与切换</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 安装某个主版本的最新版</span><br>nvm install 22<br><br><span class="hljs-comment"># 也可以指定完整版本号</span><br>nvm install 22.21.1<br><br><span class="hljs-comment"># 查看已安装的版本</span><br>nvm list        <span class="hljs-comment"># macOS / Linux 也可用 nvm ls</span><br><br><span class="hljs-comment"># 切换版本</span><br>nvm use 22<br><br>node -v<br>npm -v<br></code></pre></td></tr></table></figure><blockquote><p>Windows 下 <code>nvm use</code> 需要创建软链接，如果报权限错误，请用管理员身份打开终端，或开启 Windows 的“开发者模式”。</p></blockquote><h3 id="3-配置默认版本"><a href="#3-配置默认版本" class="headerlink" title="3. 配置默认版本"></a>3. 配置默认版本</h3><ul><li><strong>Windows（nvm-windows）</strong>：<code>nvm use</code> 切换的是全局软链接，切换后对所有新终端生效，执行一次即成为默认版本。</li><li><strong>macOS &#x2F; Linux（nvm）</strong>：<code>nvm use</code> 只对当前终端有效，需要设置默认别名：</li></ul><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvm <span class="hljs-built_in">alias</span> default 22<br></code></pre></td></tr></table></figure><blockquote><p>注意：全局安装的 npm 包是<strong>跟随 Node.js 版本</strong>的。切换到另一个 Node.js 版本后，需要在新版本下重新安装 Claude Code。</p></blockquote><h2 id="三、Claude-Code-CLI-的安装与版本管理"><a href="#三、Claude-Code-CLI-的安装与版本管理" class="headerlink" title="三、Claude Code CLI 的安装与版本管理"></a>三、Claude Code CLI 的安装与版本管理</h2><h3 id="1-查看版本列表"><a href="#1-查看版本列表" class="headerlink" title="1. 查看版本列表"></a>1. 查看版本列表</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 查看 latest / stable 等标签对应的版本</span><br>npm view @anthropic-ai/claude-code dist-tags<br><br><span class="hljs-comment"># 查看全部历史版本</span><br>npm view @anthropic-ai/claude-code versions --json<br><br><span class="hljs-comment"># 查看某个版本的发布时间</span><br>npm view @anthropic-ai/claude-code <span class="hljs-keyword">time</span> --json<br></code></pre></td></tr></table></figure><h3 id="2-下载安装"><a href="#2-下载安装" class="headerlink" title="2. 下载安装"></a>2. 下载安装</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 安装最新版</span><br>npm install -g @anthropic-ai/claude-code@latest<br><br><span class="hljs-comment"># 安装指定版本</span><br>npm install -g @anthropic-ai/claude-code@&lt;版本号&gt;<br><br><span class="hljs-comment"># 验证</span><br>claude --version<br>claude doctor<br></code></pre></td></tr></table></figure><p>注意事项：</p><ul><li><strong>不要使用 <code>sudo npm install -g</code></strong>，容易导致权限问题。用 nvm 安装的 Node.js，全局目录在用户目录下，本身不需要 sudo。</li><li>升级时使用 <code>npm install -g @anthropic-ai/claude-code@latest</code>，<strong>不要用 <code>npm update -g</code></strong>，它受原始安装的 semver 范围限制，不一定会升级到最新版。</li><li>回退版本时，直接安装旧版本号即可覆盖当前版本。</li><li>在 Windows 上，可以直接用 CMD 或 PowerShell 安装 Claude Code，无需预先安装 Git Bash。若要使用 Bash 工具，建议安装 <a href="https://git-scm.com/downloads/win">Git for Windows</a>。未安装 Git for Windows 时，Claude Code 会通过 PowerShell 执行命令。</li></ul><p>安装完成后，在项目目录中执行 <code>claude</code> 启动，首次启动按提示登录即可。</p><h3 id="3-禁止自动更新"><a href="#3-禁止自动更新" class="headerlink" title="3. 禁止自动更新"></a>3. 禁止自动更新</h3><p>Claude Code 默认会在后台自动检查并更新。如果想固定在某个版本，可以在用户配置文件 <code>~/.claude/settings.json</code>（Windows 为 <code>C:\Users\&lt;用户名&gt;\.claude\settings.json</code>）的 <code>env</code> 中加入：</p><figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><br>  <span class="hljs-attr">&quot;env&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">&#123;</span><br>    <span class="hljs-attr">&quot;DISABLE_AUTOUPDATER&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><br>  <span class="hljs-punctuation">&#125;</span><br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure><p>然后执行 <code>claude doctor</code>，<code>Auto-updates</code> 一行显示为 <code>disabled (set by env: DISABLE_AUTOUPDATER)</code> 即表示生效。</p><p>两个相关的环境变量：</p><table><thead><tr><th>变量</th><th>作用</th></tr></thead><tbody><tr><td><code>DISABLE_AUTOUPDATER</code></td><td>只关闭后台自动更新，仍可手动执行 <code>claude update</code> 升级</td></tr><tr><td><code>DISABLE_UPDATES</code></td><td>阻止所有更新途径，包括手动执行的 <code>claude update</code></td></tr></tbody></table><p>一般使用 <code>DISABLE_AUTOUPDATER</code> 即可；需要升级时手动执行 <code>npm install -g @anthropic-ai/claude-code@&lt;版本号&gt;</code>。</p><h2 id="四、命令速查"><a href="#四、命令速查" class="headerlink" title="四、命令速查"></a>四、命令速查</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># nvm</span><br>nvm list available                 <span class="hljs-comment"># Windows：可安装版本</span><br>nvm install 22                     <span class="hljs-comment"># 安装 Node.js</span><br>nvm use 22                         <span class="hljs-comment"># 切换版本</span><br>nvm <span class="hljs-built_in">alias</span> default 22               <span class="hljs-comment"># macOS / Linux：设置默认版本</span><br><br><span class="hljs-comment"># npm 镜像</span><br>npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com<br><br><span class="hljs-comment"># Claude Code</span><br>npm view @anthropic-ai/claude-code dist-tags<br>npm view @anthropic-ai/claude-code versions --json<br>npm install -g @anthropic-ai/claude-code@&lt;版本号&gt;<br>claude --version<br>claude doctor<br></code></pre></td></tr></table></figure>]]></content>
+    
+    
+    <categories>
+      
+      <category>工具</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>Claude Code</tag>
+      
+      <tag>Node.js</tag>
+      
+      <tag>nvm</tag>
+      
+      <tag>npm</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>Project Reactor 切换线程时的内存溢出问题</title>
     <link href="/2533120135.html"/>
     <url>/2533120135.html</url>
@@ -64,33 +95,6 @@
   
   
   <entry>
-    <title>如何删除 Syncthing 中已忽略的文件？</title>
-    <link href="/1745260155.html"/>
-    <url>/1745260155.html</url>
-    
-    <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>记录一下这个问题：</p><p>首先我又两台机器：</p><table><thead><tr><th>机器</th><th>作用</th></tr></thead><tbody><tr><td>PC</td><td>数据发送方</td></tr><tr><td>SERVER</td><td>中转或备份</td></tr></tbody></table><p>现在我有一些数据，先前是从PC同步到SERVER了的，后面我不想同步这些数据了。<br>如果我只是简单的增加忽略模式，那先前已经同步到SERVER上的并不会被删除。<br>按照下面步骤可以实现删除的效果，其实是利用了 <code>恢复本地改变</code> 的功能</p><h2 id="一、操作步骤"><a href="#一、操作步骤" class="headerlink" title="一、操作步骤"></a>一、操作步骤</h2><ol><li>PC端设置为仅发送，确保PC端不会被误删</li><li>SERVER设为仅接收，这很重要，因为我们将依靠恢复本地更改功能进行删除</li><li>在文件夹仍为仅接收的情况下，删除<code>SERVER</code>和<code>PC</code>的忽略模式。如果您只想删除部分文件，则只需删除要删除的文件的忽略模式。</li><li>这时SERVER端会出现”恢复本地改变”按钮，就能将服务器上多余的文件删除了</li><li>恢复先前的忽略模式</li></ol><h2 id="二、原理"><a href="#二、原理" class="headerlink" title="二、原理"></a>二、原理</h2><p>因为我们把SERVER配置的<code>仅接收</code>，并且清除掉SERVER端的忽略模式的情况下，SERVER端就会保证和PC端保持一致，<br>如果服务端少的数据会从PC端补齐，如果SERVER多的数据就会删除。</p><h2 id="三、关于忽略模式"><a href="#三、关于忽略模式" class="headerlink" title="三、关于忽略模式"></a>三、关于忽略模式</h2><p>发送端的忽略模式是保证自己不将这些文件发送出去。<br>接受端的忽略模式是保证自己不接受这些文件。<br>建议配置成一样的，但也可以不一样哦，比如只配置发送端的。</p>]]></content>
-    
-    
-    <categories>
-      
-      <category>搞事情</category>
-      
-    </categories>
-    
-    
-    <tags>
-      
-      <tag>家庭服务器</tag>
-      
-      <tag>文件同步</tag>
-      
-    </tags>
-    
-  </entry>
-  
-  
-  
-  <entry>
     <title>systemd 的两个系统服务目录有什么区别？</title>
     <link href="/3242209425.html"/>
     <url>/3242209425.html</url>
@@ -112,6 +116,33 @@
       <tag>Linux</tag>
       
       <tag>系统服务</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>如何删除 Syncthing 中已忽略的文件？</title>
+    <link href="/1745260155.html"/>
+    <url>/1745260155.html</url>
+    
+    <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>记录一下这个问题：</p><p>首先我又两台机器：</p><table><thead><tr><th>机器</th><th>作用</th></tr></thead><tbody><tr><td>PC</td><td>数据发送方</td></tr><tr><td>SERVER</td><td>中转或备份</td></tr></tbody></table><p>现在我有一些数据，先前是从PC同步到SERVER了的，后面我不想同步这些数据了。<br>如果我只是简单的增加忽略模式，那先前已经同步到SERVER上的并不会被删除。<br>按照下面步骤可以实现删除的效果，其实是利用了 <code>恢复本地改变</code> 的功能</p><h2 id="一、操作步骤"><a href="#一、操作步骤" class="headerlink" title="一、操作步骤"></a>一、操作步骤</h2><ol><li>PC端设置为仅发送，确保PC端不会被误删</li><li>SERVER设为仅接收，这很重要，因为我们将依靠恢复本地更改功能进行删除</li><li>在文件夹仍为仅接收的情况下，删除<code>SERVER</code>和<code>PC</code>的忽略模式。如果您只想删除部分文件，则只需删除要删除的文件的忽略模式。</li><li>这时SERVER端会出现”恢复本地改变”按钮，就能将服务器上多余的文件删除了</li><li>恢复先前的忽略模式</li></ol><h2 id="二、原理"><a href="#二、原理" class="headerlink" title="二、原理"></a>二、原理</h2><p>因为我们把SERVER配置的<code>仅接收</code>，并且清除掉SERVER端的忽略模式的情况下，SERVER端就会保证和PC端保持一致，<br>如果服务端少的数据会从PC端补齐，如果SERVER多的数据就会删除。</p><h2 id="三、关于忽略模式"><a href="#三、关于忽略模式" class="headerlink" title="三、关于忽略模式"></a>三、关于忽略模式</h2><p>发送端的忽略模式是保证自己不将这些文件发送出去。<br>接受端的忽略模式是保证自己不接受这些文件。<br>建议配置成一样的，但也可以不一样哦，比如只配置发送端的。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搞事情</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>家庭服务器</tag>
+      
+      <tag>文件同步</tag>
       
     </tags>
     
@@ -4036,35 +4067,6 @@
   
   
   <entry>
-    <title>Vert.x Buffer 用法</title>
-    <link href="/815345507.html"/>
-    <url>/815345507.html</url>
-    
-    <content type="html"><![CDATA[<h2 id="一、Buffer-类"><a href="#一、Buffer-类" class="headerlink" title="一、Buffer 类"></a>一、Buffer 类</h2><pre><code class="hljs">vertx的Buffer接口实现类 BufferImpl 对netty的ByteBuf进行封装，隐藏了复杂的读写指针操作，改写了一些基本操作进行改写，如read 操作  -&gt; 移除了write 操作 -&gt; appendget -&gt;  getset -&gt; setcopy -&gt; copyslice-&gt; slice当然方便操作的同时带来的是一点点性能损失。封装的ByteBuf都是Unpoold的，享受不到ByteBuf池带来的好处。</code></pre><h2 id="二、不同类型变量的内存占用"><a href="#二、不同类型变量的内存占用" class="headerlink" title="二、不同类型变量的内存占用"></a>二、不同类型变量的内存占用</h2><pre><code class="hljs">byte 1字节short 2字节medium 3字节int 4字节long 8字节double 8字节其中appendIntLE 表示将 int 的bit反着插入buffer中，appendUnsignedInt 表示插入无符号位的int，将int符号位当成普通bit使用这样getUnsignedInt就必须以long类型来接受了。</code></pre><h2 id="三、创建-Buffer"><a href="#三、创建-Buffer" class="headerlink" title="三、创建 Buffer"></a>三、创建 Buffer</h2><pre><code class="hljs">创建buffer 由Buffer接口的静态方法实现。有以下几个构造工厂方法：Buffer.buffer()；  默认大小为 integer.max的空bufferstatic Buffer buffer(int initialSizeHint)； 指定大小的bufferstatic Buffer buffer(String string)； 将string以u8的编码转成byte[] 再调用下面的构造方法static Buffer buffer(String string, String enc)；将string以指定编码转成byte[]，再调用下面的构造方法static Buffer buffer(byte[] bytes)； 默认integer.max的buffer，写入指定数据static Buffer buffer(ByteBuf byteBuf)； 从netty的bufferBuf中拷贝数据，构造新的buffer</code></pre><h2 id="四、拷贝和切片"><a href="#四、拷贝和切片" class="headerlink" title="四、拷贝和切片"></a>四、拷贝和切片</h2><h3 id="1-拷贝"><a href="#1-拷贝" class="headerlink" title="1. 拷贝"></a>1. 拷贝</h3><pre><code class="hljs">拷贝函数，底层调用netty的ByteBuf的copy方法，复制一个ByteBuf ，再new一个Buffer。新建的Buffer 和原来的没有关系，只是写指针相同，大小相同，内容相同。</code></pre><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">Buffer</span> <span class="hljs-title function_">copy</span><span class="hljs-params">()</span> &#123;<br>   <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BufferImpl</span>(buffer.copy());<br> &#125;<br></code></pre></td></tr></table></figure><h3 id="2-切片"><a href="#2-切片" class="headerlink" title="2. 切片"></a>2. 切片</h3><pre><code class="hljs">切片函数，返回一个原buffer的切片，切片buffer的大小等于切片范围， 底层和原buffer是同一个ButeBuf，因为切片的大小在调用切片函数时，就确定了，所以无法在对切片返回的buffer进行append操作，但可以修改它，这样原buffer也会被修改。</code></pre><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs 底层实现"><br>public Buffer slice() &#123;<br>   return new BufferImpl(buffer.slice());<br> &#125;<br><br><br></code></pre></td></tr></table></figure><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br><br><span class="hljs-type">Buffer</span> <span class="hljs-variable">buffer</span> <span class="hljs-operator">=</span> Buffer.buffer(<span class="hljs-string">&quot;abc&quot;</span>);<br>System.out.println(<span class="hljs-string">&quot;新创建的:&quot;</span> + buffer); <span class="hljs-comment">//此时底层Bytebuf大小为Integer.max，内容为abc</span><br><br><span class="hljs-type">Buffer</span> <span class="hljs-variable">copy</span> <span class="hljs-operator">=</span> buffer.slice(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>); <span class="hljs-comment">//创建切片， 此切片的大小为2 内容为 bc</span><br>System.out.println(<span class="hljs-string">&quot;切片:&quot;</span> + copy);<br><br>copy.setString(<span class="hljs-number">1</span>, <span class="hljs-string">&quot;d&quot;</span>); <span class="hljs-comment">//修改切片第1位，也就是原Buffer的第二位，为d此时切片大小为2 ，内容为bd</span><br>System.out.println(<span class="hljs-string">&quot;修改后的原buffer:&quot;</span> + buffer.toString());  <span class="hljs-comment">//原buffer的内容也跟着变成abd了。</span><br>System.out.println(<span class="hljs-string">&quot;修改后的切片:&quot;</span> + copy); <span class="hljs-comment">//切片变成 bd</span><br><br>copy.appendString(<span class="hljs-string">&quot;e&quot;</span>); <span class="hljs-comment">//这句会报错，因为切片的大小被固定为2，只能修改无法再添加</span><br><br>&#125;<br><br><br></code></pre></td></tr></table></figure><pre><code class="hljs">当然一般用切片只是为了提高性能，不要原buffer 和 切片都进行修改，不然容易把自己搞混了，还有获取的切片大小固定，不能再添加内容了，不然会报错。</code></pre>]]></content>
-    
-    
-    <categories>
-      
-      <category>后端开发</category>
-      
-      <category>Java</category>
-      
-    </categories>
-    
-    
-    <tags>
-      
-      <tag>Java</tag>
-      
-      <tag>Vert.x</tag>
-      
-    </tags>
-    
-  </entry>
-  
-  
-  
-  <entry>
     <title>Vert.x 中的 JsonArray、JsonObject 与 JSON Pointer</title>
     <link href="/1760204374.html"/>
     <url>/1760204374.html</url>
@@ -4086,6 +4088,35 @@
       <tag>Vert.x</tag>
       
       <tag>JSON</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>Vert.x Buffer 用法</title>
+    <link href="/815345507.html"/>
+    <url>/815345507.html</url>
+    
+    <content type="html"><![CDATA[<h2 id="一、Buffer-类"><a href="#一、Buffer-类" class="headerlink" title="一、Buffer 类"></a>一、Buffer 类</h2><pre><code class="hljs">vertx的Buffer接口实现类 BufferImpl 对netty的ByteBuf进行封装，隐藏了复杂的读写指针操作，改写了一些基本操作进行改写，如read 操作  -&gt; 移除了write 操作 -&gt; appendget -&gt;  getset -&gt; setcopy -&gt; copyslice-&gt; slice当然方便操作的同时带来的是一点点性能损失。封装的ByteBuf都是Unpoold的，享受不到ByteBuf池带来的好处。</code></pre><h2 id="二、不同类型变量的内存占用"><a href="#二、不同类型变量的内存占用" class="headerlink" title="二、不同类型变量的内存占用"></a>二、不同类型变量的内存占用</h2><pre><code class="hljs">byte 1字节short 2字节medium 3字节int 4字节long 8字节double 8字节其中appendIntLE 表示将 int 的bit反着插入buffer中，appendUnsignedInt 表示插入无符号位的int，将int符号位当成普通bit使用这样getUnsignedInt就必须以long类型来接受了。</code></pre><h2 id="三、创建-Buffer"><a href="#三、创建-Buffer" class="headerlink" title="三、创建 Buffer"></a>三、创建 Buffer</h2><pre><code class="hljs">创建buffer 由Buffer接口的静态方法实现。有以下几个构造工厂方法：Buffer.buffer()；  默认大小为 integer.max的空bufferstatic Buffer buffer(int initialSizeHint)； 指定大小的bufferstatic Buffer buffer(String string)； 将string以u8的编码转成byte[] 再调用下面的构造方法static Buffer buffer(String string, String enc)；将string以指定编码转成byte[]，再调用下面的构造方法static Buffer buffer(byte[] bytes)； 默认integer.max的buffer，写入指定数据static Buffer buffer(ByteBuf byteBuf)； 从netty的bufferBuf中拷贝数据，构造新的buffer</code></pre><h2 id="四、拷贝和切片"><a href="#四、拷贝和切片" class="headerlink" title="四、拷贝和切片"></a>四、拷贝和切片</h2><h3 id="1-拷贝"><a href="#1-拷贝" class="headerlink" title="1. 拷贝"></a>1. 拷贝</h3><pre><code class="hljs">拷贝函数，底层调用netty的ByteBuf的copy方法，复制一个ByteBuf ，再new一个Buffer。新建的Buffer 和原来的没有关系，只是写指针相同，大小相同，内容相同。</code></pre><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">Buffer</span> <span class="hljs-title function_">copy</span><span class="hljs-params">()</span> &#123;<br>   <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BufferImpl</span>(buffer.copy());<br> &#125;<br></code></pre></td></tr></table></figure><h3 id="2-切片"><a href="#2-切片" class="headerlink" title="2. 切片"></a>2. 切片</h3><pre><code class="hljs">切片函数，返回一个原buffer的切片，切片buffer的大小等于切片范围， 底层和原buffer是同一个ButeBuf，因为切片的大小在调用切片函数时，就确定了，所以无法在对切片返回的buffer进行append操作，但可以修改它，这样原buffer也会被修改。</code></pre><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs 底层实现"><br>public Buffer slice() &#123;<br>   return new BufferImpl(buffer.slice());<br> &#125;<br><br><br></code></pre></td></tr></table></figure><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br><br><span class="hljs-type">Buffer</span> <span class="hljs-variable">buffer</span> <span class="hljs-operator">=</span> Buffer.buffer(<span class="hljs-string">&quot;abc&quot;</span>);<br>System.out.println(<span class="hljs-string">&quot;新创建的:&quot;</span> + buffer); <span class="hljs-comment">//此时底层Bytebuf大小为Integer.max，内容为abc</span><br><br><span class="hljs-type">Buffer</span> <span class="hljs-variable">copy</span> <span class="hljs-operator">=</span> buffer.slice(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>); <span class="hljs-comment">//创建切片， 此切片的大小为2 内容为 bc</span><br>System.out.println(<span class="hljs-string">&quot;切片:&quot;</span> + copy);<br><br>copy.setString(<span class="hljs-number">1</span>, <span class="hljs-string">&quot;d&quot;</span>); <span class="hljs-comment">//修改切片第1位，也就是原Buffer的第二位，为d此时切片大小为2 ，内容为bd</span><br>System.out.println(<span class="hljs-string">&quot;修改后的原buffer:&quot;</span> + buffer.toString());  <span class="hljs-comment">//原buffer的内容也跟着变成abd了。</span><br>System.out.println(<span class="hljs-string">&quot;修改后的切片:&quot;</span> + copy); <span class="hljs-comment">//切片变成 bd</span><br><br>copy.appendString(<span class="hljs-string">&quot;e&quot;</span>); <span class="hljs-comment">//这句会报错，因为切片的大小被固定为2，只能修改无法再添加</span><br><br>&#125;<br><br><br></code></pre></td></tr></table></figure><pre><code class="hljs">当然一般用切片只是为了提高性能，不要原buffer 和 切片都进行修改，不然容易把自己搞混了，还有获取的切片大小固定，不能再添加内容了，不然会报错。</code></pre>]]></content>
+    
+    
+    <categories>
+      
+      <category>后端开发</category>
+      
+      <category>Java</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>Java</tag>
+      
+      <tag>Vert.x</tag>
       
     </tags>
     
@@ -4463,11 +4494,11 @@
   
   
   <entry>
-    <title>MySQL 远程登录与密码设置</title>
-    <link href="/3537035799.html"/>
-    <url>/3537035799.html</url>
+    <title>忘记 MySQL 密码后的处理记录</title>
+    <link href="/2618678352.html"/>
+    <url>/2618678352.html</url>
     
-    <content type="html"><![CDATA[<h2 id="一、MySQL-开启远程登录"><a href="#一、MySQL-开启远程登录" class="headerlink" title="一、MySQL 开启远程登录"></a>一、MySQL 开启远程登录</h2><hr><h2 id="二、连接-MySQL"><a href="#二、连接-MySQL" class="headerlink" title="二、连接 MySQL"></a>二、连接 MySQL</h2><pre><code class="hljs">mysql -uroot -p</code></pre><h2 id="三、切换到-MySQL-数据库"><a href="#三、切换到-MySQL-数据库" class="headerlink" title="三、切换到 MySQL 数据库"></a>三、切换到 MySQL 数据库</h2><pre><code class="hljs">use mysql</code></pre><h2 id="四、查看当前-root-用户-其实就是-user-表的一条记录"><a href="#四、查看当前-root-用户-其实就是-user-表的一条记录" class="headerlink" title="四、查看当前 root 用户,(其实就是 user 表的一条记录)"></a>四、查看当前 root 用户,(其实就是 user 表的一条记录)</h2><pre><code class="hljs">select user,host from user</code></pre><h3 id="1-初始化密码（刚安装可能是没有密码的）"><a href="#1-初始化密码（刚安装可能是没有密码的）" class="headerlink" title="1. 初始化密码（刚安装可能是没有密码的）"></a>1. 初始化密码（刚安装可能是没有密码的）</h3><pre><code class="hljs">#如果没有初始化mysql密码的，可以使用下面语句#旧版本update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;#5.7以后的版本删除了password字段，改为authentication_stringupdate user set authentication_string=password(&#39;123456&#39;) where user=&#39;root&#39; ;</code></pre><h2 id="五、查看-root-这个用户的-host-是不是-‘-’，如果不是则修改为"><a href="#五、查看-root-这个用户的-host-是不是-‘-’，如果不是则修改为" class="headerlink" title="五、查看 root 这个用户的 host 是不是 ‘%’，如果不是则修改为%"></a>五、查看 root 这个用户的 host 是不是 ‘%’，如果不是则修改为%</h2><pre><code class="hljs">#将root用户的host列修改为 ‘%’ ，表示不限制远程连接的ipupdate user set host = &#39;%&#39; where user = &#39;root&#39;# 这里修改如果报“Duplicate entry &#39;%-root&#39; for key &#39;PRIMARY&#39;”的话，请查看表中是不是有多个root用户，可以删除只保留一个root 用户</code></pre><h2 id="六、修改-root-用户的权限"><a href="#六、修改-root-用户的权限" class="headerlink" title="六、修改 root 用户的权限"></a>六、修改 root 用户的权限</h2><pre><code class="hljs">#添加所有权限GRANT ALL PRIVILEGES ON *.* TO &#39;root&#39;@&#39;%&#39;IDENTIFIED BY &#39;mypassword&#39; WITH GRANT OPTION;#刷新权限表FLUSH PRIVILEGES;</code></pre><h2 id="七、开通防火墙的3306-端口，如果是阿里云需要在控制台开放3306-端口"><a href="#七、开通防火墙的3306-端口，如果是阿里云需要在控制台开放3306-端口" class="headerlink" title="七、开通防火墙的3306 端口，如果是阿里云需要在控制台开放3306 端口"></a>七、开通防火墙的3306 端口，如果是阿里云需要在控制台开放3306 端口</h2><h2 id="八、修改-vi-etc-MySQL-my-conf"><a href="#八、修改-vi-etc-MySQL-my-conf" class="headerlink" title="八、修改 vi &#x2F;etc&#x2F;MySQL&#x2F;my.conf"></a>八、修改 vi &#x2F;etc&#x2F;MySQL&#x2F;my.conf</h2><pre><code class="hljs">#如果存在这一行就删除掉，或者将绑定的ip改成0.0.0.0，#如果没有此配置，看一下 /etc/mysql/mysql.conf.d/mysqld.cnf 这个里面删除 bind-address = 127.0.0.1</code></pre><h3 id="1-如果是5-7-版本的-MySQL，请看一下"><a href="#1-如果是5-7-版本的-MySQL，请看一下" class="headerlink" title="1. 如果是5.7 版本的 MySQL，请看一下"></a>1. 如果是5.7 版本的 MySQL，请看一下</h3><pre><code class="hljs">#如果还是不行，请修改以下这个配置文件，找到bind-address/etc/mysql/mysql.conf.d/mysqld.cnf</code></pre><h2 id="九、重启-MySQL"><a href="#九、重启-MySQL" class="headerlink" title="九、重启 MySQL"></a>九、重启 MySQL</h2><pre><code class="hljs">启动mysql：方式一：sudo /etc/init.d/mysql start 方式二：sudo service mysql start停止mysql：方式一：sudo /etc/init.d/mysql stop 方式二：sudo service mysql stop重启mysql：方式一：sudo/etc/init.d/mysql restart方式二：sudo service mysql restart</code></pre>]]></content>
+    <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><pre><code class="hljs">如果密码不小心忘记了，需要重置密码，请按照一下步骤来</code></pre><h2 id="一、vim-etc-my-cnf-加入-skip-grant-tables"><a href="#一、vim-etc-my-cnf-加入-skip-grant-tables" class="headerlink" title="一、vim &#x2F;etc&#x2F;my.cnf 加入 skip-grant-tables"></a>一、vim &#x2F;etc&#x2F;my.cnf 加入 skip-grant-tables</h2><pre><code class="hljs">注意5.7版本以上可能是 /etc/mysql/mysql.conf.d/mysqld.cnf 文件</code></pre><h2 id="二、重启-MySQL-使配置生效"><a href="#二、重启-MySQL-使配置生效" class="headerlink" title="二、重启 MySQL 使配置生效"></a>二、重启 MySQL 使配置生效</h2><pre><code class="hljs">/etc/init.d/mysql restart</code></pre><h2 id="三、无密码登录-MySQL-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）"><a href="#三、无密码登录-MySQL-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）" class="headerlink" title="三、无密码登录 MySQL,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）"></a>三、无密码登录 MySQL,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）</h2><pre><code class="hljs">mysql -uroot -puse mysql#旧版本update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;#5.7以后的版本删除了password字段，改为authentication_stringupdate user set authentication_string=password(&#39;123456&#39;) where user=&#39;root&#39; ;#如果还不可以请百度搜索 mysql5.7 修改密码</code></pre><h2 id="四、删除添加的-skip-grant-tables-这一行"><a href="#四、删除添加的-skip-grant-tables-这一行" class="headerlink" title="四、删除添加的 skip-grant-tables 这一行"></a>四、删除添加的 skip-grant-tables 这一行</h2><h2 id="五、重启-MySQL-恢复正常登录"><a href="#五、重启-MySQL-恢复正常登录" class="headerlink" title="五、重启 MySQL 恢复正常登录"></a>五、重启 MySQL 恢复正常登录</h2>]]></content>
     
     
     <categories>
@@ -4490,11 +4521,11 @@
   
   
   <entry>
-    <title>忘记 MySQL 密码后的处理记录</title>
-    <link href="/2618678352.html"/>
-    <url>/2618678352.html</url>
+    <title>MySQL 远程登录与密码设置</title>
+    <link href="/3537035799.html"/>
+    <url>/3537035799.html</url>
     
-    <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><pre><code class="hljs">如果密码不小心忘记了，需要重置密码，请按照一下步骤来</code></pre><h2 id="一、vim-etc-my-cnf-加入-skip-grant-tables"><a href="#一、vim-etc-my-cnf-加入-skip-grant-tables" class="headerlink" title="一、vim &#x2F;etc&#x2F;my.cnf 加入 skip-grant-tables"></a>一、vim &#x2F;etc&#x2F;my.cnf 加入 skip-grant-tables</h2><pre><code class="hljs">注意5.7版本以上可能是 /etc/mysql/mysql.conf.d/mysqld.cnf 文件</code></pre><h2 id="二、重启-MySQL-使配置生效"><a href="#二、重启-MySQL-使配置生效" class="headerlink" title="二、重启 MySQL 使配置生效"></a>二、重启 MySQL 使配置生效</h2><pre><code class="hljs">/etc/init.d/mysql restart</code></pre><h2 id="三、无密码登录-MySQL-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）"><a href="#三、无密码登录-MySQL-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）" class="headerlink" title="三、无密码登录 MySQL,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）"></a>三、无密码登录 MySQL,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）</h2><pre><code class="hljs">mysql -uroot -puse mysql#旧版本update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;#5.7以后的版本删除了password字段，改为authentication_stringupdate user set authentication_string=password(&#39;123456&#39;) where user=&#39;root&#39; ;#如果还不可以请百度搜索 mysql5.7 修改密码</code></pre><h2 id="四、删除添加的-skip-grant-tables-这一行"><a href="#四、删除添加的-skip-grant-tables-这一行" class="headerlink" title="四、删除添加的 skip-grant-tables 这一行"></a>四、删除添加的 skip-grant-tables 这一行</h2><h2 id="五、重启-MySQL-恢复正常登录"><a href="#五、重启-MySQL-恢复正常登录" class="headerlink" title="五、重启 MySQL 恢复正常登录"></a>五、重启 MySQL 恢复正常登录</h2>]]></content>
+    <content type="html"><![CDATA[<h2 id="一、MySQL-开启远程登录"><a href="#一、MySQL-开启远程登录" class="headerlink" title="一、MySQL 开启远程登录"></a>一、MySQL 开启远程登录</h2><hr><h2 id="二、连接-MySQL"><a href="#二、连接-MySQL" class="headerlink" title="二、连接 MySQL"></a>二、连接 MySQL</h2><pre><code class="hljs">mysql -uroot -p</code></pre><h2 id="三、切换到-MySQL-数据库"><a href="#三、切换到-MySQL-数据库" class="headerlink" title="三、切换到 MySQL 数据库"></a>三、切换到 MySQL 数据库</h2><pre><code class="hljs">use mysql</code></pre><h2 id="四、查看当前-root-用户-其实就是-user-表的一条记录"><a href="#四、查看当前-root-用户-其实就是-user-表的一条记录" class="headerlink" title="四、查看当前 root 用户,(其实就是 user 表的一条记录)"></a>四、查看当前 root 用户,(其实就是 user 表的一条记录)</h2><pre><code class="hljs">select user,host from user</code></pre><h3 id="1-初始化密码（刚安装可能是没有密码的）"><a href="#1-初始化密码（刚安装可能是没有密码的）" class="headerlink" title="1. 初始化密码（刚安装可能是没有密码的）"></a>1. 初始化密码（刚安装可能是没有密码的）</h3><pre><code class="hljs">#如果没有初始化mysql密码的，可以使用下面语句#旧版本update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;#5.7以后的版本删除了password字段，改为authentication_stringupdate user set authentication_string=password(&#39;123456&#39;) where user=&#39;root&#39; ;</code></pre><h2 id="五、查看-root-这个用户的-host-是不是-‘-’，如果不是则修改为"><a href="#五、查看-root-这个用户的-host-是不是-‘-’，如果不是则修改为" class="headerlink" title="五、查看 root 这个用户的 host 是不是 ‘%’，如果不是则修改为%"></a>五、查看 root 这个用户的 host 是不是 ‘%’，如果不是则修改为%</h2><pre><code class="hljs">#将root用户的host列修改为 ‘%’ ，表示不限制远程连接的ipupdate user set host = &#39;%&#39; where user = &#39;root&#39;# 这里修改如果报“Duplicate entry &#39;%-root&#39; for key &#39;PRIMARY&#39;”的话，请查看表中是不是有多个root用户，可以删除只保留一个root 用户</code></pre><h2 id="六、修改-root-用户的权限"><a href="#六、修改-root-用户的权限" class="headerlink" title="六、修改 root 用户的权限"></a>六、修改 root 用户的权限</h2><pre><code class="hljs">#添加所有权限GRANT ALL PRIVILEGES ON *.* TO &#39;root&#39;@&#39;%&#39;IDENTIFIED BY &#39;mypassword&#39; WITH GRANT OPTION;#刷新权限表FLUSH PRIVILEGES;</code></pre><h2 id="七、开通防火墙的3306-端口，如果是阿里云需要在控制台开放3306-端口"><a href="#七、开通防火墙的3306-端口，如果是阿里云需要在控制台开放3306-端口" class="headerlink" title="七、开通防火墙的3306 端口，如果是阿里云需要在控制台开放3306 端口"></a>七、开通防火墙的3306 端口，如果是阿里云需要在控制台开放3306 端口</h2><h2 id="八、修改-vi-etc-MySQL-my-conf"><a href="#八、修改-vi-etc-MySQL-my-conf" class="headerlink" title="八、修改 vi &#x2F;etc&#x2F;MySQL&#x2F;my.conf"></a>八、修改 vi &#x2F;etc&#x2F;MySQL&#x2F;my.conf</h2><pre><code class="hljs">#如果存在这一行就删除掉，或者将绑定的ip改成0.0.0.0，#如果没有此配置，看一下 /etc/mysql/mysql.conf.d/mysqld.cnf 这个里面删除 bind-address = 127.0.0.1</code></pre><h3 id="1-如果是5-7-版本的-MySQL，请看一下"><a href="#1-如果是5-7-版本的-MySQL，请看一下" class="headerlink" title="1. 如果是5.7 版本的 MySQL，请看一下"></a>1. 如果是5.7 版本的 MySQL，请看一下</h3><pre><code class="hljs">#如果还是不行，请修改以下这个配置文件，找到bind-address/etc/mysql/mysql.conf.d/mysqld.cnf</code></pre><h2 id="九、重启-MySQL"><a href="#九、重启-MySQL" class="headerlink" title="九、重启 MySQL"></a>九、重启 MySQL</h2><pre><code class="hljs">启动mysql：方式一：sudo /etc/init.d/mysql start 方式二：sudo service mysql start停止mysql：方式一：sudo /etc/init.d/mysql stop 方式二：sudo service mysql stop重启mysql：方式一：sudo/etc/init.d/mysql restart方式二：sudo service mysql restart</code></pre>]]></content>
     
     
     <categories>
@@ -4664,6 +4695,33 @@
   
   
   <entry>
+    <title>在网页中渲染 Markdown 并高亮代码</title>
+    <link href="/2418605146.html"/>
+    <url>/2418605146.html</url>
+    
+    <content type="html"><![CDATA[<hr><h2 id="一、依赖文件及其作用"><a href="#一、依赖文件及其作用" class="headerlink" title="一、依赖文件及其作用"></a>一、依赖文件及其作用</h2><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td>shoudowm.js</td><td>将markdown文本转成html</td></tr><tr><td>github-markdown.min.css</td><td>将转成html格式的文章美化</td></tr><tr><td>highlight.pack.js</td><td>将转成html格式的文本中的代码进行分析语言，转格式</td></tr><tr><td>highlight.css</td><td>美化文章中的代码段</td></tr></tbody></table><h2 id="二、用法"><a href="#二、用法" class="headerlink" title="二、用法"></a>二、用法</h2><pre><code class="hljs">假设文章是通过ajax 动态获取的，我用的axios。</code></pre><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-comment">//创建showdowm转换器，将后台获取到的markdown文本转成html</span><br><span class="hljs-keyword">var</span> content = <span class="hljs-keyword">new</span> showdown.<span class="hljs-title class_">Converter</span>(&#123;<span class="hljs-attr">tables</span>: <span class="hljs-literal">true</span>&#125;).<span class="hljs-title function_">makeHtml</span>(value.<span class="hljs-property">content</span>);<br><br><span class="hljs-comment">//这里将转换成的html代码段插入页面中，相当于原生js的 innerHTML </span><br><span class="hljs-variable language_">self</span>.<span class="hljs-property">content</span> = content；<br><span class="hljs-comment">//注意需要将插入点元素的class设置成‘markdown-body’，这样github-markdown.min.css才能渲染它</span><br><br><br></code></pre></td></tr></table></figure><pre><code class="hljs">理论上经过上面很简单的两步就可以在页面上看到格式良好的页面了，但是代码块没有高亮显示。</code></pre><h2 id="三、代码高亮"><a href="#三、代码高亮" class="headerlink" title="三、代码高亮"></a>三、代码高亮</h2><pre><code class="hljs">f12观察一下，代码块被包裹在&lt;per&gt;&lt;&gt;code&gt;代码&lt;/code&gt;&lt;/per&gt;中，我们需要另一个工具将其中的代码提取出来，分析出语言，添加不同的css样式</code></pre><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-comment">//因为前面已经引入了 highlight.pack.js 和 highlight.css（这个css可以替换，或者自己修改出喜欢的风格）。</span><br>这里待页面文章插入成功执行<br><br><span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;pre code&#x27;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params">block</span>) &#123;<br>                    hljs.<span class="hljs-title function_">highlightBlock</span>(block);<br>                       &#125;);<br><br><span class="hljs-comment">//也就是选择出页面上的‘pre code’ 调用highlightBlock方法，这个方法由highlight 提供，全自动识别代码类型，高亮显示。高亮规则在css中可调节。</span><br><br><br></code></pre></td></tr></table></figure><h2 id="四、遇到的问题"><a href="#四、遇到的问题" class="headerlink" title="四、遇到的问题"></a>四、遇到的问题</h2><pre><code class="hljs">由于用的vue axios，动态加载的文章，所以在axios请求回调函数中进行操作。转换markdown文本，插入页面，调用页面高亮方法，一气呵成。但是vue插入页面是异步执行的，在运行代码高亮代码时页面上还不存在&#39;pre code&#39;,导致无法将代码高亮显示。这里有两个方法可供选择。1.setTimeout，延迟100毫秒再去操作2.使用vue的nextTick进行操作，nextTick用法自行查询，它的作用就是在页面的渲染完成后才会去执行里面的方法，这样就不会找不到元素了。</code></pre><h2 id="五、资源地址"><a href="#五、资源地址" class="headerlink" title="五、资源地址"></a>五、资源地址</h2><p><a href="https://github.com/showdownjs/showdown">Showdown Github</a></p><p><a href="https://github.com/sindresorhus/github-markdown-css#readme">Github-markdown-css Github</a></p><p><a href="https://highlightjs.org/">highlightjs官网,css也在官网能下载到</a></p><p><a href="https://github.com/highlightjs/highlight.js">highlightjs Github</a></p><pre><code class="hljs">因为世界上语言众多，如果全集中在一个css中，太大了。官网采用定制的方式，需要哪种语言的代码高亮，就选择哪种语言的。可以根据自己需求定制。定制完成后下载下来的文件style目录下有很多风格不同的代码css，都可以尝试一下。如果不满意可以自行修改</code></pre>]]></content>
+    
+    
+    <categories>
+      
+      <category>前端开发</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>Markdown</tag>
+      
+      <tag>前端开发</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>Spring Boot 与 Spring 项目的单元测试</title>
     <link href="/3302245890.html"/>
     <url>/3302245890.html</url>
@@ -4687,33 +4745,6 @@
       <tag>Spring</tag>
       
       <tag>单元测试</tag>
-      
-    </tags>
-    
-  </entry>
-  
-  
-  
-  <entry>
-    <title>在网页中渲染 Markdown 并高亮代码</title>
-    <link href="/2418605146.html"/>
-    <url>/2418605146.html</url>
-    
-    <content type="html"><![CDATA[<hr><h2 id="一、依赖文件及其作用"><a href="#一、依赖文件及其作用" class="headerlink" title="一、依赖文件及其作用"></a>一、依赖文件及其作用</h2><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td>shoudowm.js</td><td>将markdown文本转成html</td></tr><tr><td>github-markdown.min.css</td><td>将转成html格式的文章美化</td></tr><tr><td>highlight.pack.js</td><td>将转成html格式的文本中的代码进行分析语言，转格式</td></tr><tr><td>highlight.css</td><td>美化文章中的代码段</td></tr></tbody></table><h2 id="二、用法"><a href="#二、用法" class="headerlink" title="二、用法"></a>二、用法</h2><pre><code class="hljs">假设文章是通过ajax 动态获取的，我用的axios。</code></pre><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-comment">//创建showdowm转换器，将后台获取到的markdown文本转成html</span><br><span class="hljs-keyword">var</span> content = <span class="hljs-keyword">new</span> showdown.<span class="hljs-title class_">Converter</span>(&#123;<span class="hljs-attr">tables</span>: <span class="hljs-literal">true</span>&#125;).<span class="hljs-title function_">makeHtml</span>(value.<span class="hljs-property">content</span>);<br><br><span class="hljs-comment">//这里将转换成的html代码段插入页面中，相当于原生js的 innerHTML </span><br><span class="hljs-variable language_">self</span>.<span class="hljs-property">content</span> = content；<br><span class="hljs-comment">//注意需要将插入点元素的class设置成‘markdown-body’，这样github-markdown.min.css才能渲染它</span><br><br><br></code></pre></td></tr></table></figure><pre><code class="hljs">理论上经过上面很简单的两步就可以在页面上看到格式良好的页面了，但是代码块没有高亮显示。</code></pre><h2 id="三、代码高亮"><a href="#三、代码高亮" class="headerlink" title="三、代码高亮"></a>三、代码高亮</h2><pre><code class="hljs">f12观察一下，代码块被包裹在&lt;per&gt;&lt;&gt;code&gt;代码&lt;/code&gt;&lt;/per&gt;中，我们需要另一个工具将其中的代码提取出来，分析出语言，添加不同的css样式</code></pre><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-comment">//因为前面已经引入了 highlight.pack.js 和 highlight.css（这个css可以替换，或者自己修改出喜欢的风格）。</span><br>这里待页面文章插入成功执行<br><br><span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;pre code&#x27;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params">block</span>) &#123;<br>                    hljs.<span class="hljs-title function_">highlightBlock</span>(block);<br>                       &#125;);<br><br><span class="hljs-comment">//也就是选择出页面上的‘pre code’ 调用highlightBlock方法，这个方法由highlight 提供，全自动识别代码类型，高亮显示。高亮规则在css中可调节。</span><br><br><br></code></pre></td></tr></table></figure><h2 id="四、遇到的问题"><a href="#四、遇到的问题" class="headerlink" title="四、遇到的问题"></a>四、遇到的问题</h2><pre><code class="hljs">由于用的vue axios，动态加载的文章，所以在axios请求回调函数中进行操作。转换markdown文本，插入页面，调用页面高亮方法，一气呵成。但是vue插入页面是异步执行的，在运行代码高亮代码时页面上还不存在&#39;pre code&#39;,导致无法将代码高亮显示。这里有两个方法可供选择。1.setTimeout，延迟100毫秒再去操作2.使用vue的nextTick进行操作，nextTick用法自行查询，它的作用就是在页面的渲染完成后才会去执行里面的方法，这样就不会找不到元素了。</code></pre><h2 id="五、资源地址"><a href="#五、资源地址" class="headerlink" title="五、资源地址"></a>五、资源地址</h2><p><a href="https://github.com/showdownjs/showdown">Showdown Github</a></p><p><a href="https://github.com/sindresorhus/github-markdown-css#readme">Github-markdown-css Github</a></p><p><a href="https://highlightjs.org/">highlightjs官网,css也在官网能下载到</a></p><p><a href="https://github.com/highlightjs/highlight.js">highlightjs Github</a></p><pre><code class="hljs">因为世界上语言众多，如果全集中在一个css中，太大了。官网采用定制的方式，需要哪种语言的代码高亮，就选择哪种语言的。可以根据自己需求定制。定制完成后下载下来的文件style目录下有很多风格不同的代码css，都可以尝试一下。如果不满意可以自行修改</code></pre>]]></content>
-    
-    
-    <categories>
-      
-      <category>前端开发</category>
-      
-    </categories>
-    
-    
-    <tags>
-      
-      <tag>Markdown</tag>
-      
-      <tag>前端开发</tag>
       
     </tags>
     

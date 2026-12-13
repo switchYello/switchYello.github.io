@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>黄朝雨的个人博客</title><id>https://www.zshell.top/</id>
 <link href="https://www.zshell.top/"/><link rel="self" href="https://www.zshell.top/atom.xml"/>
-<author><name>黄朝雨</name></author><updated>2025-12-01T16:00:00.000Z</updated>
+<author><name>黄朝雨</name></author><updated>2026-12-13T14:56:24.000Z</updated>
+<entry><title>Claude Code CLI 安装</title><id>https://www.zshell.top/2489813793.html</id><link href="https://www.zshell.top/2489813793.html"/>
+      <published>2026-12-13T14:56:24.000Z</published><updated>2026-12-13T14:56:24.000Z</updated>
+      <summary>使用 nvm 管理 Node.js，通过 npm 安装指定版本的 Claude Code CLI，并关闭自动更新</summary></entry>
 <entry><title>Project Reactor 切换线程时的内存溢出问题</title><id>https://www.zshell.top/2533120135.html</id><link href="https://www.zshell.top/2533120135.html"/>
       <published>2025-12-01T16:00:00.000Z</published><updated>2025-12-01T16:00:00.000Z</updated>
       <summary>上游生成的对象很大，即使减少了预取数量，切换线程后仍可能占用大量内存。用示例追踪缓存的位置。</summary></entry>
 <entry><title>使用 Docker macvlan 为容器分配独立 IP</title><id>https://www.zshell.top/2533120124.html</id><link href="https://www.zshell.top/2533120124.html"/>
       <published>2025-05-13T16:00:00.000Z</published><updated>2025-05-13T16:00:00.000Z</updated>
       <summary>希望容器像局域网中的独立设备一样拥有自己的地址，记录 macvlan 网络的配置方式。</summary></entry>
-<entry><title>如何删除 Syncthing 中已忽略的文件？</title><id>https://www.zshell.top/1745260155.html</id><link href="https://www.zshell.top/1745260155.html"/>
-      <published>2025-04-29T16:00:00.000Z</published><updated>2025-04-29T16:00:00.000Z</updated>
-      <summary>同步规则忽略文件后，磁盘上的旧文件仍然存在。记录处理这些残留文件的经历。</summary></entry>
 <entry><title>systemd 的两个系统服务目录有什么区别？</title><id>https://www.zshell.top/3242209425.html</id><link href="https://www.zshell.top/3242209425.html"/>
       <published>2025-04-29T16:00:00.000Z</published><updated>2025-04-29T16:00:00.000Z</updated>
       <summary>对比 /etc/systemd/system 和 /lib/systemd/system，区分本地服务配置与软件包提供的单元文件。</summary></entry>
+<entry><title>如何删除 Syncthing 中已忽略的文件？</title><id>https://www.zshell.top/1745260155.html</id><link href="https://www.zshell.top/1745260155.html"/>
+      <published>2025-04-29T16:00:00.000Z</published><updated>2025-04-29T16:00:00.000Z</updated>
+      <summary>同步规则忽略文件后，磁盘上的旧文件仍然存在。记录处理这些残留文件的经历。</summary></entry>
 <entry><title>最近的反思</title><id>https://www.zshell.top/1880172858.html</id><link href="https://www.zshell.top/1880172858.html"/>
       <published>2024-10-17T16:00:00.000Z</published><updated>2024-10-17T16:00:00.000Z</updated>
       <summary>白天精神不济，晚上回家却迟迟不睡。回顾最近的作息和工作状态，给自己列出几项改变。</summary></entry>
@@ -59,7 +62,4 @@
 <entry><title>Git 通过代理拉取代码（转载）</title><id>https://www.zshell.top/2538332822.html</id><link href="https://www.zshell.top/2538332822.html"/>
       <published>2024-07-13T16:00:00.000Z</published><updated>2024-07-13T16:00:00.000Z</updated>
       <summary>整理 Git 命令行中与代理有关的配置方式，保留原文的转载说明。</summary></entry>
-<entry><title>MyBatis-Plus 拼接 SQL 的三种方式</title><id>https://www.zshell.top/1804476068.html</id><link href="https://www.zshell.top/1804476068.html"/>
-      <published>2024-06-05T16:00:00.000Z</published><updated>2024-06-05T16:00:00.000Z</updated>
-      <summary>把三种构造 SQL 的写法放在一起，比较项目中表达查询条件的不同方式。</summary></entry>
 </feed>
