@@ -324,7 +324,7 @@
                 <pre><code class="hljs">现象是手动cmd窗口中能正常使用git，能正常push到github，但jenkins中使用bat批处理就报此错误
 问题出现的原因是jenkins无法找到user/.ssh/下面的配置，解决方法有两个
 </code></pre>
-<h3 id="方法一，让jenkins的服务以当前用户身份执行"><a href="#方法一，让jenkins的服务以当前用户身份执行" class="headerlink" title="方法一，让jenkins的服务以当前用户身份执行"></a>方法一，让jenkins的服务以当前用户身份执行</h3><ul>
+<h2 id="方法一，让jenkins的服务以当前用户身份执行"><a href="#方法一，让jenkins的服务以当前用户身份执行" class="headerlink" title="方法一，让jenkins的服务以当前用户身份执行"></a>方法一，让jenkins的服务以当前用户身份执行</h2><ul>
 <li>0.打开系统服务</li>
 <li>1.找到jenkins的服务</li>
 <li>2.停止服务</li>
@@ -333,7 +333,7 @@
 <li>5.保存，启动服务</li>
 <li>6.jenkins 就会读取 用户目录下的.&#x2F;ssh&#x2F;known_hosts，发现问题解决</li>
 </ul>
-<h3 id="方法二-复制ssh文件，这样jenkins就能找到ssh密钥了"><a href="#方法二-复制ssh文件，这样jenkins就能找到ssh密钥了" class="headerlink" title="方法二 复制ssh文件，这样jenkins就能找到ssh密钥了"></a>方法二 复制ssh文件，这样jenkins就能找到ssh密钥了</h3><p>将<code>user\.ssh</code>里面的三个文件，复制到 <code>C:\Windows\System32\config\systemprofile\.ssh\</code>文件夹下。<br>分别是 id_rsa，id_rsa.pub，known_hosts</p>
+<h2 id="方法二-复制ssh文件，这样jenkins就能找到ssh密钥了"><a href="#方法二-复制ssh文件，这样jenkins就能找到ssh密钥了" class="headerlink" title="方法二 复制ssh文件，这样jenkins就能找到ssh密钥了"></a>方法二 复制ssh文件，这样jenkins就能找到ssh密钥了</h2><p>将<code>user\.ssh</code>里面的三个文件，复制到 <code>C:\Windows\System32\config\systemprofile\.ssh\</code>文件夹下。<br>分别是 id_rsa，id_rsa.pub，known_hosts</p>
 <p>参考信息：</p>
 <p><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/41780145/setting-jenkins-git-returns-host-key-verification-failed-error">window配置</a></p>
 <p><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/15174194/jenkins-host-key-verification-failed">linux配置</a></p>

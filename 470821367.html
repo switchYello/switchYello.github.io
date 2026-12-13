@@ -323,10 +323,10 @@
               <div class="markdown-body">
                 
                 <p>今天花点时间将博客迁移到gitpage上，下面总结下过程</p>
-<h4 id="1-创建仓库"><a href="#1-创建仓库" class="headerlink" title="1.创建仓库"></a>1.创建仓库</h4><p>这个没什么难度，创建一个[你的名字.github.io]的空白仓库即可</p>
-<h4 id="2-开启gitpage"><a href="#2-开启gitpage" class="headerlink" title="2.开启gitpage"></a>2.开启gitpage</h4><p>在该仓库的设置里，开启gitpage，访问网址[你的名字.github.io]即可访问到空白的页面</p>
-<h4 id="3-搜索下载喜欢的jekyll主题"><a href="#3-搜索下载喜欢的jekyll主题" class="headerlink" title="3.搜索下载喜欢的jekyll主题"></a>3.搜索下载喜欢的jekyll主题</h4><p>一顿百度，最后在知乎上找到一个好看的主题 <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/20223939">帖子链接</a>,于是下载之</p>
-<h4 id="4-修改主题"><a href="#4-修改主题" class="headerlink" title="4.修改主题"></a>4.修改主题</h4><p>解压出来的文件目录如下:</p>
+<h2 id="1-创建仓库"><a href="#1-创建仓库" class="headerlink" title="1. 创建仓库"></a>1. 创建仓库</h2><p>这个没什么难度，创建一个[你的名字.github.io]的空白仓库即可</p>
+<h2 id="2-开启gitpage"><a href="#2-开启gitpage" class="headerlink" title="2. 开启gitpage"></a>2. 开启gitpage</h2><p>在该仓库的设置里，开启gitpage，访问网址[你的名字.github.io]即可访问到空白的页面</p>
+<h2 id="3-搜索下载喜欢的jekyll主题"><a href="#3-搜索下载喜欢的jekyll主题" class="headerlink" title="3. 搜索下载喜欢的jekyll主题"></a>3. 搜索下载喜欢的jekyll主题</h2><p>一顿百度，最后在知乎上找到一个好看的主题 <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/20223939">帖子链接</a>,于是下载之</p>
+<h2 id="4-修改主题"><a href="#4-修改主题" class="headerlink" title="4. 修改主题"></a>4. 修改主题</h2><p>解压出来的文件目录如下:</p>
 <p><img src="/470821367/1.png" srcset="/img/loading.gif" lazyload alt="文件目录"></p>
 <pre><code class="hljs">includes 模板html
 layouts  文章样式模板html
@@ -341,7 +341,7 @@ pwa
 config.yml 主配置
 </code></pre>
 <p>等等 <a target="_blank" rel="noopener" href="https://github.com/Huxpro/huxpro.github.io">仓库地址</a> readme里面有详细解释</p>
-<h4 id="5-将自己的文章转成主题能使用的形式"><a href="#5-将自己的文章转成主题能使用的形式" class="headerlink" title="5.将自己的文章转成主题能使用的形式"></a>5.将自己的文章转成主题能使用的形式</h4><blockquote>
+<h2 id="5-将自己的文章转成主题能使用的形式"><a href="#5-将自己的文章转成主题能使用的形式" class="headerlink" title="5. 将自己的文章转成主题能使用的形式"></a>5. 将自己的文章转成主题能使用的形式</h2><blockquote>
 <p>也就仿照着这个头部将信息填写进去，，上下各用三个横线包住。</p>
 </blockquote>
 <p><img src="/470821367/2.png" srcset="/img/loading.gif" lazyload alt="文章格式"></p>
@@ -359,10 +359,10 @@ tags:
 
 今天是 2019-05-26	#正文
 </code></pre>
-<h4 id="6-本地运行预览"><a href="#6-本地运行预览" class="headerlink" title="6.本地运行预览"></a>6.本地运行预览</h4><p>需要在本地搭建jekyll环境，而jekyll是用ruby开发的</p>
-<h5 id="下载ruby及安装"><a href="#下载ruby及安装" class="headerlink" title="下载ruby及安装"></a>下载ruby及安装</h5><p>这个软件对window兼容不太好，教程参考这个<a target="_blank" rel="noopener" href="https://jekyllrb.com/docs/installation/windows/">Jekyll 官方 Windows 安装与运行指南</a>进行安装</p>
+<h2 id="6-本地运行预览"><a href="#6-本地运行预览" class="headerlink" title="6. 本地运行预览"></a>6. 本地运行预览</h2><p>需要在本地搭建jekyll环境，而jekyll是用ruby开发的</p>
+<h3 id="下载ruby及安装"><a href="#下载ruby及安装" class="headerlink" title="下载ruby及安装"></a>下载ruby及安装</h3><p>这个软件对window兼容不太好，教程参考这个<a target="_blank" rel="noopener" href="https://jekyllrb.com/docs/installation/windows/">Jekyll 官方 Windows 安装与运行指南</a>进行安装</p>
 <p>文件所在的目录下，调用<code>jekyll serve</code>命令测试运行，如果没报错的话，控制台上会显示打开127.0.0.1:4000 就可以访问啦<br>如果报错的话，可以看看下面的内容，或者根据错误信息查询，记得主配置文件config.yml里面的东西要好好看一下，一条一条的看</p>
-<h4 id="7-遇到的问题"><a href="#7-遇到的问题" class="headerlink" title="7.遇到的问题"></a>7.遇到的问题</h4><h5 id="jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404"><a href="#jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404" class="headerlink" title="jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404"></a>jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404</h5><p>解决办法<a target="_blank" rel="noopener" href="http://kael-aiur.com/%E5%85%A5%E9%97%A8%E6%8C%87%E5%BC%95/jekyll%E4%B8%AD%E6%96%87%E6%96%87%E4%BB%B6%E5%90%8D%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88%E9%97%AE%E9%A2%98.html">jekyll中文文件名本地预览问题</a>如下，</p>
+<h2 id="7-遇到的问题"><a href="#7-遇到的问题" class="headerlink" title="7. 遇到的问题"></a>7. 遇到的问题</h2><h3 id="jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404"><a href="#jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404" class="headerlink" title="jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404"></a>jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404</h3><p>解决办法<a target="_blank" rel="noopener" href="http://kael-aiur.com/%E5%85%A5%E9%97%A8%E6%8C%87%E5%BC%95/jekyll%E4%B8%AD%E6%96%87%E6%96%87%E4%BB%B6%E5%90%8D%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88%E9%97%AE%E9%A2%98.html">jekyll中文文件名本地预览问题</a>如下，</p>
 <p>修改安装目录\Ruby22-x64\lib\ruby\2.2.0\webrick\httpservlet下的filehandler.rb文件，建议先备份。</p>
 <p>找到下列两处，添加一句（ + 的一行为添加部分）</p>
 <figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs dns">path = req.path_info.dup.force_encoding<span class="hljs-punctuation">(</span>Encoding.find<span class="hljs-punctuation">(</span><span class="hljs-string">&quot;filesystem&quot;</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><br>+ path.force_encoding<span class="hljs-punctuation">(</span><span class="hljs-string">&quot;UTF-8&quot;</span><span class="hljs-punctuation">)</span> # 加入编码<br>if trailing_pathsep?<span class="hljs-punctuation">(</span>req.path_info<span class="hljs-punctuation">)</span><br></code></pre></td></tr></table></figure>
@@ -370,12 +370,12 @@ tags:
 <figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-keyword">break</span> <span class="hljs-keyword">if</span> <span class="hljs-keyword">base</span> == <span class="hljs-string">&quot;/&quot;</span><br>+ <span class="hljs-keyword">base</span>.<span class="hljs-title function_">force_encoding</span>(<span class="hljs-string">&quot;UTF-8&quot;</span>) # 加入編碼<br><span class="hljs-keyword">break</span> unless <span class="hljs-title class_">File</span>.directory?(<span class="hljs-title class_">File</span>.<span class="hljs-title function_">expand_path</span>(res.filename + <span class="hljs-keyword">base</span>))<br></code></pre></td></tr></table></figure>
 
 <p>然后重启服务器即可jekyll clean &amp;&amp; jekyll s</p>
-<h5 id="报错"><a href="#报错" class="headerlink" title="报错"></a>报错</h5><pre><code class="hljs">Dependency Error: Yikes! It looks like you don’t have jekyll-paginate or one of its dependencies installed. 
+<h3 id="报错"><a href="#报错" class="headerlink" title="报错"></a>报错</h3><pre><code class="hljs">Dependency Error: Yikes! It looks like you don’t have jekyll-paginate or one of its dependencies installed. 
 In order to use Jekyll as currently configured, you’ll need to install this gem. The full error message from Ruby is: ‘cannot load such file – jekyll-paginate’ If you run into trouble,
 	you can find helpful resources at Getting Help
 </code></pre>
 <p>运行<code>gem install jekyll-paginate</code>安装jekyll-paginate即可</p>
-<h4 id="8-上传到github"><a href="#8-上传到github" class="headerlink" title="8.上传到github"></a>8.上传到github</h4><pre><code class="hljs">直接git绑定远程仓库，上传等30s左右就能打开了
+<h2 id="8-上传到github"><a href="#8-上传到github" class="headerlink" title="8. 上传到github"></a>8. 上传到github</h2><pre><code class="hljs">直接git绑定远程仓库，上传等30s左右就能打开了
 
 git remote add origin Urlxxxxxx
 git push origin master

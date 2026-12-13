@@ -416,9 +416,9 @@
 <p><code>WebMvcAutoConfiguration</code>创建<code>RequestMappingHandlerMapperAdapter</code> 时从容器获取了<code>HttpMessageConverters</code>，然后设置到<code>RequestResponseBodyMethodProcessor</code>里面。</p>
 <p>然后<code>RequestResponseBodyMethodProcessor</code>使用<code>Jakson2HttmMessageConverter</code> 处理<code>Controller</code>的返回值，也就实现了根据配置文件来定制返回J<code>Json</code>的行为了。</p>
 <h2 id="完"><a href="#完" class="headerlink" title="完"></a>完</h2><p>但大家一定也遇到入：</p>
-<p>​	配置文件里配置列<code>Jackson</code>但不生效？</p>
-<p>​	自己手动创建<code>ObjectMapper</code>来代替<code>Springboot</code>帮我们创建的，但不生效？</p>
-<p>​	如何做才是最佳实践？</p>
+<p>配置文件里配置列<code>Jackson</code>但不生效？</p>
+<p>自己手动创建<code>ObjectMapper</code>来代替<code>Springboot</code>帮我们创建的，但不生效？</p>
+<p>如何做才是最佳实践？</p>
 <p>下篇讲讲上面三个问题。</p>
 
                 

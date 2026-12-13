@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          157 字
+          172 字
         
       </span>
     
@@ -323,9 +323,9 @@
 </code></pre>
 <h2 id="1-vim-etc-my-cnf-加入skip-grant-tables"><a href="#1-vim-etc-my-cnf-加入skip-grant-tables" class="headerlink" title="1. vim &#x2F;etc&#x2F;my.cnf 加入skip-grant-tables"></a>1. vim &#x2F;etc&#x2F;my.cnf 加入skip-grant-tables</h2><pre><code class="hljs">注意5.7版本以上可能是 /etc/mysql/mysql.conf.d/mysqld.cnf 文件
 </code></pre>
-<h2 id="重启mysql"><a href="#重启mysql" class="headerlink" title="重启mysql"></a>重启mysql</h2><pre><code class="hljs">/etc/init.d/mysql restart
+<h2 id="2-重启-MySQL-使配置生效"><a href="#2-重启-MySQL-使配置生效" class="headerlink" title="2. 重启 MySQL 使配置生效"></a>2. 重启 MySQL 使配置生效</h2><pre><code class="hljs">/etc/init.d/mysql restart
 </code></pre>
-<h2 id="无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）"><a href="#无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）" class="headerlink" title="无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）"></a>无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）</h2><pre><code class="hljs">mysql -uroot -p
+<h2 id="3-无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）"><a href="#3-无密码登录mysql-重设密码-（新版本和旧版本修改密码方式变了，请确定自己的版本）" class="headerlink" title="3. 无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）"></a>3. 无密码登录mysql,重设密码 （新版本和旧版本修改密码方式变了，请确定自己的版本）</h2><pre><code class="hljs">mysql -uroot -p
 use mysql
 
 #旧版本
@@ -336,7 +336,7 @@ update user set authentication_string=password(&#39;123456&#39;) where user=&#39
 
 #如果还不可以请百度搜索 mysql5.7 修改密码
 </code></pre>
-<h2 id="删除添加的skip-grant-tables-这一行"><a href="#删除添加的skip-grant-tables-这一行" class="headerlink" title="删除添加的skip-grant-tables 这一行"></a>删除添加的skip-grant-tables 这一行</h2><h2 id="重启mysql-1"><a href="#重启mysql-1" class="headerlink" title="重启mysql"></a>重启mysql</h2>
+<h2 id="4-删除添加的skip-grant-tables-这一行"><a href="#4-删除添加的skip-grant-tables-这一行" class="headerlink" title="4. 删除添加的skip-grant-tables 这一行"></a>4. 删除添加的skip-grant-tables 这一行</h2><h2 id="5-重启-MySQL-恢复正常登录"><a href="#5-重启-MySQL-恢复正常登录" class="headerlink" title="5. 重启 MySQL 恢复正常登录"></a>5. 重启 MySQL 恢复正常登录</h2>
                 
               </div>
             

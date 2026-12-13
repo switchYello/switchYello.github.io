@@ -282,7 +282,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          928 字
+          926 字
         
       </span>
     
@@ -336,29 +336,29 @@
               <div class="markdown-body">
                 
                 <h2 id="场景1，多用户对同一远程仓库进行提交"><a href="#场景1，多用户对同一远程仓库进行提交" class="headerlink" title="场景1，多用户对同一远程仓库进行提交"></a>场景1，多用户对同一远程仓库进行提交</h2><p>A，B同时从仓库pull下来代码，此时两人代码是一样的。</p>
-<p>​	首先是A，进行了修改</p>
+<p>首先是A，进行了修改</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell">//修改文件a.txt<br>git add a.txt<br>git commit -m &quot;修复bug1&quot;<br></code></pre></td></tr></table></figure>
 
-<p>​	此时A的log是：</p>
+<p>此时A的log是：</p>
 <p><img src="/806832644/image-20200629144439490.png" srcset="/img/loading.gif" lazyload alt="image-20200629144439490"></p>
-<p>​	然后是B进行了修改,并推送到远程分支</p>
+<p>然后是B进行了修改,并推送到远程分支</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs shell">//修改文件a.txt<br>git add a.txt<br>git commit -m &quot;修复bug2&quot;<br><br>//修改文件a.txt<br>git add a.txt<br>git commit -m &quot;修复bug3&quot;<br><br>git push origin master<br></code></pre></td></tr></table></figure>
 
-<p>​	此时B的log是下图两个提交，由于B已经push到远程分支了，远程分支的提交记录是和B一样的。</p>
+<p>此时B的log是下图两个提交，由于B已经push到远程分支了，远程分支的提交记录是和B一样的。</p>
 <p><img src="/806832644/image-20200629144513989.png" srcset="/img/loading.gif" lazyload alt="image-20200629144513989"></p>
-<p>​	然后A想push时，会发现报错了，自己需要先pull合并，再push，于是A</p>
+<p>然后A想push时，会发现报错了，自己需要先pull合并，再push，于是A</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs shell">git pull origin master<br>//解决冲突<br>git add a.txt<br>git commit -m &quot;解决冲突&quot;<br></code></pre></td></tr></table></figure>
 
-<p>​	此时A的log变成了这样</p>
+<p>此时A的log变成了这样</p>
 <p><img src="/806832644/image-20200629144741125.png" srcset="/img/loading.gif" lazyload alt="image-20200629144741125"></p>
-<p>​	这是因为需要把B提交的东西合并过来，所以产生了一个用于解决合并冲突的提交。强迫症觉得很不舒服。</p>
+<p>这是因为需要把B提交的东西合并过来，所以产生了一个用于解决合并冲突的提交。强迫症觉得很不舒服。</p>
 <p>但是如果B提交后，A再拉取代码，在B提交基础上进行开发就不会产生分叉。这里可以使用<code>rebase</code>命令进行<code>变基</code>,将<code>基</code>变成<code>修复bug3</code>的那次提交。</p>
-<p>​	A想到使用变基方法，于是</p>
+<p>A想到使用变基方法，于是</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs shell">git rebase origin/master<br>//解决冲突<br>git add a.txt<br>git rebase --continue<br></code></pre></td></tr></table></figure>
 
-<p>​	 此时提交日志变成这样</p>
+<p>此时提交日志变成这样</p>
 <p><img src="/806832644/image-20200629145328469.png" srcset="/img/loading.gif" lazyload alt="image-20200629145328469"></p>
-<p>​		通过对比上面的提交日志，可以看到<code>修复bug1</code>变成基于<code>修复bug3</code>那次提交，而不是原来那个提交了。这样就解决了分叉。</p>
+<p>通过对比上面的提交日志，可以看到<code>修复bug1</code>变成基于<code>修复bug3</code>那次提交，而不是原来那个提交了。这样就解决了分叉。</p>
 <p><strong>rebase 后面跟的分支名，意思是将当前分支的基线，变成指定的分支。</strong></p>
 <h2 id="场景2，多分支之间的冲突"><a href="#场景2，多分支之间的冲突" class="headerlink" title="场景2，多分支之间的冲突"></a>场景2，多分支之间的冲突</h2><p>A的本地初始版本是这样的</p>
 <p><img src="/806832644/image-20200629145915238.png" srcset="/img/loading.gif" lazyload alt="image-20200629145915238"></p>
@@ -384,7 +384,7 @@
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs shell">git checkout master<br>git merge dev<br></code></pre></td></tr></table></figure>
 
 <p><img src="/806832644/image-20200629152216064.png" srcset="/img/loading.gif" lazyload alt="image-20200629152216064"></p>
-<h2 id="场景3，合并多次提交记录为一次"><a href="#场景3，合并多次提交记录为一次" class="headerlink" title="场景3，合并多次提交记录为一次"></a>场景3，合并多次提交记录为一次</h2><p>​	解决一个问题可能进行了多次提交，但每次提交更改的都比较少，或者是经过反复修改，想在想要将多次提交合并成一个可以这么做。</p>
+<h2 id="场景3，合并多次提交记录为一次"><a href="#场景3，合并多次提交记录为一次" class="headerlink" title="场景3，合并多次提交记录为一次"></a>场景3，合并多次提交记录为一次</h2><p>解决一个问题可能进行了多次提交，但每次提交更改的都比较少，或者是经过反复修改，想在想要将多次提交合并成一个可以这么做。</p>
 <p>起初日志是这样的:</p>
 <p><img src="/806832644/image-20200629154137050.png" srcset="/img/loading.gif" lazyload alt="image-20200629154137050"></p>
 <p>然后问题解决了提交记录就成了这样，中间两次提交都是没有意义的。</p>
@@ -398,7 +398,7 @@
 <p><img src="/806832644/image-20200629154716993.png" srcset="/img/loading.gif" lazyload alt="image-20200629154716993"></p>
 <p>保存后还有一次重写提交日志的机会。保存后的记录成了这样，三次提交汇总成了一次。</p>
 <p><img src="/806832644/image-20200629154850867.png" srcset="/img/loading.gif" lazyload alt="image-20200629154850867"></p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>​	以上就是<code>rebase</code>的基本用法，用好<code>rebase</code>可以让我么的git记录更清晰。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>以上就是<code>rebase</code>的基本用法，用好<code>rebase</code>可以让我么的git记录更清晰。</p>
 
                 
               </div>

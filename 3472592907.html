@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="servlet-mapping-路径配置怎么配，-区别"><a href="#servlet-mapping-路径配置怎么配，-区别" class="headerlink" title="servlet-mapping 路径配置怎么配， / /* 区别"></a>servlet-mapping 路径配置怎么配， <code>/</code> <code>/*</code> 区别</h2><h2 id="1-匹配规则"><a href="#1-匹配规则" class="headerlink" title="1.匹配规则"></a>1.匹配规则</h2><pre><code class="hljs">/xx 表示精准匹配xx路径
+                <h2 id="servlet-mapping-路径配置怎么配，-区别"><a href="#servlet-mapping-路径配置怎么配，-区别" class="headerlink" title="servlet-mapping 路径配置怎么配， / /* 区别"></a>servlet-mapping 路径配置怎么配， <code>/</code> <code>/*</code> 区别</h2><h2 id="1-匹配规则"><a href="#1-匹配规则" class="headerlink" title="1. 匹配规则"></a>1. 匹配规则</h2><pre><code class="hljs">/xx 表示精准匹配xx路径
 
 *.action 表示匹配action为后缀的
 
@@ -328,7 +328,7 @@
 /* 匹配所有路径 优先级小于 /xx这种精准匹配，小于/xx/*这种路径比他更为精准的匹配 大于*.action这种后缀匹配，这将导致一些问题
 </code></pre>
 <hr>
-<h2 id="2-默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp"><a href="#2-默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp" class="headerlink" title="2.默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp"></a>2.默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp</h2><pre><code class="hljs">因为: tomcat容器自带两个servlet，请查看tomcat的web.xml（非项目的），里面写着两个servlet分别是
+<h2 id="2-默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp"><a href="#2-默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp" class="headerlink" title="2. 默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp"></a>2. 默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp</h2><pre><code class="hljs">因为: tomcat容器自带两个servlet，请查看tomcat的web.xml（非项目的），里面写着两个servlet分别是
 
 //默认的servlet 名字叫default
 &lt;servlet&gt;
@@ -364,7 +364,7 @@
 &lt;load-on-startup&gt;3&lt;/load-on-startup&gt;
 &lt;/servlet&gt;
 </code></pre>
-<h2 id="他们拦截路径分别是"><a href="#他们拦截路径分别是" class="headerlink" title="他们拦截路径分别是"></a>他们拦截路径分别是</h2><pre><code class="hljs">&lt;servlet-mapping&gt;
+<h3 id="他们拦截路径分别是"><a href="#他们拦截路径分别是" class="headerlink" title="他们拦截路径分别是"></a>他们拦截路径分别是</h3><pre><code class="hljs">&lt;servlet-mapping&gt;
 &lt;servlet-name&gt;default&lt;/servlet-name&gt;
 &lt;url-pattern&gt;/&lt;/url-pattern&gt;
 &lt;/servlet-mapping&gt;
@@ -379,7 +379,7 @@
 <p>可以看出default servlet 默认情况下处理webapp目录下的静态文件，比如我们放一张图片或一个css文件在webapp目录下可以直接访问<br>  jsp servlet 处理webapp目录下的*.jsp文件，这样我们不用写任何代码就能访问jsp文件</p>
 </blockquote>
 <hr>
-<h2 id="3-配置springmvc，如何不影响静态资源访问"><a href="#3-配置springmvc，如何不影响静态资源访问" class="headerlink" title="3.配置springmvc，如何不影响静态资源访问"></a>3.配置springmvc，如何不影响静态资源访问</h2><h3 id="3-1-配置方式1"><a href="#3-1-配置方式1" class="headerlink" title="3.1 配置方式1"></a>3.1 配置方式1</h3><pre><code class="hljs">&lt;servlet-mapping&gt;
+<h2 id="3-配置springmvc，如何不影响静态资源访问"><a href="#3-配置springmvc，如何不影响静态资源访问" class="headerlink" title="3. 配置springmvc，如何不影响静态资源访问"></a>3. 配置springmvc，如何不影响静态资源访问</h2><h3 id="3-1-配置方式1"><a href="#3-1-配置方式1" class="headerlink" title="3.1 配置方式1"></a>3.1 配置方式1</h3><pre><code class="hljs">&lt;servlet-mapping&gt;
 	&lt;servlet-name&gt;dispatcher&lt;/servlet-name&gt;
 	&lt;url-pattern&gt;*.do&lt;/url-pattern&gt;
 &lt;/servlet-mapping&gt;	
@@ -434,7 +434,7 @@
 	&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
 &lt;/servlet-mapping&gt;
 </code></pre>
-<h4 id="得到结果-请求"><a href="#得到结果-请求" class="headerlink" title="得到结果 请求"></a>得到结果 请求</h4><pre><code class="hljs">localhost/test 		--&gt;A
+<h3 id="得到结果-请求"><a href="#得到结果-请求" class="headerlink" title="得到结果 请求"></a>得到结果 请求</h3><pre><code class="hljs">localhost/test 		--&gt;A
 localhost/test/xyz 	--&gt;A1
 localhost/xyz   	--&gt;D
 localhost/xyz.do    --&gt;D

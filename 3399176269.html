@@ -268,7 +268,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          340 字
+          359 字
         
       </span>
     
@@ -321,9 +321,9 @@
             
               <div class="markdown-body">
                 
-                <p>今天使用<code>maven</code>命令打包<code>springboot</code>项目成可执行<code>jar</code>，总是无法成功。表现为打包的jar包只有项目本身的<code>Class</code>，不包含依赖。</p>
+                <h2 id="打包异常"><a href="#打包异常" class="headerlink" title="打包异常"></a>打包异常</h2><p>今天使用<code>maven</code>命令打包<code>springboot</code>项目成可执行<code>jar</code>，总是无法成功。表现为打包的jar包只有项目本身的<code>Class</code>，不包含依赖。</p>
 <p>但是把项目文件复制到其他目录就能正常使用。后来发现原因是这这样。</p>
-<p>项目是一个多Module项目，父pom中这样写的。</p>
+<h2 id="检查父子模块的插件配置"><a href="#检查父子模块的插件配置" class="headerlink" title="检查父子模块的插件配置"></a>检查父子模块的插件配置</h2><p>项目是一个多Module项目，父pom中这样写的。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">build</span>&gt;</span><br>       <span class="hljs-tag">&lt;<span class="hljs-name">pluginManagement</span>&gt;</span><br>               <span class="hljs-tag">&lt;<span class="hljs-name">plugins</span>&gt;</span><br>                   <span class="hljs-tag">&lt;<span class="hljs-name">plugin</span>&gt;</span><br>                       <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework.boot<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>                       <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-boot-maven-plugin<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>                       <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>2.1.8.RELEASE<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>                       <span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span><br>                           <span class="hljs-tag">&lt;<span class="hljs-name">skip</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">skip</span>&gt;</span><br>                       <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span><br>                       <span class="hljs-tag">&lt;<span class="hljs-name">executions</span>&gt;</span><br>                           <span class="hljs-tag">&lt;<span class="hljs-name">execution</span>&gt;</span><br>                               <span class="hljs-tag">&lt;<span class="hljs-name">goals</span>&gt;</span><br>                                   <span class="hljs-tag">&lt;<span class="hljs-name">goal</span>&gt;</span>repackage<span class="hljs-tag">&lt;/<span class="hljs-name">goal</span>&gt;</span><br>                               <span class="hljs-tag">&lt;/<span class="hljs-name">goals</span>&gt;</span><br>                           <span class="hljs-tag">&lt;/<span class="hljs-name">execution</span>&gt;</span><br>                       <span class="hljs-tag">&lt;/<span class="hljs-name">executions</span>&gt;</span><br>                   <span class="hljs-tag">&lt;/<span class="hljs-name">plugin</span>&gt;</span><br>               <span class="hljs-tag">&lt;/<span class="hljs-name">plugins</span>&gt;</span><br>       <span class="hljs-tag">&lt;/<span class="hljs-name">pluginManagement</span>&gt;</span><br>   <span class="hljs-tag">&lt;/<span class="hljs-name">build</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
 <p>我做的子Module是这样写的。</p>
@@ -332,7 +332,7 @@
 <p>这样问题就产生了，子项目是继承父pom的，这样子项目没有写版本号，但是我没注意看到父pom有一个</p>
 <p><code>&lt;skip&gt;true&lt;/skip&gt;</code>，这个选项的意思是忽略<code>execution</code>，这样插件就不会执行。</p>
 <p>被坑了，弄了好久才注意到父pom这个选项。</p>
-<p>打包命令,顺便跳过测试</p>
+<h2 id="打包命令"><a href="#打包命令" class="headerlink" title="打包命令"></a>打包命令</h2><p>打包命令,顺便跳过测试</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">mvn clean package -Dmaven.test.skip=<span class="hljs-literal">true</span><br></code></pre></td></tr></table></figure>
 
                 

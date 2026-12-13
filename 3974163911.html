@@ -33,8 +33,8 @@
 <meta property="article:modified_time" content="2022-10-26T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
 <meta property="article:tag" content="问题排查">
-<meta property="article:tag" content="监控">
 <meta property="article:tag" content="Prometheus">
+<meta property="article:tag" content="监控">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.zshell.top/3974163911/image-20221027191017888.png">
   
@@ -269,7 +269,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          272 字
+          284 字
         
       </span>
     
@@ -322,14 +322,14 @@
             
               <div class="markdown-body">
                 
-                <p>使用的reslience4j做熔断器，使用prometheus统计熔断器的指标监控，其中有一项指标是访问次数，用来绘制tps折线图。后来发现访问一次会导致指标增加两次。</p>
-<p>​		使用如下方式配置熔断器，并将其绑定到micrometer上。</p>
+                <h2 id="指标重复统计"><a href="#指标重复统计" class="headerlink" title="指标重复统计"></a>指标重复统计</h2><p>使用的 Resilience4j做熔断器，使用prometheus统计熔断器的指标监控，其中有一项指标是访问次数，用来绘制tps折线图。后来发现访问一次会导致指标增加两次。</p>
+<p>使用如下方式配置熔断器，并将其绑定到micrometer上。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">import</span> io.micrometer.core.instrument.MeterRegistry;<br><span class="hljs-keyword">import</span> io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;<br><br><span class="hljs-meta">@Configuration</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">CircuitConfig</span> &#123;<br><br>    <span class="hljs-comment">//micrometer提供,本质上底层还是代理到prometheus上</span><br>    <span class="hljs-meta">@Resource</span><br>    <span class="hljs-keyword">private</span> MeterRegistry meterRegistry;<br><br>    <span class="hljs-meta">@Bean</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">CircuitBreakerRegistry</span> <span class="hljs-title function_">circuitBreakerRegistry</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-type">CircuitBreakerRegistry</span> <span class="hljs-variable">cr</span> <span class="hljs-operator">=</span> CircuitBreakerRegistry.of(circuitConfig());<br>        TaggedCircuitBreakerMetrics.ofCircuitBreakerRegistry(cr).bindTo(meterRegistry);<br>        <span class="hljs-keyword">return</span> cr;<br>    &#125;<br></code></pre></td></tr></table></figure>
 
-<p>​	同时系统引入了spring.cloud的相关组件，其中有一段是这样的。注意看红圈地方，有做了一次绑定，其中的factory中获取到的CircuitBreakerRegistry就是上面代码中配置的CircuitBreakerRegistry。也就是该CircuitBreakerRegistry绑定了两次MeterRegistry。</p>
-<p>​	这也就导致了发生一次调用，指标统计两次。</p>
+<h2 id="检查自动装配"><a href="#检查自动装配" class="headerlink" title="检查自动装配"></a>检查自动装配</h2><p>同时系统引入了spring.cloud的相关组件，其中有一段是这样的。注意看红圈地方，有做了一次绑定，其中的factory中获取到的CircuitBreakerRegistry就是上面代码中配置的CircuitBreakerRegistry。也就是该CircuitBreakerRegistry绑定了两次MeterRegistry。</p>
+<p>这也就导致了发生一次调用，指标统计两次。</p>
 <p><img src="/3974163911/image-20221027191017888.png" srcset="/img/loading.gif" lazyload alt="image-20221027191017888"></p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>​	因为springboot的组件，检测到我们相应类存在时，会自动装配。其中就包含将熔断器绑定到指标监控的参数，而我又做了一次，导致的该问题，后续我将自己绑定的部分去掉了。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>因为springboot的组件，检测到我们相应类存在时，会自动装配。其中就包含将熔断器绑定到指标监控的参数，而我又做了一次，导致的该问题，后续我将自己绑定的部分去掉了。</p>
 
                 
               </div>
@@ -372,9 +372,9 @@
       
         <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/" class="print-no-link">#问题排查</a>
       
-        <a href="/tags/%E7%9B%91%E6%8E%A7/" class="print-no-link">#监控</a>
-      
         <a href="/tags/Prometheus/" class="print-no-link">#Prometheus</a>
+      
+        <a href="/tags/%E7%9B%91%E6%8E%A7/" class="print-no-link">#监控</a>
       
     </div>
   

@@ -322,29 +322,29 @@
             
               <div class="markdown-body">
                 
-                <h3 id="1-前言"><a href="#1-前言" class="headerlink" title="1. 前言"></a>1. 前言</h3><p>最近把博客从jelly迁移到hexo了,个人感觉页面美观了很多。并且插件也多了很多，下面将我操作的过程记录下来。</p>
+                <h2 id="1-前言"><a href="#1-前言" class="headerlink" title="1. 前言"></a>1. 前言</h2><p>最近把博客从jelly迁移到hexo了,个人感觉页面美观了很多。并且插件也多了很多，下面将我操作的过程记录下来。</p>
 <p>hexo是使用node开发的，事先安装好node，版本尽量高一些。</p>
-<h3 id="2-安装hexo"><a href="#2-安装hexo" class="headerlink" title="2. 安装hexo"></a>2. 安装hexo</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">npm install hexo<br></code></pre></td></tr></table></figure>
+<h2 id="2-安装hexo"><a href="#2-安装hexo" class="headerlink" title="2. 安装hexo"></a>2. 安装hexo</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">npm install hexo<br></code></pre></td></tr></table></figure>
 
 <p>这里我没有选择安装到全局</p>
-<h3 id="3-初始化blog"><a href="#3-初始化blog" class="headerlink" title="3. 初始化blog"></a>3. 初始化blog</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell">npx hexo init blog<br>cd blog<br>npm install<br></code></pre></td></tr></table></figure>
+<h2 id="3-初始化blog"><a href="#3-初始化blog" class="headerlink" title="3. 初始化blog"></a>3. 初始化blog</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell">npx hexo init blog<br>cd blog<br>npm install<br></code></pre></td></tr></table></figure>
 
-<h3 id="4-文章迁移"><a href="#4-文章迁移" class="headerlink" title="4. 文章迁移"></a>4. 文章迁移</h3><p>  将文章和图片复制到_post中，同时修改_config.yml配置文件中这行配置，指定文章命名格式</p>
+<h2 id="4-文章迁移"><a href="#4-文章迁移" class="headerlink" title="4. 文章迁移"></a>4. 文章迁移</h2><p>  将文章和图片复制到_post中，同时修改_config.yml配置文件中这行配置，指定文章命名格式</p>
 <blockquote>
 <p>new_post_name: :year-:month-:day-:title.md</p>
 </blockquote>
-<h3 id="5-安装主题"><a href="#5-安装主题" class="headerlink" title="5. 安装主题"></a>5. 安装主题</h3><p> 我选择安装<a target="_blank" rel="noopener" href="https://hexo.fluid-dev.com/docs/guide/#%E6%96%87%E7%AB%A0%E6%91%98%E8%A6%81">fluid主题</a>，安装方式有两种，选择安装方式二，将其源码下载下来放在themes文件夹下，重命令为fluid</p>
+<h2 id="5-安装主题"><a href="#5-安装主题" class="headerlink" title="5. 安装主题"></a>5. 安装主题</h2><p> 我选择安装<a target="_blank" rel="noopener" href="https://hexo.fluid-dev.com/docs/guide/#%E6%96%87%E7%AB%A0%E6%91%98%E8%A6%81">fluid主题</a>，安装方式有两种，选择安装方式二，将其源码下载下来放在themes文件夹下，重命令为fluid</p>
 <p>_config.fluid.yml为主题的配置文件，优先级比themes文件下的_config.fluid.yml高，所以不要改动themes文件夹下的东西，不然后期升级很麻烦</p>
-<h3 id="6-配置"><a href="#6-配置" class="headerlink" title="6. 配置"></a>6. 配置</h3><p> _config.yml中指定主题和语言</p>
+<h2 id="6-配置"><a href="#6-配置" class="headerlink" title="6. 配置"></a>6. 配置</h2><p> _config.yml中指定主题和语言</p>
 <blockquote>
 <p> theme: fluid  # 指定主题<br> language: zh-CN  # 指定语言，会影响主题显示的语言，按需修改</p>
 </blockquote>
-<h3 id="7-创建关于页"><a href="#7-创建关于页" class="headerlink" title="7. 创建关于页"></a>7. 创建关于页</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">npx hexo new page about<br></code></pre></td></tr></table></figure>
+<h2 id="7-创建关于页"><a href="#7-创建关于页" class="headerlink" title="7. 创建关于页"></a>7. 创建关于页</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">npx hexo new page about<br></code></pre></td></tr></table></figure>
 
-<h3 id="8-启动预览"><a href="#8-启动预览" class="headerlink" title="8. 启动预览"></a>8. 启动预览</h3><p>执行 <code>npx hexo clean; npx hexo g; npx hexo s;</code> 编译运行，打开本地4000端口预览下是否能够展示出来，<br>按照fluid主题的配置指南调整博客细节，比如说更换title，更换首页图片等</p>
-<h3 id="9-推送到github"><a href="#9-推送到github" class="headerlink" title="9. 推送到github"></a>9. 推送到github</h3><p><a target="_blank" rel="noopener" href="https://hexo.io/docs/">官方文档发布页</a>中描述了两种方式部署到github,<br>一种是将整个项目推送到github,使用github action编译成博客，<br>一种是将本地编译好的html (整个public目录)推送到github,源码保存在本地。</p>
+<h2 id="8-启动预览"><a href="#8-启动预览" class="headerlink" title="8. 启动预览"></a>8. 启动预览</h2><p>执行 <code>npx hexo clean; npx hexo g; npx hexo s;</code> 编译运行，打开本地4000端口预览下是否能够展示出来，<br>按照fluid主题的配置指南调整博客细节，比如说更换title，更换首页图片等</p>
+<h2 id="9-推送到github"><a href="#9-推送到github" class="headerlink" title="9. 推送到github"></a>9. 推送到github</h2><p><a target="_blank" rel="noopener" href="https://hexo.io/docs/">官方文档发布页</a>中描述了两种方式部署到github,<br>一种是将整个项目推送到github,使用github action编译成博客，<br>一种是将本地编译好的html (整个public目录)推送到github,源码保存在本地。</p>
 <p>我是用了第二种方式,因为我不想将原始的md文件暴露出去,选择安装了 <code>hexo deploy</code>插件,通过执行 <code>npx hexo clean; npx hexo g; npx hexo deploy</code>命令,直接清理\编译\推送一步搞定。</p>
-<h3 id="10-实用插件"><a href="#10-实用插件" class="headerlink" title="10. 实用插件"></a>10. 实用插件</h3><p><a target="_blank" rel="noopener" href="https://hexo.io/plugins/">官方插件页</a>提供了很多插件可以使用,每个插件的文档都比较详细,选择自己需要的即可。我这里用到了</p>
+<h2 id="10-实用插件"><a href="#10-实用插件" class="headerlink" title="10. 实用插件"></a>10. 实用插件</h2><p><a target="_blank" rel="noopener" href="https://hexo.io/plugins/">官方插件页</a>提供了很多插件可以使用,每个插件的文档都比较详细,选择自己需要的即可。我这里用到了</p>
 <ul>
 <li>hexo-generator-sitemap 插件，生成全局网站地图</li>
 <li>hexo-abbrlink 为每篇文章生成唯一链接，这样后面文件名改名后链接也不改变。生成的数字是持久化在文章上的，所以后期文章名称改变了也不影响文章的地址，效果如图。</li>

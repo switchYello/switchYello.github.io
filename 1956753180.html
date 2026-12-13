@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          194 字
+          203 字
         
       </span>
     
@@ -320,7 +320,8 @@
               <div class="markdown-body">
                 
                 <hr>
-<h2 id="假设nginx-安装目录-usr-local-nginx"><a href="#假设nginx-安装目录-usr-local-nginx" class="headerlink" title="假设nginx 安装目录 &#x2F;usr&#x2F;local&#x2F;nginx"></a>假设nginx 安装目录 &#x2F;usr&#x2F;local&#x2F;nginx</h2><h2 id="重新配置nginx"><a href="#重新配置nginx" class="headerlink" title="重新配置nginx"></a>重新配置nginx</h2><pre><code class="hljs">#上篇介绍，解压编译nginx的目录不要删除，从新进入那个目录
+<h2 id="安装目录"><a href="#安装目录" class="headerlink" title="安装目录"></a>安装目录</h2><p>假设nginx 安装目录 &#x2F;usr&#x2F;local&#x2F;nginx</p>
+<h2 id="重新配置nginx"><a href="#重新配置nginx" class="headerlink" title="重新配置nginx"></a>重新配置nginx</h2><pre><code class="hljs">#上篇介绍，解压编译nginx的目录不要删除，从新进入那个目录
 #配置，再原来的基础上，又添加了新的配置，这里是ssl模块
 以前的配置 ./configure --prefix=/usr/local/nginx
 新配置 ./configure --prefix=/usr/local/nginx --with-http_ssl_module
@@ -339,7 +340,8 @@ cp /usr/local/nginx-1.17.0/objs/nginx /usr/local/nginx/sbin/nginx
 </code></pre>
 <h2 id="启动nginx"><a href="#启动nginx" class="headerlink" title="启动nginx"></a>启动nginx</h2><pre><code class="hljs">/usr/local/nginx/sbin/nginx
 </code></pre>
-<h2 id="新模块已生效，可以进行对应的配置，我这里添加了ssl模块，就可以修改配置文件，启用ssl了"><a href="#新模块已生效，可以进行对应的配置，我这里添加了ssl模块，就可以修改配置文件，启用ssl了" class="headerlink" title="新模块已生效，可以进行对应的配置，我这里添加了ssl模块，就可以修改配置文件，启用ssl了"></a>新模块已生效，可以进行对应的配置，我这里添加了ssl模块，就可以修改配置文件，启用ssl了</h2>
+<h2 id="验证新模块"><a href="#验证新模块" class="headerlink" title="验证新模块"></a>验证新模块</h2><p>新模块已生效，可以进行对应的配置，我这里添加了ssl模块，就可以修改配置文件，启用ssl了</p>
+
                 
               </div>
             
@@ -438,9 +440,9 @@ cp /usr/local/nginx-1.17.0/objs/nginx /usr/local/nginx/sbin/nginx
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3507292475.html" title="在 Ubuntu 18 上安装 Nginx">
+                      <a href="/169366740.html" title="用 OpenSSL 生成证书并配置 Nginx">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">在 Ubuntu 18 上安装 Nginx</span>
+                        <span class="hidden-mobile">用 OpenSSL 生成证书并配置 Nginx</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -448,8 +450,8 @@ cp /usr/local/nginx-1.17.0/objs/nginx /usr/local/nginx/sbin/nginx
                   <article class="post-next col-6">
                     
                     
-                      <a href="/106157645.html" title="Maven 引用本地 JAR 包">
-                        <span class="hidden-mobile">Maven 引用本地 JAR 包</span>
+                      <a href="/3507292475.html" title="在 Ubuntu 18 上安装 Nginx">
+                        <span class="hidden-mobile">在 Ubuntu 18 上安装 Nginx</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

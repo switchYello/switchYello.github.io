@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          204 字
+          217 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <p>​	reactor项目中经常会用到Mono.from操作符，主要包含下面四个，他们的返回值如下</p>
+                <h2 id="Mono-from-系列方法的返回值"><a href="#Mono-from-系列方法的返回值" class="headerlink" title="Mono.from 系列方法的返回值"></a>Mono.from 系列方法的返回值</h2><p>reactor项目中经常会用到Mono.from操作符，主要包含下面四个，他们的返回值如下</p>
 <ul>
 <li><pre><code class="hljs">Mono.fromFuture();  		--&gt; MonoCompletionStage
 </code></pre>
@@ -334,10 +334,10 @@
 </code></pre>
 </li>
 </ul>
-<p>​		这几个类的逻辑非常相似，他们有一个共同特点，就是如果supplier返回null时，不会向下游传递，而是直接complete。</p>
+<h2 id="实现逻辑"><a href="#实现逻辑" class="headerlink" title="实现逻辑"></a>实现逻辑</h2><p>这几个类的逻辑非常相似，他们有一个共同特点，就是如果supplier返回null时，不会向下游传递，而是直接complete。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">subscribe</span><span class="hljs-params">(CoreSubscriber&lt;? <span class="hljs-built_in">super</span> T&gt; actual)</span> &#123;<br>	Operators.<span class="hljs-type">MonoSubscriber</span>&lt;T, T&gt;<br>			<span class="hljs-variable">sds</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Operators</span>.MonoSubscriber&lt;&gt;(actual);<br><br>	actual.onSubscribe(sds);<br><br>	<span class="hljs-keyword">if</span> (sds.isCancelled()) &#123;<br>		<span class="hljs-keyword">return</span>;<br>	&#125;<br><br>	<span class="hljs-keyword">try</span> &#123;<br>           <span class="hljs-comment">//获取真实值，如果值为null则直接完成，否则将值传递给下游后完成</span><br>		<span class="hljs-type">T</span> <span class="hljs-variable">t</span> <span class="hljs-operator">=</span> supplier.get();<br>		<span class="hljs-keyword">if</span> (t == <span class="hljs-literal">null</span>) &#123;<br>			sds.onComplete();<br>		&#125;<br>		<span class="hljs-keyword">else</span> &#123;<br>			sds.complete(t);<br>		&#125;<br>	&#125;<br>	<span class="hljs-keyword">catch</span> (Throwable e) &#123;<br>		actual.onError(Operators.onOperatorError(e, actual.currentContext()));<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<p>​	这个特点很有用，特别是搭配Flux嵌套Mono时，可以不用考虑null值的情况。因为Flux是不允许null值的</p>
+<p>这个特点很有用，特别是搭配Flux嵌套Mono时，可以不用考虑null值的情况。因为Flux是不允许null值的</p>
 
                 
               </div>

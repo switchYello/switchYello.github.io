@@ -33,8 +33,8 @@
 <meta property="article:author" content="黄朝雨">
 <meta property="article:tag" content="Spring Boot">
 <meta property="article:tag" content="问题排查">
-<meta property="article:tag" content="Spring MVC">
 <meta property="article:tag" content="跨域">
+<meta property="article:tag" content="Spring MVC">
 <meta name="twitter:card" content="summary_large_image">
   
   
@@ -268,7 +268,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          326 字
+          327 字
         
       </span>
     
@@ -322,16 +322,14 @@
               <div class="markdown-body">
                 
                 <p><code>springboot</code>项目，后台已经配置好允许跨域，但前台仍是报跨域问题无法通过，追踪源码+debug发现原因，这里记录一下。</p>
-<p>案发场景：</p>
-<ol>
+<h2 id="问题场景"><a href="#问题场景" class="headerlink" title="问题场景"></a>问题场景</h2><ol>
 <li>springboot项目。</li>
 <li>已重写<code>WebMvcConfigurationSupport</code>的<code>addCorsMappings(CorsRegistry registry)</code> 方法，并添加了允许跨域的逻辑。</li>
 <li>跨域的原因是在http协议下发送https请求，引起的跨域。</li>
 </ol>
-<p>找到原因：</p>
-<p>查看日志，发现<code>springboot</code>的 <code>DefaultCorsProcessor</code> 这个类对此请求的判断为同源的，没有做处理，就直接放行了。</p>
+<h2 id="排查跨域请求"><a href="#排查跨域请求" class="headerlink" title="排查跨域请求"></a>排查跨域请求</h2><p>查看日志，发现<code>springboot</code>的 <code>DefaultCorsProcessor</code> 这个类对此请求的判断为同源的，没有做处理，就直接放行了。</p>
 <p>明明浏览器发出请求是https，而页面是http为什么框架会判断成同源的呢？？？</p>
-<p>据此联想到出，是因为页面是<code>http</code>的，发送<code>https</code>的请求，浏览器判断是跨域的所以添加了<code>origin</code>头表明请求页面的源地址。</p>
+<p>据此联想到，是因为页面是<code>http</code>的，发送<code>https</code>的请求，浏览器判断是跨域的所以添加了<code>origin</code>头表明请求页面的源地址。</p>
 <p>然而请求到达<code>nginx</code>后，<code>nginx</code>验证<code>https</code>证书等处理后，使用<code>http</code>协议再次将请求发送给<code>tomcat</code>，后台收到的请求实际上是<code>nginx</code>使用<code>http</code>协议发送的请求。</p>
 <p>然后框架处理跨域时发现请求中的<code>origin</code>和<code>host</code>同是http请求不存在跨域问题，也就不做跨域处理。结果返回到浏览器后，浏览器发现没有跨域的响应头，屏蔽掉了结果，导致浏览器报跨域错误。</p>
 
@@ -378,9 +376,9 @@
       
         <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/" class="print-no-link">#问题排查</a>
       
-        <a href="/tags/Spring-MVC/" class="print-no-link">#Spring MVC</a>
-      
         <a href="/tags/%E8%B7%A8%E5%9F%9F/" class="print-no-link">#跨域</a>
+      
+        <a href="/tags/Spring-MVC/" class="print-no-link">#Spring MVC</a>
       
     </div>
   

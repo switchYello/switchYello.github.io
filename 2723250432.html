@@ -335,7 +335,7 @@
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">UUID=09ef634f-5af8-f24e-9497-b668e4fbc413    /mnt/sharefile    ext4    defaults,nofail    0    0<br></code></pre></td></tr></table></figure>
 
 <p>配置完成后先将上面测试用的挂载去掉<br>    umount &#x2F;mnt&#x2F;sharefile<br>然后执行：<br>    mount -a<br>如果没有报错，并且 lsblk 命令再次查看能够挂载成功则说明我们配置的 fstab是没错的。如果报错了或者没有成功则说明fstab配置的有问题，请将备份配置文件还原回去，再检查下是不是配错了，不然可能导致重启后启动不起来。<br>成功后，重启机器磁盘就可以自动挂载上去了。</p>
-<h2 id="3-配置系统"><a href="#3-配置系统" class="headerlink" title="3. 配置系统"></a>3. 配置系统</h2><h3 id="1-配置apt"><a href="#1-配置apt" class="headerlink" title="1.配置apt"></a>1.配置apt</h3><p>编辑 ‘&#x2F;etc&#x2F;apt&#x2F;sources.list’文件，修改为清华apt源,将下面内容替换进去即可，一共四行<br>这里是debian提供的各个国家的镜像站，将地址替换为中国的即可 <code>https://www.debian.org/mirror/list</code></p>
+<h2 id="3-配置系统"><a href="#3-配置系统" class="headerlink" title="3. 配置系统"></a>3. 配置系统</h2><h3 id="1-配置apt"><a href="#1-配置apt" class="headerlink" title="1. 配置apt"></a>1. 配置apt</h3><p>编辑 ‘&#x2F;etc&#x2F;apt&#x2F;sources.list’文件，修改为清华apt源,将下面内容替换进去即可，一共四行<br>这里是debian提供的各个国家的镜像站，将地址替换为中国的即可 <code>https://www.debian.org/mirror/list</code></p>
 <p><strong>bullseye 版本使用这个</strong></p>
 <figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs 1c">deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bullseye main contrib non-free</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bullseye-updates main contrib non-free</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian bullseye-backports main contrib non-free</span><br>deb http<span class="hljs-punctuation">:</span><span class="hljs-comment">//ftp.cn.debian.org/debian/debian-security bullseye-security main contrib non-free</span><br></code></pre></td></tr></table></figure>
 
@@ -356,7 +356,7 @@
 <p>docker仓库镜像在 <code>/etc/docker/daemon.json</code>中修改，不过现在不太好找可用的了。</p>
 <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><br>    <span class="hljs-attr">&quot;registry-mirrors&quot;</span> <span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><br>    <span class="hljs-string">&quot;https://registry.docker-cn.com&quot;</span><span class="hljs-punctuation">,</span><br>    <span class="hljs-string">&quot;http://hub-mirror.c.163.com&quot;</span><br>  <span class="hljs-punctuation">]</span><br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="3-命令提示建议"><a href="#3-命令提示建议" class="headerlink" title="3.命令提示建议"></a>3.命令提示建议</h3><p>当输入命令出现错别字时，会提示 <code>command not found</code>, 通过安装 <code>apt install command-not-found</code>工具（需重新连接shell）后给出建议，效果如下。<br>假设我输入一个不存在的命令lala，会出现如下提示。</p>
+<h3 id="3-命令提示建议"><a href="#3-命令提示建议" class="headerlink" title="3. 命令提示建议"></a>3. 命令提示建议</h3><p>当输入命令出现错别字时，会提示 <code>command not found</code>, 通过安装 <code>apt install command-not-found</code>工具（需重新连接shell）后给出建议，效果如下。<br>假设我输入一个不存在的命令lala，会出现如下提示。</p>
 <figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs vim">root@debian:/root# lala<br>Command <span class="hljs-string">&#x27;lala&#x27;</span> not found, did you mean:<br>  <span class="hljs-keyword">command</span> <span class="hljs-string">&#x27;nala&#x27;</span> from <span class="hljs-keyword">deb</span> nala<br>  <span class="hljs-keyword">command</span> <span class="hljs-string">&#x27;vala&#x27;</span> from <span class="hljs-keyword">deb</span> valac-bin<br>  <span class="hljs-keyword">command</span> <span class="hljs-string">&#x27;lola&#x27;</span> from <span class="hljs-keyword">deb</span> lola<br>Try: apt install &lt;<span class="hljs-keyword">deb</span> name&gt;<br></code></pre></td></tr></table></figure>
 
 <p>命令提示,安装这个软件：</p>
@@ -371,7 +371,7 @@
 <li>再开一个端口连接5000 如果能正常连接进去说明配置生效，按照上面的方法将22端口注释掉</li>
 </ol>
 <p>另外debian12以上时，会使用systemd监听了sshd的端口并做的转发，而不是直接用sshd服务，不需要的可以关闭掉。</p>
-<h3 id="5-开启ssh认证日志"><a href="#5-开启ssh认证日志" class="headerlink" title="5.开启ssh认证日志"></a>5.开启ssh认证日志</h3><p>ssh连接的日志会输出到 <code>/var/log/auth.log</code>文件下的，后面要安装的fail2ban也是依赖该文件判定登陆是否成功、失败的次数，如果你没有这个文件可能是缺少了系统日志服务。</p>
+<h3 id="5-开启ssh认证日志"><a href="#5-开启ssh认证日志" class="headerlink" title="5. 开启ssh认证日志"></a>5. 开启ssh认证日志</h3><p>ssh连接的日志会输出到 <code>/var/log/auth.log</code>文件下的，后面要安装的fail2ban也是依赖该文件判定登陆是否成功、失败的次数，如果你没有这个文件可能是缺少了系统日志服务。</p>
 <p>使用命令 <code>ps -ef |grep rsyslogd</code> 查看 rsyslogd是否存在<br>如果不存在 使用 <code>apt install rsyslogd</code> 安装<br>启动服务 <code>systemctl start rsyslog</code><br>这样就可以输出登陆认证日志了</p>
 <h3 id="6-安装fail2ban"><a href="#6-安装fail2ban" class="headerlink" title="6. 安装fail2ban"></a>6. 安装fail2ban</h3><p>  fail2ban可以有效的方式暴力破解的方式，他会监听ssh的登陆日志，就是上面说的 <code>/var/log/auth.log</code>如果密码错误超过一定次数直接封禁ip。建议安装在宿主机上而不是docker里，过程如下。</p>
 <ol>
@@ -406,7 +406,7 @@
 <p>sysstat 是一个工具包,包含有几个很有用的系统检测程序,iostat,mpstat和sar</p>
 <p>iostat用于磁盘I&#x2F;O分区的统计信息.可以用来分析磁盘I&#x2F;O,带宽等信息<br>    iostat -m 2，没2秒输出一次信息，以MB为单位展示（默认KB）</p>
 <p>mpstat用于输出CPU的各种统计信息. 可以用来分析程序运行时在内核态和用户态的工作情况  </p>
-<p>sar用于定时搜集系统的各种状态信息.然后可以对系统各个时间点的状态进行监控  </p>
+<p>sar用于定时搜集系统的各种状态信息.然后可以对系统各个时间点的状态进行监控</p>
 
                 
               </div>

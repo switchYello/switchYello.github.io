@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          295 字
+          294 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <p>​	首先要求服务器内核版本 &gt; 4.9,通过命令<code>uname -a</code>查看内核版本。如果内核版本小，请升级内核吧，不同发行版本升级方式不太一样，自行搜索。</p>
+                <p>首先要求服务器内核版本 &gt; 4.9,通过命令<code>uname -a</code>查看内核版本。如果内核版本小，请升级内核吧，不同发行版本升级方式不太一样，自行搜索。</p>
 <h2 id="一，开启bbr"><a href="#一，开启bbr" class="headerlink" title="一，开启bbr"></a>一，开启bbr</h2><p>在这里前提是内核版本 &gt; 4.9, bbr是自带的，我们只要开启即可。</p>
 <p>修改系统变量：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs shell">echo &quot;net.core.default_qdisc=fq&quot; &gt;&gt; /etc/sysctl.conf<br>echo &quot;net.ipv4.tcp_congestion_control=bbr&quot; &gt;&gt; /etc/sysctl.conf<br></code></pre></td></tr></table></figure>
@@ -333,7 +333,7 @@
 <p>执行下面两个命令验证开启结果：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs shell">sysctl net.ipv4.tcp_available_congestion_control<br><br><br>lsmod | grep bbr<br><br></code></pre></td></tr></table></figure>
 
-<p>​	应该会返回带有ssr字符的结果，则表示开启成功。</p>
+<p>应该会返回带有ssr字符的结果，则表示开启成功。</p>
 <h2 id="二-，关闭bbr"><a href="#二-，关闭bbr" class="headerlink" title="二 ，关闭bbr"></a>二 ，关闭bbr</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">sed -i <span class="hljs-string">&#x27;/net\.core\.default_qdisc=fq/d&#x27;</span> /etc/sysctl.conf</span><br><span class="hljs-meta prompt_">$ </span><span class="language-bash">sed -i <span class="hljs-string">&#x27;/net\.ipv4\.tcp_congestion_control=bbr/d&#x27;</span> /etc/sysctl.conf</span><br><span class="hljs-meta prompt_">$ </span><span class="language-bash">sysctl -p</span><br></code></pre></td></tr></table></figure>
 
 <p>关闭后需要重启服务器才行，使用上面的命令验证关闭结果。</p>

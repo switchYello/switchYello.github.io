@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          162 字
+          160 字
         
       </span>
     
@@ -320,12 +320,12 @@
             
               <div class="markdown-body">
                 
-                <h2 id="mysql-存emoji表情-使用mybatis-读取写入"><a href="#mysql-存emoji表情-使用mybatis-读取写入" class="headerlink" title="mysql 存emoji表情,使用mybatis 读取写入"></a>mysql 存emoji表情,使用mybatis 读取写入</h2><h2 id="设置mysql编码"><a href="#设置mysql编码" class="headerlink" title="设置mysql编码"></a>设置mysql编码</h2><p>​        首先把<code>mysql</code>对应的行的编码改成<code>utf8mb4</code>,不用改整个表或库,只需改这一行的编码格式就可以了<br>我是通过<code>navicat</code>修改的.</p>
-<h2 id="驱动版本"><a href="#驱动版本" class="headerlink" title="驱动版本"></a>驱动版本</h2><p>​         数据库连接驱动最低版本 5.1.47，经测试低于这个版本，不能成功。</p>
-<h2 id="设置数据库连接"><a href="#设置数据库连接" class="headerlink" title="设置数据库连接"></a>设置数据库连接</h2><p>​        连接内设置编码</p>
+                <h2 id="mysql-存emoji表情-使用mybatis-读取写入"><a href="#mysql-存emoji表情-使用mybatis-读取写入" class="headerlink" title="mysql 存emoji表情,使用mybatis 读取写入"></a>mysql 存emoji表情,使用mybatis 读取写入</h2><h2 id="设置mysql编码"><a href="#设置mysql编码" class="headerlink" title="设置mysql编码"></a>设置mysql编码</h2><p>首先把<code>mysql</code>对应的行的编码改成<code>utf8mb4</code>,不用改整个表或库,只需改这一行的编码格式就可以了<br>我是通过<code>navicat</code>修改的.</p>
+<h2 id="驱动版本"><a href="#驱动版本" class="headerlink" title="驱动版本"></a>驱动版本</h2><p>数据库连接驱动最低版本 5.1.47，经测试低于这个版本，不能成功。</p>
+<h2 id="设置数据库连接"><a href="#设置数据库连接" class="headerlink" title="设置数据库连接"></a>设置数据库连接</h2><p>连接内设置编码</p>
 <figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs properties"><span class="hljs-attr">jdbc</span>:<span class="hljs-string">mysql://127.0.0.1/testuseUnicode=true&amp;characterEncoding=UTF8&amp;mysqlEncoding=utf8</span><br></code></pre></td></tr></table></figure>
 
-<h2 id="配置连接池参数"><a href="#配置连接池参数" class="headerlink" title="配置连接池参数"></a>配置连接池参数</h2><p>​        每个连接吃都有init参数,Springboot + hikari可以这么配置</p>
+<h2 id="配置连接池参数"><a href="#配置连接池参数" class="headerlink" title="配置连接池参数"></a>配置连接池参数</h2><p>每个连接吃都有init参数,Springboot + hikari可以这么配置</p>
 <figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs properties"><span class="hljs-attr">spring.datasource.hikari.connection-init-sql</span>=<span class="hljs-string">set names utf8mb4</span><br></code></pre></td></tr></table></figure>
 
 <p>不出意外应该可以读写emoji表情了。</p>

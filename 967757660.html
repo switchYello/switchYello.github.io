@@ -319,35 +319,35 @@
             
               <div class="markdown-body">
                 
-                <p>​	最近使用Spock做单元测试比较多，但是对其中的Mock理解的比较混乱，今天抽些时间对其中的测试类型做测试，以此来揭示其中的区别。</p>
-<h2 id="认识mocking-和-stubing-和-Spying"><a href="#认识mocking-和-stubing-和-Spying" class="headerlink" title="认识mocking 和 stubing 和 Spying"></a>认识mocking 和 stubing 和 Spying</h2><p>​	mocking翻译成中文就是 “模拟”，stubing翻译成中文就是”存根”，spying翻译成中文就是”间谍”。</p>
+                <p>最近使用Spock做单元测试比较多，但是对其中的Mock理解的比较混乱，今天抽些时间对其中的测试类型做测试，以此来揭示其中的区别。</p>
+<h2 id="认识mocking-和-stubbing-和-Spying"><a href="#认识mocking-和-stubbing-和-Spying" class="headerlink" title="认识mocking 和 stubbing 和 Spying"></a>认识mocking 和 stubbing 和 Spying</h2><p>mocking翻译成中文就是 “模拟”，stubbing翻译成中文就是”存根”，spying翻译成中文就是”间谍”。</p>
 <ul>
 <li>模拟拥有的能力是：对方法调用进行验证，在spock中表现形式如下。</li>
 </ul>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs groovy"><span class="hljs-number">1</span> * subscriber.receive(<span class="hljs-string">&quot;hello&quot;</span>)<br><br><span class="hljs-number">1</span> * subscriber.receive(<span class="hljs-string">&quot;hello&quot;</span>)<br>|   |          |       |<br>    |   |          |       目标参数<br>|   |          目标方法<br>|   目标 Mock 对象<br>调用次数<br></code></pre></td></tr></table></figure>
 
-<p>​	这就是’模拟’的能力，它的关注点是方法调用次数，调用参数等等的判断，这里不做赘述。</p>
+<p>这就是’模拟’的能力，它的关注点是方法调用次数，调用参数等等的判断，这里不做赘述。</p>
 <ul>
 <li>存根拥有的能力是：控制对象的返回值，在spock中的表现形式如下。</li>
 </ul>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs groovy">subscriber.receive(<span class="hljs-string">&quot;message1&quot;</span>) &gt;&gt; <span class="hljs-string">&quot;ok&quot;</span><br>subscriber.receive(<span class="hljs-string">&quot;message2&quot;</span>) &gt;&gt; <span class="hljs-string">&quot;fail&quot;</span><br></code></pre></td></tr></table></figure>
 
-<p>​	这就是存根的能力，spock使用 <code>&gt;&gt;</code>作为特征，后面可以返回固定值，或者闭包，或者链式多个值。</p>
+<p>这就是存根的能力，spock使用 <code>&gt;&gt;</code>作为特征，后面可以返回固定值，或者闭包，或者链式多个值。</p>
 <ul>
 <li>间谍的能力是：工作在真实对象和调用方之间</li>
 </ul>
 <p>间谍这个词比较形象，在编程里就是一层代理类，间谍代理真实对象，在调用链路中间做一些事情。</p>
-<p>​	模拟+存根</p>
+<p>模拟+存根</p>
 <p>同时使用模拟+存根也是可以的，在spock中是下面这种写法。这种写法下模拟和存根的效果是同时生效的。</p>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs groovy"><span class="hljs-number">1</span> * subscriber.receive(<span class="hljs-string">&quot;message1&quot;</span>) &gt;&gt; <span class="hljs-string">&quot;ok&quot;</span><br></code></pre></td></tr></table></figure>
 
-<h2 id="spock中的模拟和存根"><a href="#spock中的模拟和存根" class="headerlink" title="spock中的模拟和存根"></a>spock中的模拟和存根</h2><p>​	spock提供三个方法用于生成mock对象，分别是Mock()，Stub()，Spay()。</p>
+<h2 id="spock中的模拟和存根"><a href="#spock中的模拟和存根" class="headerlink" title="spock中的模拟和存根"></a>spock中的模拟和存根</h2><p>spock提供三个方法用于生成mock对象，分别是Mock()，Stub()，Spay()。</p>
 <p><strong>不要被他们的名字迷惑了，不要以为Mock对应上面的”模拟”能力，Stub对应”存根”能力，Spay对应”间谍”能力，这是不对的。</strong></p>
-<p>​	这三个方法都能返回一个对象，</p>
+<p>这三个方法都能返回一个对象，</p>
 <p>其中Mock()生成的对象，它拥有上面所说的 “模拟”，“存根”两种能力，</p>
 <p>Stub()生成的对象，只拥有上面说的”存根”一种能力</p>
 <p>Spay()生成的对象具有”模拟”，“存根”，“间谍”三种能力</p>
-<h2 id="spock配置类源码解读"><a href="#spock配置类源码解读" class="headerlink" title="spock配置类源码解读"></a>spock配置类源码解读</h2><p>​	请看这三种类型在源码中的枚举定义</p>
+<h2 id="spock配置类源码解读"><a href="#spock配置类源码解读" class="headerlink" title="spock配置类源码解读"></a>spock配置类源码解读</h2><p>请看这三种类型在源码中的枚举定义</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">enum</span> <span class="hljs-title class_">MockNature</span> &#123;<br>  <span class="hljs-comment">/**</span><br><span class="hljs-comment">   * A mock object whose method calls are verified, which instantiates class-based mock objects with Objenesis,</span><br><span class="hljs-comment">   * and whose strategy for responding to unexpected method calls is &#123;<span class="hljs-doctag">@link</span> ZeroOrNullResponse&#125;.</span><br><span class="hljs-comment">   */</span><br>  MOCK(<span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>, ZeroOrNullResponse.INSTANCE),<br><br>  <span class="hljs-comment">/**</span><br><span class="hljs-comment">   * A mock object whose method calls are not verified, which instantiates class-based mock objects with Objenesis,</span><br><span class="hljs-comment">   * and whose strategy for responding to unexpected method calls is &#123;<span class="hljs-doctag">@link</span> EmptyOrDummyResponse&#125;.</span><br><span class="hljs-comment">   */</span><br>  STUB(<span class="hljs-literal">false</span>, <span class="hljs-literal">true</span>, EmptyOrDummyResponse.INSTANCE),<br><br>  <span class="hljs-comment">/**</span><br><span class="hljs-comment">   * A mock object whose method calls are verified, which instantiates class-based mock objects by calling a</span><br><span class="hljs-comment">   * real constructor, and whose strategy for responding to unexpected method calls is &#123;<span class="hljs-doctag">@link</span> CallRealMethodResponse&#125;.</span><br><span class="hljs-comment">   */</span><br>  SPY(<span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>, CallRealMethodResponse.INSTANCE);<br><br>  <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">boolean</span> verified;<br>  <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">boolean</span> useObjenesis;<br>  <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> IDefaultResponse defaultResponse;<br><br>  MockNature(<span class="hljs-type">boolean</span> verified, <span class="hljs-type">boolean</span> useObjenesis, IDefaultResponse defaultResponse) &#123;<br>    <span class="hljs-built_in">this</span>.verified = verified;<br>    <span class="hljs-built_in">this</span>.useObjenesis = useObjenesis;<br>    <span class="hljs-built_in">this</span>.defaultResponse = defaultResponse;<br>  &#125;<br></code></pre></td></tr></table></figure>
 
 <p><code>MockNature</code>对象有三个参数，这三个参数的组合决定了这三种类型的特性。</p>
@@ -386,15 +386,15 @@
 <td>委托给真实对象获取返回值</td>
 </tr>
 </tbody></table>
-<p>​	如上面所说，Stub的<code>verified</code>参数是false，所以它没有”模拟的能力”。Spy的<code>useObjenesis</code>是false，因为要使用构造方法创建被代理对象。</p>
-<p>​	同时他们对待返回值处理策略也不相同，Mock尽量返回null值，Stub尽量返回默认值，Spay不自己处理返回值。</p>
-<h2 id="踩坑记录"><a href="#踩坑记录" class="headerlink" title="踩坑记录"></a>踩坑记录</h2><h3 id="方法mock"><a href="#方法mock" class="headerlink" title="方法mock"></a>方法mock</h3><p>​	单元测试时，我们要对某个方法进行mock，也就是上面说到的”存根”能力。</p>
-<p>​	请看下面的测试案例，when块和then块中均对test方法进行了mock。按照正常人思维要么会报错，要么第一个生效。其实并不是这样。</p>
-<p>​	 按照官方的说法，程序编译时会优先解析then块中的mock，所以then块中优先级更高，when块中的mock不会生效。</p>
+<p>如上面所说，Stub的<code>verified</code>参数是false，所以它没有”模拟的能力”。Spy的<code>useObjenesis</code>是false，因为要使用构造方法创建被代理对象。</p>
+<p>同时他们对待返回值处理策略也不相同，Mock尽量返回null值，Stub尽量返回默认值，Spay不自己处理返回值。</p>
+<h2 id="踩坑记录"><a href="#踩坑记录" class="headerlink" title="踩坑记录"></a>踩坑记录</h2><h3 id="方法mock"><a href="#方法mock" class="headerlink" title="方法mock"></a>方法mock</h3><p>单元测试时，我们要对某个方法进行mock，也就是上面说到的”存根”能力。</p>
+<p>请看下面的测试案例，when块和then块中均对test方法进行了mock。按照正常人思维要么会报错，要么第一个生效。其实并不是这样。</p>
+<p>按照官方的说法，程序编译时会优先解析then块中的mock，所以then块中优先级更高，when块中的mock不会生效。</p>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs groovy"><span class="hljs-meta">@Slf</span>4j<br><span class="hljs-keyword">class</span> <span class="hljs-title class_">TestSpockNoSpring</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Specification</span> &#123;<br><br>    SpockTestService spockTestService = Mock()<br><br>    <span class="hljs-meta">@IgnoreRest</span><br>    <span class="hljs-keyword">def</span> <span class="hljs-string">&quot;test&quot;</span>() &#123;<br>        <span class="hljs-symbol">when:</span><br>        spockTestService.test() &gt;&gt; <span class="hljs-string">&#x27;mock&#x27;</span>		<span class="hljs-comment">//这里优先级比then块中的低</span><br><br>        <span class="hljs-keyword">def</span> doTest = spockTestService.test()<br>        log.info(<span class="hljs-string">&#x27;CallDoTest:&#123;&#125;&#x27;</span>, String.valueOf(doTest))<br><br>        <span class="hljs-symbol">then:</span><br>        spockTestService.test()  &gt;&gt; <span class="hljs-string">&#x27;mock at then&#x27;</span>	<span class="hljs-comment">//这里的mock生效</span><br>    &#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-<h3 id="隐式的mock"><a href="#隐式的mock" class="headerlink" title="隐式的mock"></a>隐式的mock</h3><p>​	看下面这里案例，看起来应该是when中的”存根”能力生效了，then块中的”模拟”能力剩下了，但其实并不是这样。</p>
-<p>​	还记得上面提到，spock支持”模拟”+”存根”同时使用吗，then块中虽然只使用了”模拟”能力，其实隐式的使用了”存根”，then块中的语句隐式转换成了这样 <code>1 * spockTestService.test() &gt;&gt; null</code>。结合上面提到的优先级，所以when块中的mock失效。</p>
+<h3 id="隐式的mock"><a href="#隐式的mock" class="headerlink" title="隐式的mock"></a>隐式的mock</h3><p>看下面这里案例，看起来应该是when中的”存根”能力生效了，then块中的”模拟”能力剩下了，但其实并不是这样。</p>
+<p>还记得上面提到，spock支持”模拟”+”存根”同时使用吗，then块中虽然只使用了”模拟”能力，其实隐式的使用了”存根”，then块中的语句隐式转换成了这样 <code>1 * spockTestService.test() &gt;&gt; null</code>。结合上面提到的优先级，所以when块中的mock失效。</p>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs groovy"><span class="hljs-meta">@Slf</span>4j<br><span class="hljs-keyword">class</span> <span class="hljs-title class_">TestSpockNoSpring</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Specification</span> &#123;<br><br>    SpockTestService spockTestService = Mock()<br><br>    <span class="hljs-meta">@IgnoreRest</span><br>    <span class="hljs-keyword">def</span> <span class="hljs-string">&quot;test&quot;</span>() &#123;<br><br>        <span class="hljs-symbol">when:</span><br>        spockTestService.test() &gt;&gt; <span class="hljs-string">&#x27;mock&#x27;</span>	<span class="hljs-comment">//此mock失效</span><br><br>        <span class="hljs-keyword">def</span> doTest = spockTestService.test()<br>        log.info(<span class="hljs-string">&#x27;CallDoTest:&#123;&#125;&#x27;</span>, String.valueOf(doTest))<br><br>        <span class="hljs-symbol">then:</span><br>        <span class="hljs-number">1</span> * spockTestService.test()<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
                 

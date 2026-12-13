@@ -336,8 +336,8 @@
 <li><p>ServiceBean实现了ApplicationListener接口，其会在监听到事件后，将接口暴漏出去</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">onApplicationEvent</span><span class="hljs-params">(ContextRefreshedEvent event)</span> &#123;<br>    <span class="hljs-keyword">if</span> (!isExported() &amp;&amp; !isUnexported()) &#123;<br>        <span class="hljs-keyword">if</span> (logger.isInfoEnabled()) &#123;<br>            logger.info(<span class="hljs-string">&quot;The service ready on spring started. service: &quot;</span> + getInterface());<br>        &#125;<br>        <span class="hljs-comment">//将接口暴漏出去</span><br>        export();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure></li>
 </ol>
-<h2 id="注意"><a href="#注意" class="headerlink" title="注意"></a>注意</h2><p>​		因为ServiceBean是ApplicationListener接口，spring初始化ApplicationListener时，会将ServiceBean一同初始化了，此时要求其内部的Dubbo类也要初始化，如果其没有初始化，ServiceBean在执行export时会因为找不到类而报错。</p>
-<p>​		因为Dubbo的export是由spring容器的事件触发的，如果是单容器不会有问题，但是如果容器初始化时创建了子容器，而子容器的事件会发送到父容器里面的，导致父容器还没有初始化完成就export了。</p>
+<h2 id="注意"><a href="#注意" class="headerlink" title="注意"></a>注意</h2><p>因为ServiceBean是ApplicationListener接口，spring初始化ApplicationListener时，会将ServiceBean一同初始化了，此时要求其内部的Dubbo类也要初始化，如果其没有初始化，ServiceBean在执行export时会因为找不到类而报错。</p>
+<p>因为Dubbo的export是由spring容器的事件触发的，如果是单容器不会有问题，但是如果容器初始化时创建了子容器，而子容器的事件会发送到父容器里面的，导致父容器还没有初始化完成就export了。</p>
 
                 
               </div>

@@ -342,7 +342,7 @@ appendIntLE 表示将 int 的bit反着插入buffer中，
 appendUnsignedInt 表示插入无符号位的int，将int符号位当成普通bit使用	
 这样getUnsignedInt就必须以long类型来接受了。
 </code></pre>
-<h2 id="1-创建buffer"><a href="#1-创建buffer" class="headerlink" title="1.创建buffer"></a>1.创建buffer</h2><pre><code class="hljs">创建buffer 由Buffer接口的静态方法实现。	有以下几个
+<h2 id="1-创建buffer"><a href="#1-创建buffer" class="headerlink" title="1. 创建buffer"></a>1. 创建buffer</h2><pre><code class="hljs">创建buffer 由Buffer接口的静态方法实现。	有以下几个
 
 构造工厂方法：
 Buffer.buffer()；  默认大小为 integer.max的空buffer
@@ -352,7 +352,7 @@ static Buffer buffer(String string, String enc)；将string以指定编码转成
 static Buffer buffer(byte[] bytes)； 默认integer.max的buffer，写入指定数据
 static Buffer buffer(ByteBuf byteBuf)； 从netty的bufferBuf中拷贝数据，构造新的buffer
 </code></pre>
-<h2 id="2-拷贝和切片"><a href="#2-拷贝和切片" class="headerlink" title="2.拷贝和切片"></a>2.拷贝和切片</h2><h3 id="2-1-拷贝"><a href="#2-1-拷贝" class="headerlink" title="2.1 拷贝"></a>2.1 拷贝</h3><pre><code class="hljs">拷贝函数，底层调用netty的ByteBuf的copy方法，复制一个ByteBuf ，再new一个Buffer。
+<h2 id="2-拷贝和切片"><a href="#2-拷贝和切片" class="headerlink" title="2. 拷贝和切片"></a>2. 拷贝和切片</h2><h3 id="2-1-拷贝"><a href="#2-1-拷贝" class="headerlink" title="2.1 拷贝"></a>2.1 拷贝</h3><pre><code class="hljs">拷贝函数，底层调用netty的ByteBuf的copy方法，复制一个ByteBuf ，再new一个Buffer。
 新建的Buffer 和原来的没有关系，只是写指针相同，大小相同，内容相同。
 </code></pre>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">Buffer</span> <span class="hljs-title function_">copy</span><span class="hljs-params">()</span> &#123;<br>   <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BufferImpl</span>(buffer.copy());<br> &#125;<br></code></pre></td></tr></table></figure>

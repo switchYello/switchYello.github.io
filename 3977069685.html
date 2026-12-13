@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          734 字
+          731 字
         
       </span>
     
@@ -320,9 +320,9 @@
             
               <div class="markdown-body">
                 
-                <p>​		虽然<code>Springboot</code>是开箱即用的，使用<code>Springmvc</code>也是十分简单，但是如何配置才是最好的呢？，看到很多人多它的用法不了解，本文讲一下它的用法。</p>
+                <p>虽然<code>Springboot</code>是开箱即用的，使用<code>Springmvc</code>也是十分简单，但是如何配置才是最好的呢？，看到很多人多它的用法不了解，本文讲一下它的用法。</p>
 <p>将它之前，我们先了解下<strong>什么是<code>Springmvc</code></strong>。</p>
-<p>​	<code>Springmvc</code>是基于<code>servlet</code>体系的开发框架，他由<code>DispatcherServlet</code>拦截请求，根据请求路径使用<code>handlerMapper</code>查找到能执行请求的<code>handler</code>，再由<code>handlerAdapter</code>执行<code>handler</code>。</p>
+<p><code>Springmvc</code>是基于<code>servlet</code>体系的开发框架，他由<code>DispatcherServlet</code>拦截请求，根据请求路径使用<code>handlerMapper</code>查找到能执行请求的<code>handler</code>，再由<code>handlerAdapter</code>执行<code>handler</code>。</p>
 <p>这其中又涉及到了如何映射?，如何解析参数?，如果处理返回值?，如果处理异常?，如果渲染页面?，等一系列问题，但是核心的操作就是下面三个。</p>
 <ol>
 <li><p><code>DispatcherServlet</code> 实现了servlet接口，负责拦截请求</p>
@@ -333,15 +333,15 @@
 </li>
 </ol>
 <p>所以<code>Springboot</code>的自动配置就是将上面的一系列类初始化好，再启动<code>Tomcat</code>，将<code>servlet</code>配置到<code>tomcat</code>里面。</p>
-<h2 id="1-WebMvcConfigurationSupport"><a href="#1-WebMvcConfigurationSupport" class="headerlink" title="1. WebMvcConfigurationSupport"></a>1. WebMvcConfigurationSupport</h2><p>​		打开<code>WebMvcConfigurationSupport</code>类查看代码，我么上面讲到的<code>Springmvc</code>需要的组件全部在此类中定义，并且留了大量的钩子函数，供我们自定义，我们可以继承此类，重写其中的钩子函数，想要修改那部分就找到其中的钩子函数，可以完成定制。</p>
-<p>​		但是这种方式并不好，第一我们继承此类后，Springboot的自动配置就会失效，第二其他类如果想要定制Springmvc就不行了。</p>
-<h2 id="2-EnableWebMvc注解"><a href="#2-EnableWebMvc注解" class="headerlink" title="2.@EnableWebMvc注解"></a>2.@EnableWebMvc注解</h2><p>​		查看该注解的源码其引入了<code>DelegatingWebMvcConfiguration</code>类，这是一个代理类，并且继承<code>WebMvcConfigurationSupport</code>，他能自动查找<code>WebMvcConfigurer</code>，同样能对<code>Springmvc</code>进行定制，并且不止我们自己能能提供<code>WebMvcConfigurer</code>，其他框架也能提供<code>WebMvcConfigurer</code>，多个<code>WebMvcConfigurer</code>可以共存。所以比上面的方法更好。查看<code>WebMvcConfigurer</code>里面的方法，和<code>WebMvcConfigurationSupport</code>非常相似的。</p>
-<h2 id="3-直接实现WebMvcConfigurer接口"><a href="#3-直接实现WebMvcConfigurer接口" class="headerlink" title="3. 直接实现WebMvcConfigurer接口"></a>3. 直接实现<code>WebMvcConfigurer</code>接口</h2><p>​		查看<code>WebMvcAutoConfiguration</code>类，这是<code>Springboot</code>对<code>Springmvc</code>的自动配置类，其中有一个子类<code>EnableWebMvcConfiguration extends DelegatingWebMvcConfiguration</code>，所以即使我么不使用<code>@EnableWebMvc</code>注解，也可以实现配置，并且此类中内置了大量有用的配置。</p>
+<h2 id="1-WebMvcConfigurationSupport"><a href="#1-WebMvcConfigurationSupport" class="headerlink" title="1. WebMvcConfigurationSupport"></a>1. WebMvcConfigurationSupport</h2><p>打开<code>WebMvcConfigurationSupport</code>类查看代码，我么上面讲到的<code>Springmvc</code>需要的组件全部在此类中定义，并且留了大量的钩子函数，供我们自定义，我们可以继承此类，重写其中的钩子函数，想要修改那部分就找到其中的钩子函数，可以完成定制。</p>
+<p>但是这种方式并不好，第一我们继承此类后，Springboot的自动配置就会失效，第二其他类如果想要定制Springmvc就不行了。</p>
+<h2 id="2-EnableWebMvc注解"><a href="#2-EnableWebMvc注解" class="headerlink" title="2. @EnableWebMvc注解"></a>2. @EnableWebMvc注解</h2><p>查看该注解的源码其引入了<code>DelegatingWebMvcConfiguration</code>类，这是一个代理类，并且继承<code>WebMvcConfigurationSupport</code>，他能自动查找<code>WebMvcConfigurer</code>，同样能对<code>Springmvc</code>进行定制，并且不止我们自己能能提供<code>WebMvcConfigurer</code>，其他框架也能提供<code>WebMvcConfigurer</code>，多个<code>WebMvcConfigurer</code>可以共存。所以比上面的方法更好。查看<code>WebMvcConfigurer</code>里面的方法，和<code>WebMvcConfigurationSupport</code>非常相似的。</p>
+<h2 id="3-直接实现WebMvcConfigurer接口"><a href="#3-直接实现WebMvcConfigurer接口" class="headerlink" title="3. 直接实现WebMvcConfigurer接口"></a>3. 直接实现<code>WebMvcConfigurer</code>接口</h2><p>查看<code>WebMvcAutoConfiguration</code>类，这是<code>Springboot</code>对<code>Springmvc</code>的自动配置类，其中有一个子类<code>EnableWebMvcConfiguration extends DelegatingWebMvcConfiguration</code>，所以即使我么不使用<code>@EnableWebMvc</code>注解，也可以实现配置，并且此类中内置了大量有用的配置。</p>
 <p>如默认资源路径配置，<code>OrderedHiddenHttpMethodFilter</code>，<code>OrderedFormContentFilter</code>等。</p>
-<p>​		由于继承了<code>DelegatingWebMvcConfiguration</code>，所以我们想要自定义可以直接实现<code>WebMvcConfigurer</code>接口。</p>
+<p>由于继承了<code>DelegatingWebMvcConfiguration</code>，所以我们想要自定义可以直接实现<code>WebMvcConfigurer</code>接口。</p>
 <p>上面三种方式都可以实现自定义<code>Springmvc</code>，第一种方式是强烈不推荐的，如果不想要<code>WebMvcAutoConfiguration</code>类内默认配置的那些东西，可以使用第二种方式，如果想要默认配置的东西，可以使用第三种方式，建议使用第三种方法，因为默认配置有不少有用的东西。</p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>​		综上所述，配置<code>Springmvc</code>的最优雅方式就是实现<code>WebMvcConfigurer</code>接口，并让工厂扫描到，所有的自定义配置都通过钩子函数完成，不要使用<code>@EnableWebMvc</code>注解，更不要直接继承<code>WebMvcConfigurationSupport</code>类。</p>
-<p>​		另外<code>SpringWebFlux</code>的配置思路和<code>Springmvc</code>基本一致，有兴趣学习webflux的可以顺着mvc的思路思考。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>综上所述，配置<code>Springmvc</code>的最优雅方式就是实现<code>WebMvcConfigurer</code>接口，并让工厂扫描到，所有的自定义配置都通过钩子函数完成，不要使用<code>@EnableWebMvc</code>注解，更不要直接继承<code>WebMvcConfigurationSupport</code>类。</p>
+<p>另外<code>SpringWebFlux</code>的配置思路和<code>Springmvc</code>基本一致，有兴趣学习webflux的可以顺着mvc的思路思考。</p>
 
                 
               </div>
@@ -443,9 +443,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/521069115.html" title="Spring Security 集成 JWT">
+                      <a href="/344497220.html" title="Spring Boot Actuator 使用笔记">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Spring Security 集成 JWT</span>
+                        <span class="hidden-mobile">Spring Boot Actuator 使用笔记</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -453,8 +453,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2775568942.html" title="Spring Cloud OpenFeign 的调用原理">
-                        <span class="hidden-mobile">Spring Cloud OpenFeign 的调用原理</span>
+                      <a href="/521069115.html" title="Spring Security 集成 JWT">
+                        <span class="hidden-mobile">Spring Security 集成 JWT</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

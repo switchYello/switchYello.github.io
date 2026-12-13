@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          305 字
+          310 字
         
       </span>
     
@@ -320,15 +320,20 @@
               <div class="markdown-body">
                 
                 <h2 id="解决-Xshell6-Xftp6-强制升级"><a href="#解决-Xshell6-Xftp6-强制升级" class="headerlink" title="解决 Xshell6|Xftp6 强制升级"></a>解决 Xshell6|Xftp6 强制升级</h2><hr>
-<h3 id="今天打开xftp，发现不让用了，要继续使用此程序，您必须应用最新的更新或使用新版本，必须强制升级，网上找到了xshell5去除强制升级的方法，但是把原文分享的文件替换，却打不开了，应该是xshell5-和sehll6-不兼容导致的"><a href="#今天打开xftp，发现不让用了，要继续使用此程序，您必须应用最新的更新或使用新版本，必须强制升级，网上找到了xshell5去除强制升级的方法，但是把原文分享的文件替换，却打不开了，应该是xshell5-和sehll6-不兼容导致的" class="headerlink" title="今天打开xftp，发现不让用了，要继续使用此程序，您必须应用最新的更新或使用新版本，必须强制升级，网上找到了xshell5去除强制升级的方法，但是把原文分享的文件替换，却打不开了，应该是xshell5 和sehll6 不兼容导致的."></a>今天打开xftp，发现不让用了，<code>要继续使用此程序，您必须应用最新的更新或使用新版本</code>，必须强制升级，网上找到了xshell5去除强制升级的方法，但是把原文分享的文件替换，却打不开了，应该是xshell5 和sehll6 不兼容导致的.</h3><h3 id="按照反编译操作，发现能解决问题，下面将步骤和文件放出"><a href="#按照反编译操作，发现能解决问题，下面将步骤和文件放出" class="headerlink" title="按照反编译操作，发现能解决问题，下面将步骤和文件放出"></a>按照反编译操作，发现能解决问题，下面将步骤和文件放出</h3><h3 id="原理是反编译文件，修改其中某个16进制再替换原文件"><a href="#原理是反编译文件，修改其中某个16进制再替换原文件" class="headerlink" title="原理是反编译文件，修改其中某个16进制再替换原文件"></a>原理是反编译文件，修改其中某个16进制再替换原文件</h3><pre><code class="hljs">1. 找到安装目录的 `nslicense.dll`文件复制出来
-2. 下载c32asm
-3. 用c32asm以16进制形式打开nslicense
-4. 搜索16进制： 7F0C81F98033E1010F8680
-5. 替换成 	： 7F0C81F98033E1010F8380
-6. 也就是将最后两位86替换成83 然后保存，并替换文件
-7. 如果搜不到7F0C81F98033E1010F8680 可以缩短几位进行搜索 比如搜索7F0C81F98033E101试试看
-</code></pre>
-<h2 id="这是xshll5的做法，xshell6有点变化，但只要找到对应位置的86改成83即可，亲测可用"><a href="#这是xshll5的做法，xshell6有点变化，但只要找到对应位置的86改成83即可，亲测可用" class="headerlink" title="这是xshll5的做法，xshell6有点变化，但只要找到对应位置的86改成83即可，亲测可用"></a>这是xshll5的做法，xshell6有点变化，但只要找到对应位置的86改成83即可，亲测可用</h2><p>下面放出我用的修改好的文件，可以替换到xshll安装目录 和 xftp的安装目录，或者自己按照上面方法进行修改</p>
+<h2 id="问题现象"><a href="#问题现象" class="headerlink" title="问题现象"></a>问题现象</h2><p>今天打开xftp，发现不让用了，<code>要继续使用此程序，您必须应用最新的更新或使用新版本</code>，必须强制升级，网上找到了xshell5去除强制升级的方法，但是把原文分享的文件替换，却打不开了，应该是xshell5 和sehll6 不兼容导致的.</p>
+<h2 id="操作步骤"><a href="#操作步骤" class="headerlink" title="操作步骤"></a>操作步骤</h2><p>按照反编译操作，发现能解决问题，下面将步骤和文件放出</p>
+<p>原理是反编译文件，修改其中某个16进制再替换原文件</p>
+<ol>
+<li>找到安装目录的 <code>nslicense.dll</code>文件复制出来</li>
+<li>下载c32asm</li>
+<li>用c32asm以16进制形式打开nslicense</li>
+<li>搜索16进制： 7F0C81F98033E1010F8680</li>
+<li>替换成 	： 7F0C81F98033E1010F8380</li>
+<li>也就是将最后两位86替换成83 然后保存，并替换文件</li>
+<li>如果搜不到7F0C81F98033E1010F8680 可以缩短几位进行搜索 比如搜索7F0C81F98033E101试试看</li>
+</ol>
+<h2 id="版本差异"><a href="#版本差异" class="headerlink" title="版本差异"></a>版本差异</h2><p>这是Xshell5的做法，xshell6有点变化，但只要找到对应位置的86改成83即可，亲测可用</p>
+<p>下面放出我用的修改好的文件，可以替换到Xshell安装目录 和 xftp的安装目录，或者自己按照上面方法进行修改</p>
 <p>链接：<a target="_blank" rel="noopener" href="https://pan.baidu.com/s/1hZ7iAgi87lWKa_7qVaIY7w">https://pan.baidu.com/s/1hZ7iAgi87lWKa_7qVaIY7w </a></p>
 <p>提取码：431e</p>
 

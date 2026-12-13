@@ -320,7 +320,7 @@
             
               <div class="markdown-body">
                 
-                <h4 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h4><pre><code class="hljs">使用put请求 + x-www-urlencoded的形式，后端无法获取到参数
+                <h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><pre><code class="hljs">使用put请求 + x-www-urlencoded的形式，后端无法获取到参数
 </code></pre>
 <ul>
 <li><p>对于post请求，tomcat会帮忙解析请体中的参数封装成request，传入servlet，支持<code>form-data</code> 和 <code>x-www-urlencoded</code>两种形式的请求</p>
@@ -329,7 +329,7 @@
 <p>  要想让springmvc支持put + x-www-urlencoded形式的请求，<br>  1.要么配置tomcat让tomcat帮忙解析，<br>  2.要么添加<code>HttpPutFormContentFilter</code>拦截器（新版的叫做<code>FormContentFilter</code>支持delete请求），<br>  该拦截器做的事情是从request.getInputStream读取数据，解析成键值对封装到request中。</p>
 </li>
 </ul>
-<h4 id="对于application-json形式的请求"><a href="#对于application-json形式的请求" class="headerlink" title="对于application&#x2F;json形式的请求"></a>对于application&#x2F;json形式的请求</h4><pre><code class="hljs">这种请求tomcat也是不帮助解析的，但springMvc自带了很多messageCovery解析这种形式的参数。
+<h2 id="对于application-json形式的请求"><a href="#对于application-json形式的请求" class="headerlink" title="对于application&#x2F;json形式的请求"></a>对于application&#x2F;json形式的请求</h2><pre><code class="hljs">这种请求tomcat也是不帮助解析的，但springMvc自带了很多messageCovery解析这种形式的参数。
 
 原理是框架碰到了带有@RequestBody注解的参数，会尝试从request.getInputStream中读取数据
 然后使用自带的messageCovery进行解析从流中读取到的内容为参数
@@ -437,9 +437,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1844705713.html" title="Netty MessageToByteEncoder 使用注意事项">
+                      <a href="/397637334.html" title="跨域预检请求与 Spring Security 配置">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Netty MessageToByteEncoder 使用注意事项</span>
+                        <span class="hidden-mobile">跨域预检请求与 Spring Security 配置</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -447,8 +447,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/397637334.html" title="跨域预检请求与 Spring Security 配置">
-                        <span class="hidden-mobile">跨域预检请求与 Spring Security 配置</span>
+                      <a href="/1825389021.html" title="Netty 应该怎样处理异常？">
+                        <span class="hidden-mobile">Netty 应该怎样处理异常？</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

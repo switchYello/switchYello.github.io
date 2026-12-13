@@ -33,8 +33,8 @@
 <meta property="article:published_time" content="2020-02-25T16:00:00.000Z">
 <meta property="article:modified_time" content="2020-02-25T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="H2">
 <meta property="article:tag" content="数据库">
+<meta property="article:tag" content="H2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.zshell.top/1072269388/image-20200226215023374.png">
   
@@ -326,7 +326,7 @@
 <p>当前最新的maven：</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>com.h2database<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>h2<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.4.200<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-<h2 id="1-两种运行模式"><a href="#1-两种运行模式" class="headerlink" title="1.两种运行模式"></a>1.两种运行模式</h2><p>纯内存模式，类比于java的<code>HashMap</code></p>
+<h2 id="1-两种运行模式"><a href="#1-两种运行模式" class="headerlink" title="1. 两种运行模式"></a>1. 两种运行模式</h2><p>纯内存模式，类比于java的<code>HashMap</code></p>
 <p>嵌入模式，类比于Redis（开启实时保存到本地）</p>
 <h2 id="2-先启动起来再说"><a href="#2-先启动起来再说" class="headerlink" title="2. 先启动起来再说"></a>2. 先启动起来再说</h2><p>首先引入maven</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>com.h2database<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>h2<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.4.200<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
@@ -354,10 +354,10 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs java">Class.forName(<span class="hljs-string">&quot;org.h2.Driver&quot;</span>);<br><span class="hljs-type">Connection</span> <span class="hljs-variable">conn</span> <span class="hljs-operator">=</span> DriverManager.getConnection(<span class="hljs-string">&quot;jdbc:h2:tcp:localhost:9092/~/test&quot;</span>, <span class="hljs-string">&quot;sa&quot;</span>, <span class="hljs-string">&quot;&quot;</span>);<br></code></pre></td></tr></table></figure>
 
 <p>注意<code>url</code>变了，这样我们就能在程序B里面获取A开启的9092端口的监听，程序B里面做的数据库操作或通过Tcp传送到A上，最终反映到数据库上，A就成了一个B的代理。</p>
-<h2 id="5-PG服务模式"><a href="#5-PG服务模式" class="headerlink" title="5.PG服务模式"></a>5.PG服务模式</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> SQLException &#123;<br>    Server.createPgServer().start()<br>&#125;<br></code></pre></td></tr></table></figure>
+<h2 id="5-PG服务模式"><a href="#5-PG服务模式" class="headerlink" title="5. PG服务模式"></a>5. PG服务模式</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> SQLException &#123;<br>    Server.createPgServer().start()<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>支持PostgreSQL客户端，我没试。</p>
-<h2 id="6-总结"><a href="#6-总结" class="headerlink" title="6.总结"></a>6.总结</h2><p>h2还为我们提供了简单的连接池，使用方式如:</p>
+<h2 id="6-总结"><a href="#6-总结" class="headerlink" title="6. 总结"></a>6. 总结</h2><p>h2还为我们提供了简单的连接池，使用方式如:</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">JdbcConnectionPool</span> <span class="hljs-variable">cp</span> <span class="hljs-operator">=</span> JdbcConnectionPool.create(<span class="hljs-string">&quot;jdbc:h2:~/test&quot;</span>, <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;</span>);<br><span class="hljs-type">Connection</span> <span class="hljs-variable">conn</span> <span class="hljs-operator">=</span> cp.getConnection();<br>conn.close();<br>cp.dispose();<br></code></pre></td></tr></table></figure>
 
 <p> 连接字符串参数</p>
@@ -401,9 +401,9 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/H2/" class="print-no-link">#H2</a>
-      
         <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="print-no-link">#数据库</a>
+      
+        <a href="/tags/H2/" class="print-no-link">#H2</a>
       
     </div>
   

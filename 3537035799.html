@@ -320,13 +320,13 @@
               <div class="markdown-body">
                 
                 <h2 id="Mysql-开启远程登录"><a href="#Mysql-开启远程登录" class="headerlink" title="Mysql 开启远程登录"></a>Mysql 开启远程登录</h2><hr>
-<h2 id="1-连接mysql"><a href="#1-连接mysql" class="headerlink" title="1.连接mysql"></a>1.连接mysql</h2><pre><code class="hljs">mysql -uroot -p
+<h2 id="1-连接mysql"><a href="#1-连接mysql" class="headerlink" title="1. 连接mysql"></a>1. 连接mysql</h2><pre><code class="hljs">mysql -uroot -p
 </code></pre>
-<h2 id="2-切换到mysql数据库"><a href="#2-切换到mysql数据库" class="headerlink" title="2.切换到mysql数据库"></a>2.切换到mysql数据库</h2><pre><code class="hljs">use mysql
+<h2 id="2-切换到mysql数据库"><a href="#2-切换到mysql数据库" class="headerlink" title="2. 切换到mysql数据库"></a>2. 切换到mysql数据库</h2><pre><code class="hljs">use mysql
 </code></pre>
-<h2 id="3-查看当前root用户-其实就是user表的一条记录"><a href="#3-查看当前root用户-其实就是user表的一条记录" class="headerlink" title="3.查看当前root用户,(其实就是user表的一条记录)"></a>3.查看当前root用户,(其实就是user表的一条记录)</h2><pre><code class="hljs">select user,host from user
+<h2 id="3-查看当前root用户-其实就是user表的一条记录"><a href="#3-查看当前root用户-其实就是user表的一条记录" class="headerlink" title="3. 查看当前root用户,(其实就是user表的一条记录)"></a>3. 查看当前root用户,(其实就是user表的一条记录)</h2><pre><code class="hljs">select user,host from user
 </code></pre>
-<h2 id="3-1-初始化密码（刚安装可能是没有密码的）"><a href="#3-1-初始化密码（刚安装可能是没有密码的）" class="headerlink" title="3.1 初始化密码（刚安装可能是没有密码的）"></a>3.1 初始化密码（刚安装可能是没有密码的）</h2><pre><code class="hljs">#如果没有初始化mysql密码的，可以使用下面语句
+<h3 id="3-1-初始化密码（刚安装可能是没有密码的）"><a href="#3-1-初始化密码（刚安装可能是没有密码的）" class="headerlink" title="3.1 初始化密码（刚安装可能是没有密码的）"></a>3.1 初始化密码（刚安装可能是没有密码的）</h3><pre><code class="hljs">#如果没有初始化mysql密码的，可以使用下面语句
 
 #旧版本
 update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;
@@ -334,26 +334,26 @@ update user set password=PASSWORD(‘123456’) where User=&#39;root&#39;;
 #5.7以后的版本删除了password字段，改为authentication_string
 update user set authentication_string=password(&#39;123456&#39;) where user=&#39;root&#39; ;
 </code></pre>
-<h2 id="4-查看root这个用户的host是不是-‘-’-，如果不是则修改为"><a href="#4-查看root这个用户的host是不是-‘-’-，如果不是则修改为" class="headerlink" title="4.查看root这个用户的host是不是 ‘%’ ，如果不是则修改为%"></a>4.查看root这个用户的host是不是 ‘%’ ，如果不是则修改为%</h2><pre><code class="hljs">#将root用户的host列修改为 ‘%’ ，表示不限制远程连接的ip
+<h2 id="4-查看root这个用户的host是不是-‘-’-，如果不是则修改为"><a href="#4-查看root这个用户的host是不是-‘-’-，如果不是则修改为" class="headerlink" title="4. 查看root这个用户的host是不是 ‘%’ ，如果不是则修改为%"></a>4. 查看root这个用户的host是不是 ‘%’ ，如果不是则修改为%</h2><pre><code class="hljs">#将root用户的host列修改为 ‘%’ ，表示不限制远程连接的ip
 
 update user set host = &#39;%&#39; where user = &#39;root&#39;
 
 # 这里修改如果报“Duplicate entry &#39;%-root&#39; for key &#39;PRIMARY&#39;”的话，请查看表中是不是有多个root用户，可以删除只保留一个root 用户
 </code></pre>
-<h2 id="5-修改root用户的权限"><a href="#5-修改root用户的权限" class="headerlink" title="5.修改root用户的权限"></a>5.修改root用户的权限</h2><pre><code class="hljs">#添加所有权限
+<h2 id="5-修改root用户的权限"><a href="#5-修改root用户的权限" class="headerlink" title="5. 修改root用户的权限"></a>5. 修改root用户的权限</h2><pre><code class="hljs">#添加所有权限
 GRANT ALL PRIVILEGES ON *.* TO &#39;root&#39;@&#39;%&#39;IDENTIFIED BY &#39;mypassword&#39; WITH GRANT OPTION;
 
 #刷新权限表
 FLUSH PRIVILEGES;
 </code></pre>
-<h2 id="6-开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口"><a href="#6-开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口" class="headerlink" title="6.开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口"></a>6.开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口</h2><h2 id="7-修改-vi-etc-mysql-my-conf"><a href="#7-修改-vi-etc-mysql-my-conf" class="headerlink" title="7.修改 vi &#x2F;etc&#x2F;mysql&#x2F;my.conf"></a>7.修改 vi &#x2F;etc&#x2F;mysql&#x2F;my.conf</h2><pre><code class="hljs">#如果存在这一行就删除掉，或者将绑定的ip改成0.0.0.0，
+<h2 id="6-开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口"><a href="#6-开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口" class="headerlink" title="6. 开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口"></a>6. 开通防火墙的3306端口，如果是阿里云需要在控制台开放3306端口</h2><h2 id="7-修改-vi-etc-mysql-my-conf"><a href="#7-修改-vi-etc-mysql-my-conf" class="headerlink" title="7. 修改 vi &#x2F;etc&#x2F;mysql&#x2F;my.conf"></a>7. 修改 vi &#x2F;etc&#x2F;mysql&#x2F;my.conf</h2><pre><code class="hljs">#如果存在这一行就删除掉，或者将绑定的ip改成0.0.0.0，
 #如果没有此配置，看一下 /etc/mysql/mysql.conf.d/mysqld.cnf 这个里面
 删除 bind-address = 127.0.0.1
 </code></pre>
-<h2 id="7-1-如果是5-7版本的mysql，请看一下"><a href="#7-1-如果是5-7版本的mysql，请看一下" class="headerlink" title="7.1 如果是5.7版本的mysql，请看一下"></a>7.1 如果是5.7版本的mysql，请看一下</h2><pre><code class="hljs">#如果还是不行，请修改以下这个配置文件，找到bind-address
+<h3 id="7-1-如果是5-7版本的mysql，请看一下"><a href="#7-1-如果是5-7版本的mysql，请看一下" class="headerlink" title="7.1 如果是5.7版本的mysql，请看一下"></a>7.1 如果是5.7版本的mysql，请看一下</h3><pre><code class="hljs">#如果还是不行，请修改以下这个配置文件，找到bind-address
 /etc/mysql/mysql.conf.d/mysqld.cnf
 </code></pre>
-<h2 id="8-重启mysql"><a href="#8-重启mysql" class="headerlink" title="8.重启mysql"></a>8.重启mysql</h2><pre><code class="hljs">启动mysql：
+<h2 id="8-重启mysql"><a href="#8-重启mysql" class="headerlink" title="8. 重启mysql"></a>8. 重启mysql</h2><pre><code class="hljs">启动mysql：
 方式一：sudo /etc/init.d/mysql start 
 方式二：sudo service mysql start
 

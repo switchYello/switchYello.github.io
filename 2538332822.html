@@ -319,17 +319,17 @@
             
               <div class="markdown-body">
                 
-                <h2 id="1-命令行式-git-设置-http-https-socks5-协议的代理"><a href="#1-命令行式-git-设置-http-https-socks5-协议的代理" class="headerlink" title="1.命令行式 git 设置 http&#x2F;https&#x2F;socks5 协议的代理"></a>1.命令行式 git 设置 http&#x2F;https&#x2F;socks5 协议的代理</h2><p>windows&#x2F;mac&#x2F;linux 通用设置</p>
-<h4 id="http-协议的"><a href="#http-协议的" class="headerlink" title="http 协议的"></a>http 协议的</h4><pre><code class="hljs">git config --global http.proxy &quot;http://127.0.0.1:8080&quot;
+                <h2 id="1-命令行式-git-设置-http-https-socks5-协议的代理"><a href="#1-命令行式-git-设置-http-https-socks5-协议的代理" class="headerlink" title="1. 命令行式 git 设置 http&#x2F;https&#x2F;socks5 协议的代理"></a>1. 命令行式 git 设置 http&#x2F;https&#x2F;socks5 协议的代理</h2><p>windows&#x2F;mac&#x2F;linux 通用设置</p>
+<h3 id="http-协议的"><a href="#http-协议的" class="headerlink" title="http 协议的"></a>http 协议的</h3><pre><code class="hljs">git config --global http.proxy &quot;http://127.0.0.1:8080&quot;
 git config --global https.proxy &quot;http://127.0.0.1:8080&quot;
 </code></pre>
-<h4 id="socks5-协议的"><a href="#socks5-协议的" class="headerlink" title="socks5 协议的"></a>socks5 协议的</h4><pre><code class="hljs">git config --global http.proxy &quot;socks5://127.0.0.1:1080&quot;
+<h3 id="socks5-协议的"><a href="#socks5-协议的" class="headerlink" title="socks5 协议的"></a>socks5 协议的</h3><pre><code class="hljs">git config --global http.proxy &quot;socks5://127.0.0.1:1080&quot;
 git config --global https.proxy &quot;socks5://127.0.0.1:1080&quot;
 </code></pre>
-<h4 id="取消-http"><a href="#取消-http" class="headerlink" title="取消 http"></a>取消 http</h4><pre><code class="hljs">git config --global --unset http.proxy
+<h3 id="取消-http"><a href="#取消-http" class="headerlink" title="取消 http"></a>取消 http</h3><pre><code class="hljs">git config --global --unset http.proxy
 git config --global --unset https.proxy
 </code></pre>
-<h2 id="2-配置文件式-mac-linux-设置-ssh-代理"><a href="#2-配置文件式-mac-linux-设置-ssh-代理" class="headerlink" title="2.配置文件式 mac&#x2F;linux 设置 ssh 代理"></a>2.配置文件式 mac&#x2F;linux 设置 ssh 代理</h2><p>配置文件为： ~&#x2F;.ssh&#x2F;config</p>
+<h2 id="2-配置文件式-mac-linux-设置-ssh-代理"><a href="#2-配置文件式-mac-linux-设置-ssh-代理" class="headerlink" title="2. 配置文件式 mac&#x2F;linux 设置 ssh 代理"></a>2. 配置文件式 mac&#x2F;linux 设置 ssh 代理</h2><p>配置文件为： ~&#x2F;.ssh&#x2F;config</p>
 <pre><code class="hljs"># 必须是 github.com
 Host github.com
 HostName github.com
@@ -339,7 +339,7 @@ ProxyCommand nc -v -x 127.0.0.1:1080 %h %p
 # 走 HTTP 代理
 # ProxyCommand nc -v -X connect -x 127.0.0.1:8090 %h %p
 </code></pre>
-<h2 id="3-配置文件式-windows-设置-ssh-代理"><a href="#3-配置文件式-windows-设置-ssh-代理" class="headerlink" title="3.配置文件式 windows 设置 ssh 代理"></a>3.配置文件式 windows 设置 ssh 代理</h2><p>配置文件同样是 ： ~&#x2F;.ssh&#x2F;config</p>
+<h2 id="3-配置文件式-windows-设置-ssh-代理"><a href="#3-配置文件式-windows-设置-ssh-代理" class="headerlink" title="3. 配置文件式 windows 设置 ssh 代理"></a>3. 配置文件式 windows 设置 ssh 代理</h2><p>配置文件同样是 ： ~&#x2F;.ssh&#x2F;config</p>
 <pre><code class="hljs">Host github.com
 HostName github.com
 User git
