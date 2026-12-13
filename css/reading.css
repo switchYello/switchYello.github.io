@@ -133,7 +133,20 @@
     backdrop-filter: blur(12px);
   }
 }
-.blog-home main > .container { max-width: 1080px; }
+.blog-home main > .container { max-width: 1320px; }
+.blog-home #board > .container { max-width: none; }
+@media (min-width: 992px) {
+  .blog-home .index-card > .index-img {
+    flex: 0 0 24%;
+    max-width: 288px;
+  }
+  .blog-home .index-img img { height: auto; aspect-ratio: 16 / 9; }
+  .blog-home .index-card > .index-info {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+}
 .blog-home #board > .container .col-md-10 { flex: 0 0 100%; max-width: 100%; }
 .blog-home .home-heading { display: flex; align-items: center; justify-content: space-between; padding: 0 15px 1.15rem; }
 .blog-home .home-heading h2 { font-size: 1.15rem; font-weight: 600; margin: 0; }
