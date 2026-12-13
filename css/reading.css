@@ -2,3 +2,8 @@
 .markdown-body pre, .markdown-body .highlight { overflow-x: auto; max-width: 100%; }
 .markdown-body > table { display: block; max-width: 100%; overflow-x: auto; }
 .post-content .version-note { border-left: 3px solid #b68536; padding: .6em 1em; margin-bottom: 1.4em; background: rgba(190,145,52,.1); font-size: .92em; }
+.post-crumbs { font-size: .9rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.post-crumbs span { opacity: .6; margin: 0 .3rem; }
+.related-posts { margin: 1.5rem 0; padding: 1rem 0; border-block: 1px solid var(--line-color); }
+.related-posts ul { margin: .5rem 0 0; padding-left: 1.3rem; }
+.related-posts li { line-height: 1.9; overflow-wrap: anywhere; }
