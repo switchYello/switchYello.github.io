@@ -371,7 +371,7 @@
 <p> 比如下面<code>properties</code>文件中的一条记录，maven编译完成后值会被替换成<code>profile.active</code>这个变量代表的值。</p>
  <figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs properties"><span class="hljs-attr">spring.profiles.active</span>= <span class="hljs-string">@profile.active@</span><br></code></pre></td></tr></table></figure></li>
 </ul>
-<h2 id="三、总结"><a href="#三、总结" class="headerlink" title="三、总结"></a>三、总结</h2><p>需要注意的一点是，如果在自己的pom里配置的resource标签，超级父pom里的resource就会失效了，比如下面这样配置后，只会拷贝<code>src/main/myImage</code>里的内容，默认的<code>src/main/resources</code>内的内容就不会被拷贝了。</p>
+<h2 id="三、总结"><a href="#三、总结" class="headerlink" title="三、总结"></a>三、总结</h2><p>需要注意的是，如果在自己的pom里配置的resource标签，超级父pom里的resource就会失效了，比如下面这样配置后，只会拷贝<code>src/main/myImage</code>里的内容，默认的<code>src/main/resources</code>内的内容就不会被拷贝了。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">resources</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">resource</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">directory</span>&gt;</span>src/main/myImage<span class="hljs-tag">&lt;/<span class="hljs-name">directory</span>&gt;</span><br>  <span class="hljs-tag">&lt;/<span class="hljs-name">resource</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">resources</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
 <p>可以再添加一个，两个<code>resource</code>共同配置即可。</p>

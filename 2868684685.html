@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          394 字
+          393 字
         
       </span>
     
@@ -323,7 +323,7 @@
 <p>看一下它的构造方法</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">public</span> <span class="hljs-title function_">IdleStateHandler</span><span class="hljs-params">(</span><br><span class="hljs-params">         <span class="hljs-type">int</span> readerIdleTimeSeconds,</span><br><span class="hljs-params">         <span class="hljs-type">int</span> writerIdleTimeSeconds,</span><br><span class="hljs-params">         <span class="hljs-type">int</span> allIdleTimeSeconds)</span> &#123;<br><br>     <span class="hljs-built_in">this</span>(readerIdleTimeSeconds, writerIdleTimeSeconds, allIdleTimeSeconds,<br>          TimeUnit.SECONDS);<br> &#125;<br></code></pre></td></tr></table></figure>
 
-<p>分别传递读超时，写超时，读写超时 的时间，当某种模式超时时会回掉下面这个方法，将事件传递过来。我们判断这个方法里的事件来判断是什么超时了。如果参数传0则表示不检测这一项。</p>
+<p>分别传递读超时，写超时，读写超时 的时间，当某种模式超时时会调用下面的方法，将事件传递过来。我们判断这个方法里的事件来判断是什么超时了。如果参数传0则表示不检测这一项。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">channelIdle</span><span class="hljs-params">(ChannelHandlerContext ctx, IdleStateEvent evt)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>       ctx.fireUserEventTriggered(evt);<br>   &#125;<br></code></pre></td></tr></table></figure>
 
 <h2 id="一、改造成PingPongHandler"><a href="#一、改造成PingPongHandler" class="headerlink" title="一、改造成PingPongHandler"></a>一、改造成PingPongHandler</h2><p><code>PingPongHandler</code> 写超时时会发送<code>Ping</code>，如果一定时间没接收到<code>Pong</code>，则主动断开连接。</p>

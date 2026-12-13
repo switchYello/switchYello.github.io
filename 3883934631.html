@@ -349,7 +349,7 @@
 <p>这个问题会在<code>Shadowsocks</code>后缀为<code>GCM</code>的算法中解决。</p>
 <p>但是这个<code>Rc4</code>算法简单，在很多设备上都能拥有较快的处理速度。</p>
 <h2 id="七、更新2020-04-13"><a href="#七、更新2020-04-13" class="headerlink" title="七、更新2020-04-13"></a>七、更新2020-04-13</h2><p>上面写的<code>handler</code>有一点没考虑清除。真实使用场景下，接收到的io数据一般是存储在直接内存里的，上面读取到数组再解密的方式需要从直接内存拷贝到堆内存，这样会影响性能的。</p>
-<p>更多情况下应该使用下面这个方法方法：</p>
+<p>更多情况下应该使用下面这个方法：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">final</span> <span class="hljs-type">int</span> <span class="hljs-title function_">update</span><span class="hljs-params">(ByteBuffer var1, ByteBuffer var2)</span> <span class="hljs-keyword">throws</span> ShortBufferException &#123;<br></code></pre></td></tr></table></figure>
 
 <p>直接操作<code>Bytebuf</code>，提高性能减少GC。</p>

@@ -267,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          734 字
+          733 字
         
       </span>
     
@@ -335,7 +335,7 @@
 <p>所以<code>Springboot</code>的自动配置就是将上面的一系列类初始化好，再启动<code>Tomcat</code>，将<code>servlet</code>配置到<code>tomcat</code>里面。</p>
 <h2 id="一、WebMvcConfigurationSupport"><a href="#一、WebMvcConfigurationSupport" class="headerlink" title="一、WebMvcConfigurationSupport"></a>一、WebMvcConfigurationSupport</h2><p>打开<code>WebMvcConfigurationSupport</code>类查看代码，我么上面讲到的<code>Springmvc</code>需要的组件全部在此类中定义，并且留了大量的钩子函数，供我们自定义，我们可以继承此类，重写其中的钩子函数，想要修改那部分就找到其中的钩子函数，可以完成定制。</p>
 <p>但是这种方式并不好，第一我们继承此类后，Springboot的自动配置就会失效，第二其他类如果想要定制Springmvc就不行了。</p>
-<h2 id="二、-EnableWebMvc注解"><a href="#二、-EnableWebMvc注解" class="headerlink" title="二、@EnableWebMvc注解"></a>二、@EnableWebMvc注解</h2><p>查看该注解的源码其引入了<code>DelegatingWebMvcConfiguration</code>类，这是一个代理类，并且继承<code>WebMvcConfigurationSupport</code>，他能自动查找<code>WebMvcConfigurer</code>，同样能对<code>Springmvc</code>进行定制，并且不止我们自己能能提供<code>WebMvcConfigurer</code>，其他框架也能提供<code>WebMvcConfigurer</code>，多个<code>WebMvcConfigurer</code>可以共存。所以比上面的方法更好。查看<code>WebMvcConfigurer</code>里面的方法，和<code>WebMvcConfigurationSupport</code>非常相似的。</p>
+<h2 id="二、-EnableWebMvc注解"><a href="#二、-EnableWebMvc注解" class="headerlink" title="二、@EnableWebMvc注解"></a>二、@EnableWebMvc注解</h2><p>查看该注解的源码其引入了<code>DelegatingWebMvcConfiguration</code>类，这是一个代理类，并且继承<code>WebMvcConfigurationSupport</code>，他能自动查找<code>WebMvcConfigurer</code>，同样能对<code>Springmvc</code>进行定制，并且不仅我们自己能提供<code>WebMvcConfigurer</code>，其他框架也能提供<code>WebMvcConfigurer</code>，多个<code>WebMvcConfigurer</code>可以共存。所以比上面的方法更好。查看<code>WebMvcConfigurer</code>里面的方法，和<code>WebMvcConfigurationSupport</code>非常相似的。</p>
 <h2 id="三、直接实现WebMvcConfigurer接口"><a href="#三、直接实现WebMvcConfigurer接口" class="headerlink" title="三、直接实现WebMvcConfigurer接口"></a>三、直接实现<code>WebMvcConfigurer</code>接口</h2><p>查看<code>WebMvcAutoConfiguration</code>类，这是<code>Springboot</code>对<code>Springmvc</code>的自动配置类，其中有一个子类<code>EnableWebMvcConfiguration extends DelegatingWebMvcConfiguration</code>，所以即使我么不使用<code>@EnableWebMvc</code>注解，也可以实现配置，并且此类中内置了大量有用的配置。</p>
 <p>如默认资源路径配置，<code>OrderedHiddenHttpMethodFilter</code>，<code>OrderedFormContentFilter</code>等。</p>
 <p>由于继承了<code>DelegatingWebMvcConfiguration</code>，所以我们想要自定义可以直接实现<code>WebMvcConfigurer</code>接口。</p>

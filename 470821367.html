@@ -269,7 +269,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          696 字
+          694 字
         
       </span>
     
@@ -342,7 +342,7 @@ config.yml 主配置
 </code></pre>
 <p>等等 <a target="_blank" rel="noopener" href="https://github.com/Huxpro/huxpro.github.io">仓库地址</a> readme里面有详细解释</p>
 <h2 id="五、将自己的文章转成主题能使用的形式"><a href="#五、将自己的文章转成主题能使用的形式" class="headerlink" title="五、将自己的文章转成主题能使用的形式"></a>五、将自己的文章转成主题能使用的形式</h2><blockquote>
-<p>也就仿照着这个头部将信息填写进去，，上下各用三个横线包住。</p>
+<p>也就仿照着这个头部将信息填写进去，上下各用三个横线包住。</p>
 </blockquote>
 <p><img src="/470821367/2.png" srcset="/img/loading.gif" lazyload alt="文章格式"></p>
 <p>可以看出文章文件名命名规则为<br>	年-月-日-标题<br>文章内部最前面个，需要加入下面这种格式的来识别标题等</p>
@@ -361,7 +361,7 @@ tags:
 </code></pre>
 <h2 id="六、本地运行预览"><a href="#六、本地运行预览" class="headerlink" title="六、本地运行预览"></a>六、本地运行预览</h2><p>需要在本地搭建jekyll环境，而jekyll是用ruby开发的</p>
 <h3 id="1-下载ruby及安装"><a href="#1-下载ruby及安装" class="headerlink" title="1. 下载ruby及安装"></a>1. 下载ruby及安装</h3><p>这个软件对window兼容不太好，教程参考这个<a target="_blank" rel="noopener" href="https://jekyllrb.com/docs/installation/windows/">Jekyll 官方 Windows 安装与运行指南</a>进行安装</p>
-<p>文件所在的目录下，调用<code>jekyll serve</code>命令测试运行，如果没报错的话，控制台上会显示打开127.0.0.1:4000 就可以访问啦<br>如果报错的话，可以看看下面的内容，或者根据错误信息查询，记得主配置文件config.yml里面的东西要好好看一下，一条一条的看</p>
+<p>文件所在的目录下，调用<code>jekyll serve</code>命令测试运行，如果没报错的话，控制台上会显示打开127.0.0.1:4000 就可以访问啦<br>如果报错的话，可以看看下面的内容，或者根据错误信息查询，记得主配置文件config.yml里面的东西要好好看一下，逐条查看</p>
 <h2 id="七、遇到的问题"><a href="#七、遇到的问题" class="headerlink" title="七、遇到的问题"></a>七、遇到的问题</h2><h3 id="1-jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404"><a href="#1-jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404" class="headerlink" title="1. jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404"></a>1. jekyll中文文件名本地预览问题，中文的文件名本地无法打开，会报404</h3><p>解决办法<a target="_blank" rel="noopener" href="http://kael-aiur.com/%E5%85%A5%E9%97%A8%E6%8C%87%E5%BC%95/jekyll%E4%B8%AD%E6%96%87%E6%96%87%E4%BB%B6%E5%90%8D%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88%E9%97%AE%E9%A2%98.html">jekyll中文文件名本地预览问题</a>如下，</p>
 <p>修改安装目录\Ruby22-x64\lib\ruby\2.2.0\webrick\httpservlet下的filehandler.rb文件，建议先备份。</p>
 <p>找到下列两处，添加一句（ + 的一行为添加部分）</p>

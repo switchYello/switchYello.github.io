@@ -269,7 +269,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          526 字
+          525 字
         
       </span>
     
@@ -332,7 +332,7 @@
 <p>reactory-netty内部逻辑我也做了分析，他只是将数据缓存在queue中，让我最理解不了的点是为什么release方法没有被调用的情况下refCnt数量会减少。<br>我有点怀疑是netty的bug，也许是他的池化内存有bug，其他暂时没有思路。</p>
 <p>问题复现比较随机，但是能够稳定复现，批量发起多次请求的情况下一定可以出现。</p>
 <hr>
-<p>这个问题我已经排查了一个星期了，暂时先放弃</p>
+<p>这个问题我已经排查了一个星期了，暂时放弃</p>
 <p><img src="/416866345/1724822804202.png" srcset="/img/loading.gif" lazyload alt="1724822804202"></p>
 
                 

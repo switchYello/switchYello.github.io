@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          78 字
+          77 字
         
       </span>
     
@@ -319,7 +319,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="一、mybatis-找不到statement-“Mapped-Statements-collection-does-not-contain-value-for-xx-“"><a href="#一、mybatis-找不到statement-“Mapped-Statements-collection-does-not-contain-value-for-xx-“" class="headerlink" title="一、mybatis 找不到statement “Mapped Statements collection does not contain value for xx “"></a>一、mybatis 找不到statement “Mapped Statements collection does not contain value for xx “</h2><h2 id="二、排查映射文件扫描路径"><a href="#二、排查映射文件扫描路径" class="headerlink" title="二、排查映射文件扫描路径"></a>二、排查映射文件扫描路径</h2><p>我发生这样的原因是因为我的扫描配置的是 ‘classpath:mapper&#x2F;*Mapper.xml’ ,而我后面新建的mapper文件命名是，userMapperEx.xml 导致命名和通配命名不一致，扫描不到。在此记录一下。</p>
+                <h2 id="一、mybatis-找不到statement-“Mapped-Statements-collection-does-not-contain-value-for-xx-“"><a href="#一、mybatis-找不到statement-“Mapped-Statements-collection-does-not-contain-value-for-xx-“" class="headerlink" title="一、mybatis 找不到statement “Mapped Statements collection does not contain value for xx “"></a>一、mybatis 找不到statement “Mapped Statements collection does not contain value for xx “</h2><h2 id="二、排查映射文件扫描路径"><a href="#二、排查映射文件扫描路径" class="headerlink" title="二、排查映射文件扫描路径"></a>二、排查映射文件扫描路径</h2><p>我遇到这个问题，是因为扫描路径配置成了 ‘classpath:mapper&#x2F;*Mapper.xml’ ,而我后面新建的mapper文件命名是，userMapperEx.xml 导致命名和通配命名不一致，扫描不到。在此记录一下。</p>
 
                 
               </div>

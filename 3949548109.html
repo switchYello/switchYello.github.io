@@ -365,7 +365,7 @@
 <h2 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h2><p><code>Springboot</code>将我们配置的映射:</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">registry.addResourceHandler(<span class="hljs-string">&quot;/static/**&quot;</span>, <span class="hljs-string">&quot;/download/**&quot;</span>).addResourceLocations(<span class="hljs-string">&quot;file:F:/娱乐/&quot;</span>,<span class="hljs-string">&quot;classpath:/static/&quot;</span>);<br></code></pre></td></tr></table></figure>
 
-<p>将<code>addResourceLocations</code>根据前缀解析成上面四种<code>Location</code>对象，在加上配置的路径封装成<code>ResourceHttpRequestHandler</code>用于处理请求，多个<code>ResourceHttpRequestHandler</code>封装成<code>SimpleUrlHandlerMapping</code>对象。</p>
+<p>将<code>addResourceLocations</code>根据前缀解析成上面四种<code>Location</code>对象，再加上配置的路径封装成<code>ResourceHttpRequestHandler</code>用于处理请求，多个<code>ResourceHttpRequestHandler</code>封装成<code>SimpleUrlHandlerMapping</code>对象。</p>
 <p><code>DispatchServlet</code>内能查找到<code>SimpleUrlHandlerMapping</code>内的<code>ResourceHttpRequestHandler</code>处理请求。</p>
 <p><code>ResourceHttpRequestHandler</code>将内部的<code>Location</code>组成责任链，按顺序查找资源。</p>
 <p>以上就是<code>SpringBoot</code>访问静态文件的原理。</p>

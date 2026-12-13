@@ -269,7 +269,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          673 字
+          672 字
         
       </span>
     
@@ -331,7 +331,7 @@
 <p>新版的alist同样也提供了加密的功能，并且借鉴了rclone的做法，与rclone使用相同的算法。也就是说在密码一致的情况下，rclone加密的文件alist能解密，alist加密的文件rclone能解密，使用起来十分的方便。</p>
 <p>但是alist对密码做了处理，直接拿rclone的密文配置到alist中是不行的，或者相同的明文密码配置到alist中也不行。我参考了<a target="_blank" rel="noopener" href="https://github.com/AlistGo/alist/issues/5544">github</a>上这个提问。按照其中说的配置后可以生效。</p>
 <h3 id="1-具体操作"><a href="#1-具体操作" class="headerlink" title="1. 具体操作"></a>1. 具体操作</h3><ol>
-<li>查看rclone配置的密码和盐，文件在用户目录的.config下，其中的密码和密码2就是我们需要的的密码和盐，是以密文形式存储的。</li>
+<li>查看rclone配置的密码和盐，文件在用户目录的.config下，其中的密码和密码2就是我们需要的密码和盐，是以密文形式存储的。</li>
 </ol>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs shell">cd /home/user/.config/rclone/<br><br>user@debian:~/.config/rclone$ cat rclone.conf <br>[kuake_se_wrap]   # 夸克网盘的加密包装器<br>type = crypt<br>remote = kuake:kuake_se_wrap<br>filename_encryption = off<br>directory_name_encryption = false<br>password = 密码<br>password2 = 盐<br><br></code></pre></td></tr></table></figure>
 

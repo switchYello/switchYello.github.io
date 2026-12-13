@@ -377,7 +377,7 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">WwwEncode</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Encoder</span> &#123;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">encode</span><span class="hljs-params">(Object object, Type bodyType, RequestTemplate template)</span> <span class="hljs-keyword">throws</span> EncodeException &#123;<br>        <span class="hljs-type">Map</span>&lt;String, Object&gt; <span class="hljs-variable">map</span> <span class="hljs-operator">=</span> (Map&lt;String, Object&gt;) object;<br>        <span class="hljs-type">List</span>&lt;String&gt; <span class="hljs-variable">list</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();<br>        map.forEach((k, v) -&gt; &#123;<br>            list.add(UriUtils.encode(k) + <span class="hljs-string">&quot;=&quot;</span> + UriUtils.encode(String.valueOf(v)));<br>        &#125;);<br>        <span class="hljs-type">String</span> <span class="hljs-variable">body</span> <span class="hljs-operator">=</span> String.join(<span class="hljs-string">&quot;&amp;&quot;</span>, list);<br>        template.body(Request.Body.encoded(body.getBytes(), StandardCharsets.UTF_8));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <blockquote>
-<p>这样比第一种方法方便点，但掉用时传递的参数是map，在不确定参数数目是很好用，但不利于识别，也不推荐。</p>
+<p>这样比第一种方法方便点，但调用时传递的参数是map，在不确定参数数目是很好用，但不利于识别，也不推荐。</p>
 </blockquote>
 <h3 id="3-使用没有使用的-Param-参数-1"><a href="#3-使用没有使用的-Param-参数-1" class="headerlink" title="3. 使用没有使用的@Param 参数"></a>3. 使用没有使用的<code>@Param</code> 参数</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">TestWwwFormUrlencoded4</span> &#123;<br>    <span class="hljs-meta">@RequestLine(value = &quot;POST /test&quot;)</span><br>    <span class="hljs-meta">@Headers(&quot;Content-Type:application/x-www-form-urlencoded&quot;)</span><br>    <span class="hljs-type">Response</span> <span class="hljs-title function_">getItemCoupon</span><span class="hljs-params">(<span class="hljs-meta">@Param(&quot;name&quot;)</span> String userName, <span class="hljs-meta">@Param(&quot;age&quot;)</span> String passWord)</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
 
@@ -385,7 +385,7 @@
 
 <blockquote>
 <p>Feign会把参数放到一个map里，传入<code>encoder</code>中。</p>
-<p>同样需要encoder，，这种方法在确定参数数量的情况下比较好用，并且有参数名的提示，比上面那种方法用着舒服点，但要求固定的参数数量，多数情况下都是这样的。</p>
+<p>同样需要encoder，这种方法在确定参数数量的情况下比较好用，并且有参数名的提示，比上面那种方法用着舒服点，但要求固定的参数数量，多数情况下都是这样的。</p>
 <p>并且可以同时使用<code>@QueryMap</code>注解，将多余的注解拼在url上，虽然不太好，但也是可以的。</p>
 </blockquote>
 <h3 id="4-结果报文-1"><a href="#4-结果报文-1" class="headerlink" title="4. 结果报文"></a>4. 结果报文</h3><p><img src="/3460669771/image-20191218180217041.png" srcset="/img/loading.gif" lazyload alt="image-20191218180217041"></p>
@@ -418,7 +418,7 @@
 <ul>
 <li>参数是map，所以此处<code>encoder</code>中拿到的参数就是map，然后遍历map，将参数和值拼接成上面讲的<code>form-data</code>所需的形式。</li>
 <li>boundary使用的是<code>-----</code>+<code>时间戳</code>的形式，也可以用其他随机生成的方式，for循环里面拼接boundary时，在每个boundary前面添加两个<code>-</code>，然后注意<code>\r\n</code>别遗漏了。</li>
-<li>参数循环拼接完成后在最后面在添加一个收尾的boundary，此boundary的前后各添加两个<code>-</code>。</li>
+<li>参数循环拼接完成后，再在末尾添加一个boundary，此boundary的前后各添加两个<code>-</code>。</li>
 <li>还要注意的一点时，先清空<code>Content-Type</code>再添加<code>Content-Type</code>，讲boundary设进去。</li>
 </ul>
 </blockquote>

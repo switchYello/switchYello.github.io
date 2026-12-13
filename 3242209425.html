@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          414 字
+          412 字
         
       </span>
     
@@ -327,7 +327,7 @@
 </ul>
 <h2 id="一、优先级"><a href="#一、优先级" class="headerlink" title="一、优先级"></a>一、优先级</h2><p>首先etc下面的优先级更高，也就说说存在同名的时候以etc下的优先，lib下的靠后。</p>
 <h2 id="二、最佳实践"><a href="#二、最佳实践" class="headerlink" title="二、最佳实践"></a>二、最佳实践</h2><p>&#x2F;lib下的一般是安装软件时自动生成的，比如通过apt安装一个软件，他就可以在lib下面生成一个配置，从而使用systemd的守护能力。<br>&#x2F;etc下一般是管理员手工配置的，也就是我们人工配置到这里。</p>
-<h2 id="三、启动配置"><a href="#三、启动配置" class="headerlink" title="三、启动配置"></a>三、启动配置</h2><p>但是但是，并不是放在这两个目录就会开机启动，而需要使用 <code>systemctl start xxx</code>把配置启动起来。</p>
+<h2 id="三、启动配置"><a href="#三、启动配置" class="headerlink" title="三、启动配置"></a>三、启动配置</h2><p>不过，并不是放在这两个目录就会开机启动，而需要使用 <code>systemctl start xxx</code>把配置启动起来。</p>
 <p>而这行命令的效果就是把你服务的配置文件在 <code>/etc/systemd/system/multi-user.target.wants</code>中创建一个软连接。没有在这个目录下创建软连接的服务配置，<br>是不会被开机启动的哦。</p>
 <p>你打开<code>/etc/systemd/system/multi-user.target.wants</code>看一下哦，里面都是启动了的服务，并且都是软连接到前面两个目录下的。</p>
 <h2 id="四、总结"><a href="#四、总结" class="headerlink" title="四、总结"></a>四、总结</h2><table>

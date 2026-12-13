@@ -371,9 +371,9 @@
 <li>再开一个端口连接5000 如果能正常连接进去说明配置生效，按照上面的方法将22端口注释掉</li>
 </ol>
 <p>另外debian12以上时，会使用systemd监听了sshd的端口并做的转发，而不是直接用sshd服务，不需要的可以关闭掉。</p>
-<h3 id="5-开启ssh认证日志"><a href="#5-开启ssh认证日志" class="headerlink" title="5. 开启ssh认证日志"></a>5. 开启ssh认证日志</h3><p>ssh连接的日志会输出到 <code>/var/log/auth.log</code>文件下的，后面要安装的fail2ban也是依赖该文件判定登陆是否成功、失败的次数，如果你没有这个文件可能是缺少了系统日志服务。</p>
-<p>使用命令 <code>ps -ef |grep rsyslogd</code> 查看 rsyslogd是否存在<br>如果不存在 使用 <code>apt install rsyslogd</code> 安装<br>启动服务 <code>systemctl start rsyslog</code><br>这样就可以输出登陆认证日志了</p>
-<h3 id="6-安装fail2ban"><a href="#6-安装fail2ban" class="headerlink" title="6. 安装fail2ban"></a>6. 安装fail2ban</h3><p>  fail2ban可以有效的方式暴力破解的方式，他会监听ssh的登陆日志，就是上面说的 <code>/var/log/auth.log</code>如果密码错误超过一定次数直接封禁ip。建议安装在宿主机上而不是docker里，过程如下。</p>
+<h3 id="5-开启ssh认证日志"><a href="#5-开启ssh认证日志" class="headerlink" title="5. 开启ssh认证日志"></a>5. 开启ssh认证日志</h3><p>ssh连接的日志会输出到 <code>/var/log/auth.log</code>文件下的，后面要安装的fail2ban也是依赖该文件判定登录是否成功、失败的次数，如果你没有这个文件可能是缺少了系统日志服务。</p>
+<p>使用命令 <code>ps -ef |grep rsyslogd</code> 查看 rsyslogd是否存在<br>如果不存在 使用 <code>apt install rsyslogd</code> 安装<br>启动服务 <code>systemctl start rsyslog</code><br>这样就可以输出登录认证日志了</p>
+<h3 id="6-安装fail2ban"><a href="#6-安装fail2ban" class="headerlink" title="6. 安装fail2ban"></a>6. 安装fail2ban</h3><p>  fail2ban可以有效的方式暴力破解的方式，他会监听ssh的登录日志，就是上面说的 <code>/var/log/auth.log</code>如果密码错误超过一定次数直接封禁ip。建议安装在宿主机上而不是docker里，过程如下。</p>
 <ol>
 <li>安装 <code>apt install fail2ban</code></li>
 <li>启动 <code>systemctl start fail2ban</code></li>
@@ -396,7 +396,7 @@
 <p>使用下面的命令有可视化窗口,空格是选择回车是确认。选择en_US英文模式,如果想用中文保持不变也可以</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">sudo dpkg-reconfigure locales<br></code></pre></td></tr></table></figure>
 
-<p>然后退出重新登陆</p>
+<p>然后退出重新登录</p>
 <h3 id="8-安装samba"><a href="#8-安装samba" class="headerlink" title="8. 安装samba"></a>8. 安装samba</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">安装samba</span><br>apt install samba<br><span class="hljs-meta prompt_"># </span><span class="language-bash">编辑samba配置文件</span><br>nano /etc/samba/smb.conf<br><span class="hljs-meta prompt_">#</span><span class="language-bash">[usb1]是显示的共享名字，path = /mnt/usb1是准备共享出来的目录</span><br>[usb1] <br>comment = myshare<br>path = /mnt/sharefile<br>writable = yes  <br>create mask = 0755<br>directory mask = 0755<br></code></pre></td></tr></table></figure>
 
 <p>安装完成后,配置账号密码</p>

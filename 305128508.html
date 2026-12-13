@@ -387,7 +387,7 @@
 <p>锁定gap&#x3D;3的记录后，同时加在gap上的间隙锁是 (1,5],加在id上的间隙锁是(11111,11115],即其他事务插入的记录必须在 （1，11111）左边或 （5，11115）右边，一下是测试结果。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs mysql">insert into `ttt` values (&#x27;11110&#x27;,0,&#x27;a6&#x27;);  ##success 因为在（1，11111）左边<br>insert into `ttt` values (&#x27;11110&#x27;,1,&#x27;a6&#x27;);  ##success 因为在（1，11111）左边<br>insert into `ttt` values (&#x27;11112&#x27;,1,&#x27;a6&#x27;);  ##block   因为在（1，11111）（5，11115）区间内<br><br>insert into `ttt` values (&#x27;11110&#x27;,2,&#x27;a6&#x27;);  ##block   因为在（1，11111）（5，11115）区间内<br><br>insert into `ttt` values (&#x27;11114&#x27;,5,&#x27;a6&#x27;);  ##block   因为在（1，11111）（5，11115）区间内<br>insert into `ttt` values (&#x27;11116&#x27;,5,&#x27;a6&#x27;);  ##success 因为在（5，11115）右边 <br></code></pre></td></tr></table></figure>
 
-<p>从这个例子中能清楚的展示，二级索引的next-lock，不是只锁定二级索引对应的字段，而是更加细分到具体id，即使二级索引字段在gap锁范围内，但id在范围外也是可以的。</p>
+<p>这个例子清楚地展示了，二级索引的next-lock，不是只锁定二级索引对应的字段，而是更加细分到具体id，即使二级索引字段在gap锁范围内，但id在范围外也是可以的。</p>
 <h2 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h2><p>mysql使用next-lock解决尽量小范围内加锁问题，加锁后被锁定的范围就不能被修改和新增。</p>
 <p>使用mvcc解决不可重复读和幻读问题，这里与锁无关，通过事务版本号和删除版本号，这样就不能读取后面事务做的修改了，但是仅限于快照读，如果发生当前读仍然会读取其他事务做的修改。</p>
 <p>这种特性有时还蛮坑的，需要注意。</p>

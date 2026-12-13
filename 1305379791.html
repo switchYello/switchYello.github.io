@@ -364,7 +364,7 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">TestJson</span> &#123;<br>    <span class="hljs-meta">@RequestLine(value = &quot;POST /test&quot;)</span><br>    <span class="hljs-type">Response</span> <span class="hljs-title function_">getItemCoupon</span><span class="hljs-params">(Map&lt;String,Object&gt; name)</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <blockquote>
-<p>需要注意的一点是，这种方式构建请求<code>body</code>和上面<a href="#Param%E6%B3%A8%E8%A7%A3%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">@Param注解注意事项</a>里面未使用的<code>@Param</code>标记构建请求<code>body</code>的方式一起存在的话，有两种可能。</p>
+<p>需要注意的是，这种方式构建请求<code>body</code>和上面<a href="#Param%E6%B3%A8%E8%A7%A3%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">@Param注解注意事项</a>里面未使用的<code>@Param</code>标记构建请求<code>body</code>的方式一起存在的话，有两种可能。</p>
 <p>如果<code>@Param</code>的参数在无注解参数的前面，则按照上面代码49行会抛出<code>Body parameters cannot be used with form parameters</code>,提示body参数不能和表单参数一起用。</p>
 <p>如果无注解参数放在<code>@Param</code>参数前面，无注解方式会被忽略，发送请求体由<code>@Param</code>的参数决定。	</p>
 </blockquote>

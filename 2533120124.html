@@ -266,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          707 字
+          705 字
         
       </span>
     
@@ -333,7 +333,7 @@
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">docker run --network=macvlan-net --rm --ip=192.168.1.200 --name=my-container -it alpine:latest /bin/sh<br></code></pre></td></tr></table></figure>
 
 <p>上述两条命令执行完成后，容器启动起来后，可以测试网络是正常的。<br>同时打开路由器或光猫后台，能够看到192.168.1.200 作为一台独立的设备连接进来了。</p>
-<h2 id="二、解决与宿主机不通的问题"><a href="#二、解决与宿主机不通的问题" class="headerlink" title="二、解决与宿主机不通的问题"></a>二、解决与宿主机不通的问题</h2><p>但是但是，基于安全考虑在Linux上macvlan与宿主机之间是不互通的。假设宿主机ip是 192.168.1.2他和 192.168.1.200之间相关ping不通。  </p>
+<h2 id="二、解决与宿主机不通的问题"><a href="#二、解决与宿主机不通的问题" class="headerlink" title="二、解决与宿主机不通的问题"></a>二、解决与宿主机不通的问题</h2><p>不过，基于安全考虑在Linux上macvlan与宿主机之间是不互通的。假设宿主机ip是 192.168.1.2他和 192.168.1.200之间相关ping不通。  </p>
 <p>但是两个macvlan之间是互通的，因此我们可以这么做。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">使用linux命令创建一个macvlan-shim，同样绑定的物理网卡上</span><br>sudo ip link add macvlan-shim link enp2s0 type macvlan mode bridge<br><span class="hljs-meta prompt_"># </span><span class="language-bash">为macvlan-shim绑定一个ip，要求ip没有被使用过，并且与上面docker创建的不同</span><br>sudo ip addr add 192.168.1.210 dev macvlan-shim<br><span class="hljs-meta prompt_"># </span><span class="language-bash">启动该macvlan</span><br>sudo ip link set macvlan-shim up<br></code></pre></td></tr></table></figure>
 
