@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1995720483.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="jenkins 自动编译，发布项目目的检测svn&#x2F;git项目改动，如果改动则自动拉出源码，编译好，上传到服务器上，关闭服务器上运行的项目，并启动新编译的项目  条件项目由svn或git管理 这里以maven项目举例子 有远程服务器或本地起虚拟机模拟都行，但要能shh链接上  步骤1.配置好jenkins 达到自动编译的效果    1.创建jenkins maven风格的项目    2.源码管理选择">
+    <meta name="description" content="把平时手动执行的编译、发布和启动步骤串成一个 Jenkins 构建任务。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="jenkins 自动编译，发布，运行项目">
+<meta property="og:title" content="用 Jenkins 自动编译、发布和运行项目">
 <meta property="og:url" content="https://www.zshell.top/1995720483.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="jenkins 自动编译，发布项目目的检测svn&#x2F;git项目改动，如果改动则自动拉出源码，编译好，上传到服务器上，关闭服务器上运行的项目，并启动新编译的项目  条件项目由svn或git管理 这里以maven项目举例子 有远程服务器或本地起虚拟机模拟都行，但要能shh链接上  步骤1.配置好jenkins 达到自动编译的效果    1.创建jenkins maven风格的项目    2.源码管理选择">
+<meta property="og:description" content="把平时手动执行的编译、发布和启动步骤串成一个 Jenkins 构建任务。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-10-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-10-14T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="jenkins">
+<meta property="article:tag" content="Jenkins">
+<meta property="article:tag" content="持续集成">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>jenkins 自动编译，发布，运行项目 - 黄朝雨的个人BLOG</title>
+  <title>用 Jenkins 自动编译、发布和运行项目 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="jenkins 自动编译，发布，运行项目"></span>
+            <span id="subtitle" data-typed-text="用 Jenkins 自动编译、发布和运行项目"></span>
           
         </div>
 
@@ -295,7 +298,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">jenkins 自动编译，发布，运行项目</h1>
+            <h1 id="seo-header">用 Jenkins 自动编译、发布和运行项目</h1>
             
             
               <div class="markdown-body">
@@ -334,7 +337,6 @@
 </ul>
 <h4 id="我的springboot项目是这样编写的"><a href="#我的springboot项目是这样编写的" class="headerlink" title="我的springboot项目是这样编写的"></a>我的springboot项目是这样编写的</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-meta">#!/bin/bash</span><br>fileName=<span class="hljs-string">&quot;sc-pro-1.0.jar&quot;</span><br>outPath=<span class="hljs-string">&quot;/home/suu/sprintboot8585/temp&quot;</span><br>runPath=<span class="hljs-string">&quot;/home/suu/sprintboot8585/springboot&quot;</span><br><br><span class="hljs-comment"># check</span><br><span class="hljs-function"><span class="hljs-title">check</span></span>()&#123;<br>	<span class="hljs-keyword">if</span> [ $? -eq 0 ];<span class="hljs-keyword">then</span><br>		<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;success <span class="hljs-variable">$1</span>&quot;</span><br>	<span class="hljs-keyword">else</span><br>		<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;fail <span class="hljs-variable">$1</span>&quot;</span><br>		<span class="hljs-built_in">exit</span><br>	<span class="hljs-keyword">fi</span><br>&#125;<br><br><span class="hljs-comment">#kill pid</span><br><span class="hljs-function"><span class="hljs-title">killPid</span></span>()&#123;<br>	<span class="hljs-built_in">kill</span> -9 <span class="hljs-variable">$1</span><br>	check <span class="hljs-string">&quot;kill <span class="hljs-variable">$fileName</span>&quot;</span><br>&#125;<br><br><span class="hljs-comment"># start new </span><br><span class="hljs-comment"># 将jar包覆盖移动到执行目录下</span><br><span class="hljs-comment"># 调用nohup命令执行新的程序</span><br><span class="hljs-function"><span class="hljs-title">startNew</span></span>()&#123;<br>	<span class="hljs-built_in">mv</span> -f <span class="hljs-variable">$outPath</span>/<span class="hljs-variable">$fileName</span> <span class="hljs-variable">$runPath</span>/<span class="hljs-variable">$fileName</span><br>	<span class="hljs-built_in">cd</span> <span class="hljs-variable">$runPath</span><br>	<span class="hljs-built_in">nohup</span> java -jar <span class="hljs-variable">$fileName</span>  &gt; <span class="hljs-variable">$runPath</span>/nohup.out &amp;<br>&#125;<br><br><span class="hljs-comment"># checkFile 检查新jar包是否存在</span><br><span class="hljs-keyword">if</span> [ -d <span class="hljs-string">&quot;<span class="hljs-variable">$fileName</span>&quot;</span> ];<span class="hljs-keyword">then</span><br>	<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;file <span class="hljs-variable">$fileName</span> not found&quot;</span><br>	<span class="hljs-built_in">exit</span><br><span class="hljs-keyword">fi</span><br><br><br><span class="hljs-comment">#fid pid，，找到就程序的pid</span><br>n1=`ps -ef |grep <span class="hljs-variable">$fileName</span> |grep -v grep |awk <span class="hljs-string">&#x27;&#123;print $2&#125;&#x27;</span>`<br>check  <span class="hljs-string">&quot;find PID&quot;</span><br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;find PID:<span class="hljs-variable">$n1</span>&quot;</span><br><br><br><span class="hljs-comment">#kill pid if pid exeit,强制结束旧程序</span><br><span class="hljs-keyword">if</span> [ -n <span class="hljs-string">&quot;<span class="hljs-variable">$n1</span>&quot;</span> ];<span class="hljs-keyword">then</span><br>	killPid <span class="hljs-string">&quot;<span class="hljs-variable">$n1</span>&quot;</span><br><span class="hljs-keyword">else</span><br>	<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;not find pid&quot;</span><br><span class="hljs-keyword">fi</span><br><br><span class="hljs-comment"># 调用启动函数</span><br>startNew<br></code></pre></td></tr></table></figure>
 
-
 <p>####4.回到jenkins，手动发布一下，观察console输出信息，能正确获取源码，编译，测试，上传，杀死程序，启动程序</p>
 
                 
@@ -344,11 +346,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Jenkins/" class="category-chain-item">Jenkins</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/jenkins/" class="print-no-link">#jenkins</a>
+        <a href="/tags/Jenkins/" class="print-no-link">#Jenkins</a>
+      
+        <a href="/tags/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/" class="print-no-link">#持续集成</a>
       
     </div>
   
@@ -360,7 +392,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>jenkins 自动编译，发布，运行项目</div>
+      <div>用 Jenkins 自动编译、发布和运行项目</div>
       <div>https://www.zshell.top/1995720483.html</div>
     </div>
     <div class="license-meta">
@@ -376,11 +408,6 @@
           <div>2019年10月15日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -410,9 +437,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/4237278774.html" title="jenkins git 报“Host key verification failed”错误处理">
+                      <a href="/4237278774.html" title="Jenkins 拉取 Git 代码时报 Host key verification failed">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">jenkins git 报“Host key verification failed”错误处理</span>
+                        <span class="hidden-mobile">Jenkins 拉取 Git 代码时报 Host key verification failed</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -420,8 +447,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1595091183.html" title="jenkins自动构建项目并发布到maven私服">
-                        <span class="hidden-mobile">jenkins自动构建项目并发布到maven私服</span>
+                      <a href="/1595091183.html" title="Jenkins 自动构建并发布到 Maven 私服">
+                        <span class="hidden-mobile">Jenkins 自动构建并发布到 Maven 私服</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

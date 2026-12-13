@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2950077868.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,26 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="mysql 密码算法mysql 5.x版本后，密码算法有变更，在此记录下来。 首先看mysql连接时，服务端发送的握手报文，这里主要是保存两个salt ![image-20220511150444355](&#x2F;img&#x2F;in&#x2F;2022-05-11-mysql 密码算法&#x2F;image-20220511150444355.png) 然后再看客户端返回的数据包，重要的部">
+    <meta name="description" content="记录不同版本 MySQL 在密码处理方式上的变化及当时的学习笔记。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="mysql 密码算法">
+<meta property="og:title" content="MySQL 密码算法笔记">
 <meta property="og:url" content="https://www.zshell.top/2950077868.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="mysql 密码算法mysql 5.x版本后，密码算法有变更，在此记录下来。 首先看mysql连接时，服务端发送的握手报文，这里主要是保存两个salt ![image-20220511150444355](&#x2F;img&#x2F;in&#x2F;2022-05-11-mysql 密码算法&#x2F;image-20220511150444355.png) 然后再看客户端返回的数据包，重要的部">
+<meta property="og:description" content="记录不同版本 MySQL 在密码处理方式上的变化及当时的学习笔记。">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.zshell.top/2950077868/image-20220511150444355.png">
+<meta property="og:image" content="https://www.zshell.top/2950077868/image-20220511150621224.png">
 <meta property="article:published_time" content="2022-05-10T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.692Z">
+<meta property="article:modified_time" content="2022-05-10T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="mysql">
-<meta property="article:tag" content="技巧">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="用户管理">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.zshell.top/2950077868/image-20220511150444355.png">
   
   
   
-  <title>mysql 密码算法 - 黄朝雨的个人BLOG</title>
+  <title>MySQL 密码算法笔记 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +224,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="mysql 密码算法"></span>
+            <span id="subtitle" data-typed-text="MySQL 密码算法笔记"></span>
           
         </div>
 
@@ -248,7 +253,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          307 字
+          265 字
         
       </span>
     
@@ -296,21 +301,19 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">mysql 密码算法</h1>
+            <h1 id="seo-header">MySQL 密码算法笔记</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="mysql-密码算法"><a href="#mysql-密码算法" class="headerlink" title="mysql 密码算法"></a>mysql 密码算法</h1><p>mysql 5.x版本后，密码算法有变更，在此记录下来。</p>
+                <p>mysql 5.x版本后，密码算法有变更，在此记录下来。</p>
 <p>首先看mysql连接时，服务端发送的握手报文，这里主要是保存两个salt</p>
-<p>![image-20220511150444355](&#x2F;img&#x2F;in&#x2F;2022-05-11-mysql 密码算法&#x2F;image-20220511150444355.png)</p>
+<p><img src="/2950077868/image-20220511150444355.png" srcset="/img/loading.gif" lazyload alt="image-20220511150444355"></p>
 <p>然后再看客户端返回的数据包，重要的部分就是用户名密码部分。</p>
-<p>![image-20220511150621224](&#x2F;img&#x2F;in&#x2F;2022-05-11-mysql 密码算法&#x2F;image-20220511150621224.png)</p>
+<p><img src="/2950077868/image-20220511150621224.png" srcset="/img/loading.gif" lazyload alt="image-20220511150621224"></p>
 <p>下面看如何根据上面的信息构建密码。</p>
 <p>其中pass为真实密码，salt为两个salt相加。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">byte</span>[] <span class="hljs-title function_">scramble</span><span class="hljs-params">(<span class="hljs-type">byte</span>[] pass, <span class="hljs-type">byte</span>[] salt)</span> &#123;<br>    <span class="hljs-keyword">try</span> &#123;<br>        <span class="hljs-type">MessageDigest</span> <span class="hljs-variable">md</span> <span class="hljs-operator">=</span> MessageDigest.getInstance(<span class="hljs-string">&quot;SHA-1&quot;</span>); <span class="hljs-comment">//sha1(password)</span><br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">passwdShar1</span> <span class="hljs-operator">=</span> md.digest(pass);<br>        md.reset();<br><br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d2</span> <span class="hljs-operator">=</span> md.digest(passwdShar1); <span class="hljs-comment">// sha1(sha1(password))</span><br>        md.reset();<br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d3</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">byte</span>[salt.length + d2.length]; <span class="hljs-comment">//salt + sha1(sha1(password))</span><br>        System.arraycopy(salt, <span class="hljs-number">0</span>, d3, <span class="hljs-number">0</span>, salt.length);<br>        System.arraycopy(d2, <span class="hljs-number">0</span>, d3, salt.length, d2.length);<br>        <span class="hljs-type">byte</span>[] <span class="hljs-variable">d4</span> <span class="hljs-operator">=</span> md.digest(d3); <span class="hljs-comment">//sha1(salt &lt;concat&gt; sha1(sha1(password)))</span><br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; passwdShar1.length; i++) &#123;   <span class="hljs-comment">// XOR</span><br>            passwdShar1[i] = (<span class="hljs-type">byte</span>) (passwdShar1[i] ^ d4[i]);<br>        &#125;<br>        <span class="hljs-keyword">return</span> passwdShar1;<br>    &#125; <span class="hljs-keyword">catch</span> (NoSuchAlgorithmException e) &#123;<br>        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RuntimeException</span>(e);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p>伪代码为：</p>
 <p>SHA1( password ) XOR  SHA1(“20-bytes random data from server” <concat> SHA1( SHA1( password ) ) )</p>
@@ -325,13 +328,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/mysql/" class="print-no-link">#mysql</a>
+        <a href="/tags/MySQL/" class="print-no-link">#MySQL</a>
       
-        <a href="/tags/%E6%8A%80%E5%B7%A7/" class="print-no-link">#技巧</a>
+        <a href="/tags/%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86/" class="print-no-link">#用户管理</a>
       
     </div>
   
@@ -343,7 +367,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>mysql 密码算法</div>
+      <div>MySQL 密码算法笔记</div>
       <div>https://www.zshell.top/2950077868.html</div>
     </div>
     <div class="license-meta">
@@ -359,11 +383,6 @@
           <div>2022年5月11日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -393,9 +412,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3972953360.html" title="project reactor中的Mono.from操作符">
+                      <a href="/3972953360.html" title="Project Reactor 中的 Mono.from 系列操作符">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">project reactor中的Mono.from操作符</span>
+                        <span class="hidden-mobile">Project Reactor 中的 Mono.from 系列操作符</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -403,8 +422,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3264249864.html" title="spring @lazy注解的使用">
-                        <span class="hidden-mobile">spring @lazy注解的使用</span>
+                      <a href="/3264249864.html" title="Spring @Lazy 注解的用法">
+                        <span class="hidden-mobile">Spring @Lazy 注解的用法</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

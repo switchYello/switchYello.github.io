@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/4223803474.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="（转）nginx rewrite location 内置全局变量$args ：这个变量等于请求行中的参数，同$query_string $content_length ： 请求头中的Content-length字段。 $content_type ： 请求头中的Content-Type字段。 $document_root ： 当前请求在root指令中指定的值。 $host ： 请求主机头字段，否则为">
+    <meta name="description" content="整理请求参数、路径和请求头等内置变量的含义，方便编写 Nginx 规则时查阅。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="（转）nginx rewrite location 内置全局变量">
+<meta property="og:title" content="Nginx rewrite、location 与内置变量（转载）">
 <meta property="og:url" content="https://www.zshell.top/4223803474.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="（转）nginx rewrite location 内置全局变量$args ：这个变量等于请求行中的参数，同$query_string $content_length ： 请求头中的Content-length字段。 $content_type ： 请求头中的Content-Type字段。 $document_root ： 当前请求在root指令中指定的值。 $host ： 请求主机头字段，否则为">
+<meta property="og:description" content="整理请求参数、路径和请求头等内置变量的含义，方便编写 Nginx 规则时查阅。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-07-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-07-14T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="nginx">
+<meta property="article:tag" content="Nginx">
+<meta property="article:tag" content="URL 重写">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>（转）nginx rewrite location 内置全局变量 - 黄朝雨的个人BLOG</title>
+  <title>Nginx rewrite、location 与内置变量（转载） - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="（转）nginx rewrite location 内置全局变量"></span>
+            <span id="subtitle" data-typed-text="Nginx rewrite、location 与内置变量（转载）"></span>
           
         </div>
 
@@ -247,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          283 字
+          275 字
         
       </span>
     
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">（转）nginx rewrite location 内置全局变量</h1>
+            <h1 id="seo-header">Nginx rewrite、location 与内置变量（转载）</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="（转）nginx-rewrite-location-内置全局变量"><a href="#（转）nginx-rewrite-location-内置全局变量" class="headerlink" title="（转）nginx rewrite location 内置全局变量"></a>（转）nginx rewrite location 内置全局变量</h1><pre><code class="hljs">$args ：这个变量等于请求行中的参数，同$query_string
+                <pre><code class="hljs">$args ：这个变量等于请求行中的参数，同$query_string
 $content_length ： 请求头中的Content-length字段。
 $content_type ： 请求头中的Content-Type字段。
 $document_root ： 当前请求在root指令中指定的值。
@@ -330,11 +333,41 @@ $document_uri ： 与$uri相同。
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Nginx/" class="category-chain-item">Nginx</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/nginx/" class="print-no-link">#nginx</a>
+        <a href="/tags/Nginx/" class="print-no-link">#Nginx</a>
+      
+        <a href="/tags/URL-%E9%87%8D%E5%86%99/" class="print-no-link">#URL 重写</a>
       
     </div>
   
@@ -346,7 +379,7 @@ $document_uri ： 与$uri相同。
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>（转）nginx rewrite location 内置全局变量</div>
+      <div>Nginx rewrite、location 与内置变量（转载）</div>
       <div>https://www.zshell.top/4223803474.html</div>
     </div>
     <div class="license-meta">
@@ -362,11 +395,6 @@ $document_uri ： 与$uri相同。
           <div>2019年7月15日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -396,9 +424,9 @@ $document_uri ： 与$uri相同。
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/4018746505.html" title="使用nginx后，后端无法获取真实ip">
+                      <a href="/4018746505.html" title="Nginx 反向代理后，后端拿不到客户端 IP">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">使用nginx后，后端无法获取真实ip</span>
+                        <span class="hidden-mobile">Nginx 反向代理后，后端拿不到客户端 IP</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -406,8 +434,8 @@ $document_uri ： 与$uri相同。
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1971814338.html" title="解决 Xshell6 Xftp6 强制升级">
-                        <span class="hidden-mobile">解决 Xshell6 Xftp6 强制升级</span>
+                      <a href="/1971814338.html" title="Xshell 6 与 Xftp 6 强制升级问题记录">
+                        <span class="hidden-mobile">Xshell 6 与 Xftp 6 强制升级问题记录</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

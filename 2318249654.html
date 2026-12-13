@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2318249654.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,26 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="idea调试debug javascript不生效问题现象：​	使用idea调试js，能够打开空白chrome，但不能自动进入网页，并且idea控制台不能关联浏览器控制台，断点也不生效。 排查思路： 解决方法问题一打开idea 右下角 event log窗口，查看是否有 Waiting for connection to localhost:52421. Please ensure that th">
+    <meta name="description" content="记录 JavaScript 调试没有按预期工作时检查的 IDE 配置，附相关界面截图。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="idea调试debug javascript不生效">
+<meta property="og:title" content="IntelliJ IDEA 调试 JavaScript 不生效">
 <meta property="og:url" content="https://www.zshell.top/2318249654.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="idea调试debug javascript不生效问题现象：​	使用idea调试js，能够打开空白chrome，但不能自动进入网页，并且idea控制台不能关联浏览器控制台，断点也不生效。 排查思路： 解决方法问题一打开idea 右下角 event log窗口，查看是否有 Waiting for connection to localhost:52421. Please ensure that th">
+<meta property="og:description" content="记录 JavaScript 调试没有按预期工作时检查的 IDE 配置，附相关界面截图。">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.zshell.top/2318249654/image-20230607193336200.png">
 <meta property="article:published_time" content="2023-06-06T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.693Z">
+<meta property="article:modified_time" content="2023-06-06T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="idea">
-<meta property="article:tag" content="javaScript">
-<meta property="article:tag" content="js debug">
+<meta property="article:tag" content="IntelliJ IDEA">
+<meta property="article:tag" content="问题排查">
+<meta property="article:tag" content="JavaScript">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.zshell.top/2318249654/image-20230607193336200.png">
   
   
   
-  <title>idea调试debug javascript不生效 - 黄朝雨的个人BLOG</title>
+  <title>IntelliJ IDEA 调试 JavaScript 不生效 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +224,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="idea调试debug javascript不生效"></span>
+            <span id="subtitle" data-typed-text="IntelliJ IDEA 调试 JavaScript 不生效"></span>
           
         </div>
 
@@ -249,7 +253,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          398 字
+          372 字
         
       </span>
     
@@ -297,12 +301,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">idea调试debug javascript不生效</h1>
+            <h1 id="seo-header">IntelliJ IDEA 调试 JavaScript 不生效</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="idea调试debug-javascript不生效"><a href="#idea调试debug-javascript不生效" class="headerlink" title="idea调试debug javascript不生效"></a>idea调试debug javascript不生效</h1><h2 id="问题现象："><a href="#问题现象：" class="headerlink" title="问题现象："></a>问题现象：</h2><p>​	使用idea调试js，能够打开空白chrome，但不能自动进入网页，并且idea控制台不能关联浏览器控制台，断点也不生效。</p>
+                <h2 id="问题现象："><a href="#问题现象：" class="headerlink" title="问题现象："></a>问题现象：</h2><p>​	使用idea调试js，能够打开空白chrome，但不能自动进入网页，并且idea控制台不能关联浏览器控制台，断点也不生效。</p>
 <p>排查思路：</p>
 <h2 id="解决方法问题一"><a href="#解决方法问题一" class="headerlink" title="解决方法问题一"></a>解决方法问题一</h2><p>打开idea 右下角 event log窗口，查看是否有 <code>Waiting for connection to localhost:52421. Please ensure that the browser was started successfully with remote debugging port opened. Port cannot be opened if Chrome having the same User Data Directory is already launched.</code> 这样的错误日志</p>
 <p><strong>如果出现上面的错误日志，考虑是端口被占用，window上可能是端口被占用了，使用<code>netsh interface ipv4 show excludedportrange protocol=tcp</code>命令查看报错的端口是否包含在内。如果被占用了，可以更换一个端口。</strong></p>
@@ -310,7 +314,7 @@
 <p>参考文档：<a target="_blank" rel="noopener" href="https://intellij-support.jetbrains.com/hc/en-us/community/posts/360009567459-Webstorm-2020-2-1-Remote-Debugging-do-not-work">https://intellij-support.jetbrains.com/hc/en-us/community/posts/360009567459-Webstorm-2020-2-1-Remote-Debugging-do-not-work</a></p>
 <h2 id="解决方法问题二"><a href="#解决方法问题二" class="headerlink" title="解决方法问题二"></a>解决方法问题二</h2><p>如果不是上面的问题，或按照上面修改后不生效，考虑是chrome版本太新，按照论坛中说明，需增加chrome启动参数，添加方法如下。</p>
 <p><strong>打开<code>Settle -&gt; Tools -&gt; Web Browsers -&gt; 选中chrome -&gt; 右边编辑按钮 -&gt; command Line options</code>中输入 <code>--remote-allow-origins=*</code>。 见截图</strong></p>
-<p><strong>![image-20230607193336200](&#x2F;img&#x2F;in&#x2F;2023-06-07-idea调试debug javascript不生效&#x2F;image-20230607193336200.png)</strong>	</p>
+<p><strong><img src="/2318249654/image-20230607193336200.png" srcset="/img/loading.gif" lazyload alt="image-20230607193336200"></strong>	</p>
 <hr>
 <p><strong>保存后重启idea 我这边就能js debug就能正常生效了。</strong></p>
 <p>参考文档： <a target="_blank" rel="noopener" href="https://youtrack.jetbrains.com/issue/WEB-59211/Cant-attach-debugger-to-Chrome-Dev-111-Invalid-handshake-response-getStatus-403-Forbidden">https://youtrack.jetbrains.com/issue/WEB-59211/Cant-attach-debugger-to-Chrome-Dev-111-Invalid-handshake-response-getStatus-403-Forbidden</a></p>
@@ -322,15 +326,36 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/idea/" class="print-no-link">#idea</a>
+        <a href="/tags/IntelliJ-IDEA/" class="print-no-link">#IntelliJ IDEA</a>
       
-        <a href="/tags/javaScript/" class="print-no-link">#javaScript</a>
+        <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/" class="print-no-link">#问题排查</a>
       
-        <a href="/tags/js-debug/" class="print-no-link">#js debug</a>
+        <a href="/tags/JavaScript/" class="print-no-link">#JavaScript</a>
       
     </div>
   
@@ -342,7 +367,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>idea调试debug javascript不生效</div>
+      <div>IntelliJ IDEA 调试 JavaScript 不生效</div>
       <div>https://www.zshell.top/2318249654.html</div>
     </div>
     <div class="license-meta">
@@ -358,11 +383,6 @@
           <div>2023年6月7日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -392,9 +412,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1804476068.html" title="mybatis-plus 三种SQL拼接方式">
+                      <a href="/1804476068.html" title="MyBatis-Plus 拼接 SQL 的三种方式">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">mybatis-plus 三种SQL拼接方式</span>
+                        <span class="hidden-mobile">MyBatis-Plus 拼接 SQL 的三种方式</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -402,8 +422,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1633824014.html" title="笔记">
-                        <span class="hidden-mobile">笔记</span>
+                      <a href="/1633824014.html" title="Dubbo 服务扫描笔记">
+                        <span class="hidden-mobile">Dubbo 服务扫描笔记</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

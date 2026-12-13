@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1766048619.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="springSecurity的两种rememberMe方式springSecurity 使用RememberMeAuthenticationFilter处理记住我功能，代码逻辑  12345678910111213141516171819202122232425262728293031323334353637383940public void doFilter(ServletRequest req">
+    <meta name="description" content="对比两种记住登录状态的实现方式，整理各自涉及的配置和组件。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="springSecurity的两种rememberMe方式">
+<meta property="og:title" content="Spring Security 的两种 Remember Me 实现">
 <meta property="og:url" content="https://www.zshell.top/1766048619.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="springSecurity的两种rememberMe方式springSecurity 使用RememberMeAuthenticationFilter处理记住我功能，代码逻辑  12345678910111213141516171819202122232425262728293031323334353637383940public void doFilter(ServletRequest req">
+<meta property="og:description" content="对比两种记住登录状态的实现方式，整理各自涉及的配置和组件。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-10-29T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-10-29T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springSecurity">
+<meta property="article:tag" content="Spring Security">
+<meta property="article:tag" content="身份认证">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>springSecurity的两种rememberMe方式 - 黄朝雨的个人BLOG</title>
+  <title>Spring Security 的两种 Remember Me 实现 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="springSecurity的两种rememberMe方式"></span>
+            <span id="subtitle" data-typed-text="Spring Security 的两种 Remember Me 实现"></span>
           
         </div>
 
@@ -247,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          970 字
+          965 字
         
       </span>
     
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">springSecurity的两种rememberMe方式</h1>
+            <h1 id="seo-header">Spring Security 的两种 Remember Me 实现</h1>
             
             
               <div class="markdown-body">
                 
-                <h2 id="springSecurity的两种rememberMe方式"><a href="#springSecurity的两种rememberMe方式" class="headerlink" title="springSecurity的两种rememberMe方式"></a>springSecurity的两种rememberMe方式</h2><pre><code class="hljs">springSecurity 使用RememberMeAuthenticationFilter处理记住我功能，代码逻辑
+                <pre><code class="hljs">springSecurity 使用RememberMeAuthenticationFilter处理记住我功能，代码逻辑
 </code></pre>
 <figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs dart">public <span class="hljs-keyword">void</span> <span class="hljs-title function_">doFilter</span>(<span class="hljs-title class_">ServletRequest</span> req, <span class="hljs-title class_">ServletResponse</span> res, <span class="hljs-title class_">FilterChain</span> chain)<br>			throws <span class="hljs-title class_">IOException</span>, <span class="hljs-title class_">ServletException</span> &#123;<br>		<span class="hljs-title class_">HttpServletRequest</span> request = (<span class="hljs-title class_">HttpServletRequest</span>) req;<br>		<span class="hljs-title class_">HttpServletResponse</span> response = (<span class="hljs-title class_">HttpServletResponse</span>) res;<br>		<span class="hljs-comment">//当前处于未登录状态</span><br>		<span class="hljs-keyword">if</span> (<span class="hljs-title class_">SecurityContextHolder</span>.<span class="hljs-title function_">getContext</span>().<span class="hljs-title function_">getAuthentication</span>() == <span class="hljs-keyword">null</span>) &#123;<br>			<span class="hljs-comment">//使用rememberMeServices进行自动登录，返回登录成功标识</span><br>			<span class="hljs-title class_">Authentication</span> rememberMeAuth = rememberMeServices.<span class="hljs-title function_">autoLogin</span>(request,response);<br><br>			<span class="hljs-keyword">if</span> (rememberMeAuth != <span class="hljs-keyword">null</span>) &#123;<br><br>				<span class="hljs-keyword">try</span> &#123;<br>					<span class="hljs-comment">//验证rememberMeAuth的key和rememberMeServices的key是否一致</span><br>					rememberMeAuth = authenticationManager.<span class="hljs-title function_">authenticate</span>(rememberMeAuth);<br><br>					<span class="hljs-comment">// Store to SecurityContextHolder</span><br>					<span class="hljs-title class_">SecurityContextHolder</span>.<span class="hljs-title function_">getContext</span>().<span class="hljs-title function_">setAuthentication</span>(rememberMeAuth);<br><br>					<span class="hljs-title function_">onSuccessfulAuthentication</span>(request, response, rememberMeAuth);<br><br>					<span class="hljs-keyword">if</span> (successHandler != <span class="hljs-keyword">null</span>) &#123;<br>						successHandler.<span class="hljs-title function_">onAuthenticationSuccess</span>(request, response,<br>								rememberMeAuth);<br><br>						<span class="hljs-keyword">return</span>;<br>					&#125;<br><br>				&#125;<br>				<span class="hljs-keyword">catch</span> (<span class="hljs-title class_">AuthenticationException</span> authenticationException) &#123;<br><br>			&#125;<br><br>			chain.<span class="hljs-title function_">doFilter</span>(request, response);<br>		&#125;<br>		<span class="hljs-keyword">else</span> &#123;<br>			chain.<span class="hljs-title function_">doFilter</span>(request, response);<br>		&#125;<br>	&#125;<br><br><br></code></pre></td></tr></table></figure>
 
@@ -309,7 +312,6 @@ TokenBasedRememberMeServices和PersistentTokenBasedRememberMeServices是springSe
 他俩都继承自 AbstractRememberMeServices
 </code></pre>
 <h3 id="0-AbstractRememberMeServices"><a href="#0-AbstractRememberMeServices" class="headerlink" title="0.AbstractRememberMeServices"></a>0.AbstractRememberMeServices</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-comment">//自动登录方法</span><br>public <span class="hljs-keyword">final</span> <span class="hljs-title class_">Authentication</span> <span class="hljs-title function_">autoLogin</span>(<span class="hljs-title class_">HttpServletRequest</span> request,<br>		<span class="hljs-title class_">HttpServletResponse</span> response) &#123;<br><br>	<span class="hljs-comment">//获取cookie中的指定cookie</span><br>	<span class="hljs-title class_">String</span> rememberMeCookie = <span class="hljs-title function_">extractRememberMeCookie</span>(request);<br>	<br>	<span class="hljs-title class_">UserDetails</span> user = <span class="hljs-keyword">null</span>;<br><br>	<span class="hljs-keyword">try</span> &#123;<br>		<span class="hljs-comment">//base64转成字符串，再按照.分隔成数组</span><br>		<span class="hljs-title class_">String</span>[] cookieTokens = <span class="hljs-title function_">decodeCookie</span>(rememberMeCookie);<br>		<span class="hljs-comment">//子类实现的登录方法</span><br>		user = <span class="hljs-title function_">processAutoLoginCookie</span>(cookieTokens, request, response);<br>		<span class="hljs-comment">//检查用户状态，是否锁定，是否有效等</span><br>		userDetailsChecker.<span class="hljs-title function_">check</span>(user);<br>		<span class="hljs-comment">//返回验证成功的Authentication</span><br>		<span class="hljs-keyword">return</span> <span class="hljs-title function_">createSuccessfulAuthentication</span>(request, user);<br>	&#125;<br>	<span class="hljs-keyword">catch</span> (<span class="hljs-title class_">CookieTheftException</span> cte) &#123;<br>		<span class="hljs-title function_">cancelCookie</span>(request, response);<br>		<span class="hljs-keyword">throw</span> cte;<br>	&#125;<br>	<span class="hljs-keyword">catch</span> (<span class="hljs-title class_">UsernameNotFoundException</span> noUser) &#123;<br>		logger.<span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;Remember-me login was valid but corresponding user not found.&quot;</span>,<br>				noUser);<br>	&#125;<br>	<span class="hljs-keyword">catch</span> (<span class="hljs-title class_">InvalidCookieException</span> invalidCookie) &#123;<br>		logger.<span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;Invalid remember-me cookie: &quot;</span> + invalidCookie.<span class="hljs-title function_">getMessage</span>());<br>	&#125;<br>	<span class="hljs-keyword">catch</span> (<span class="hljs-title class_">AccountStatusException</span> statusInvalid) &#123;<br>		logger.<span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;Invalid UserDetails: &quot;</span> + statusInvalid.<span class="hljs-title function_">getMessage</span>());<br>	&#125;<br>	<span class="hljs-keyword">catch</span> (<span class="hljs-title class_">RememberMeAuthenticationException</span> e) &#123;<br>		logger.<span class="hljs-title function_">debug</span>(e.<span class="hljs-title function_">getMessage</span>());<br>	&#125;<br><br>	<span class="hljs-title function_">cancelCookie</span>(request, response);<br>	<span class="hljs-keyword">return</span> <span class="hljs-keyword">null</span>;<br>&#125;<br><br><br></code></pre></td></tr></table></figure>
-
 
 <h3 id="1-使用TokenBasedRememberMeServices如何实现processAutoLoginCookie方法的"><a href="#1-使用TokenBasedRememberMeServices如何实现processAutoLoginCookie方法的" class="headerlink" title="1. 使用TokenBasedRememberMeServices如何实现processAutoLoginCookie方法的"></a>1. 使用TokenBasedRememberMeServices如何实现processAutoLoginCookie方法的</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs dart">protected <span class="hljs-title class_">UserDetails</span> <span class="hljs-title function_">processAutoLoginCookie</span>(<span class="hljs-title class_">String</span>[] cookieTokens,<br>			<span class="hljs-title class_">HttpServletRequest</span> request, <span class="hljs-title class_">HttpServletResponse</span> response) &#123;<br>		<span class="hljs-comment">//验证cookie中解码完成的值数组长度是3，分别是[用户名，过期时间戳，md5(用户名：过期时间：密码：key)]</span><br>		<span class="hljs-keyword">if</span> (cookieTokens.length != <span class="hljs-number">3</span>) &#123;<br>			<span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">InvalidCookieException</span>(<span class="hljs-string">&quot;Cookie token did not contain 3&quot;</span><br>					+ <span class="hljs-string">&quot; tokens, but contained &#x27;&quot;</span> + <span class="hljs-title class_">Arrays</span>.<span class="hljs-title function_">asList</span>(cookieTokens) + <span class="hljs-string">&quot;&#x27;&quot;</span>);<br>		&#125;<br><br>		long tokenExpiryTime;<br>		<span class="hljs-comment">//数组第二个元素转成Long</span><br>		<span class="hljs-keyword">try</span> &#123;<br>			tokenExpiryTime = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Long</span>(cookieTokens[<span class="hljs-number">1</span>]).<span class="hljs-title function_">longValue</span>();<br>		&#125;<br>		<span class="hljs-keyword">catch</span> (<span class="hljs-title class_">NumberFormatException</span> nfe) &#123;<br>			<span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">InvalidCookieException</span>(<br>					<span class="hljs-string">&quot;Cookie token[1] did not contain a valid number (contained &#x27;&quot;</span><br>							+ cookieTokens[<span class="hljs-number">1</span>] + <span class="hljs-string">&quot;&#x27;)&quot;</span>);<br>		&#125;<br>		<span class="hljs-comment">//验证是否过期</span><br>		<span class="hljs-keyword">if</span> (<span class="hljs-title function_">isTokenExpired</span>(tokenExpiryTime)) &#123;<br>			<span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">InvalidCookieException</span>(<span class="hljs-string">&quot;Cookie token[1] has expired (expired on &#x27;&quot;</span><br>					+ <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(tokenExpiryTime) + <span class="hljs-string">&quot;&#x27;; current time is &#x27;&quot;</span> + <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>()<br>					+ <span class="hljs-string">&quot;&#x27;)&quot;</span>);<br>		&#125;<br>		<span class="hljs-comment">//使用UserDetailsService 查询出用户信息</span><br>		<span class="hljs-title class_">UserDetails</span> userDetails = <span class="hljs-title function_">getUserDetailsService</span>().<span class="hljs-title function_">loadUserByUsername</span>(<br>				cookieTokens[<span class="hljs-number">0</span>]);<br>		<span class="hljs-comment">//重新构造验证签名</span><br>		<span class="hljs-title class_">String</span> expectedTokenSignature = <span class="hljs-title function_">makeTokenSignature</span>(tokenExpiryTime,<br>				userDetails.<span class="hljs-title function_">getUsername</span>(), userDetails.<span class="hljs-title function_">getPassword</span>());<br>		<span class="hljs-comment">//比较重新构造的签名和cookie中数组第三位中的签名是否一致</span><br>		<span class="hljs-keyword">if</span> (!<span class="hljs-title function_">equals</span>(expectedTokenSignature, cookieTokens[<span class="hljs-number">2</span>])) &#123;<br>			<span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">InvalidCookieException</span>(<span class="hljs-string">&quot;Cookie token[2] contained signature &#x27;&quot;</span><br>					+ cookieTokens[<span class="hljs-number">2</span>] + <span class="hljs-string">&quot;&#x27; but expected &#x27;&quot;</span> + expectedTokenSignature + <span class="hljs-string">&quot;&#x27;&quot;</span>);<br>		&#125;<br><br>		<span class="hljs-keyword">return</span> userDetails;<br>	&#125;<br><br><br></code></pre></td></tr></table></figure>
 
@@ -329,11 +331,41 @@ TokenBasedRememberMeServices和PersistentTokenBasedRememberMeServices是springSe
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/" class="category-chain-item">Spring Security</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springSecurity/" class="print-no-link">#springSecurity</a>
+        <a href="/tags/Spring-Security/" class="print-no-link">#Spring Security</a>
+      
+        <a href="/tags/%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81/" class="print-no-link">#身份认证</a>
       
     </div>
   
@@ -345,7 +377,7 @@ TokenBasedRememberMeServices和PersistentTokenBasedRememberMeServices是springSe
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>springSecurity的两种rememberMe方式</div>
+      <div>Spring Security 的两种 Remember Me 实现</div>
       <div>https://www.zshell.top/1766048619.html</div>
     </div>
     <div class="license-meta">
@@ -361,11 +393,6 @@ TokenBasedRememberMeServices和PersistentTokenBasedRememberMeServices是springSe
           <div>2019年10月30日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -395,9 +422,9 @@ TokenBasedRememberMeServices和PersistentTokenBasedRememberMeServices是springSe
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1878396521.html" title="netty 不要要在future监听器的回掉函数中抛出异常">
+                      <a href="/1878396521.html" title="不要在 Netty Future 监听器的回调中抛出异常">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">netty 不要要在future监听器的回掉函数中抛出异常</span>
+                        <span class="hidden-mobile">不要在 Netty Future 监听器的回调中抛出异常</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -405,8 +432,8 @@ TokenBasedRememberMeServices和PersistentTokenBasedRememberMeServices是springSe
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3487395032.html" title="HeaderWriterFilter内部做了什么，导致静态资源不能访问了">
-                        <span class="hidden-mobile">HeaderWriterFilter内部做了什么，导致静态资源不能访问了</span>
+                      <a href="/3487395032.html" title="HeaderWriterFilter 为什么会影响静态资源访问？">
+                        <span class="hidden-mobile">HeaderWriterFilter 为什么会影响静态资源访问？</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/38886229.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="maven依赖的作用域maven下面五种作用域，除去system外，其他四种的作用在下面讲解。 ​	 ​		配置的方式 123456&lt;dependency&gt;    &lt;groupId&gt;commons-io&lt;&#x2F;groupId&gt;    &lt;artifactId&gt;commons-io&lt;&#x2F;artifactId&gt;    &lt;version&gt;2">
+    <meta name="description" content="对照编译、测试和运行阶段，区分几种常见依赖作用域对类路径的影响。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="maven依赖的作用域">
+<meta property="og:title" content="Maven 依赖作用域详解">
 <meta property="og:url" content="https://www.zshell.top/38886229.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="maven依赖的作用域maven下面五种作用域，除去system外，其他四种的作用在下面讲解。 ​	 ​		配置的方式 123456&lt;dependency&gt;    &lt;groupId&gt;commons-io&lt;&#x2F;groupId&gt;    &lt;artifactId&gt;commons-io&lt;&#x2F;artifactId&gt;    &lt;version&gt;2">
+<meta property="og:description" content="对照编译、测试和运行阶段，区分几种常见依赖作用域对类路径的影响。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-07-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-07-30T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="maven">
-<meta property="article:tag" content="maven依赖的作用域">
+<meta property="article:tag" content="Maven">
+<meta property="article:tag" content="依赖管理">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>maven依赖的作用域 - 黄朝雨的个人BLOG</title>
+  <title>Maven 依赖作用域详解 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="maven依赖的作用域"></span>
+            <span id="subtitle" data-typed-text="Maven 依赖作用域详解"></span>
           
         </div>
 
@@ -248,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          273 字
+          267 字
         
       </span>
     
@@ -296,19 +298,14 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">maven依赖的作用域</h1>
+            <h1 id="seo-header">Maven 依赖作用域详解</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="maven依赖的作用域"><a href="#maven依赖的作用域" class="headerlink" title="maven依赖的作用域"></a>maven依赖的作用域</h1><p>maven下面五种作用域，除去system外，其他四种的作用在下面讲解。</p>
-<p>​	</p>
+                <p>maven下面五种作用域，除去system外，其他四种的作用在下面讲解。</p>
 <p>​		配置的方式</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>commons-io<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>commons-io<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>2.7<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>provided<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-
-
-
 
 <h2 id="compile"><a href="#compile" class="headerlink" title="compile"></a>compile</h2><p>​		不填默认就是这个。</p>
 <p>代码里可以使用，测试代码里也可以使用，会被打包到jar包里。</p>
@@ -326,13 +323,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/maven/" class="print-no-link">#maven</a>
+        <a href="/tags/Maven/" class="print-no-link">#Maven</a>
       
-        <a href="/tags/maven%E4%BE%9D%E8%B5%96%E7%9A%84%E4%BD%9C%E7%94%A8%E5%9F%9F/" class="print-no-link">#maven依赖的作用域</a>
+        <a href="/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/" class="print-no-link">#依赖管理</a>
       
     </div>
   
@@ -344,7 +362,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>maven依赖的作用域</div>
+      <div>Maven 依赖作用域详解</div>
       <div>https://www.zshell.top/38886229.html</div>
     </div>
     <div class="license-meta">
@@ -360,11 +378,6 @@
           <div>2020年7月31日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -394,9 +407,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1233211011.html" title="SpringBoot @EventListener注解的原理和使用">
+                      <a href="/1233211011.html" title="Spring Boot 中 @EventListener 的用法与原理">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">SpringBoot @EventListener注解的原理和使用</span>
+                        <span class="hidden-mobile">Spring Boot 中 @EventListener 的用法与原理</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -404,8 +417,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2553918943.html" title="maven生命周期和常用插件">
-                        <span class="hidden-mobile">maven生命周期和常用插件</span>
+                      <a href="/2553918943.html" title="Maven 生命周期与常用插件">
+                        <span class="hidden-mobile">Maven 生命周期与常用插件</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

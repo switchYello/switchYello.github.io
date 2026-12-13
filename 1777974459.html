@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1777974459.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="mysql 存emoji表情,使用mybatis 读取写入设置mysql编码​        首先把mysql对应的行的编码改成utf8mb4,不用改整个表或库,只需改这一行的编码格式就可以了我是通过navicat修改的. 驱动版本​         数据库连接驱动最低版本 5.1.47，经测试低于这个版本，不能成功。 设置数据库连接​        连接内设置编码 1jdbc:mysql:&#x2F;&#x2F;1">
+    <meta name="description" content="表情符号存不进去或读出来不对时，检查数据库字符集与应用端的配置。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="mysql 存emoji表情,使用mybatic 读取写入">
+<meta property="og:title" content="用 MyBatis 读写 MySQL 中的 Emoji">
 <meta property="og:url" content="https://www.zshell.top/1777974459.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="mysql 存emoji表情,使用mybatis 读取写入设置mysql编码​        首先把mysql对应的行的编码改成utf8mb4,不用改整个表或库,只需改这一行的编码格式就可以了我是通过navicat修改的. 驱动版本​         数据库连接驱动最低版本 5.1.47，经测试低于这个版本，不能成功。 设置数据库连接​        连接内设置编码 1jdbc:mysql:&#x2F;&#x2F;1">
+<meta property="og:description" content="表情符号存不进去或读出来不对时，检查数据库字符集与应用端的配置。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-06-25T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-06-25T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="java">
-<meta property="article:tag" content="mybatis">
-<meta property="article:tag" content="技巧">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="MyBatis">
+<meta property="article:tag" content="字符编码">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>mysql 存emoji表情,使用mybatic 读取写入 - 黄朝雨的个人BLOG</title>
+  <title>用 MyBatis 读写 MySQL 中的 Emoji - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="mysql 存emoji表情,使用mybatic 读取写入"></span>
+            <span id="subtitle" data-typed-text="用 MyBatis 读写 MySQL 中的 Emoji"></span>
           
         </div>
 
@@ -297,22 +299,18 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">mysql 存emoji表情,使用mybatic 读取写入</h1>
+            <h1 id="seo-header">用 MyBatis 读写 MySQL 中的 Emoji</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="mysql-存emoji表情-使用mybatis-读取写入"><a href="#mysql-存emoji表情-使用mybatis-读取写入" class="headerlink" title="mysql 存emoji表情,使用mybatis 读取写入"></a>mysql 存emoji表情,使用mybatis 读取写入</h1><h2 id="设置mysql编码"><a href="#设置mysql编码" class="headerlink" title="设置mysql编码"></a>设置mysql编码</h2><p>​        首先把<code>mysql</code>对应的行的编码改成<code>utf8mb4</code>,不用改整个表或库,只需改这一行的编码格式就可以了<br>我是通过<code>navicat</code>修改的.</p>
+                <h2 id="mysql-存emoji表情-使用mybatis-读取写入"><a href="#mysql-存emoji表情-使用mybatis-读取写入" class="headerlink" title="mysql 存emoji表情,使用mybatis 读取写入"></a>mysql 存emoji表情,使用mybatis 读取写入</h2><h2 id="设置mysql编码"><a href="#设置mysql编码" class="headerlink" title="设置mysql编码"></a>设置mysql编码</h2><p>​        首先把<code>mysql</code>对应的行的编码改成<code>utf8mb4</code>,不用改整个表或库,只需改这一行的编码格式就可以了<br>我是通过<code>navicat</code>修改的.</p>
 <h2 id="驱动版本"><a href="#驱动版本" class="headerlink" title="驱动版本"></a>驱动版本</h2><p>​         数据库连接驱动最低版本 5.1.47，经测试低于这个版本，不能成功。</p>
 <h2 id="设置数据库连接"><a href="#设置数据库连接" class="headerlink" title="设置数据库连接"></a>设置数据库连接</h2><p>​        连接内设置编码</p>
 <figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs properties"><span class="hljs-attr">jdbc</span>:<span class="hljs-string">mysql://127.0.0.1/testuseUnicode=true&amp;characterEncoding=UTF8&amp;mysqlEncoding=utf8</span><br></code></pre></td></tr></table></figure>
 
-
-
 <h2 id="配置连接池参数"><a href="#配置连接池参数" class="headerlink" title="配置连接池参数"></a>配置连接池参数</h2><p>​        每个连接吃都有init参数,Springboot + hikari可以这么配置</p>
 <figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs properties"><span class="hljs-attr">spring.datasource.hikari.connection-init-sql</span>=<span class="hljs-string">set names utf8mb4</span><br></code></pre></td></tr></table></figure>
-
-
 
 <p>不出意外应该可以读写emoji表情了。</p>
 
@@ -323,15 +321,36 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/java/" class="print-no-link">#java</a>
+        <a href="/tags/MySQL/" class="print-no-link">#MySQL</a>
       
-        <a href="/tags/mybatis/" class="print-no-link">#mybatis</a>
+        <a href="/tags/MyBatis/" class="print-no-link">#MyBatis</a>
       
-        <a href="/tags/%E6%8A%80%E5%B7%A7/" class="print-no-link">#技巧</a>
+        <a href="/tags/%E5%AD%97%E7%AC%A6%E7%BC%96%E7%A0%81/" class="print-no-link">#字符编码</a>
       
     </div>
   
@@ -343,7 +362,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>mysql 存emoji表情,使用mybatic 读取写入</div>
+      <div>用 MyBatis 读写 MySQL 中的 Emoji</div>
       <div>https://www.zshell.top/1777974459.html</div>
     </div>
     <div class="license-meta">
@@ -359,11 +378,6 @@
           <div>2019年6月26日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -393,9 +407,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2645512854.html" title="adb 控制手机屏幕滑动">
+                      <a href="/2645512854.html" title="用 ADB 模拟手机屏幕滑动">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">adb 控制手机屏幕滑动</span>
+                        <span class="hidden-mobile">用 ADB 模拟手机屏幕滑动</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -403,8 +417,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2005901105.html" title="HttpClient Fluent API使用方法">
-                        <span class="hidden-mobile">HttpClient Fluent API使用方法</span>
+                      <a href="/2005901105.html" title="HttpClient Fluent API 用法">
+                        <span class="hidden-mobile">HttpClient Fluent API 用法</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

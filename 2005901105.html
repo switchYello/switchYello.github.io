@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2005901105.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="HttpClient Fluent API使用方法1.加入 maven123456789101112 &lt;dependency&gt;    &lt;groupId&gt;org.apache.httpcomponents&lt;&#x2F;groupId&gt;    &lt;artifactId&gt;httpclient&lt;&#x2F;artifactId&gt;    &lt;version&gt;4">
+    <meta name="description" content="用链式调用构建并发送 HTTP 请求，对照示例了解 Fluent API 的写法。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="HttpClient Fluent API使用方法">
+<meta property="og:title" content="HttpClient Fluent API 用法">
 <meta property="og:url" content="https://www.zshell.top/2005901105.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="HttpClient Fluent API使用方法1.加入 maven123456789101112 &lt;dependency&gt;    &lt;groupId&gt;org.apache.httpcomponents&lt;&#x2F;groupId&gt;    &lt;artifactId&gt;httpclient&lt;&#x2F;artifactId&gt;    &lt;version&gt;4">
+<meta property="og:description" content="用链式调用构建并发送 HTTP 请求，对照示例了解 Fluent API 的写法。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-06-20T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-06-20T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="java">
+<meta property="article:tag" content="Java">
+<meta property="article:tag" content="HTTP">
+<meta property="article:tag" content="HttpClient">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>HttpClient Fluent API使用方法 - 黄朝雨的个人BLOG</title>
+  <title>HttpClient Fluent API 用法 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="HttpClient Fluent API使用方法"></span>
+            <span id="subtitle" data-typed-text="HttpClient Fluent API 用法"></span>
           
         </div>
 
@@ -247,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          202 字
+          198 字
         
       </span>
     
@@ -295,26 +299,23 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">HttpClient Fluent API使用方法</h1>
+            <h1 id="seo-header">HttpClient Fluent API 用法</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="HttpClient-Fluent-API使用方法"><a href="#HttpClient-Fluent-API使用方法" class="headerlink" title="HttpClient Fluent API使用方法"></a>HttpClient Fluent API使用方法</h1><h3 id="1-加入-maven"><a href="#1-加入-maven" class="headerlink" title="1.加入 maven"></a>1.加入 maven</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs maven"><br> &lt;dependency&gt;<br>    &lt;groupId&gt;org.apache.httpcomponents&lt;/groupId&gt;<br>    &lt;artifactId&gt;httpclient&lt;/artifactId&gt;<br>    &lt;version&gt;4.5.8&lt;/version&gt;<br>&lt;/dependency&gt;<br>&lt;dependency&gt;<br>    &lt;groupId&gt;org.apache.httpcomponents&lt;/groupId&gt;<br>    &lt;artifactId&gt;fluent-hc&lt;/artifactId&gt;<br>    &lt;version&gt;4.5.8&lt;/version&gt;<br>&lt;/dependency&gt;<br><br></code></pre></td></tr></table></figure>
-
-
+                <h3 id="1-加入-maven"><a href="#1-加入-maven" class="headerlink" title="1.加入 maven"></a>1.加入 maven</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs maven"><br> &lt;dependency&gt;<br>    &lt;groupId&gt;org.apache.httpcomponents&lt;/groupId&gt;<br>    &lt;artifactId&gt;httpclient&lt;/artifactId&gt;<br>    &lt;version&gt;4.5.8&lt;/version&gt;<br>&lt;/dependency&gt;<br>&lt;dependency&gt;<br>    &lt;groupId&gt;org.apache.httpcomponents&lt;/groupId&gt;<br>    &lt;artifactId&gt;fluent-hc&lt;/artifactId&gt;<br>    &lt;version&gt;4.5.8&lt;/version&gt;<br>&lt;/dependency&gt;<br><br></code></pre></td></tr></table></figure>
 
 <h3 id="2-基本用法"><a href="#2-基本用法" class="headerlink" title="2.基本用法"></a>2.基本用法</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs java"><br>Request.Get(<span class="hljs-string">&quot;http://www.baidu.com&quot;</span>)<br>		.execute()<br>		.handleResponse(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ResponseHandler</span>&lt;String&gt;() &#123;<br>			<span class="hljs-meta">@Override</span><br>			<span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">handleResponse</span><span class="hljs-params">(HttpResponse response)</span> <span class="hljs-keyword">throws</span> ClientProtocolException, IOException &#123;<br>				<span class="hljs-keyword">return</span> EntityUtils.toString(response.getEntity(), <span class="hljs-string">&quot;utf-8&quot;</span>);<br>			&#125;<br>		&#125;);<br><br></code></pre></td></tr></table></figure>
 
 <h3 id="3-额外参数"><a href="#3-额外参数" class="headerlink" title="3.额外参数"></a>3.额外参数</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs java">Request.Get(<span class="hljs-string">&quot;http://www.baidu.com&quot;</span>)<br>		.connectTimeout(<span class="hljs-number">3000</span>)<br>		.addHeader(<span class="hljs-string">&quot;key&quot;</span>,<span class="hljs-string">&quot;value&quot;</span>)<br>		.userAgent(<span class="hljs-string">&quot;test&quot;</span>)<br>		.execute();<br><br></code></pre></td></tr></table></figure>
 
-
 <h3 id="4-post"><a href="#4-post" class="headerlink" title="4.post"></a>4.post</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">/*添加一个post参数*/</span><br><span class="hljs-type">BasicNameValuePair</span> <span class="hljs-variable">pair</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BasicNameValuePair</span>(<span class="hljs-string">&quot;name&quot;</span>,<span class="hljs-string">&quot;hh&quot;</span>);<br>Request.Post(<span class="hljs-string">&quot;http://www.baidu.com&quot;</span>)<br>		.connectTimeout(<span class="hljs-number">3000</span>)<br>		.bodyForm(pair)<br>		.execute();<br></code></pre></td></tr></table></figure>
-
 
 <h3 id="5-post-json"><a href="#5-post-json" class="headerlink" title="5.post json"></a>5.post json</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java">Request.Post(<span class="hljs-string">&quot;http://www.baidu.com&quot;</span>)<br>			.connectTimeout(<span class="hljs-number">3000</span>)<br>			.bodyString(JSON.toJSONString(<span class="hljs-keyword">var</span>), ContentType.APPLICATION_JSON)<br>			.execute();<br><br></code></pre></td></tr></table></figure>
 
 <h3 id=""><a href="#" class="headerlink" title=""></a></h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs java">Request.Post(<span class="hljs-string">&quot;https://www.baidu.com&quot;</span>)<br>		.useExpectContinue()<br>		.version(HttpVersion.HTTP_1_1)<br>		.bodyString(<span class="hljs-string">&quot;啦啦啦&quot;</span>, ContentType.DEFAULT_TEXT)<br>		.execute();<br><br></code></pre></td></tr></table></figure>
+
                 
               </div>
             
@@ -322,11 +323,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/java/" class="print-no-link">#java</a>
+        <a href="/tags/Java/" class="print-no-link">#Java</a>
+      
+        <a href="/tags/HTTP/" class="print-no-link">#HTTP</a>
+      
+        <a href="/tags/HttpClient/" class="print-no-link">#HttpClient</a>
       
     </div>
   
@@ -338,7 +371,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>HttpClient Fluent API使用方法</div>
+      <div>HttpClient Fluent API 用法</div>
       <div>https://www.zshell.top/2005901105.html</div>
     </div>
     <div class="license-meta">
@@ -354,11 +387,6 @@
           <div>2019年6月21日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -388,9 +416,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1777974459.html" title="mysql 存emoji表情,使用mybatic 读取写入">
+                      <a href="/1777974459.html" title="用 MyBatis 读写 MySQL 中的 Emoji">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">mysql 存emoji表情,使用mybatic 读取写入</span>
+                        <span class="hidden-mobile">用 MyBatis 读写 MySQL 中的 Emoji</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -398,8 +426,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3278664172.html" title="将逐帧加载的图片转变成 模糊慢慢清楚的形式">
-                        <span class="hidden-mobile">将逐帧加载的图片转变成 模糊慢慢清楚的形式</span>
+                      <a href="/3278664172.html" title="让图片从模糊到清晰逐步加载">
+                        <span class="hidden-mobile">让图片从模糊到清晰逐步加载</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

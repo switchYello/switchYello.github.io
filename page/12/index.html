@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/page/12/"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -211,7 +213,7 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/home-bg.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.2)">
       <div class="banner-text text-center fade-in-up">
@@ -256,14 +258,14 @@
       <h2 class="index-header">
         
         <a href="/2839707912.html" target="_blank">
-          jekyll制作sitemap
+          用 Jekyll 生成站点地图
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2839707912.html" target="_blank">
         <div>
-          jekyll制作sitemapjekyll提供制作sitemap的插件，如果不通过插件制作的话可以写一个sitemap.xml模板，模板内遍历文章列表，生成sitemap。 以下是我的模板，根据参考文章中改的。 将下面代码复制到项目根目录，命名为sitemap.xml，这样生成的sitemap就会在站点根目录下即可。 需要_config.yml文件内有一个sitemapUrl变量来作为sitema
+          为静态博客生成 sitemap，整理 Jekyll 中使用的配置和生成结果。
         </div>
       </a>
 
@@ -277,13 +279,34 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%90%9E%E4%BA%8B%E6%83%85/" class="category-chain-item">搞事情</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/gitpage/">#gitpage</a>
+              <a href="/tags/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/">#博客搭建</a>
             
-              <a href="/tags/jekyll/">#jekyll</a>
+              <a href="/tags/Jekyll/">#Jekyll</a>
             
           </div>
         
@@ -298,14 +321,14 @@
       <h2 class="index-header">
         
         <a href="/3460669771.html" target="_blank">
-          Feign多种类型的POST
+          用 Feign 发送不同类型的 POST 请求
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3460669771.html" target="_blank">
         <div>
-          Feign多种类型的POST TOC{:toc}  三种携带请求体的方式前文Feign高级功能说了，Feign有三种方式实现请求体，分别是  使用@Body注解 使用一个不加注解的参数 使用若干个添加@Param但未在@ReqeustLine、@Heads...等地方使用的参数  POST的三种常见ContentType而http的post有三种类型，分别是：  application&#x2F;
+          针对不同的请求体格式，对比接口声明与实际发出的 POST 请求。
         </div>
       </a>
 
@@ -319,13 +342,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/openfeign/">#openfeign</a>
+              <a href="/tags/HTTP/">#HTTP</a>
             
-              <a href="/tags/Http%E5%AE%A2%E6%88%B7%E7%AB%AF/">#Http客户端</a>
+              <a href="/tags/OpenFeign/">#OpenFeign</a>
             
           </div>
         
@@ -340,14 +391,14 @@
       <h2 class="index-header">
         
         <a href="/1305379791.html" target="_blank">
-          Feign高级功能
+          Feign 进阶：参数注解与请求构造
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1305379791.html" target="_blank">
         <div>
-          Feign高级功能 TOC{:toc}  动态修改请求地址像这样，创建接口时放置一个类型为java.net.URI的参数，这样真正发送请求时就会以此uri为准。 1234interface dyPath &#123;    @RequestLine(&quot;GET /get/item&quot;)    String getItem(URI uri);&#125;    动态请求配置Optio
+          哪些参数需要加注解？对照有无 @Param 的情况，观察 Feign 怎样构造请求。
         </div>
       </a>
 
@@ -361,13 +412,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/openfeign/">#openfeign</a>
+              <a href="/tags/HTTP/">#HTTP</a>
             
-              <a href="/tags/Http%E5%AE%A2%E6%88%B7%E7%AB%AF/">#Http客户端</a>
+              <a href="/tags/%E5%8F%82%E6%95%B0%E7%BB%91%E5%AE%9A/">#参数绑定</a>
+            
+              <a href="/tags/OpenFeign/">#OpenFeign</a>
             
           </div>
         
@@ -382,14 +463,14 @@
       <h2 class="index-header">
         
         <a href="/3012547788.html" target="_blank">
-          Feign用法教程
+          Feign 入门：请求路径与参数绑定
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3012547788.html" target="_blank">
         <div>
-          Feign用法教程 TOC{:toc}  Maven依赖创建java项目，引入maven 1234567891011121314151617      &lt;!--核心包--&gt;&lt;dependency&gt;          &lt;groupId&gt;io.github.openfeign&lt;/groupId&gt;          &lt;artifactId&gt;fe
+          从声明客户端接口开始，结合例子看路径参数、查询参数以及空值的处理方式。
         </div>
       </a>
 
@@ -403,13 +484,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/openfeign/">#openfeign</a>
+              <a href="/tags/HTTP/">#HTTP</a>
             
-              <a href="/tags/Http%E5%AE%A2%E6%88%B7%E7%AB%AF/">#Http客户端</a>
+              <a href="/tags/%E5%8F%82%E6%95%B0%E7%BB%91%E5%AE%9A/">#参数绑定</a>
+            
+              <a href="/tags/OpenFeign/">#OpenFeign</a>
             
           </div>
         
@@ -424,14 +535,14 @@
       <h2 class="index-header">
         
         <a href="/4271254320.html" target="_blank">
-          free-mybatis-plugin的使用方法
+          Free MyBatis Plugin 使用笔记
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/4271254320.html" target="_blank">
         <div>
-          free-mybatis-plugin的使用方法 TOC{:toc}  ​	作为java界开发必备神器idea，其功能强大，提供强大的插件系统，如果使用当前主流的ssm三大框架，一定要安装free-mybatis-plugin。其大大方便了我们使用mybatis。 该插件不仅仅在mapper接口和mapper.xml文件上提供跳转按钮，还内置了generator gui界面，下面看看如何使用。 插
+          结合 IDE 截图，记录在项目里用插件处理 Mapper 接口与 XML 映射的过程。
         </div>
       </a>
 
@@ -445,13 +556,34 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/mybatis/">#mybatis</a>
+              <a href="/tags/IntelliJ-IDEA/">#IntelliJ IDEA</a>
             
-              <a href="/tags/idea/">#idea</a>
+              <a href="/tags/MyBatis/">#MyBatis</a>
             
           </div>
         
@@ -466,14 +598,14 @@
       <h2 class="index-header">
         
         <a href="/1366727677.html" target="_blank">
-          两种创建单例模式的方式
+          两种懒汉式单例的写法
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1366727677.html" target="_blank">
         <div>
-          两种创建懒汉式单例模式的方法​	先前使用findBug扫描了一下项目，发现单例的创建被提示警告了，根据其给的连接，以下两种创建单例模式的方式是正确的。 第一种，使用静态辅助类来创建12345678//返回单例对象public Object singleton2() &#123;        return SingletonHelp.INSTANCE;&#125;private static cl
+          把两种延迟创建实例的写法放在一起，对比它们如何保证只创建一个对象。
         </div>
       </a>
 
@@ -487,13 +619,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/java/">#java</a>
+              <a href="/tags/Java/">#Java</a>
             
-              <a href="/tags/%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F/">#单例模式</a>
+              <a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">#设计模式</a>
             
           </div>
         
@@ -508,14 +668,14 @@
       <h2 class="index-header">
         
         <a href="/2299053426.html" target="_blank">
-          将优启通启动pe制作到移动硬盘上
+          把优启通 PE 做到移动硬盘上
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2299053426.html" target="_blank">
         <div>
-          将优启通启动pe制作到移动硬盘上 TOC{:toc}  研究了一下如何将pe制作到移动硬盘上，毕竟移动硬盘比u盘快不少，且容量很大。 搜索了一些资料，下面是将优启通制作到移动硬盘上的详细制作过程。 首先准备一个移动硬盘，u盘也行，我的是东芝小黑盘。  第一步，硬盘分区​    使用DiskGenius将移动硬盘分出3-5G的空间，并格式化成主分区fat32格式备用，如图所示  第二步，启动优启通软
+          用一组实际操作截图记录移动硬盘分区和 PE 启动盘制作过程。
         </div>
       </a>
 
@@ -529,11 +689,34 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%90%9E%E4%BA%8B%E6%83%85/" class="category-chain-item">搞事情</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/%E4%BC%98%E5%90%AF%E9%80%9A/">#优启通</a>
+              <a href="/tags/Windows/">#Windows</a>
+            
+              <a href="/tags/%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85/">#系统安装</a>
             
           </div>
         
@@ -548,14 +731,14 @@
       <h2 class="index-header">
         
         <a href="/2958915134.html" target="_blank">
-          java hkdf算法生成密钥
+          Java 中的 HKDF 密钥派生
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2958915134.html" target="_blank">
         <div>
-          java hkdf 算法生成密钥 TOC{:toc}   hkdf算法包含两个过程，‘提取’ 和 ‘扩展’，来生成任意长度的，更随机的密码。  生成密码需要的元素名称|类型|例子|说明-|-|-|-|-password|byte[]|”abc”.getBytes()|用户输入的密码salt|byte[]|new byte[]{1,5,7,6,41,85,63,7,89}|用于提取密码info|by
+          整理 HKDF 的用途与 Java 实现笔记，区分密钥派生和普通摘要计算。
         </div>
       </a>
 
@@ -569,13 +752,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/netty/">#netty</a>
+              <a href="/tags/Java/">#Java</a>
             
-              <a href="/tags/java%E5%8A%A0%E5%AF%86%E8%A7%A3%E5%AF%86/">#java加密解密</a>
+              <a href="/tags/%E5%8A%A0%E5%AF%86%E8%A7%A3%E5%AF%86/">#加密解密</a>
             
           </div>
         
@@ -590,14 +801,14 @@
       <h2 class="index-header">
         
         <a href="/470821367.html" target="_blank">
-          花一天时间折腾下gitpage，将博客迁移到gitpage上
+          花一天时间把博客迁到 GitHub Pages
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/470821367.html" target="_blank">
         <div>
-          花一天时间折腾下gitpage，将博客迁移到gitpage上今天花点时间将博客迁移到gitpage上，下面总结下过程  TOC{:toc}  1.创建仓库这个没什么难度，创建一个[你的名字.github.io]的空白仓库即可 2.开启gitpage在该仓库的设置里，开启gitpage，访问网址[你的名字.github.io]即可访问到空白的页面 3.搜索下载喜欢的jekyll主题一顿百度，最后在知
+          从选择博客模板到整理文章目录，记录第一次把博客搬到 GitHub Pages 的经历。
         </div>
       </a>
 
@@ -611,13 +822,34 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%90%9E%E4%BA%8B%E6%83%85/" class="category-chain-item">搞事情</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/gitpage/">#gitpage</a>
+              <a href="/tags/GitHub-Pages/">#GitHub Pages</a>
             
-              <a href="/tags/jekyll/">#jekyll</a>
+              <a href="/tags/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/">#博客搭建</a>
             
           </div>
         
@@ -632,14 +864,14 @@
       <h2 class="index-header">
         
         <a href="/1844705713.html" target="_blank">
-          MessageToByteEncoder使用注意
+          Netty MessageToByteEncoder 使用注意事项
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1844705713.html" target="_blank">
         <div>
-          MessageToByteEncoder使用注意这个encoder会将message解析成byteBuffer，但要注意的一点是如果传入encode方法的message没有被消耗会没有被完全消耗， 剩余没消耗完成的部分会被丢弃掉的从而导致encode出来的数据不全。  ByteToMessageCodec​	这个双向codec内部使用的也是MessageToByteEncoder，也有同样的问题
+          记录自定义编码器时遇到的问题，以及消息写入缓冲区时需要留意的行为。
         </div>
       </a>
 
@@ -653,11 +885,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/" class="category-chain-item">Netty</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/netty/">#netty</a>
+              <a href="/tags/Netty/">#Netty</a>
+            
+              <a href="/tags/%E7%BC%96%E8%A7%A3%E7%A0%81/">#编解码</a>
             
           </div>
         

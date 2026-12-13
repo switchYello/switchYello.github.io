@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3222672442.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,25 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="​	 springboot开箱即用，写一个Controller，再配合RestController，无需其他配置，就能直接返回Json到前台，那他是怎么做到的呢?，如何定制它?，因为只靠默认是不能满足我们的需求的，花了点时间看下源码，进行如下总结。 springmvc如何将返回值转成json的我们知道，当请求到达DispatchServlet时，该servlet会查找到对应的HandlerMapp">
+    <meta name="description" content="从控制器返回对象说起，追踪 Spring Boot 为 JSON 响应配置消息转换器的过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="springboot如何自动配置MappingJackson2HttpMessageConverter">
+<meta property="og:title" content="Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter">
 <meta property="og:url" content="https://www.zshell.top/3222672442.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="​	 springboot开箱即用，写一个Controller，再配合RestController，无需其他配置，就能直接返回Json到前台，那他是怎么做到的呢?，如何定制它?，因为只靠默认是不能满足我们的需求的，花了点时间看下源码，进行如下总结。 springmvc如何将返回值转成json的我们知道，当请求到达DispatchServlet时，该servlet会查找到对应的HandlerMapp">
+<meta property="og:description" content="从控制器返回对象说起，追踪 Spring Boot 为 JSON 响应配置消息转换器的过程。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-02-14T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="jackson">
-<meta property="article:tag" content="HttpMessageConverter">
-<meta property="article:tag" content="json">
+<meta property="article:tag" content="Spring Boot">
+<meta property="article:tag" content="Jackson">
+<meta property="article:tag" content="自动配置">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>springboot如何自动配置MappingJackson2HttpMessageConverter - 黄朝雨的个人BLOG</title>
+  <title>Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -221,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="springboot如何自动配置MappingJackson2HttpMessageConverter"></span>
+            <span id="subtitle" data-typed-text="Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter"></span>
           
         </div>
 
@@ -298,13 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">springboot如何自动配置MappingJackson2HttpMessageConverter</h1>
+            <h1 id="seo-header">Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter</h1>
             
             
               <div class="markdown-body">
                 
-                <p>​	</p>
-<p><code>springboot</code>开箱即用，写一个<code>Controller</code>，再配合<code>RestController</code>，无需其他配置，就能直接返回<code>Json</code>到前台，那他是怎么做到的呢?，如何定制它?，因为只靠默认是不能满足我们的需求的，花了点时间看下源码，进行如下总结。</p>
+                <p><code>springboot</code>开箱即用，写一个<code>Controller</code>，再配合<code>RestController</code>，无需其他配置，就能直接返回<code>Json</code>到前台，那他是怎么做到的呢?，如何定制它?，因为只靠默认是不能满足我们的需求的，花了点时间看下源码，进行如下总结。</p>
 <h2 id="springmvc如何将返回值转成json的"><a href="#springmvc如何将返回值转成json的" class="headerlink" title="springmvc如何将返回值转成json的"></a>springmvc如何将返回值转成json的</h2><p>我们知道，当请求到达<code>DispatchServlet</code>时，该<code>servlet</code>会查找到对应的<code>HandlerMapper</code>，然后查找与之适配的<code>HandlerAdapter</code>。使用<code>HandlerAdapter.handler(request,response)</code>来处理请求。</p>
 <p>下面看<code>HandlerAdapter</code>里的<code>invokeHandlerMethod</code>方法是如何处理请求的</p>
 <blockquote>
@@ -312,23 +312,15 @@
 </blockquote>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br></pre></td><td class="code"><pre><code class="hljs java">    <br><span class="hljs-meta">@Nullable</span><br><span class="hljs-keyword">protected</span> <span class="hljs-type">ModelAndView</span> <span class="hljs-title function_">invokeHandlerMethod</span><span class="hljs-params">(HttpServletRequest request,</span><br><span class="hljs-params">			HttpServletResponse response, HandlerMethod handlerMethod)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br><br>    <span class="hljs-type">ServletWebRequest</span> <span class="hljs-variable">webRequest</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ServletWebRequest</span>(request, response);<br>    <span class="hljs-keyword">try</span> &#123;<br>        <span class="hljs-type">WebDataBinderFactory</span> <span class="hljs-variable">binderFactory</span> <span class="hljs-operator">=</span> getDataBinderFactory(handlerMethod);<br>        <span class="hljs-type">ModelFactory</span> <span class="hljs-variable">modelFactory</span> <span class="hljs-operator">=</span> getModelFactory(handlerMethod, binderFactory);<br><br>        <span class="hljs-type">ServletInvocableHandlerMethod</span> <span class="hljs-variable">invocableMethod</span> <span class="hljs-operator">=</span> createInvocableHandlerMethod(handlerMethod);<br>        <span class="hljs-comment">//设置用来解析参数的argumentResolvers到invocableMethod</span><br>        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.argumentResolvers != <span class="hljs-literal">null</span>) &#123;<br>            invocableMethod.setHandlerMethodArgumentResolvers(<span class="hljs-built_in">this</span>.argumentResolvers);<br>        &#125;<br>        <span class="hljs-comment">//设置用来处理返回值的returnValueHandlers到invocableMethod</span><br>        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.returnValueHandlers != <span class="hljs-literal">null</span>) &#123;<br>            invocableMethod.setHandlerMethodReturnValueHandlers(<span class="hljs-built_in">this</span>.returnValueHandlers);<br>        &#125;<br>        invocableMethod.setDataBinderFactory(binderFactory);<br>        invocableMethod.setParameterNameDiscoverer(<span class="hljs-built_in">this</span>.parameterNameDiscoverer);<br><br>        <span class="hljs-type">ModelAndViewContainer</span> <span class="hljs-variable">mavContainer</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ModelAndViewContainer</span>();<br>        mavContainer.addAllAttributes(RequestContextUtils.getInputFlashMap(request));<br>        modelFactory.initModel(webRequest, mavContainer, invocableMethod);<br>        mavContainer.setIgnoreDefaultModelOnRedirect(<span class="hljs-built_in">this</span>.ignoreDefaultModelOnRedirect);<br><br>        <span class="hljs-type">AsyncWebRequest</span> <span class="hljs-variable">asyncWebRequest</span> <span class="hljs-operator">=</span> WebAsyncUtils.createAsyncWebRequest(request, response);<br>        asyncWebRequest.setTimeout(<span class="hljs-built_in">this</span>.asyncRequestTimeout);<br><br>        <span class="hljs-type">WebAsyncManager</span> <span class="hljs-variable">asyncManager</span> <span class="hljs-operator">=</span> WebAsyncUtils.getAsyncManager(request);<br>        asyncManager.setTaskExecutor(<span class="hljs-built_in">this</span>.taskExecutor);<br>        asyncManager.setAsyncWebRequest(asyncWebRequest);<br>        asyncManager.registerCallableInterceptors(<span class="hljs-built_in">this</span>.callableInterceptors);<br>        asyncManager.registerDeferredResultInterceptors(<span class="hljs-built_in">this</span>.deferredResultInterceptors);<br><br>        <span class="hljs-keyword">if</span> (asyncManager.hasConcurrentResult()) &#123;<br>            <span class="hljs-type">Object</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> asyncManager.getConcurrentResult();<br>            mavContainer = (ModelAndViewContainer) asyncManager.getConcurrentResultContext()[<span class="hljs-number">0</span>];<br>            asyncManager.clearConcurrentResult();<br>            LogFormatUtils.traceDebug(logger, traceOn -&gt; &#123;<br>                <span class="hljs-type">String</span> <span class="hljs-variable">formatted</span> <span class="hljs-operator">=</span> LogFormatUtils.formatValue(result, !traceOn);<br>                <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Resume with async result [&quot;</span> + formatted + <span class="hljs-string">&quot;]&quot;</span>;<br>            &#125;);<br>            invocableMethod = invocableMethod.wrapConcurrentResult(result);<br>        &#125;<br>        <span class="hljs-comment">//真实调用</span><br>        invocableMethod.invokeAndHandle(webRequest, mavContainer);<br>        <span class="hljs-keyword">if</span> (asyncManager.isConcurrentHandlingStarted()) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>        &#125;<br><br>        <span class="hljs-keyword">return</span> getModelAndView(mavContainer, modelFactory, webRequest);<br>    &#125;<br>    <span class="hljs-keyword">finally</span> &#123;<br>        webRequest.requestCompleted();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>下面看<code>invocableMethod</code>真实调用时的源码：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">invokeAndHandle</span><span class="hljs-params">(ServletWebRequest webRequest, ModelAndViewContainer mavContainer,</span><br><span class="hljs-params">			Object... providedArgs)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>		<span class="hljs-comment">//调用我们写的controller，获取返回值</span><br>		<span class="hljs-type">Object</span> <span class="hljs-variable">returnValue</span> <span class="hljs-operator">=</span> invokeForRequest(webRequest, mavContainer, providedArgs);<br>		setResponseStatus(webRequest);<br><br>		<span class="hljs-keyword">if</span> (returnValue == <span class="hljs-literal">null</span>) &#123;<br>			<span class="hljs-keyword">if</span> (isRequestNotModified(webRequest) || getResponseStatus() != <span class="hljs-literal">null</span> || mavContainer.isRequestHandled()) &#123;<br>				disableContentCachingIfNecessary(webRequest);<br>				mavContainer.setRequestHandled(<span class="hljs-literal">true</span>);<br>				<span class="hljs-keyword">return</span>;<br>			&#125;<br>		&#125;<br>		<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (StringUtils.hasText(getResponseStatusReason())) &#123;<br>			mavContainer.setRequestHandled(<span class="hljs-literal">true</span>);<br>			<span class="hljs-keyword">return</span>;<br>		&#125;<br><br>		mavContainer.setRequestHandled(<span class="hljs-literal">false</span>);<br>		Assert.state(<span class="hljs-built_in">this</span>.returnValueHandlers != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;No return value handlers&quot;</span>);<br>		<span class="hljs-keyword">try</span> &#123;<br>            <span class="hljs-comment">//使用returnValueHandlers处理返回值</span><br>			<span class="hljs-built_in">this</span>.returnValueHandlers.handleReturnValue(<br>					returnValue, getReturnValueType(returnValue), mavContainer, webRequest);<br>		&#125;<br>		<span class="hljs-keyword">catch</span> (Exception ex) &#123;<br>			<span class="hljs-keyword">if</span> (logger.isTraceEnabled()) &#123;<br>				logger.trace(formatErrorForReturnValue(returnValue), ex);<br>			&#125;<br>			<span class="hljs-keyword">throw</span> ex;<br>		&#125;<br>	&#125;<br><br></code></pre></td></tr></table></figure>
-
-
 
 <p>上面可以看到，<code>HandlerAdapter</code>会调用我们字节写的<code>controller</code>方法，<code>controller</code>返回结果使用<code>returnValueHandlers</code>来处理的。</p>
 <p>下面我看带着疑问，什么是<code>returnValueHandlers</code>？他是什么时候被创建的？他是如何处理返回值的？</p>
 <p>查看<code>handlerAdapet</code>的源码发现有个这个方法，用于初始化多个<code>returnValueHandlers</code></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">//此方法会当属性设置完毕后被spring回掉</span><br><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">afterPropertiesSet</span><span class="hljs-params">()</span> &#123;<br>	<span class="hljs-comment">// Do this first, it may add ResponseBody advice beans</span><br>	initControllerAdviceCache();<br><br>	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.argumentResolvers == <span class="hljs-literal">null</span>) &#123;<br>		<span class="hljs-type">List</span>&lt;HandlerMethodArgumentResolver&gt; <span class="hljs-variable">resolvers</span> <span class="hljs-operator">=</span> getDefaultArgumentResolvers();<br>		<span class="hljs-built_in">this</span>.argumentResolvers = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HandlerMethodArgumentResolverComposite</span>().addResolvers(resolvers);<br>	&#125;<br>	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.initBinderArgumentResolvers == <span class="hljs-literal">null</span>) &#123;<br>		<span class="hljs-type">List</span>&lt;HandlerMethodArgumentResolver&gt; <span class="hljs-variable">resolvers</span> <span class="hljs-operator">=</span> getDefaultInitBinderArgumentResolvers();<br>		<span class="hljs-built_in">this</span>.initBinderArgumentResolvers = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HandlerMethodArgumentResolverComposite</span>().addResolvers(resolvers);<br>	&#125;<br>	<span class="hljs-comment">//这个方法初始化ReturnValueHandlers</span><br>	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.returnValueHandlers == <span class="hljs-literal">null</span>) &#123;<br>		<span class="hljs-type">List</span>&lt;HandlerMethodReturnValueHandler&gt; <span class="hljs-variable">handlers</span> <span class="hljs-operator">=</span> getDefaultReturnValueHandlers();<br>		<span class="hljs-built_in">this</span>.returnValueHandlers = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HandlerMethodReturnValueHandlerComposite</span>().addHandlers(handlers);<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">//可以看到此方法初始化了多个HandlerMethodReturnValueHandler</span><br><span class="hljs-keyword">private</span> <span class="hljs-type">List</span>&lt;HandlerMethodReturnValueHandler&gt; <span class="hljs-title function_">getDefaultReturnValueHandlers</span><span class="hljs-params">()</span> &#123;<br>	<span class="hljs-type">List</span>&lt;HandlerMethodReturnValueHandler&gt; <span class="hljs-variable">handlers</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();<br><br>	<span class="hljs-comment">// Single-purpose return value types</span><br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ModelAndViewMethodReturnValueHandler</span>());<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ModelMethodProcessor</span>());<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ViewMethodReturnValueHandler</span>());<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ResponseBodyEmitterReturnValueHandler</span>(getMessageConverters(),<br>			<span class="hljs-built_in">this</span>.reactiveAdapterRegistry, <span class="hljs-built_in">this</span>.taskExecutor, <span class="hljs-built_in">this</span>.contentNegotiationManager));<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">StreamingResponseBodyReturnValueHandler</span>());<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">HttpEntityMethodProcessor</span>(getMessageConverters(),<br>			<span class="hljs-built_in">this</span>.contentNegotiationManager, <span class="hljs-built_in">this</span>.requestResponseBodyAdvice));<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">HttpHeadersReturnValueHandler</span>());<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">CallableMethodReturnValueHandler</span>());<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">DeferredResultMethodReturnValueHandler</span>());<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">AsyncTaskMethodReturnValueHandler</span>(<span class="hljs-built_in">this</span>.beanFactory));<br><br>	<span class="hljs-comment">// Annotation-based return value types</span><br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ModelAttributeMethodProcessor</span>(<span class="hljs-literal">false</span>));<br>	<br>	<span class="hljs-comment">//转json真正使用的handlers，参数传入了adapter内的所有MessageConverters</span><br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">RequestResponseBodyMethodProcessor</span>(getMessageConverters(),<br>			<span class="hljs-built_in">this</span>.contentNegotiationManager, <span class="hljs-built_in">this</span>.requestResponseBodyAdvice));<br><br>	<span class="hljs-comment">// Multi-purpose return value types</span><br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ViewNameMethodReturnValueHandler</span>());<br>	handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">MapMethodProcessor</span>());<br><br>	<span class="hljs-comment">// Custom return value types</span><br>	<span class="hljs-keyword">if</span> (getCustomReturnValueHandlers() != <span class="hljs-literal">null</span>) &#123;<br>		handlers.addAll(getCustomReturnValueHandlers());<br>	&#125;<br><br>	<span class="hljs-comment">// Catch-all</span><br>	<span class="hljs-keyword">if</span> (!CollectionUtils.isEmpty(getModelAndViewResolvers())) &#123;<br>		handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ModelAndViewResolverMethodReturnValueHandler</span>(getModelAndViewResolvers()));<br>	&#125;<br>	<span class="hljs-keyword">else</span> &#123;<br>		handlers.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ModelAttributeMethodProcessor</span>(<span class="hljs-literal">true</span>));<br>	&#125;<br><br>	<span class="hljs-keyword">return</span> handlers;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p>看上面的源码，回答下上面的疑问</p>
 <p>什么是<code>returnValueHandlers</code>?</p>
@@ -349,19 +341,13 @@
 </blockquote>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Bean</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">RequestMappingHandlerAdapter</span> <span class="hljs-title function_">requestMappingHandlerAdapter</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-type">RequestMappingHandlerAdapter</span> <span class="hljs-variable">adapter</span> <span class="hljs-operator">=</span> createRequestMappingHandlerAdapter();<br>    adapter.setContentNegotiationManager(mvcContentNegotiationManager());<br>    <span class="hljs-comment">//创建后，设置了MessageConverters</span><br>    adapter.setMessageConverters(getMessageConverters());<br>    adapter.setWebBindingInitializer(getConfigurableWebBindingInitializer());<br>    adapter.setCustomArgumentResolvers(getArgumentResolvers());<br>    adapter.setCustomReturnValueHandlers(getReturnValueHandlers());<br>   	    .<br>        .<br>        .<br></code></pre></td></tr></table></figure>
 
-
-
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">final</span> <span class="hljs-type">List</span>&lt;HttpMessageConverter&lt;?&gt;&gt; <span class="hljs-title function_">getMessageConverters</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.messageConverters == <span class="hljs-literal">null</span>) &#123;<br>			<span class="hljs-built_in">this</span>.messageConverters = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();<br>            <span class="hljs-comment">//配置MessageConverters的方法</span><br>			configureMessageConverters(<span class="hljs-built_in">this</span>.messageConverters);<br>			<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.messageConverters.isEmpty()) &#123;<br>				addDefaultHttpMessageConverters(<span class="hljs-built_in">this</span>.messageConverters);<br>			&#125;<br>			extendMessageConverters(<span class="hljs-built_in">this</span>.messageConverters);<br>		&#125;<br>		<span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>.messageConverters;<br>	&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p><code>configureMessageConverters(this.messageConverters)</code>方法被父类重写了</p>
 <blockquote>
 <p>org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfiguration#configureMessageConverters</p>
 </blockquote>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">configureMessageConverters</span><span class="hljs-params">(List&lt;HttpMessageConverter&lt;?&gt;&gt; converters)</span> &#123;<br>	<span class="hljs-built_in">this</span>.configurers.configureMessageConverters(converters);<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p>上面方法中啥是<code>configurers</code>？，什么时候被创建的？</p>
 <p>我们发现<code>configurers</code>是通过创建<code>DelegatingWebMvcConfiguration</code>时，通过构造方法注入的<code>List&lt;WebMvcConfigurer&gt; configurers</code>创建的。</p>
@@ -370,8 +356,6 @@
 <p>WebMvcAutoConfiguration#WebMvcAutoConfigurationAdapter类</p>
 </blockquote>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><br><span class="hljs-type">public</span> <span class="hljs-title function_">WebMvcAutoConfigurationAdapter</span><span class="hljs-params">(ResourceProperties resourceProperties, WebMvcProperties mvcProperties,</span><br><span class="hljs-params">				ListableBeanFactory beanFactory, ObjectProvider&lt;HttpMessageConverters&gt; messageConvertersProvider,</span><br><span class="hljs-params">				ObjectProvider&lt;ResourceHandlerRegistrationCustomizer&gt; resourceHandlerRegistrationCustomizerProvider)</span> &#123;<br>			<span class="hljs-built_in">this</span>.resourceProperties = resourceProperties;<br>			<span class="hljs-built_in">this</span>.mvcProperties = mvcProperties;<br>			<span class="hljs-built_in">this</span>.beanFactory = beanFactory;<br>			<span class="hljs-built_in">this</span>.messageConvertersProvider = messageConvertersProvider;<br>			<span class="hljs-built_in">this</span>.resourceHandlerRegistrationCustomizer = resourceHandlerRegistrationCustomizerProvider.getIfAvailable();<br>		&#125;<br><br><br><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">configureMessageConverters</span><span class="hljs-params">(List&lt;HttpMessageConverter&lt;?&gt;&gt; converters)</span> &#123;<br>			<span class="hljs-built_in">this</span>.messageConvertersProvider.ifAvailable((customConverters) -&gt; converters.addAll(customConverters.getConverters()));<br>		&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p><code>configureMessageConverters</code>方法通过<code>messageConvertersProvider</code>来设置<code>MessageConverter</code>到list中，<code>messageConvertersProvider</code>是通过构造方法注入进来的，我们要找找<code>messageConvertersProvider</code>是什么时候注入Spring的？</p>
 <p>顺着泛型信息，我们找到了<code>HttpMessageConvertersAutoConfiguration</code>，他也是自动配置的类，它提供了<code>HttpMessageConverters</code>这个Bean。</p>
@@ -396,8 +380,6 @@
 </blockquote>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-meta">@Bean</span><br>	<span class="hljs-meta">@ConditionalOnMissingBean(value = MappingJackson2HttpMessageConverter.class,</span><br><span class="hljs-meta">			ignoredType = &#123; &quot;org.springframework.hateoas.mvc.TypeConstrainedMappingJackson2HttpMessageConverter&quot;,</span><br><span class="hljs-meta">					&quot;org.springframework.data.rest.webmvc.alps.AlpsJsonHttpMessageConverter&quot; &#125;)</span><br>	<span class="hljs-type">public</span>  <span class="hljs-title function_">mappingJackson2HttpMessageConverter</span><span class="hljs-params">(ObjectMapper objectMapper)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MappingJackson2HttpMessageConverter</span>(objectMapper);<br>	&#125;<br><br></code></pre></td></tr></table></figure>
 
-
-
 <p>这就解释了为什么<code>HandlerAdapter</code>里面会有<code>MappingJackson2HttpMessageConverter</code>了。</p>
 <p>原来是创建<code>HandlerAdapter</code>时的<code>getHandlerMessages</code>方法做了这些工作。</p>
 <h2 id="定制MappingJackson2HttpMessageConverter"><a href="#定制MappingJackson2HttpMessageConverter" class="headerlink" title="定制MappingJackson2HttpMessageConverter"></a>定制MappingJackson2HttpMessageConverter</h2><p>上面解释了<code>HandlerAdapter</code>里面的<code>HandlerMessage</code>是怎么来的。</p>
@@ -406,8 +388,6 @@
 <p>疑问是<code>ObjectMapper</code>是什么时候创建的？如何被配置的？</p>
 <p>我又找到了这个类<code>JacksonAutoConfiguration</code>,也是一个自动配置类</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Configuration</span><br><span class="hljs-meta">@ConditionalOnClass(Jackson2ObjectMapperBuilder.class)</span><br><span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">JacksonObjectMapperConfiguration</span> &#123;<br><br>      <span class="hljs-comment">//通过Jackson2ObjectMapperBuilder创建ObjectMapper</span><br>       <span class="hljs-meta">@Bean</span><br>       <span class="hljs-meta">@Primary</span><br>       <span class="hljs-meta">@ConditionalOnMissingBean</span><br>       <span class="hljs-keyword">public</span> <span class="hljs-type">ObjectMapper</span> <span class="hljs-title function_">jacksonObjectMapper</span><span class="hljs-params">(Jackson2ObjectMapperBuilder builder)</span> &#123;<br>		<span class="hljs-keyword">return</span> builder.createXmlMapper(<span class="hljs-literal">false</span>).build();<br>	&#125;<br><br>&#125;<br><br>	<span class="hljs-comment">//通过Jackson2ObjectMapperBuilderCustomizer创建Jackson2ObjectMapperBuilder</span><br>	<span class="hljs-meta">@Bean</span><br>	<span class="hljs-meta">@ConditionalOnMissingBean</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Jackson2ObjectMapperBuilder</span> <span class="hljs-title function_">jacksonObjectMapperBuilder</span><span class="hljs-params">(</span><br><span class="hljs-params">			List&lt;Jackson2ObjectMapperBuilderCustomizer&gt; customizers)</span> &#123;<br>		<span class="hljs-type">Jackson2ObjectMapperBuilder</span> <span class="hljs-variable">builder</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Jackson2ObjectMapperBuilder</span>();<br>		builder.applicationContext(<span class="hljs-built_in">this</span>.applicationContext);<br>		customize(builder, customizers);<br>		<span class="hljs-keyword">return</span> builder;<br>	&#125;<br>	<span class="hljs-comment">/*</span><br><span class="hljs-comment">	创建StandardJackson2ObjectMapperBuilderCustomizer的过程，使用了JacksonProperties</span><br><span class="hljs-comment">	而JacksonProperties就对应了Springboot的配置文件里面的“spring.jackson”开始的配置</span><br><span class="hljs-comment">	*/</span><br>	<span class="hljs-meta">@Bean</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">StandardJackson2ObjectMapperBuilderCustomizer</span> <span class="hljs-title function_">standardJacksonObjectMapperBuilderCustomizer</span><span class="hljs-params">(</span><br><span class="hljs-params">			ApplicationContext applicationContext, JacksonProperties jacksonProperties)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">StandardJackson2ObjectMapperBuilderCustomizer</span>(applicationContext, jacksonProperties);<br>	&#125;<br><br></code></pre></td></tr></table></figure>
-
-
 
 <p>上面<code>ObjectMapper</code>的创建过程也就能看出为什么<code>application.yml</code>里的配置能影响到<code>ObjectMapper</code>的行为了。</p>
 <h2 id="反向总结一下"><a href="#反向总结一下" class="headerlink" title="反向总结一下"></a>反向总结一下</h2><p><code>application.yml</code>中的<code>jackson</code>配置，</p>
@@ -432,17 +412,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring-Boot/" class="print-no-link">#Spring Boot</a>
       
-        <a href="/tags/jackson/" class="print-no-link">#jackson</a>
+        <a href="/tags/Jackson/" class="print-no-link">#Jackson</a>
       
-        <a href="/tags/HttpMessageConverter/" class="print-no-link">#HttpMessageConverter</a>
-      
-        <a href="/tags/json/" class="print-no-link">#json</a>
+        <a href="/tags/%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE/" class="print-no-link">#自动配置</a>
       
     </div>
   
@@ -454,7 +460,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>springboot如何自动配置MappingJackson2HttpMessageConverter</div>
+      <div>Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter</div>
       <div>https://www.zshell.top/3222672442.html</div>
     </div>
     <div class="license-meta">
@@ -470,11 +476,6 @@
           <div>2020年2月15日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -504,9 +505,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/643050368.html" title="springboot配置MappingJackson2HttpMessageConverter最佳实践">
+                      <a href="/643050368.html" title="自定义 Spring Boot 的 Jackson 消息转换器">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">springboot配置MappingJackson2HttpMessageConverter最佳实践</span>
+                        <span class="hidden-mobile">自定义 Spring Boot 的 Jackson 消息转换器</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -514,8 +515,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2275841253.html" title="安卓手机usb共享网络导致window10底部卡住">
-                        <span class="hidden-mobile">安卓手机usb共享网络导致window10底部卡住</span>
+                      <a href="/2275841253.html" title="Android USB 网络共享导致 Windows 10 任务栏卡顿">
+                        <span class="hidden-mobile">Android USB 网络共享导致 Windows 10 任务栏卡顿</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

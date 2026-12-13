@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3949548109.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,28 +21,27 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="​        上一篇写了使用SpringBoot访问静态文件的几种方法 ,这篇文章来讲一讲配置Springboot访问静态文件的原理，为何简单配置就能实现静态文件的加载。  TOC{:toc}  我们的做法​        我们是重写了WebMvcConfigurationSupport的addResourceHandlers方法，在registry内配置映射关系来实现静态文件映射的。 123">
+    <meta name="description" content="接着上一篇的配置示例，追踪一个静态文件请求如何匹配到对应的资源处理器。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SpringBoot访问静态文件的原理总结">
+<meta property="og:title" content="Spring Boot 静态资源映射原理">
 <meta property="og:url" content="https://www.zshell.top/3949548109.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="​        上一篇写了使用SpringBoot访问静态文件的几种方法 ,这篇文章来讲一讲配置Springboot访问静态文件的原理，为何简单配置就能实现静态文件的加载。  TOC{:toc}  我们的做法​        我们是重写了WebMvcConfigurationSupport的addResourceHandlers方法，在registry内配置映射关系来实现静态文件映射的。 123">
+<meta property="og:description" content="接着上一篇的配置示例，追踪一个静态文件请求如何匹配到对应的资源处理器。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2020-04-12-SpringBoot%E8%AE%BF%E9%97%AE%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6%E7%9A%84%E5%8E%9F%E7%90%86%E6%80%BB%E7%BB%93/image-20200412144041449.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2020-04-12-SpringBoot%E8%AE%BF%E9%97%AE%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6%E7%9A%84%E5%8E%9F%E7%90%86%E6%80%BB%E7%BB%93/image-20200412145156338.png">
+<meta property="og:image" content="https://www.zshell.top/3949548109/image-20200412144041449.png">
+<meta property="og:image" content="https://www.zshell.top/3949548109/image-20200412145156338.png">
 <meta property="article:published_time" content="2020-04-11T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-04-11T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="java">
-<meta property="article:tag" content="defaultServlet">
-<meta property="article:tag" content="springboot 静态文件">
+<meta property="article:tag" content="Spring Boot">
+<meta property="article:tag" content="源码分析">
+<meta property="article:tag" content="静态资源">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2020-04-12-SpringBoot%E8%AE%BF%E9%97%AE%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6%E7%9A%84%E5%8E%9F%E7%90%86%E6%80%BB%E7%BB%93/image-20200412144041449.png">
+<meta name="twitter:image" content="https://www.zshell.top/3949548109/image-20200412144041449.png">
   
   
   
-  <title>SpringBoot访问静态文件的原理总结 - 黄朝雨的个人BLOG</title>
+  <title>Spring Boot 静态资源映射原理 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -224,13 +225,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="SpringBoot访问静态文件的原理总结"></span>
+            <span id="subtitle" data-typed-text="Spring Boot 静态资源映射原理"></span>
           
         </div>
 
@@ -301,53 +302,39 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">SpringBoot访问静态文件的原理总结</h1>
+            <h1 id="seo-header">Spring Boot 静态资源映射原理</h1>
             
             
               <div class="markdown-body">
                 
-                <p>​        上一篇写了使用<a target="_blank" rel="noopener" href="https://www.huangchaoyu.com/2020/04/10/SpringBoot%E8%AE%BF%E9%97%AE%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E6%B3%95/">SpringBoot访问静态文件的几种方法</a> ,这篇文章来讲一讲配置Springboot访问静态文件的原理，为何简单配置就能实现静态文件的加载。</p>
-<ul>
-<li>TOC<br>{:toc}</li>
-</ul>
+                <p>​        上一篇写了使用<a href="/3775026240.html">SpringBoot访问静态文件的几种方法</a> ,这篇文章来讲一讲配置Springboot访问静态文件的原理，为何简单配置就能实现静态文件的加载。</p>
 <h2 id="我们的做法"><a href="#我们的做法" class="headerlink" title="我们的做法"></a>我们的做法</h2><p>​        我们是重写了<code>WebMvcConfigurationSupport</code>的<code>addResourceHandlers</code>方法，在<code>registry</code>内配置映射关系来实现静态文件映射的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Configuration</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">WebConfig</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">WebMvcConfigurationSupport</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">addResourceHandlers</span><span class="hljs-params">(ResourceHandlerRegistry registry)</span> &#123;<br>        <span class="hljs-comment">//访问文件夹写法，注意文件夹路径要以file开头，以 / 结尾</span><br>        registry.addResourceHandler(<span class="hljs-string">&quot;/static/**&quot;</span>, <span class="hljs-string">&quot;/download/**&quot;</span>).addResourceLocations(<span class="hljs-string">&quot;file:F:/娱乐/&quot;</span>,<span class="hljs-string">&quot;classpath:/static/&quot;</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<p>​       </p>
 <p>​        追踪<code>addResourceHandlers</code>的父类调用关系。是一个加了<code>@Bean</code>注解的方法调用了此方法。</p>
 <p>​        此方法会使用我们配置的<code>registry</code>创建一个<code>HandlerMapping</code>处理，如果没配置则不会构造这个<code>HandlerMapping</code>。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Bean</span><br><span class="hljs-meta">@Nullable</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">HandlerMapping</span> <span class="hljs-title function_">resourceHandlerMapping</span><span class="hljs-params">(</span><br><span class="hljs-params">		<span class="hljs-meta">@Qualifier(&quot;mvcUrlPathHelper&quot;)</span> UrlPathHelper urlPathHelper,</span><br><span class="hljs-params">		<span class="hljs-meta">@Qualifier(&quot;mvcPathMatcher&quot;)</span> PathMatcher pathMatcher,</span><br><span class="hljs-params">		<span class="hljs-meta">@Qualifier(&quot;mvcContentNegotiationManager&quot;)</span> ContentNegotiationManager contentNegotiationManager,</span><br><span class="hljs-params">		<span class="hljs-meta">@Qualifier(&quot;mvcConversionService&quot;)</span> FormattingConversionService conversionService,</span><br><span class="hljs-params">		<span class="hljs-meta">@Qualifier(&quot;mvcResourceUrlProvider&quot;)</span> ResourceUrlProvider resourceUrlProvider)</span> &#123;<br><br>	Assert.state(<span class="hljs-built_in">this</span>.applicationContext != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;No ApplicationContext set&quot;</span>);<br>	Assert.state(<span class="hljs-built_in">this</span>.servletContext != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;No ServletContext set&quot;</span>);<br><br>       <span class="hljs-comment">//这个registry作参数</span><br>	<span class="hljs-type">ResourceHandlerRegistry</span> <span class="hljs-variable">registry</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ResourceHandlerRegistry</span>(<span class="hljs-built_in">this</span>.applicationContext,<br>			<span class="hljs-built_in">this</span>.servletContext, contentNegotiationManager, urlPathHelper);<br>	<span class="hljs-comment">//回掉我们重写的方法</span><br>       addResourceHandlers(registry);<br>       <span class="hljs-comment">//如果我们没重写，直接返回null</span><br>	<span class="hljs-type">AbstractHandlerMapping</span> <span class="hljs-variable">handlerMapping</span> <span class="hljs-operator">=</span> registry.getHandlerMapping();<br>	<span class="hljs-keyword">if</span> (handlerMapping == <span class="hljs-literal">null</span>) &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>	&#125;<br>       <span class="hljs-comment">//如果重写了，能获取到HandlerMapping返回</span><br>	handlerMapping.setPathMatcher(pathMatcher);<br>	handlerMapping.setUrlPathHelper(urlPathHelper);<br>	handlerMapping.setInterceptors(getInterceptors(conversionService, resourceUrlProvider));<br>	handlerMapping.setCorsConfigurations(getCorsConfigurations());<br>	<span class="hljs-keyword">return</span> handlerMapping;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p>​        构造过程，查看上面代码的<code>registry.getHandlerMapping()</code>调用。</p>
 <p>​        他会根据我们的配置构造<code>SimpleUrlHandlerMapping</code>，这个<code>SimpleUrlHandlerMapping</code>内部保存多个<code>HttpRequestHandler</code>，将每个请求路径映射成一个<code>HttpRequestHandler</code>。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-type">AbstractHandlerMapping</span> <span class="hljs-title function_">getHandlerMapping</span><span class="hljs-params">()</span> &#123;<br>	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.registrations.isEmpty()) &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>	&#125;<br>	<span class="hljs-comment">//根据registrations，构造多个HttpRequestHandler存入urlMap里面</span><br>	<span class="hljs-type">Map</span>&lt;String, HttpRequestHandler&gt; <span class="hljs-variable">urlMap</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LinkedHashMap</span>&lt;&gt;();<br>	<span class="hljs-keyword">for</span> (ResourceHandlerRegistration registration : <span class="hljs-built_in">this</span>.registrations) &#123;<br>		<span class="hljs-keyword">for</span> (String pathPattern : registration.getPathPatterns()) &#123;<br>			<span class="hljs-type">ResourceHttpRequestHandler</span> <span class="hljs-variable">handler</span> <span class="hljs-operator">=</span> registration.getRequestHandler();<br>			<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.pathHelper != <span class="hljs-literal">null</span>) &#123;<br>				handler.setUrlPathHelper(<span class="hljs-built_in">this</span>.pathHelper);<br>			&#125;<br>			<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.contentNegotiationManager != <span class="hljs-literal">null</span>) &#123;<br>				handler.setContentNegotiationManager(<span class="hljs-built_in">this</span>.contentNegotiationManager);<br>			&#125;<br>			handler.setServletContext(<span class="hljs-built_in">this</span>.servletContext);<br>			handler.setApplicationContext(<span class="hljs-built_in">this</span>.applicationContext);<br>			<span class="hljs-keyword">try</span> &#123;<br>				handler.afterPropertiesSet();<br>			&#125;<br>			<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>				<span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BeanInitializationException</span>(<span class="hljs-string">&quot;Failed to init ResourceHttpRequestHandler&quot;</span>, ex);<br>			&#125;<br>			urlMap.put(pathPattern, handler);<br>		&#125;<br>	&#125;<br>       <span class="hljs-comment">//根据urlMap里面的配置，构造SimpleUrlHandlerMapping</span><br>	<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">SimpleUrlHandlerMapping</span>(urlMap, <span class="hljs-built_in">this</span>.order);<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<p>​        </p>
 <p>​        上面的配置将断点打到这里，查看<code>urlMap</code>里面的值,他的<code>key</code>是拦截的路径，<code>value</code>是构造的<code>ResourceHttpRequestHandler</code>，这个<code>Handler</code>里面配置的是两个路径分别是<code>/static/**</code>和<code>/download/**</code>。</p>
 <p>​        值都是ResourceHttpRequestHandler实例，里面保存两个路径是<code>file:F:/娱乐/</code>，<code>classpath:/static/</code>。这样浏览器发送的请求如何匹配<code>/static/**</code>就会被下面的<code>handler</code>处理，去配置的两个存储位置查找资源。</p>
-<p><img src="/img/in/2020-04-12-SpringBoot%E8%AE%BF%E9%97%AE%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6%E7%9A%84%E5%8E%9F%E7%90%86%E6%80%BB%E7%BB%93/image-20200412144041449.png" srcset="/img/loading.gif" lazyload alt="image-20200412144041449"></p>
+<p><img src="/3949548109/image-20200412144041449.png" srcset="/img/loading.gif" lazyload alt="image-20200412144041449"></p>
 <h2 id="何时调用HandlerMapping的"><a href="#何时调用HandlerMapping的" class="headerlink" title="何时调用HandlerMapping的"></a>何时调用HandlerMapping的</h2><p>​        将断点打在<code>Dispathervlet</code>的<code>doDispatch</code>方法上，访问 <a target="_blank" rel="noopener" href="http://localhost:8080/static/2.jpg%EF%BC%8C%E7%A8%8B%E5%BA%8F%E8%BF%9B%E5%85%A5%60getHandler()%60%E6%96%B9%E6%B3%95%E9%87%8C%E3%80%82">http://localhost:8080/static/2.jpg，程序进入`getHandler()`方法里。</a></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-type">HandlerExecutionChain</span> <span class="hljs-title function_">getHandler</span><span class="hljs-params">(HttpServletRequest request)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.handlerMappings != <span class="hljs-literal">null</span>) &#123;<br>           <span class="hljs-comment">//遍历handlerMappings列表，找到合适的HandlerMapping</span><br>		<span class="hljs-keyword">for</span> (HandlerMapping mapping : <span class="hljs-built_in">this</span>.handlerMappings) &#123;<br>			<span class="hljs-type">HandlerExecutionChain</span> <span class="hljs-variable">handler</span> <span class="hljs-operator">=</span> mapping.getHandler(request);<br>			<span class="hljs-keyword">if</span> (handler != <span class="hljs-literal">null</span>) &#123;<br>				<span class="hljs-keyword">return</span> handler;<br>			&#125;<br>		&#125;<br>	&#125;<br>	<span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<p>​        </p>
 <p>​        此方法内遍历的<code>handlerMapping</code>如下，他会逐个调用他们的<code>getHandler()</code>方法，这样就能找到对应的<code>ResourceHttpRequestHandler</code>处理请求了。</p>
-<p><img src="/img/in/2020-04-12-SpringBoot%E8%AE%BF%E9%97%AE%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6%E7%9A%84%E5%8E%9F%E7%90%86%E6%80%BB%E7%BB%93/image-20200412145156338.png" srcset="/img/loading.gif" lazyload alt="image-20200412145156338"></p>
+<p><img src="/3949548109/image-20200412145156338.png" srcset="/img/loading.gif" lazyload alt="image-20200412145156338"></p>
 <h2 id="ResourceHttpRequestHandler如何处理请求的"><a href="#ResourceHttpRequestHandler如何处理请求的" class="headerlink" title="ResourceHttpRequestHandler如何处理请求的"></a>ResourceHttpRequestHandler如何处理请求的</h2><p>​        查看<code>ResourceHttpRequestHandler</code>的<code>handleRequest</code>方法。它调用了<code>getResource(request)</code>方法获取资源。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">handleRequest</span><span class="hljs-params">(HttpServletRequest request, HttpServletResponse response)</span><br>      <span class="hljs-keyword">throws</span> ServletException, IOException &#123;<br><br>   <span class="hljs-comment">// 获取资源</span><br>   <span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> getResource(request);<br>   <span class="hljs-keyword">if</span> (resource == <span class="hljs-literal">null</span>) &#123;<br>      logger.debug(<span class="hljs-string">&quot;Resource not found&quot;</span>);<br>      response.sendError(HttpServletResponse.SC_NOT_FOUND);<br>      <span class="hljs-keyword">return</span>;<br>   &#125;<br>   ..... 省略<br></code></pre></td></tr></table></figure>
-
-
 
 <p><code>getResource</code>方法使用了责任模式，将多个<code>location</code>封装到<code>resolverChain</code>中。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Nullable</span><br><span class="hljs-keyword">protected</span> <span class="hljs-type">Resource</span> <span class="hljs-title function_">getResource</span><span class="hljs-params">(HttpServletRequest request)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>	<span class="hljs-type">String</span> <span class="hljs-variable">path</span> <span class="hljs-operator">=</span> (String) request.getAttribute(HandlerMapping.PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE);<br>	path = processPath(path);<br><br>	Assert.notNull(<span class="hljs-built_in">this</span>.resolverChain, <span class="hljs-string">&quot;ResourceResolverChain not initialized.&quot;</span>);<br>	Assert.notNull(<span class="hljs-built_in">this</span>.transformerChain, <span class="hljs-string">&quot;ResourceTransformerChain not initialized.&quot;</span>);<br>	<span class="hljs-comment">//resolverChain就是责任链模式，将多个locations封装成责任链</span><br>	<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.resolverChain.resolveResource(request, path, getLocations());<br>	<span class="hljs-keyword">if</span> (resource != <span class="hljs-literal">null</span>) &#123;<br>		resource = <span class="hljs-built_in">this</span>.transformerChain.transform(request, resource);<br>	&#125;<br>	<span class="hljs-keyword">return</span> resource;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <h2 id="location的分类"><a href="#location的分类" class="headerlink" title="location的分类"></a>location的分类</h2><p><code>org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry#getHandlerMapping</code>方法内调用了<code>handler.afterPropertiesSet() </code>方法，再调用<code>resolveResourceLocations()</code>方法，此方法将配置的多个路径解析成不同的Location。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> applicationContext.getResource(location);<br></code></pre></td></tr></table></figure>
-
-
 
 <p>请看下面代码，<code>location</code>有四种分别是</p>
 <ul>
@@ -358,8 +345,6 @@
 </ul>
 <p>​      下面是将字符串解析成不同<code>Location</code>的方法。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">Resource</span> <span class="hljs-title function_">getResource</span><span class="hljs-params">(String location)</span> &#123;<br>   Assert.notNull(location, <span class="hljs-string">&quot;Location must not be null&quot;</span>);<br><br>   <span class="hljs-keyword">for</span> (ProtocolResolver protocolResolver : getProtocolResolvers()) &#123;<br>      <span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> protocolResolver.resolve(location, <span class="hljs-built_in">this</span>);<br>      <span class="hljs-keyword">if</span> (resource != <span class="hljs-literal">null</span>) &#123;<br>         <span class="hljs-keyword">return</span> resource;<br>      &#125;<br>   &#125;<br><br>   <span class="hljs-keyword">if</span> (location.startsWith(<span class="hljs-string">&quot;/&quot;</span>)) &#123;<br>      <span class="hljs-keyword">return</span> getResourceByPath(location);<br>   &#125;<br>   <span class="hljs-comment">//以classpath开头的，创建ClassPathResource</span><br>   <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (location.startsWith(CLASSPATH_URL_PREFIX)) &#123;<br>      <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ClassPathResource</span>(location.substring(CLASSPATH_URL_PREFIX.length()), getClassLoader());<br>   &#125;<br>   <span class="hljs-keyword">else</span> &#123;<br>      <span class="hljs-keyword">try</span> &#123;<br>         <span class="hljs-comment">//符合URL规范的返回FileUrlResource或者UrlResource</span><br>         <span class="hljs-comment">// Try to parse the location as a URL...</span><br>         <span class="hljs-type">URL</span> <span class="hljs-variable">url</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">URL</span>(location);<br>         <span class="hljs-keyword">return</span> (ResourceUtils.isFileURL(url) ? <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileUrlResource</span>(url) : <span class="hljs-keyword">new</span> <span class="hljs-title class_">UrlResource</span>(url));<br>      &#125;<br>      <span class="hljs-keyword">catch</span> (MalformedURLException ex) &#123;<br>         <span class="hljs-comment">// 否则返回 ClassPathContextResource</span><br>         <span class="hljs-keyword">return</span> getResourceByPath(location);<br>      &#125;<br>   &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p><code>Springboot</code>将我们配置的映射:</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">registry.addResourceHandler(<span class="hljs-string">&quot;/static/**&quot;</span>, <span class="hljs-string">&quot;/download/**&quot;</span>).addResourceLocations(<span class="hljs-string">&quot;file:F:/娱乐/&quot;</span>,<span class="hljs-string">&quot;classpath:/static/&quot;</span>);<br></code></pre></td></tr></table></figure>
@@ -376,17 +361,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring-Boot/" class="print-no-link">#Spring Boot</a>
       
-        <a href="/tags/java/" class="print-no-link">#java</a>
+        <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" class="print-no-link">#源码分析</a>
       
-        <a href="/tags/defaultServlet/" class="print-no-link">#defaultServlet</a>
-      
-        <a href="/tags/springboot-%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6/" class="print-no-link">#springboot 静态文件</a>
+        <a href="/tags/%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90/" class="print-no-link">#静态资源</a>
       
     </div>
   
@@ -398,7 +409,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>SpringBoot访问静态文件的原理总结</div>
+      <div>Spring Boot 静态资源映射原理</div>
       <div>https://www.zshell.top/3949548109.html</div>
     </div>
     <div class="license-meta">
@@ -414,11 +425,6 @@
           <div>2020年4月12日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -448,9 +454,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/327884795.html" title="80端口被Microsoft-HTTPAPI2.0">
+                      <a href="/327884795.html" title="Microsoft-HTTPAPI/2.0 占用 80 端口">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">80端口被Microsoft-HTTPAPI2.0</span>
+                        <span class="hidden-mobile">Microsoft-HTTPAPI/2.0 占用 80 端口</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -458,8 +464,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3931547153.html" title="linux伪随机数程序卡住">
-                        <span class="hidden-mobile">linux伪随机数程序卡住</span>
+                      <a href="/3931547153.html" title="Linux 程序卡在随机数生成环节">
+                        <span class="hidden-mobile">Linux 程序卡在随机数生成环节</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

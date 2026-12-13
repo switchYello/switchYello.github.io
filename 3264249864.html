@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3264249864.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="spring  @lazy注解的使用在spring中@lazy注解表达延迟的含义，但在不同情况下，这里的延迟并不是同一层意思。下面将描述我发现的两层含义。 1. 延迟初始化bean​		首先我们知道，容器启动之前会扫描所有的class文件，并将需要加载到容器中的类，整理成BeanDefinition存储。容器启动时将依次将BeanDefinition构建成bean，构建过程中同时解决依赖注入和循环">
+    <meta name="description" content="对照不同位置上的 @Lazy 注解，观察依赖对象究竟在什么时候初始化。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="spring @lazy注解的使用">
+<meta property="og:title" content="Spring @Lazy 注解的用法">
 <meta property="og:url" content="https://www.zshell.top/3264249864.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="spring  @lazy注解的使用在spring中@lazy注解表达延迟的含义，但在不同情况下，这里的延迟并不是同一层意思。下面将描述我发现的两层含义。 1. 延迟初始化bean​		首先我们知道，容器启动之前会扫描所有的class文件，并将需要加载到容器中的类，整理成BeanDefinition存储。容器启动时将依次将BeanDefinition构建成bean，构建过程中同时解决依赖注入和循环">
+<meta property="og:description" content="对照不同位置上的 @Lazy 注解，观察依赖对象究竟在什么时候初始化。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-05-10T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.692Z">
+<meta property="article:modified_time" content="2022-05-10T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="技巧">
-<meta property="article:tag" content="spring">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="依赖注入">
+<meta property="article:tag" content="Bean 生命周期">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>spring @lazy注解的使用 - 黄朝雨的个人BLOG</title>
+  <title>Spring @Lazy 注解的用法 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="spring @lazy注解的使用"></span>
+            <span id="subtitle" data-typed-text="Spring @Lazy 注解的用法"></span>
           
         </div>
 
@@ -297,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">spring @lazy注解的使用</h1>
+            <h1 id="seo-header">Spring @Lazy 注解的用法</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="spring-lazy注解的使用"><a href="#spring-lazy注解的使用" class="headerlink" title="spring  @lazy注解的使用"></a>spring  @lazy注解的使用</h1><p>在spring中@lazy注解表达延迟的含义，但在不同情况下，这里的延迟并不是同一层意思。下面将描述我发现的两层含义。</p>
+                <h2 id="spring-lazy注解的使用"><a href="#spring-lazy注解的使用" class="headerlink" title="spring  @lazy注解的使用"></a>spring  @lazy注解的使用</h2><p>在spring中@lazy注解表达延迟的含义，但在不同情况下，这里的延迟并不是同一层意思。下面将描述我发现的两层含义。</p>
 <h2 id="1-延迟初始化bean"><a href="#1-延迟初始化bean" class="headerlink" title="1. 延迟初始化bean"></a>1. 延迟初始化bean</h2><p>​		首先我们知道，容器启动之前会扫描所有的class文件，并将需要加载到容器中的类，整理成BeanDefinition存储。容器启动时将依次将BeanDefinition构建成bean，构建过程中同时解决依赖注入和循环引用的问题。</p>
 <p>​		但并不是所有的BeanDefinition都会被构建成bean，观察源码中下面方法 <code>org.springframework.beans.factory.support.DefaultListableBeanFactory#preInstantiateSingletons</code></p>
 <p>​		此为容器启动过程时，从BeanDefinition构建成bean的入口。这里有三种情况不会进行初始化，</p>
@@ -317,27 +319,17 @@
 </ol>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">preInstantiateSingletons</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> BeansException &#123;<br>    <span class="hljs-keyword">if</span> (logger.isTraceEnabled()) &#123;<br>        logger.trace(<span class="hljs-string">&quot;Pre-instantiating singletons in &quot;</span> + <span class="hljs-built_in">this</span>);<br>    &#125;<br><br>    <span class="hljs-comment">// Iterate over a copy to allow for init methods which in turn register new bean definitions.</span><br>    <span class="hljs-comment">// While this may not be part of the regular factory bootstrap, it does otherwise work fine.</span><br>    <span class="hljs-type">List</span>&lt;String&gt; <span class="hljs-variable">beanNames</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(<span class="hljs-built_in">this</span>.beanDefinitionNames);<br><br>    <span class="hljs-comment">// Trigger initialization of all non-lazy singleton beans...</span><br>    <span class="hljs-keyword">for</span> (String beanName : beanNames) &#123;<br>        <span class="hljs-type">RootBeanDefinition</span> <span class="hljs-variable">bd</span> <span class="hljs-operator">=</span> getMergedLocalBeanDefinition(beanName);<br>        <span class="hljs-keyword">if</span> (!bd.isAbstract() &amp;&amp; bd.isSingleton() &amp;&amp; !bd.isLazyInit()) &#123;<br>            <span class="hljs-keyword">if</span> (isFactoryBean(beanName)) &#123;<br>                <span class="hljs-type">Object</span> <span class="hljs-variable">bean</span> <span class="hljs-operator">=</span> getBean(FACTORY_BEAN_PREFIX + beanName);<br>                <span class="hljs-keyword">if</span> (bean <span class="hljs-keyword">instanceof</span> FactoryBean) &#123;<br>                    <span class="hljs-type">FactoryBean</span>&lt;?&gt; <span class="hljs-variable">factory</span> <span class="hljs-operator">=</span> (FactoryBean&lt;?&gt;) bean;<br>                    <span class="hljs-type">boolean</span> isEagerInit;<br>                    <span class="hljs-keyword">if</span> (System.getSecurityManager() != <span class="hljs-literal">null</span> &amp;&amp; factory <span class="hljs-keyword">instanceof</span> SmartFactoryBean) &#123;<br>                        isEagerInit = AccessController.doPrivileged(<br>                            (PrivilegedAction&lt;Boolean&gt;) ((SmartFactoryBean&lt;?&gt;) factory)::isEagerInit,<br>                            getAccessControlContext());<br>                    &#125;<br>                    <span class="hljs-keyword">else</span> &#123;<br>                        isEagerInit = (factory <span class="hljs-keyword">instanceof</span> SmartFactoryBean &amp;&amp;<br>                                       ((SmartFactoryBean&lt;?&gt;) factory).isEagerInit());<br>                    &#125;<br>                    <span class="hljs-keyword">if</span> (isEagerInit) &#123;<br>                        getBean(beanName);<br>                    &#125;<br>                &#125;<br>            &#125;<br>            <span class="hljs-keyword">else</span> &#123;<br>                getBean(beanName);<br>            &#125;<br>        &#125;<br>    &#125;<br></code></pre></td></tr></table></figure>
 
-
-
-
-
 <p>有两种方式添加Lazy注解，一种直接在类上加@Lazy注解。一种是如果使用@Bean模式创建的bean，在方法上添加@Lazy注解。</p>
 <p>​		但这里Lazy的含义仅仅是不在容器启动时主动生成bean，但可能会被动生成bean。如果bean A被 bean B依赖，A是lazy的，在启动时虽然A不会被主动创建，但在创建B时，需要依赖A，此时A就会被动的创建。</p>
 <p>​		所以仅对某个bean的创建添加Lazy意义不是特别大，因为bean相互之间都是有依赖关系的，即使不主动创建也会被被动创建！</p>
 <h2 id="2-延迟依赖注入"><a href="#2-延迟依赖注入" class="headerlink" title="2. 延迟依赖注入"></a>2. 延迟依赖注入</h2><p>第二种Lazy的方式就比较有用了，如下面的例子。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Component</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span>&#123;<br><br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">B</span>&#123;   <br>    <span class="hljs-meta">@Lazy</span><br>    <span class="hljs-meta">@Resource</span><br>    <span class="hljs-keyword">private</span> A a;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>​		这个例子中B依赖A。在构建B时需要将A注入，但是我们添加了@Lazy注解，注入时并不会真的从容器中查找A，而是注入一个A的动态代理。在运行阶段，调用动态代理类的方法时，才会真的从容器中查找A。</p>
 <p>​		下面代码是<code>org.springframework.context.annotation.CommonAnnotationBeanPostProcessor</code></p>
 <p>的内部类，这里是负责依赖注入时查找依赖的部分，<code>getResourceToInject</code>方法里进行判断，如我上面讲的，如果是lazy的依赖则会生成动态代理，否则才会从容器中真实获取。</p>
 <p>​		<code>lazyLookup</code>变量的在<code>ResourceElement</code>的构造方法里获取的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">private</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ResourceElement</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">LookupElement</span> &#123;<br><br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">boolean</span> lazyLookup;<br><br>    <span class="hljs-type">public</span> <span class="hljs-title function_">ResourceElement</span><span class="hljs-params">(Member member, AnnotatedElement ae, <span class="hljs-meta">@Nullable</span> PropertyDescriptor pd)</span> &#123;<br>        <span class="hljs-built_in">super</span>(member, pd);<br>        <span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> ae.getAnnotation(Resource.class);<br>        <span class="hljs-type">String</span> <span class="hljs-variable">resourceName</span> <span class="hljs-operator">=</span> resource.name();<br>        <span class="hljs-type">Class</span>&lt;?&gt; <span class="hljs-variable">resourceType</span> <span class="hljs-operator">=</span> resource.type();<br>        <span class="hljs-built_in">this</span>.isDefaultName = !StringUtils.hasLength(resourceName);<br>        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.isDefaultName) &#123;<br>            resourceName = <span class="hljs-built_in">this</span>.member.getName();<br>            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.member <span class="hljs-keyword">instanceof</span> Method &amp;&amp; resourceName.startsWith(<span class="hljs-string">&quot;set&quot;</span>) &amp;&amp; resourceName.length() &gt; <span class="hljs-number">3</span>) &#123;<br>                resourceName = Introspector.decapitalize(resourceName.substring(<span class="hljs-number">3</span>));<br>            &#125;<br>        &#125;<br>        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (embeddedValueResolver != <span class="hljs-literal">null</span>) &#123;<br>            resourceName = embeddedValueResolver.resolveStringValue(resourceName);<br>        &#125;<br>        <span class="hljs-keyword">if</span> (Object.class != resourceType) &#123;<br>            checkResourceType(resourceType);<br>        &#125;<br>        <span class="hljs-keyword">else</span> &#123;<br>            <span class="hljs-comment">// No resource type specified... check field/method.</span><br>            resourceType = getResourceType();<br>        &#125;<br>        <span class="hljs-built_in">this</span>.name = (resourceName != <span class="hljs-literal">null</span> ? resourceName : <span class="hljs-string">&quot;&quot;</span>);<br>        <span class="hljs-built_in">this</span>.lookupType = resourceType;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">lookupValue</span> <span class="hljs-operator">=</span> resource.lookup();<br>        <span class="hljs-built_in">this</span>.mappedName = (StringUtils.hasLength(lookupValue) ? lookupValue : resource.mappedName());<br>        <span class="hljs-type">Lazy</span> <span class="hljs-variable">lazy</span> <span class="hljs-operator">=</span> ae.getAnnotation(Lazy.class);<br>        <span class="hljs-built_in">this</span>.lazyLookup = (lazy != <span class="hljs-literal">null</span> &amp;&amp; lazy.value());<br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">protected</span> <span class="hljs-type">Object</span> <span class="hljs-title function_">getResourceToInject</span><span class="hljs-params">(Object target, <span class="hljs-meta">@Nullable</span> String requestingBeanName)</span> &#123;<br>        <span class="hljs-keyword">return</span> (<span class="hljs-built_in">this</span>.lazyLookup ? buildLazyResourceProxy(<span class="hljs-built_in">this</span>, requestingBeanName) :<br>                getResource(<span class="hljs-built_in">this</span>, requestingBeanName));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
-
-
 
 <h2 id="3-配合使用"><a href="#3-配合使用" class="headerlink" title="3.配合使用"></a>3.配合使用</h2><p>综上所述，如果将@Lazy 添加在类上，虽不会主动创建，但被依赖时还会被创建。</p>
 <p>如果将@Lazy添加到注入的字段上，可以推迟注入的时间到运行时，但依赖已经被创建了，只是没注入而已，该耗费的时间也已经耗费了。</p>
@@ -350,15 +342,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring/" class="print-no-link">#Spring</a>
       
-        <a href="/tags/%E6%8A%80%E5%B7%A7/" class="print-no-link">#技巧</a>
+        <a href="/tags/%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5/" class="print-no-link">#依赖注入</a>
       
-        <a href="/tags/spring/" class="print-no-link">#spring</a>
+        <a href="/tags/Bean-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/" class="print-no-link">#Bean 生命周期</a>
       
     </div>
   
@@ -370,7 +390,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>spring @lazy注解的使用</div>
+      <div>Spring @Lazy 注解的用法</div>
       <div>https://www.zshell.top/3264249864.html</div>
     </div>
     <div class="license-meta">
@@ -386,11 +406,6 @@
           <div>2022年5月11日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -420,9 +435,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2950077868.html" title="mysql 密码算法">
+                      <a href="/2950077868.html" title="MySQL 密码算法笔记">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">mysql 密码算法</span>
+                        <span class="hidden-mobile">MySQL 密码算法笔记</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -430,8 +445,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2508935463.html" title="jackson序列化优先级和注解顺序">
-                        <span class="hidden-mobile">jackson序列化优先级和注解顺序</span>
+                      <a href="/2508935463.html" title="Jackson 序列化优先级与注解顺序">
+                        <span class="hidden-mobile">Jackson 序列化优先级与注解顺序</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

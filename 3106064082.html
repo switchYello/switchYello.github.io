@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3106064082.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="本文演示使用maven的maven-shade-plugin插件实现打包成minijar功能，并解决缺少依赖问题。 maven打包成可执行jar包时需要将依赖的jar包也一同打包到jar包内，最终可能导致得到的可执行jar体积太大， 但是第三方jar的部分class可能是从未使用到的，即使移除也不会影响程序运行，这样可以大大减少打包的体积。 插件maven-shade-plugin为我们提供了这样">
+    <meta name="description" content="把项目和依赖打进同一个 JAR 时，使用插件的精简功能控制最终包的体积。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="maven打包成minijar">
+<meta property="og:title" content="用 Maven Shade Plugin 精简 JAR 包">
 <meta property="og:url" content="https://www.zshell.top/3106064082.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="本文演示使用maven的maven-shade-plugin插件实现打包成minijar功能，并解决缺少依赖问题。 maven打包成可执行jar包时需要将依赖的jar包也一同打包到jar包内，最终可能导致得到的可执行jar体积太大， 但是第三方jar的部分class可能是从未使用到的，即使移除也不会影响程序运行，这样可以大大减少打包的体积。 插件maven-shade-plugin为我们提供了这样">
+<meta property="og:description" content="把项目和依赖打进同一个 JAR 时，使用插件的精简功能控制最终包的体积。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-03-20T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-03-20T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="maven">
-<meta property="article:tag" content="maven打包miniJar">
+<meta property="article:tag" content="Maven">
+<meta property="article:tag" content="打包部署">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>maven打包成minijar - 黄朝雨的个人BLOG</title>
+  <title>用 Maven Shade Plugin 精简 JAR 包 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="maven打包成minijar"></span>
+            <span id="subtitle" data-typed-text="用 Maven Shade Plugin 精简 JAR 包"></span>
           
         </div>
 
@@ -296,7 +298,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">maven打包成minijar</h1>
+            <h1 id="seo-header">用 Maven Shade Plugin 精简 JAR 包</h1>
             
             
               <div class="markdown-body">
@@ -307,22 +309,14 @@
 <p>插件<code>maven-shade-plugin</code>为我们提供了这样的功能，他会自动分析<code>jar</code>包内的依赖，将不需要的<code>class</code>移除。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">plugin</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>maven-shade-plugin<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>3.2.1<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">minimizeJar</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">minimizeJar</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">executions</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">execution</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">phase</span>&gt;</span>package<span class="hljs-tag">&lt;/<span class="hljs-name">phase</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">goals</span>&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">goal</span>&gt;</span>shade<span class="hljs-tag">&lt;/<span class="hljs-name">goal</span>&gt;</span><br>            <span class="hljs-tag">&lt;/<span class="hljs-name">goals</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">execution</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">executions</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">plugin</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-
-
 <p>上面配置插件，并挂钩到<code>package</code>步骤中，执行<code>shade</code>。配置<code>minimizeJar</code>为<code>true</code>即可。</p>
 <h2 id="部分依赖问题"><a href="#部分依赖问题" class="headerlink" title="部分依赖问题"></a>部分依赖问题</h2><p>上面很简单能实现<code>minijar</code>，但是插件在分析依赖时不能分析到反射获取的类，这会导致程序运行时反射获取类失败，所以需要手动处理这样的类。</p>
 <p>下面我们在使用<code>logback</code>时，因为配置是写在配置文件里的，所以部分类会被插件丢弃掉导致<code>class Not Find</code>。</p>
 <p>可以配置<code>filter</code>节点手动包含类，规则是。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">filter</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifact</span>&gt;</span>artifactId:artifactId<span class="hljs-tag">&lt;/<span class="hljs-name">artifact</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">includes</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">include</span>&gt;</span>**<span class="hljs-tag">&lt;/<span class="hljs-name">include</span>&gt;</span><br>       <span class="hljs-tag">&lt;/<span class="hljs-name">includes</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">filter</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-
-
 <p>示例，包含<code>logback-core</code>的所有类：</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">plugin</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>maven-shade-plugin<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>3.2.1<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">minimizeJar</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">minimizeJar</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">filters</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">filter</span>&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">artifact</span>&gt;</span>ch.qos.logback:logback-core<span class="hljs-tag">&lt;/<span class="hljs-name">artifact</span>&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">includes</span>&gt;</span><br>                    <span class="hljs-tag">&lt;<span class="hljs-name">include</span>&gt;</span>**<span class="hljs-tag">&lt;/<span class="hljs-name">include</span>&gt;</span><br>                <span class="hljs-tag">&lt;/<span class="hljs-name">includes</span>&gt;</span><br>            <span class="hljs-tag">&lt;/<span class="hljs-name">filter</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">filters</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">executions</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">execution</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">phase</span>&gt;</span>package<span class="hljs-tag">&lt;/<span class="hljs-name">phase</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">goals</span>&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">goal</span>&gt;</span>shade<span class="hljs-tag">&lt;/<span class="hljs-name">goal</span>&gt;</span><br>            <span class="hljs-tag">&lt;/<span class="hljs-name">goals</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">execution</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">executions</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">plugin</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-
-
-
 
 <p>​	要注意的一点是，如果配置了<code>filter</code>，该<code>artifact</code>就不会自动处理依赖了，插件只包含<code>include</code>内手动指定的类，没指定的全部不会包含。我这里使用了<code>**</code> 表示全部包含进来。</p>
 
@@ -333,13 +327,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/maven/" class="print-no-link">#maven</a>
+        <a href="/tags/Maven/" class="print-no-link">#Maven</a>
       
-        <a href="/tags/maven%E6%89%93%E5%8C%85miniJar/" class="print-no-link">#maven打包miniJar</a>
+        <a href="/tags/%E6%89%93%E5%8C%85%E9%83%A8%E7%BD%B2/" class="print-no-link">#打包部署</a>
       
     </div>
   
@@ -351,7 +366,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>maven打包成minijar</div>
+      <div>用 Maven Shade Plugin 精简 JAR 包</div>
       <div>https://www.zshell.top/3106064082.html</div>
     </div>
     <div class="license-meta">
@@ -367,11 +382,6 @@
           <div>2020年3月21日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -401,9 +411,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/866610002.html" title="linux设置crontab定时任务">
+                      <a href="/866610002.html" title="用 crontab 设置 Linux 定时任务">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">linux设置crontab定时任务</span>
+                        <span class="hidden-mobile">用 crontab 设置 Linux 定时任务</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -411,8 +421,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/602459694.html" title="maven多环境打包">
-                        <span class="hidden-mobile">maven多环境打包</span>
+                      <a href="/602459694.html" title="用 Maven Profile 实现多环境打包">
+                        <span class="hidden-mobile">用 Maven Profile 实现多环境打包</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

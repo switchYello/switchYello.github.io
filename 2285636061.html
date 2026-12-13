@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2285636061.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="nginx rewrite实现restful风格页面问题描述问题描述： 现在后端采用nginx 动静分离。某一页面地址如“www.example.com&#x2F;article.html?page&#x3D;1”所示，通过get参数传递到页面，再在页面上解析参数，通过ajax获取到内容展示出来。 但该类网址是url相同的只是参数不同。想要改成如“www.example.com&#x2F;page1.html” 这种类型的ur">
+    <meta name="description" content="通过路径改写，让对外展示的页面地址和实际处理请求的地址分开。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="nginx rewrite实现restful风格页面">
+<meta property="og:title" content="用 Nginx rewrite 实现 RESTful 风格的 URL">
 <meta property="og:url" content="https://www.zshell.top/2285636061.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="nginx rewrite实现restful风格页面问题描述问题描述： 现在后端采用nginx 动静分离。某一页面地址如“www.example.com&#x2F;article.html?page&#x3D;1”所示，通过get参数传递到页面，再在页面上解析参数，通过ajax获取到内容展示出来。 但该类网址是url相同的只是参数不同。想要改成如“www.example.com&#x2F;page1.html” 这种类型的ur">
+<meta property="og:description" content="通过路径改写，让对外展示的页面地址和实际处理请求的地址分开。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-06-11T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-06-11T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="nginx">
+<meta property="article:tag" content="Nginx">
+<meta property="article:tag" content="URL 重写">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>nginx rewrite实现restful风格页面 - 黄朝雨的个人BLOG</title>
+  <title>用 Nginx rewrite 实现 RESTful 风格的 URL - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="nginx rewrite实现restful风格页面"></span>
+            <span id="subtitle" data-typed-text="用 Nginx rewrite 实现 RESTful 风格的 URL"></span>
           
         </div>
 
@@ -247,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          477 字
+          470 字
         
       </span>
     
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">nginx rewrite实现restful风格页面</h1>
+            <h1 id="seo-header">用 Nginx rewrite 实现 RESTful 风格的 URL</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="nginx-rewrite实现restful风格页面"><a href="#nginx-rewrite实现restful风格页面" class="headerlink" title="nginx rewrite实现restful风格页面"></a>nginx rewrite实现restful风格页面</h1><h2 id="问题描述"><a href="#问题描述" class="headerlink" title="问题描述"></a>问题描述</h2><pre><code class="hljs">问题描述： 现在后端采用nginx 动静分离。某一页面地址如“www.example.com/article.html?page=1”所示，通过get参数传递到页面，再在页面上解析参数，通过ajax获取到内容展示出来。
+                <h2 id="问题描述"><a href="#问题描述" class="headerlink" title="问题描述"></a>问题描述</h2><pre><code class="hljs">问题描述： 现在后端采用nginx 动静分离。某一页面地址如“www.example.com/article.html?page=1”所示，通过get参数传递到页面，再在页面上解析参数，通过ajax获取到内容展示出来。
 但该类网址是url相同的只是参数不同。想要改成如“www.example.com/page1.html” 这种类型的url,页面还是同一个页面，但是看起来像拥有多个页面一样。
 </code></pre>
 <h2 id="解决思路"><a href="#解决思路" class="headerlink" title="解决思路"></a>解决思路</h2><pre><code class="hljs">让nginx 解析url，匹配出所有的 `www.example.com/page*.html` 形式的url，统统返回给前端相同的页面。
@@ -313,8 +316,7 @@
 在匹配资源时将所有rewrite第一个参数正则匹配的链接，替换成第二个参数指定的地址。
 我这里是将 /page(若干个数字).html 替换成 /article.html ，这样就符合要求了
 </code></pre>
-<h2 id="标识的类型和解释"><a href="#标识的类型和解释" class="headerlink" title="标识的类型和解释"></a>标识的类型和解释</h2><p>标识可取以下几种类型
-	 </p>
+<h2 id="标识的类型和解释"><a href="#标识的类型和解释" class="headerlink" title="标识的类型和解释"></a>标识的类型和解释</h2><p>标识可取以下几种类型</p>
 <table>
 <thead>
 <tr>
@@ -354,11 +356,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Nginx/" class="category-chain-item">Nginx</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/nginx/" class="print-no-link">#nginx</a>
+        <a href="/tags/Nginx/" class="print-no-link">#Nginx</a>
+      
+        <a href="/tags/URL-%E9%87%8D%E5%86%99/" class="print-no-link">#URL 重写</a>
       
     </div>
   
@@ -370,7 +402,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>nginx rewrite实现restful风格页面</div>
+      <div>用 Nginx rewrite 实现 RESTful 风格的 URL</div>
       <div>https://www.zshell.top/2285636061.html</div>
     </div>
     <div class="license-meta">
@@ -386,11 +418,6 @@
           <div>2019年6月12日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -420,9 +447,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3278664172.html" title="将逐帧加载的图片转变成 模糊慢慢清楚的形式">
+                      <a href="/3278664172.html" title="让图片从模糊到清晰逐步加载">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">将逐帧加载的图片转变成 模糊慢慢清楚的形式</span>
+                        <span class="hidden-mobile">让图片从模糊到清晰逐步加载</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -430,8 +457,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1321738366.html" title="apache.commons.lang3 优雅的解决为空则返回默认值功能">
-                        <span class="hidden-mobile">apache.commons.lang3 优雅的解决为空则返回默认值功能</span>
+                      <a href="/1321738366.html" title="Apache Commons Lang：为空值提供默认值">
+                        <span class="hidden-mobile">Apache Commons Lang：为空值提供默认值</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

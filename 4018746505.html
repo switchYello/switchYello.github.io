@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/4018746505.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="使用nginx后，后端无法获取真实ip因为nginx 是反代，后端获取的请求是nginx发出的，所以获取到的总是127.0.0.1 或者0:0:0:0:0:1解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可123proxy_set_header Host $host;proxy_set_header X-Real-IP $remote_addr;proxy_set_header X">
+    <meta name="description" content="请求经过代理后，后端看到的地址发生了变化。对照转发请求头和后端取值方式排查。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="使用nginx后，后端无法获取真实ip">
+<meta property="og:title" content="Nginx 反向代理后，后端拿不到客户端 IP">
 <meta property="og:url" content="https://www.zshell.top/4018746505.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="使用nginx后，后端无法获取真实ip因为nginx 是反代，后端获取的请求是nginx发出的，所以获取到的总是127.0.0.1 或者0:0:0:0:0:1解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可123proxy_set_header Host $host;proxy_set_header X-Real-IP $remote_addr;proxy_set_header X">
+<meta property="og:description" content="请求经过代理后，后端看到的地址发生了变化。对照转发请求头和后端取值方式排查。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-07-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-07-14T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="nginx">
+<meta property="article:tag" content="Nginx">
+<meta property="article:tag" content="HTTP">
+<meta property="article:tag" content="反向代理">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>使用nginx后，后端无法获取真实ip - 黄朝雨的个人BLOG</title>
+  <title>Nginx 反向代理后，后端拿不到客户端 IP - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="使用nginx后，后端无法获取真实ip"></span>
+            <span id="subtitle" data-typed-text="Nginx 反向代理后，后端拿不到客户端 IP"></span>
           
         </div>
 
@@ -247,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          99 字
+          87 字
         
       </span>
     
@@ -295,13 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">使用nginx后，后端无法获取真实ip</h1>
+            <h1 id="seo-header">Nginx 反向代理后，后端拿不到客户端 IP</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="使用nginx后，后端无法获取真实ip"><a href="#使用nginx后，后端无法获取真实ip" class="headerlink" title="使用nginx后，后端无法获取真实ip"></a>使用nginx后，后端无法获取真实ip</h1><h3 id="因为nginx-是反代，后端获取的请求是nginx发出的，所以获取到的总是127-0-0-1-或者0-0-0-0-0-1"><a href="#因为nginx-是反代，后端获取的请求是nginx发出的，所以获取到的总是127-0-0-1-或者0-0-0-0-0-1" class="headerlink" title="因为nginx 是反代，后端获取的请求是nginx发出的，所以获取到的总是127.0.0.1 或者0:0:0:0:0:1"></a>因为nginx 是反代，后端获取的请求是nginx发出的，所以获取到的总是127.0.0.1 或者0:0:0:0:0:1</h3><h3 id="解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可"><a href="#解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可" class="headerlink" title="解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可"></a>解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可</h3><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs nginx"><span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>;<br><span class="hljs-attribute">proxy_set_header</span> X-Real-IP <span class="hljs-variable">$remote_addr</span>;<br><span class="hljs-attribute">proxy_set_header</span> X-Forwarded-For <span class="hljs-variable">$proxy_add_x_forwarded_for</span>;<br></code></pre></td></tr></table></figure>
-
+                <h3 id="因为nginx-是反代，后端获取的请求是nginx发出的，所以获取到的总是127-0-0-1-或者0-0-0-0-0-1"><a href="#因为nginx-是反代，后端获取的请求是nginx发出的，所以获取到的总是127-0-0-1-或者0-0-0-0-0-1" class="headerlink" title="因为nginx 是反代，后端获取的请求是nginx发出的，所以获取到的总是127.0.0.1 或者0:0:0:0:0:1"></a>因为nginx 是反代，后端获取的请求是nginx发出的，所以获取到的总是127.0.0.1 或者0:0:0:0:0:1</h3><h3 id="解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可"><a href="#解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可" class="headerlink" title="解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可"></a>解决方法就是在nginx配置文件中配置添加请求头为原始请求头即可</h3><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs nginx"><span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>;<br><span class="hljs-attribute">proxy_set_header</span> X-Real-IP <span class="hljs-variable">$remote_addr</span>;<br><span class="hljs-attribute">proxy_set_header</span> X-Forwarded-For <span class="hljs-variable">$proxy_add_x_forwarded_for</span>;<br></code></pre></td></tr></table></figure>
 
 <h2 id="将上面配置放在-nginx-conf的http块中即可"><a href="#将上面配置放在-nginx-conf的http块中即可" class="headerlink" title="将上面配置放在 nginx.conf的http块中即可"></a>将上面配置放在 nginx.conf的http块中即可</h2>
                 
@@ -311,11 +314,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Nginx/" class="category-chain-item">Nginx</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/nginx/" class="print-no-link">#nginx</a>
+        <a href="/tags/Nginx/" class="print-no-link">#Nginx</a>
+      
+        <a href="/tags/HTTP/" class="print-no-link">#HTTP</a>
+      
+        <a href="/tags/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/" class="print-no-link">#反向代理</a>
       
     </div>
   
@@ -327,7 +362,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>使用nginx后，后端无法获取真实ip</div>
+      <div>Nginx 反向代理后，后端拿不到客户端 IP</div>
       <div>https://www.zshell.top/4018746505.html</div>
     </div>
     <div class="license-meta">
@@ -343,11 +378,6 @@
           <div>2019年7月15日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -377,9 +407,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3472592907.html" title="servlet-mapping 路径配置 斜杠、斜杠星区别">
+                      <a href="/3472592907.html" title="Servlet 路径映射：/ 和 /* 有什么区别？">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">servlet-mapping 路径配置 斜杠、斜杠星区别</span>
+                        <span class="hidden-mobile">Servlet 路径映射：/ 和 /* 有什么区别？</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -387,8 +417,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/4223803474.html" title="（转）nginx rewrite location 内置全局变量">
-                        <span class="hidden-mobile">（转）nginx rewrite location 内置全局变量</span>
+                      <a href="/4223803474.html" title="Nginx rewrite、location 与内置变量（转载）">
+                        <span class="hidden-mobile">Nginx rewrite、location 与内置变量（转载）</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

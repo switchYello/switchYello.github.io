@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2553918943.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,26 +21,26 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="maven生命周期和常用插件​	 本文讲解下maven的生命周期和常用插件。 maven的生命周期共分为下面三个部分，每个部分由多个步骤组成。1. 清理部分   步骤 描述    pre-clean 在实际项目清理之前执行所需的过程   clean 删除以前的版本生成的所有文件   post-clean 执行完成项目清理所需的过程   2. 编译部分   步骤 描述    validate 验证项">
+    <meta name="description" content="把构建阶段与插件目标对应起来，理解执行一条 Maven 命令时有哪些任务参与。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="maven生命周期和常用插件">
+<meta property="og:title" content="Maven 生命周期与常用插件">
 <meta property="og:url" content="https://www.zshell.top/2553918943.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="maven生命周期和常用插件​	 本文讲解下maven的生命周期和常用插件。 maven的生命周期共分为下面三个部分，每个部分由多个步骤组成。1. 清理部分   步骤 描述    pre-clean 在实际项目清理之前执行所需的过程   clean 删除以前的版本生成的所有文件   post-clean 执行完成项目清理所需的过程   2. 编译部分   步骤 描述    validate 验证项">
+<meta property="og:description" content="把构建阶段与插件目标对应起来，理解执行一条 Maven 命令时有哪些任务参与。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2020-07-30-maven%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%92%8C%E5%B8%B8%E7%94%A8%E6%8F%92%E4%BB%B6/image-20200730205526670.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2020-07-30-maven%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%92%8C%E5%B8%B8%E7%94%A8%E6%8F%92%E4%BB%B6/image-20200730205649969.png">
+<meta property="og:image" content="https://www.zshell.top/2553918943/image-20200730205526670.png">
+<meta property="og:image" content="https://www.zshell.top/2553918943/image-20200730205649969.png">
 <meta property="article:published_time" content="2020-07-29T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-07-29T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="maven">
-<meta property="article:tag" content="maven生命周期">
+<meta property="article:tag" content="Maven">
+<meta property="article:tag" content="构建工具">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2020-07-30-maven%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%92%8C%E5%B8%B8%E7%94%A8%E6%8F%92%E4%BB%B6/image-20200730205526670.png">
+<meta name="twitter:image" content="https://www.zshell.top/2553918943/image-20200730205526670.png">
   
   
   
-  <title>maven生命周期和常用插件 - 黄朝雨的个人BLOG</title>
+  <title>Maven 生命周期与常用插件 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -222,13 +224,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="maven生命周期和常用插件"></span>
+            <span id="subtitle" data-typed-text="Maven 生命周期与常用插件"></span>
           
         </div>
 
@@ -299,13 +301,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">maven生命周期和常用插件</h1>
+            <h1 id="seo-header">Maven 生命周期与常用插件</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="maven生命周期和常用插件"><a href="#maven生命周期和常用插件" class="headerlink" title="maven生命周期和常用插件"></a>maven生命周期和常用插件</h1><p>​	</p>
-<p>本文讲解下maven的生命周期和常用插件。</p>
+                <p>本文讲解下maven的生命周期和常用插件。</p>
 <h2 id="maven的生命周期共分为下面三个部分，每个部分由多个步骤组成。"><a href="#maven的生命周期共分为下面三个部分，每个部分由多个步骤组成。" class="headerlink" title="maven的生命周期共分为下面三个部分，每个部分由多个步骤组成。"></a>maven的生命周期共分为下面三个部分，每个部分由多个步骤组成。</h2><h3 id="1-清理部分"><a href="#1-清理部分" class="headerlink" title="1. 清理部分"></a>1. 清理部分</h3><table>
 <thead>
 <tr>
@@ -460,10 +461,6 @@
 <h2 id="步骤调用方式"><a href="#步骤调用方式" class="headerlink" title="步骤调用方式"></a>步骤调用方式</h2><p>​	调用maven的步骤很简单就像下面这样</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs maven">mvn clean   调用清理周期内的clean步骤，！！注意这里同时也会调用clean上面的pre-clean步骤。<br><br><br>mvn package   调用编译部分的从validate到package(含)之间的所有步骤。<br></code></pre></td></tr></table></figure>
 
-
-
-
-
 <h2 id="插件的绑定"><a href="#插件的绑定" class="headerlink" title="插件的绑定"></a>插件的绑定</h2><p>​		我们通常执行下面命令来清理并打包项目。这个命令就执行了清理周期里面的<code>pre-clean</code> ，<code>clean</code>，以及打包周期里面的从<code>validate</code> 到 <code>package</code> 之间的所有步骤。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">mvn clean <span class="hljs-keyword">package</span><br></code></pre></td></tr></table></figure>
 
@@ -539,20 +536,17 @@
 <td align="left"><code>site:deploy</code></td>
 </tr>
 </tbody></table>
-<p>​		</p>
 <h2 id="手动绑定插件到周期上"><a href="#手动绑定插件到周期上" class="headerlink" title="手动绑定插件到周期上"></a>手动绑定插件到周期上</h2><p>​		有时这些默认的插件无法满足我们的需求，我么需要配置一些插件到周期上，下面以<code>maven-assembly-plugin</code>插件为例，验证插件的绑定。</p>
 <p>​		首先pom.xml文件里添加该插件，注意看<code>execution</code>里面已经将插件的<code>single</code>绑定到<code>package</code>步骤上，</p>
 <p>因为一个插件可以绑定多个步骤，所以外面才会有一个<code>executions</code>标签。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">plugin</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>maven-assembly-plugin<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">descriptorRefs</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">descriptorRef</span>&gt;</span>jar-with-dependencies<span class="hljs-tag">&lt;/<span class="hljs-name">descriptorRef</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">descriptorRefs</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span><br><br>    <span class="hljs-tag">&lt;<span class="hljs-name">executions</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">execution</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">id</span>&gt;</span>assembly_build<span class="hljs-tag">&lt;/<span class="hljs-name">id</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">phase</span>&gt;</span>package<span class="hljs-tag">&lt;/<span class="hljs-name">phase</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">goals</span>&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">goal</span>&gt;</span>single<span class="hljs-tag">&lt;/<span class="hljs-name">goal</span>&gt;</span><br>            <span class="hljs-tag">&lt;/<span class="hljs-name">goals</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">execution</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">executions</span>&gt;</span><br><br><span class="hljs-tag">&lt;/<span class="hljs-name">plugin</span>&gt;</span><br><br></code></pre></td></tr></table></figure>
 
-
-
 <p>下面执行:</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">mvn clean <span class="hljs-keyword">package</span><br></code></pre></td></tr></table></figure>
 
 <p>​	可以看到<code>jar-plugin</code> 下面执行了<code>assembly-plugin</code>的<code>single</code>方法。生成的文件里出现一个包含第三方依赖的jar包，这正是<code>assembly</code> 插件的作用之一，将第三方依赖打包进jar包里。</p>
-<p><img src="/img/in/2020-07-30-maven%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%92%8C%E5%B8%B8%E7%94%A8%E6%8F%92%E4%BB%B6/image-20200730205526670.png" srcset="/img/loading.gif" lazyload alt="image-20200730205526670"></p>
-<p>​	<img src="/img/in/2020-07-30-maven%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%92%8C%E5%B8%B8%E7%94%A8%E6%8F%92%E4%BB%B6/image-20200730205649969.png" srcset="/img/loading.gif" lazyload alt="image-20200730205649969"></p>
+<p><img src="/2553918943/image-20200730205526670.png" srcset="/img/loading.gif" lazyload alt="image-20200730205526670"></p>
+<p>​	<img src="/2553918943/image-20200730205649969.png" srcset="/img/loading.gif" lazyload alt="image-20200730205649969"></p>
 <h2 id="常用插件"><a href="#常用插件" class="headerlink" title="常用插件"></a>常用插件</h2><p><code>maven-checkstyle-plugin</code> 代码格式检查</p>
 <p><code>maven-dependency-plugin</code> 依赖相关的功能，如检查依赖，复制出依赖，等等</p>
 <p><code>maven-assembly-plugin</code> 将一些文档、第三方依赖、等等打包到一个包里面。</p>
@@ -562,7 +556,6 @@
 <p><a target="_blank" rel="noopener" href="https://maven.apache.org/plugins/index.html">maven官网插件部分</a></p>
 <p><a target="_blank" rel="noopener" href="https://maven.apache.org/plugin-developers/index.html">maven官网插件开发部分</a></p>
 <p><a target="_blank" rel="noopener" href="https://maven.apache.org/guides/getting-started/index.html">maven官网入门指南</a></p>
-<p>​		</p>
 
                 
               </div>
@@ -571,13 +564,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/maven/" class="print-no-link">#maven</a>
+        <a href="/tags/Maven/" class="print-no-link">#Maven</a>
       
-        <a href="/tags/maven%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/" class="print-no-link">#maven生命周期</a>
+        <a href="/tags/%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7/" class="print-no-link">#构建工具</a>
       
     </div>
   
@@ -589,7 +603,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>maven生命周期和常用插件</div>
+      <div>Maven 生命周期与常用插件</div>
       <div>https://www.zshell.top/2553918943.html</div>
     </div>
     <div class="license-meta">
@@ -605,11 +619,6 @@
           <div>2020年7月30日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -639,9 +648,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/38886229.html" title="maven依赖的作用域">
+                      <a href="/38886229.html" title="Maven 依赖作用域详解">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">maven依赖的作用域</span>
+                        <span class="hidden-mobile">Maven 依赖作用域详解</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -649,8 +658,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/4256921896.html" title="springSecurity认证管理器">
-                        <span class="hidden-mobile">springSecurity认证管理器</span>
+                      <a href="/4256921896.html" title="Spring Security 认证管理器的工作流程">
+                        <span class="hidden-mobile">Spring Security 认证管理器的工作流程</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

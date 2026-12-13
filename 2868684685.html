@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2868684685.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="IdleStateHandler这个类能实现三种工作模式 长时间未读 长时间未写 长时间未读写，三种模式可以同时工作 看一下它的构造方法 12345678public IdleStateHandler(         int readerIdleTimeSeconds,         int writerIdleTimeSeconds,         int allIdleTimeSecon">
+    <meta name="description" content="区分读空闲、写空闲和读写空闲，利用空闲事件处理 Ping 与 Pong 消息。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="netty利用IdleStateHandler实现pingPong">
+<meta property="og:title" content="用 Netty IdleStateHandler 实现心跳检测">
 <meta property="og:url" content="https://www.zshell.top/2868684685.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="IdleStateHandler这个类能实现三种工作模式 长时间未读 长时间未写 长时间未读写，三种模式可以同时工作 看一下它的构造方法 12345678public IdleStateHandler(         int readerIdleTimeSeconds,         int writerIdleTimeSeconds,         int allIdleTimeSecon">
+<meta property="og:description" content="区分读空闲、写空闲和读写空闲，利用空闲事件处理 Ping 与 Pong 消息。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-03-25T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-03-25T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="netty">
+<meta property="article:tag" content="Netty">
+<meta property="article:tag" content="心跳检测">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>netty利用IdleStateHandler实现pingPong - 黄朝雨的个人BLOG</title>
+  <title>用 Netty IdleStateHandler 实现心跳检测 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="netty利用IdleStateHandler实现pingPong"></span>
+            <span id="subtitle" data-typed-text="用 Netty IdleStateHandler 实现心跳检测"></span>
           
         </div>
 
@@ -295,7 +298,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">netty利用IdleStateHandler实现pingPong</h1>
+            <h1 id="seo-header">用 Netty IdleStateHandler 实现心跳检测</h1>
             
             
               <div class="markdown-body">
@@ -304,25 +307,12 @@
 <p>看一下它的构造方法</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">public</span> <span class="hljs-title function_">IdleStateHandler</span><span class="hljs-params">(</span><br><span class="hljs-params">         <span class="hljs-type">int</span> readerIdleTimeSeconds,</span><br><span class="hljs-params">         <span class="hljs-type">int</span> writerIdleTimeSeconds,</span><br><span class="hljs-params">         <span class="hljs-type">int</span> allIdleTimeSeconds)</span> &#123;<br><br>     <span class="hljs-built_in">this</span>(readerIdleTimeSeconds, writerIdleTimeSeconds, allIdleTimeSeconds,<br>          TimeUnit.SECONDS);<br> &#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>分别传递读超时，写超时，读写超时 的时间，当某种模式超时时会回掉下面这个方法，将事件传递过来。我们判断这个方法里的事件来判断是什么超时了。如果参数传0则表示不检测这一项。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">channelIdle</span><span class="hljs-params">(ChannelHandlerContext ctx, IdleStateEvent evt)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>       ctx.fireUserEventTriggered(evt);<br>   &#125;<br></code></pre></td></tr></table></figure>
-
-
-
-
 
 <h3 id="改造成PingPongHandler"><a href="#改造成PingPongHandler" class="headerlink" title="改造成PingPongHandler"></a>改造成PingPongHandler</h3><p><code>PingPongHandler</code> 写超时时会发送<code>Ping</code>，如果一定时间没接收到<code>Pong</code>，则主动断开连接。</p>
 <p>接收到的<code>Pong</code>除了刷新最后读时间外没有其他用处，在<code>PingPongHandler</code>后面添加一个<code>SimpleChannelInboundHandler</code>来忽略所有的Pong</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">PingPongHandler</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">IdleStateHandler</span> &#123;<br><br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">Logger</span> <span class="hljs-variable">log</span> <span class="hljs-operator">=</span> LoggerFactory.getLogger(PingPongHandler.class);<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-variable">writeTimeOut</span> <span class="hljs-operator">=</span> <span class="hljs-number">10</span>;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-variable">readTimeout</span> <span class="hljs-operator">=</span> writeTimeOut * <span class="hljs-number">4</span> + <span class="hljs-number">2</span>;<br><br>    <span class="hljs-type">public</span> <span class="hljs-title function_">PingPongHandler</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-built_in">super</span>(readTimeout, writeTimeOut, <span class="hljs-number">0</span>);<br>    &#125;<br><br>    <span class="hljs-comment">/**</span><br><span class="hljs-comment">     * PingPongHandler这个类，利用了IdleStateHandler定时发送ping</span><br><span class="hljs-comment">     * 但是收到的Pong如果不处理会被继续向下传播，这里添加一个SimpleChannelInboundHandler&lt;Pong&gt;在此handler后面，来丢弃所有的Pong，并且能刷新最后读取时间。</span><br><span class="hljs-comment">     */</span><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">handlerAdded</span><span class="hljs-params">(ChannelHandlerContext ctx)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>        <span class="hljs-built_in">super</span>.handlerAdded(ctx);<br>        ctx.pipeline().addAfter(ctx.name(), <span class="hljs-literal">null</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">SimpleChannelInboundHandler</span>&lt;Pong&gt;() &#123;<br>            <span class="hljs-meta">@Override</span><br>            <span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">channelRead0</span><span class="hljs-params">(ChannelHandlerContext ctx, Pong msg)</span> &#123;<br>                log.debug(<span class="hljs-string">&quot;收到Pong&quot;</span>);<br>            &#125;<br>        &#125;);<br>    &#125;<br><br>    <span class="hljs-comment">/*</span><br><span class="hljs-comment">     * 长时间没写（写超时），则主动发送ping</span><br><span class="hljs-comment">     * 长时间没读（读超时），则断开连接</span><br><span class="hljs-comment">     * */</span><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">channelIdle</span><span class="hljs-params">(ChannelHandlerContext ctx, IdleStateEvent evt)</span> &#123;<br>        <span class="hljs-keyword">if</span> (evt.state() == IdleState.WRITER_IDLE) &#123;<br>            ctx.writeAndFlush(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Ping</span>()).addListener(ChannelFutureListener.CLOSE_ON_FAILURE);<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            log.debug(<span class="hljs-string">&quot;读超时断开连接：&#123;&#125;&quot;</span>, evt);<br>            ctx.flush().close();<br>        &#125;<br>    &#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
-
-
-
-
-
-
-
 
                 
               </div>
@@ -331,11 +321,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/" class="category-chain-item">Netty</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/netty/" class="print-no-link">#netty</a>
+        <a href="/tags/Netty/" class="print-no-link">#Netty</a>
+      
+        <a href="/tags/%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B/" class="print-no-link">#心跳检测</a>
       
     </div>
   
@@ -347,7 +367,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>netty利用IdleStateHandler实现pingPong</div>
+      <div>用 Netty IdleStateHandler 实现心跳检测</div>
       <div>https://www.zshell.top/2868684685.html</div>
     </div>
     <div class="license-meta">
@@ -363,11 +383,6 @@
           <div>2020年3月26日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -397,9 +412,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/4078226302.html" title="SpringBoot集成Swagger实战">
+                      <a href="/3883934631.html" title="Java 中的 RC4 算法笔记">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">SpringBoot集成Swagger实战</span>
+                        <span class="hidden-mobile">Java 中的 RC4 算法笔记</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -407,8 +422,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/866610002.html" title="linux设置crontab定时任务">
-                        <span class="hidden-mobile">linux设置crontab定时任务</span>
+                      <a href="/866610002.html" title="用 crontab 设置 Linux 定时任务">
+                        <span class="hidden-mobile">用 crontab 设置 Linux 定时任务</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

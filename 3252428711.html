@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3252428711.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,26 +21,27 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="idea自动排序，按照字母顺序排序字段。平时格式化快捷键是 ctrl + alt + L，默认情况下字段顺序是按照书写顺序的，但是想要他按照字母顺序排序如果做呢？ 1 首先找到设置中的排序设置部分  2 双击这个 field private的选项，将排序设成by name  3 按下快捷键 ctrl + alt + shift + L ，弹出的窗口中勾选上排序  4 这样下次排序时就会按照字母顺序">
+    <meta name="description" content="通过代码排列规则让字段自动排序，减少格式化后手动调整成员顺序的工作。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="idea字段按照字母顺序排序">
+<meta property="og:title" content="IntelliJ IDEA 按字母顺序排列字段">
 <meta property="og:url" content="https://www.zshell.top/3252428711.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="idea自动排序，按照字母顺序排序字段。平时格式化快捷键是 ctrl + alt + L，默认情况下字段顺序是按照书写顺序的，但是想要他按照字母顺序排序如果做呢？ 1 首先找到设置中的排序设置部分  2 双击这个 field private的选项，将排序设成by name  3 按下快捷键 ctrl + alt + shift + L ，弹出的窗口中勾选上排序  4 这样下次排序时就会按照字母顺序">
+<meta property="og:description" content="通过代码排列规则让字段自动排序，减少格式化后手动调整成员顺序的工作。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-02-08-idea%E5%AD%97%E6%AE%B5%E6%8C%89%E7%85%A7%E5%AD%97%E6%AF%8D%E9%A1%BA%E5%BA%8F%E6%8E%92%E5%BA%8F/image-20210208144404544.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-02-08-idea%E5%AD%97%E6%AE%B5%E6%8C%89%E7%85%A7%E5%AD%97%E6%AF%8D%E9%A1%BA%E5%BA%8F%E6%8E%92%E5%BA%8F/image-20210208144526364.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-02-08-idea%E5%AD%97%E6%AE%B5%E6%8C%89%E7%85%A7%E5%AD%97%E6%AF%8D%E9%A1%BA%E5%BA%8F%E6%8E%92%E5%BA%8F/image-20210208144653234.png">
+<meta property="og:image" content="https://www.zshell.top/3252428711/image-20210208144404544.png">
+<meta property="og:image" content="https://www.zshell.top/3252428711/image-20210208144526364.png">
+<meta property="og:image" content="https://www.zshell.top/3252428711/image-20210208144653234.png">
 <meta property="article:published_time" content="2021-02-07T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.691Z">
+<meta property="article:modified_time" content="2021-02-07T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="idea">
+<meta property="article:tag" content="IntelliJ IDEA">
+<meta property="article:tag" content="开发效率">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2021-02-08-idea%E5%AD%97%E6%AE%B5%E6%8C%89%E7%85%A7%E5%AD%97%E6%AF%8D%E9%A1%BA%E5%BA%8F%E6%8E%92%E5%BA%8F/image-20210208144404544.png">
+<meta name="twitter:image" content="https://www.zshell.top/3252428711/image-20210208144404544.png">
   
   
   
-  <title>idea字段按照字母顺序排序 - 黄朝雨的个人BLOG</title>
+  <title>IntelliJ IDEA 按字母顺序排列字段 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -222,13 +225,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="idea字段按照字母顺序排序"></span>
+            <span id="subtitle" data-typed-text="IntelliJ IDEA 按字母顺序排列字段"></span>
           
         </div>
 
@@ -299,19 +302,19 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">idea字段按照字母顺序排序</h1>
+            <h1 id="seo-header">IntelliJ IDEA 按字母顺序排列字段</h1>
             
             
               <div class="markdown-body">
                 
                 <p>idea自动排序，按照字母顺序排序字段。平时格式化快捷键是 ctrl + alt + L，默认情况下字段顺序是按照书写顺序的，但是想要他按照字母顺序排序如果做呢？</p>
 <p>1 首先找到设置中的排序设置部分</p>
-<p><img src="/img/in/2021-02-08-idea%E5%AD%97%E6%AE%B5%E6%8C%89%E7%85%A7%E5%AD%97%E6%AF%8D%E9%A1%BA%E5%BA%8F%E6%8E%92%E5%BA%8F/image-20210208144404544.png" srcset="/img/loading.gif" lazyload alt="image-20210208144404544"></p>
+<p><img src="/3252428711/image-20210208144404544.png" srcset="/img/loading.gif" lazyload alt="image-20210208144404544"></p>
 <p>2 双击这个 field private的选项，将排序设成by name</p>
-<p><img src="/img/in/2021-02-08-idea%E5%AD%97%E6%AE%B5%E6%8C%89%E7%85%A7%E5%AD%97%E6%AF%8D%E9%A1%BA%E5%BA%8F%E6%8E%92%E5%BA%8F/image-20210208144526364.png" srcset="/img/loading.gif" lazyload alt="image-20210208144526364"></p>
+<p><img src="/3252428711/image-20210208144526364.png" srcset="/img/loading.gif" lazyload alt="image-20210208144526364"></p>
 <p>3 按下快捷键</p>
 <p>ctrl + alt + shift + L ，弹出的窗口中勾选上排序</p>
-<p><img src="/img/in/2021-02-08-idea%E5%AD%97%E6%AE%B5%E6%8C%89%E7%85%A7%E5%AD%97%E6%AF%8D%E9%A1%BA%E5%BA%8F%E6%8E%92%E5%BA%8F/image-20210208144653234.png" srcset="/img/loading.gif" lazyload alt="image-20210208144653234"></p>
+<p><img src="/3252428711/image-20210208144653234.png" srcset="/img/loading.gif" lazyload alt="image-20210208144653234"></p>
 <p>4 这样下次排序时就会按照字母顺序排序了，且只对private 的字段生效，因为我们只设置了private 的字段。</p>
 
                 
@@ -321,11 +324,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/idea/" class="print-no-link">#idea</a>
+        <a href="/tags/IntelliJ-IDEA/" class="print-no-link">#IntelliJ IDEA</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E6%95%88%E7%8E%87/" class="print-no-link">#开发效率</a>
       
     </div>
   
@@ -337,7 +363,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>idea字段按照字母顺序排序</div>
+      <div>IntelliJ IDEA 按字母顺序排列字段</div>
       <div>https://www.zshell.top/3252428711.html</div>
     </div>
     <div class="license-meta">
@@ -353,11 +379,6 @@
           <div>2021年2月8日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -387,9 +408,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3407224340.html" title="spring-dubbo启动过程">
+                      <a href="/3407224340.html" title="Spring 集成 Dubbo 的启动过程">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">spring-dubbo启动过程</span>
+                        <span class="hidden-mobile">Spring 集成 Dubbo 的启动过程</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -397,8 +418,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/958846089.html" title="springboot jackson默认配置">
-                        <span class="hidden-mobile">springboot jackson默认配置</span>
+                      <a href="/958846089.html" title="Spring Boot 的 Jackson 默认配置">
+                        <span class="hidden-mobile">Spring Boot 的 Jackson 默认配置</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

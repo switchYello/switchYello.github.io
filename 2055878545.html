@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2055878545.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,25 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="emby不能删除文件就是权限问题。查看emby是哪个用户执行的，要么把emby的执行用户改成文件的用户，要么把文件改为emby执行的用户。只要有权限肯定能删掉的   12345678910111213141516171819202122232425262728293031323334# 1. 首先进入容器内部docker exec -it emby &#x2F;bin&#x2F;sh# 2. 查看emby服务使用哪个">
+    <meta name="description" content="文件在媒体库中可见却删不掉，先确认 Emby 的运行用户，再核对目录权限。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="解决emby无法删除文件问题">
+<meta property="og:title" content="Emby 无法删除文件的权限问题">
 <meta property="og:url" content="https://www.zshell.top/2055878545.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="emby不能删除文件就是权限问题。查看emby是哪个用户执行的，要么把emby的执行用户改成文件的用户，要么把文件改为emby执行的用户。只要有权限肯定能删掉的   12345678910111213141516171819202122232425262728293031323334# 1. 首先进入容器内部docker exec -it emby &#x2F;bin&#x2F;sh# 2. 查看emby服务使用哪个">
+<meta property="og:description" content="文件在媒体库中可见却删不掉，先确认 Emby 的运行用户，再核对目录权限。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/post/what_to_wear00024.gif">
 <meta property="article:published_time" content="2024-09-03T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.693Z">
+<meta property="article:modified_time" content="2024-09-03T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="docker">
-<meta property="article:tag" content="emby">
+<meta property="article:tag" content="文件权限">
+<meta property="article:tag" content="自托管">
+<meta property="article:tag" content="Emby">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/post/what_to_wear00024.gif">
   
   
   
-  <title>解决emby无法删除文件问题 - 黄朝雨的个人BLOG</title>
+  <title>Emby 无法删除文件的权限问题 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -221,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="解决emby无法删除文件问题"></span>
+            <span id="subtitle" data-typed-text="Emby 无法删除文件的权限问题"></span>
           
         </div>
 
@@ -298,7 +299,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">解决emby无法删除文件问题</h1>
+            <h1 id="seo-header">Emby 无法删除文件的权限问题</h1>
             
             
               <div class="markdown-body">
@@ -345,9 +346,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/docker/" class="print-no-link">#docker</a>
+        <a href="/tags/%E6%96%87%E4%BB%B6%E6%9D%83%E9%99%90/" class="print-no-link">#文件权限</a>
       
-        <a href="/tags/emby/" class="print-no-link">#emby</a>
+        <a href="/tags/%E8%87%AA%E6%89%98%E7%AE%A1/" class="print-no-link">#自托管</a>
+      
+        <a href="/tags/Emby/" class="print-no-link">#Emby</a>
       
     </div>
   
@@ -359,7 +362,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>解决emby无法删除文件问题</div>
+      <div>Emby 无法删除文件的权限问题</div>
       <div>https://www.zshell.top/2055878545.html</div>
     </div>
     <div class="license-meta">
@@ -375,11 +378,6 @@
           <div>2024年9月4日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -409,9 +407,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2141418386.html" title="docker compose 安装 ZeroTier 客户端">
+                      <a href="/2141418386.html" title="用 Docker Compose 安装 ZeroTier 客户端">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">docker compose 安装 ZeroTier 客户端</span>
+                        <span class="hidden-mobile">用 Docker Compose 安装 ZeroTier 客户端</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -419,8 +417,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1253497344.html" title="2024-08-30-gitea安装">
-                        <span class="hidden-mobile">2024-08-30-gitea安装</span>
+                      <a href="/1253497344.html" title="自建 Gitea 服务">
+                        <span class="hidden-mobile">自建 Gitea 服务</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2728346615.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="springmvc put请求参数绑定现象使用put请求 + x-www-urlencoded的形式，后端无法获取到参数   对于post请求，tomcat会帮忙解析请体中的参数封装成request，传入servlet，支持form-data 和 x-www-urlencoded两种形式的请求  对于put请求，tomcat只会帮忙解析form-data类型的请求，x-www-urlencoded">
+    <meta name="description" content="对照请求内容和控制器参数，排查 PUT 请求到达后参数为空的问题。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="springmvc put请求参数绑定">
+<meta property="og:title" content="Spring MVC 如何绑定 PUT 请求参数">
 <meta property="og:url" content="https://www.zshell.top/2728346615.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="springmvc put请求参数绑定现象使用put请求 + x-www-urlencoded的形式，后端无法获取到参数   对于post请求，tomcat会帮忙解析请体中的参数封装成request，传入servlet，支持form-data 和 x-www-urlencoded两种形式的请求  对于put请求，tomcat只会帮忙解析form-data类型的请求，x-www-urlencoded">
+<meta property="og:description" content="对照请求内容和控制器参数，排查 PUT 请求到达后参数为空的问题。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-11-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-11-14T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
+<meta property="article:tag" content="HTTP">
+<meta property="article:tag" content="Spring MVC">
+<meta property="article:tag" content="参数绑定">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>springmvc put请求参数绑定 - 黄朝雨的个人BLOG</title>
+  <title>Spring MVC 如何绑定 PUT 请求参数 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="springmvc put请求参数绑定"></span>
+            <span id="subtitle" data-typed-text="Spring MVC 如何绑定 PUT 请求参数"></span>
           
         </div>
 
@@ -247,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          273 字
+          267 字
         
       </span>
     
@@ -295,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">springmvc put请求参数绑定</h1>
+            <h1 id="seo-header">Spring MVC 如何绑定 PUT 请求参数</h1>
             
             
               <div class="markdown-body">
                 
-                <h3 id="springmvc-put请求参数绑定"><a href="#springmvc-put请求参数绑定" class="headerlink" title="springmvc put请求参数绑定"></a>springmvc put请求参数绑定</h3><h4 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h4><pre><code class="hljs">使用put请求 + x-www-urlencoded的形式，后端无法获取到参数
+                <h4 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h4><pre><code class="hljs">使用put请求 + x-www-urlencoded的形式，后端无法获取到参数
 </code></pre>
 <ul>
 <li><p>对于post请求，tomcat会帮忙解析请体中的参数封装成request，传入servlet，支持<code>form-data</code> 和 <code>x-www-urlencoded</code>两种形式的请求</p>
@@ -314,7 +318,6 @@
 原理是框架碰到了带有@RequestBody注解的参数，会尝试从request.getInputStream中读取数据
 然后使用自带的messageCovery进行解析从流中读取到的内容为参数
 
-
 通常我们会配置JackSon的messageCovery来处理json数据，反序列化成对象。
 </code></pre>
 
@@ -325,11 +328,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/HTTP/" class="print-no-link">#HTTP</a>
+      
+        <a href="/tags/Spring-MVC/" class="print-no-link">#Spring MVC</a>
+      
+        <a href="/tags/%E5%8F%82%E6%95%B0%E7%BB%91%E5%AE%9A/" class="print-no-link">#参数绑定</a>
       
     </div>
   
@@ -341,7 +376,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>springmvc put请求参数绑定</div>
+      <div>Spring MVC 如何绑定 PUT 请求参数</div>
       <div>https://www.zshell.top/2728346615.html</div>
     </div>
     <div class="license-meta">
@@ -357,11 +392,6 @@
           <div>2019年11月15日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -391,9 +421,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1844705713.html" title="MessageToByteEncoder使用注意">
+                      <a href="/1844705713.html" title="Netty MessageToByteEncoder 使用注意事项">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">MessageToByteEncoder使用注意</span>
+                        <span class="hidden-mobile">Netty MessageToByteEncoder 使用注意事项</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -401,8 +431,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/397637334.html" title="跨域与预检请求 PreFlightRequest，springSecurity解决跨域问题">
-                        <span class="hidden-mobile">跨域与预检请求 PreFlightRequest，springSecurity解决跨域问题</span>
+                      <a href="/397637334.html" title="跨域预检请求与 Spring Security 配置">
+                        <span class="hidden-mobile">跨域预检请求与 Spring Security 配置</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

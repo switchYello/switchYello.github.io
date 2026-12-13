@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1679439756.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,25 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="spring，文件读取spring内置了不错的文件读取工具类，下面讲一下其用法 1.读取classpath下文件   文件路径以classpath:开头，这种方式可以读取resources文件夹下的资源 123456789101112131415161718192021222324    public static void main(String[] args) throws IOExcepti">
+    <meta name="description" content="对比资源加载器对路径的处理方式，区分类路径资源和文件系统中的文件。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="spring项目，外部文件读取">
+<meta property="og:title" content="Spring 项目读取外部文件">
 <meta property="og:url" content="https://www.zshell.top/1679439756.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="spring，文件读取spring内置了不错的文件读取工具类，下面讲一下其用法 1.读取classpath下文件   文件路径以classpath:开头，这种方式可以读取resources文件夹下的资源 123456789101112131415161718192021222324    public static void main(String[] args) throws IOExcepti">
+<meta property="og:description" content="对比资源加载器对路径的处理方式，区分类路径资源和文件系统中的文件。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-06-27T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.691Z">
+<meta property="article:modified_time" content="2021-06-27T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="spring">
-<meta property="article:tag" content="FileSystemResourceLoader">
-<meta property="article:tag" content="ResourceLoader">
-<meta property="article:tag" content="文件读取">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="资源管理">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>spring项目，外部文件读取 - 黄朝雨的个人BLOG</title>
+  <title>Spring 项目读取外部文件 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -221,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="spring项目，外部文件读取"></span>
+            <span id="subtitle" data-typed-text="Spring 项目读取外部文件"></span>
           
         </div>
 
@@ -298,14 +298,14 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">spring项目，外部文件读取</h1>
+            <h1 id="seo-header">Spring 项目读取外部文件</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="spring，文件读取"><a href="#spring，文件读取" class="headerlink" title="spring，文件读取"></a>spring，文件读取</h1><p>spring内置了不错的文件读取工具类，下面讲一下其用法</p>
+                <h2 id="spring，文件读取"><a href="#spring，文件读取" class="headerlink" title="spring，文件读取"></a>spring，文件读取</h2><p>spring内置了不错的文件读取工具类，下面讲一下其用法</p>
 <h2 id="1-读取classpath下文件"><a href="#1-读取classpath下文件" class="headerlink" title="1.读取classpath下文件"></a>1.读取classpath下文件</h2><p>   文件路径以classpath:开头，这种方式可以读取resources文件夹下的资源</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs java"><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">filePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;classpath:aa.properties&quot;</span>;<br>        org.springframework.core.io.<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileSystemResourceLoader</span>().getResource(filePath);<br>        <br>        System.out.println(resource.exists());<br>        System.out.println(resource.getInputStream());<br>    &#125;<br><br>```    <br>    <br><br>## <span class="hljs-number">2.</span>读取项目相对路径下的文件<br><br>路径直接写相对路径即可，相对于项目执行路径<br><br>```java<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">filePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;./1.txt&quot;</span>;<br>        org.springframework.core.io.<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileSystemResourceLoader</span>().getResource(filePath);<br><br>        System.out.println(resource.exists());<br>        System.out.println(resource.getInputStream());<br>    &#125;<br></code></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs java"><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">filePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;classpath:aa.properties&quot;</span>;<br>        org.springframework.core.io.<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileSystemResourceLoader</span>().getResource(filePath);<br>        <br>        System.out.println(resource.exists());<br>        System.out.println(resource.getInputStream());<br>    &#125;<br><br>```    <br><br>## <span class="hljs-number">2.</span>读取项目相对路径下的文件<br><br>路径直接写相对路径即可，相对于项目执行路径<br><br>```java<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">filePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;./1.txt&quot;</span>;<br>        org.springframework.core.io.<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileSystemResourceLoader</span>().getResource(filePath);<br><br>        System.out.println(resource.exists());<br>        System.out.println(resource.getInputStream());<br>    &#125;<br></code></pre></td></tr></table></figure>
 
 <h2 id="3-读取绝对路径下的文件"><a href="#3-读取绝对路径下的文件" class="headerlink" title="3.读取绝对路径下的文件"></a>3.读取绝对路径下的文件</h2><p>读取绝对路径时，路径以file:开头，下面两个示例分别是window和linux的操作方式</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>    <span class="hljs-type">String</span> <span class="hljs-variable">filePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;file:D:\\test\\1.txt&quot;</span>;<br>    org.springframework.core.io.<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileSystemResourceLoader</span>().getResource(filePath);<br><br>    System.out.println(resource.exists());<br>    System.out.println(resource.getInputStream());<br>&#125;<br><br></code></pre></td></tr></table></figure>
@@ -313,7 +313,6 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>    <span class="hljs-type">String</span> <span class="hljs-variable">filePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;file:/home/java/1.txt&quot;</span>;<br>    org.springframework.core.io.<span class="hljs-type">Resource</span> <span class="hljs-variable">resource</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileSystemResourceLoader</span>().getResource(filePath);<br><br>    System.out.println(resource.exists());<br>    System.out.println(resource.getInputStream());<br>&#125;<br><br></code></pre></td></tr></table></figure>
 
 <h2 id="注意"><a href="#注意" class="headerlink" title="注意"></a>注意</h2><p>读取到的Resource类上存在一个 resource.getFile()，方法，此方法会将路径转成File，但是有些打包到jar内部的文件无法转成File，会报错，所以建议使用resource.getInputStream()转成流的方式读取文件内容。</p>
-<p>​		</p>
 
                 
               </div>
@@ -322,17 +321,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/spring/" class="print-no-link">#spring</a>
+        <a href="/tags/Spring/" class="print-no-link">#Spring</a>
       
-        <a href="/tags/FileSystemResourceLoader/" class="print-no-link">#FileSystemResourceLoader</a>
-      
-        <a href="/tags/ResourceLoader/" class="print-no-link">#ResourceLoader</a>
-      
-        <a href="/tags/%E6%96%87%E4%BB%B6%E8%AF%BB%E5%8F%96/" class="print-no-link">#文件读取</a>
+        <a href="/tags/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86/" class="print-no-link">#资源管理</a>
       
     </div>
   
@@ -344,7 +367,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>spring项目，外部文件读取</div>
+      <div>Spring 项目读取外部文件</div>
       <div>https://www.zshell.top/1679439756.html</div>
     </div>
     <div class="license-meta">
@@ -360,11 +383,6 @@
           <div>2021年6月28日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -394,9 +412,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1947246411.html" title="spring非单例模式">
+                      <a href="/1947246411.html" title="Spring 中的非单例 Bean">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">spring非单例模式</span>
+                        <span class="hidden-mobile">Spring 中的非单例 Bean</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -404,8 +422,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1388974441.html" title="prometheus函数的理解">
-                        <span class="hidden-mobile">prometheus函数的理解</span>
+                      <a href="/1388974441.html" title="如何理解 Prometheus 查询函数">
+                        <span class="hidden-mobile">如何理解 Prometheus 查询函数</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

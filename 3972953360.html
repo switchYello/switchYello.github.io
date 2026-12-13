@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3972953360.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="project reactor中的Mono.from操作符​	reactor项目中经常会用到Mono.from操作符，主要包含下面四个，他们的返回值如下  Mono.fromFuture();  		--&gt; MonoCompletionStage   Mono.fromCallable();       --&gt;MonoCallable   Mono.fromRunnable();">
+    <meta name="description" content="对比从不同数据源创建 Mono 的方式，关注值在组装阶段还是订阅阶段产生。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="project reactor中的Mono.from操作符">
+<meta property="og:title" content="Project Reactor 中的 Mono.from 系列操作符">
 <meta property="og:url" content="https://www.zshell.top/3972953360.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="project reactor中的Mono.from操作符​	reactor项目中经常会用到Mono.from操作符，主要包含下面四个，他们的返回值如下  Mono.fromFuture();  		--&gt; MonoCompletionStage   Mono.fromCallable();       --&gt;MonoCallable   Mono.fromRunnable();">
+<meta property="og:description" content="对比从不同数据源创建 Mono 的方式，关注值在组装阶段还是订阅阶段产生。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-08-18T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.692Z">
+<meta property="article:modified_time" content="2022-08-18T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="reactor">
-<meta property="article:tag" content="Mono.fromCallable">
+<meta property="article:tag" content="Project Reactor">
+<meta property="article:tag" content="Mono">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>project reactor中的Mono.from操作符 - 黄朝雨的个人BLOG</title>
+  <title>Project Reactor 中的 Mono.from 系列操作符 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="project reactor中的Mono.from操作符"></span>
+            <span id="subtitle" data-typed-text="Project Reactor 中的 Mono.from 系列操作符"></span>
           
         </div>
 
@@ -248,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          211 字
+          204 字
         
       </span>
     
@@ -296,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">project reactor中的Mono.from操作符</h1>
+            <h1 id="seo-header">Project Reactor 中的 Mono.from 系列操作符</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="project-reactor中的Mono-from操作符"><a href="#project-reactor中的Mono-from操作符" class="headerlink" title="project reactor中的Mono.from操作符"></a>project reactor中的Mono.from操作符</h1><p>​	reactor项目中经常会用到Mono.from操作符，主要包含下面四个，他们的返回值如下</p>
+                <p>​	reactor项目中经常会用到Mono.from操作符，主要包含下面四个，他们的返回值如下</p>
 <ul>
 <li><pre><code class="hljs">Mono.fromFuture();  		--&gt; MonoCompletionStage
 </code></pre>
@@ -319,10 +321,7 @@
 <p>​		这几个类的逻辑非常相似，他们有一个共同特点，就是如果supplier返回null时，不会向下游传递，而是直接complete。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">subscribe</span><span class="hljs-params">(CoreSubscriber&lt;? <span class="hljs-built_in">super</span> T&gt; actual)</span> &#123;<br>	Operators.<span class="hljs-type">MonoSubscriber</span>&lt;T, T&gt;<br>			<span class="hljs-variable">sds</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Operators</span>.MonoSubscriber&lt;&gt;(actual);<br><br>	actual.onSubscribe(sds);<br><br>	<span class="hljs-keyword">if</span> (sds.isCancelled()) &#123;<br>		<span class="hljs-keyword">return</span>;<br>	&#125;<br><br>	<span class="hljs-keyword">try</span> &#123;<br>           <span class="hljs-comment">//获取真实值，如果值为null则直接完成，否则将值传递给下游后完成</span><br>		<span class="hljs-type">T</span> <span class="hljs-variable">t</span> <span class="hljs-operator">=</span> supplier.get();<br>		<span class="hljs-keyword">if</span> (t == <span class="hljs-literal">null</span>) &#123;<br>			sds.onComplete();<br>		&#125;<br>		<span class="hljs-keyword">else</span> &#123;<br>			sds.complete(t);<br>		&#125;<br>	&#125;<br>	<span class="hljs-keyword">catch</span> (Throwable e) &#123;<br>		actual.onError(Operators.onOperatorError(e, actual.currentContext()));<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>​	这个特点很有用，特别是搭配Flux嵌套Mono时，可以不用考虑null值的情况。因为Flux是不允许null值的</p>
-<p>​		</p>
 
                 
               </div>
@@ -331,13 +330,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E5%93%8D%E5%BA%94%E5%BC%8F%E7%BC%96%E7%A8%8B/" class="category-chain-item">响应式编程</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/reactor/" class="print-no-link">#reactor</a>
+        <a href="/tags/Project-Reactor/" class="print-no-link">#Project Reactor</a>
       
-        <a href="/tags/Mono-fromCallable/" class="print-no-link">#Mono.fromCallable</a>
+        <a href="/tags/Mono/" class="print-no-link">#Mono</a>
       
     </div>
   
@@ -349,7 +376,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>project reactor中的Mono.from操作符</div>
+      <div>Project Reactor 中的 Mono.from 系列操作符</div>
       <div>https://www.zshell.top/3972953360.html</div>
     </div>
     <div class="license-meta">
@@ -365,11 +392,6 @@
           <div>2022年8月19日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -399,9 +421,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/967757660.html" title="Spock测试框架中的mock类型">
+                      <a href="/967757660.html" title="Spock 中的测试替身类型">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Spock测试框架中的mock类型</span>
+                        <span class="hidden-mobile">Spock 中的测试替身类型</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -409,8 +431,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2950077868.html" title="mysql 密码算法">
-                        <span class="hidden-mobile">mysql 密码算法</span>
+                      <a href="/2950077868.html" title="MySQL 密码算法笔记">
+                        <span class="hidden-mobile">MySQL 密码算法笔记</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

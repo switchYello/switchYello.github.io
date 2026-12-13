@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/4237278774.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,25 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="jenkins git 报“Host key verification failed”错误处理现象是手动cmd窗口中能正常使用git，能正常push到github，但jenkins中使用bat批处理就报此错误 问题出现的原因是jenkins无法找到user&#x2F;.ssh&#x2F;下面的配置，解决方法有两个  方法一，让jenkins的服务以当前用户身份执行 0.打开系统服务 1.找到jenkins的服务 2.">
+    <meta name="description" content="记录构建任务在拉取源码阶段失败的现象，以及与 SSH 主机校验有关的排查过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="jenkins git 报“Host key verification failed”错误处理">
+<meta property="og:title" content="Jenkins 拉取 Git 代码时报 Host key verification failed">
 <meta property="og:url" content="https://www.zshell.top/4237278774.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="jenkins git 报“Host key verification failed”错误处理现象是手动cmd窗口中能正常使用git，能正常push到github，但jenkins中使用bat批处理就报此错误 问题出现的原因是jenkins无法找到user&#x2F;.ssh&#x2F;下面的配置，解决方法有两个  方法一，让jenkins的服务以当前用户身份执行 0.打开系统服务 1.找到jenkins的服务 2.">
+<meta property="og:description" content="记录构建任务在拉取源码阶段失败的现象，以及与 SSH 主机校验有关的排查过程。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-10-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-10-14T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="jenkins">
+<meta property="article:tag" content="SSH">
+<meta property="article:tag" content="问题排查">
+<meta property="article:tag" content="Jenkins">
+<meta property="article:tag" content="Git">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>jenkins git 报“Host key verification failed”错误处理 - 黄朝雨的个人BLOG</title>
+  <title>Jenkins 拉取 Git 代码时报 Host key verification failed - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +223,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="jenkins git 报“Host key verification failed”错误处理"></span>
+            <span id="subtitle" data-typed-text="Jenkins 拉取 Git 代码时报 Host key verification failed"></span>
           
         </div>
 
@@ -247,7 +252,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          216 字
+          209 字
         
       </span>
     
@@ -295,12 +300,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">jenkins git 报“Host key verification failed”错误处理</h1>
+            <h1 id="seo-header">Jenkins 拉取 Git 代码时报 Host key verification failed</h1>
             
             
               <div class="markdown-body">
                 
-                <h2 id="jenkins-git-报“Host-key-verification-failed”错误处理"><a href="#jenkins-git-报“Host-key-verification-failed”错误处理" class="headerlink" title="jenkins git 报“Host key verification failed”错误处理"></a>jenkins git 报“Host key verification failed”错误处理</h2><pre><code class="hljs">现象是手动cmd窗口中能正常使用git，能正常push到github，但jenkins中使用bat批处理就报此错误
+                <pre><code class="hljs">现象是手动cmd窗口中能正常使用git，能正常push到github，但jenkins中使用bat批处理就报此错误
 问题出现的原因是jenkins无法找到user/.ssh/下面的配置，解决方法有两个
 </code></pre>
 <h3 id="方法一，让jenkins的服务以当前用户身份执行"><a href="#方法一，让jenkins的服务以当前用户身份执行" class="headerlink" title="方法一，让jenkins的服务以当前用户身份执行"></a>方法一，让jenkins的服务以当前用户身份执行</h3><ul>
@@ -325,11 +330,45 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Jenkins/" class="category-chain-item">Jenkins</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/jenkins/" class="print-no-link">#jenkins</a>
+        <a href="/tags/SSH/" class="print-no-link">#SSH</a>
+      
+        <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/" class="print-no-link">#问题排查</a>
+      
+        <a href="/tags/Jenkins/" class="print-no-link">#Jenkins</a>
+      
+        <a href="/tags/Git/" class="print-no-link">#Git</a>
       
     </div>
   
@@ -341,7 +380,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>jenkins git 报“Host key verification failed”错误处理</div>
+      <div>Jenkins 拉取 Git 代码时报 Host key verification failed</div>
       <div>https://www.zshell.top/4237278774.html</div>
     </div>
     <div class="license-meta">
@@ -357,11 +396,6 @@
           <div>2019年10月15日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -391,9 +425,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/327144437.html" title="SpringSecurityConf配置">
+                      <a href="/327144437.html" title="Spring Security 配置类笔记">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">SpringSecurityConf配置</span>
+                        <span class="hidden-mobile">Spring Security 配置类笔记</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -401,8 +435,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1995720483.html" title="jenkins 自动编译，发布，运行项目">
-                        <span class="hidden-mobile">jenkins 自动编译，发布，运行项目</span>
+                      <a href="/1995720483.html" title="用 Jenkins 自动编译、发布和运行项目">
+                        <span class="hidden-mobile">用 Jenkins 自动编译、发布和运行项目</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

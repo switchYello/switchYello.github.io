@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1253497344.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,25 +21,27 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="1. 前言自己搭建一个git服务端防止电脑突然损坏代码数据丢失。一个人用的话可以选择gitea、gogs都可以。下面讲安装过程。 2. 安装2.1 启动容器首先按照这个compose启动容器，启动后打开网页3000端口会让你初始化。 1234567891011121314151617181920networks:  gitea:    external: falseservices:  serve">
+    <meta name="description" content="想给本地代码多留一份备份，于是自己搭建 Git 服务，记录安装和配置过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="2024-08-30-gitea安装">
+<meta property="og:title" content="自建 Gitea 服务">
 <meta property="og:url" content="https://www.zshell.top/1253497344.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="1. 前言自己搭建一个git服务端防止电脑突然损坏代码数据丢失。一个人用的话可以选择gitea、gogs都可以。下面讲安装过程。 2. 安装2.1 启动容器首先按照这个compose启动容器，启动后打开网页3000端口会让你初始化。 1234567891011121314151617181920networks:  gitea:    external: falseservices:  serve">
+<meta property="og:description" content="想给本地代码多留一份备份，于是自己搭建 Git 服务，记录安装和配置过程。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2024-08-30-gitea%E5%AE%89%E8%A3%85/1725017785653.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2024-08-30-gitea%E5%AE%89%E8%A3%85/image.png">
+<meta property="og:image" content="https://www.zshell.top/1253497344/1725017785653.png">
+<meta property="og:image" content="https://www.zshell.top/1253497344/image.png">
 <meta property="article:published_time" content="2024-08-29T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.693Z">
+<meta property="article:modified_time" content="2024-08-29T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="gitea">
+<meta property="article:tag" content="Git">
+<meta property="article:tag" content="Gitea">
+<meta property="article:tag" content="自托管">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2024-08-30-gitea%E5%AE%89%E8%A3%85/1725017785653.png">
+<meta name="twitter:image" content="https://www.zshell.top/1253497344/1725017785653.png">
   
   
   
-  <title>2024-08-30-gitea安装 - 黄朝雨的个人BLOG</title>
+  <title>自建 Gitea 服务 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -221,13 +225,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="2024-08-30-gitea安装"></span>
+            <span id="subtitle" data-typed-text="自建 Gitea 服务"></span>
           
         </div>
 
@@ -298,7 +302,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">2024-08-30-gitea安装</h1>
+            <h1 id="seo-header">自建 Gitea 服务</h1>
             
             
               <div class="markdown-body">
@@ -312,18 +316,18 @@
 <ol>
 <li>配置ssh展示端口：<br>&emsp;&emsp;在docker映射的data目录下找到这个 <code>/opt/docker/gitea/data/gitea/conf/app.ini</code>配置文件，在  <code>server </code>下面修改 <code>SSH_PORT</code>字段的值为docker映射出来的值。我这里是 222 ,他决定了页面展示的端口，容器内的ssh仍然监听的是22端口不受影响。</li>
 </ol>
-<p><img src="/img/in/2024-08-30-gitea%E5%AE%89%E8%A3%85/1725017785653.png" srcset="/img/loading.gif" lazyload alt="1725017785653"></p>
+<p><img src="/1253497344/1725017785653.png" srcset="/img/loading.gif" lazyload alt="1725017785653"></p>
 <ol start="2">
 <li>配置ssh密钥：<br>&emsp;&emsp; 首先生成一个ssh密钥,生成流程中密码就不要输入了，不然后面每次连接都要输入密码很麻烦。默认会将生成<code>id_rsa, id_rsa.pub</code> 放在用户目录下的<code>.ssh</code>文件夹下。</li>
 </ol>
 <p>使用这个命令生成密钥：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">ssh-keygen -t rsa<br></code></pre></td></tr></table></figure>
 
-<p>在页面上点击用户头像，将公钥(.pub的那个)文本打开粘贴进去。<br><img src="/img/in/2024-08-30-gitea%E5%AE%89%E8%A3%85/image.png" srcset="/img/loading.gif" lazyload alt="alt text"></p>
+<p>在页面上点击用户头像，将公钥(.pub的那个)文本打开粘贴进去。<br><img src="/1253497344/image.png" srcset="/img/loading.gif" lazyload alt="alt text"></p>
 <ol start="3">
 <li><p>拉取代码：<br>&emsp;&emsp;  接下来页面上创建一个仓库就可以正常拉取代码了。</p>
 </li>
-<li><p>使用代理：<br>&emsp;&emsp;  你要像我一样不想暴露到公网可以配置代理服务，git配置代理的方式看我这篇文章<br>《<a target="_blank" rel="noopener" href="https://www.huangchaoyu.com/2538332822.html/">git 设置代理拉取代码</a>》</p>
+<li><p>使用代理：<br>&emsp;&emsp;  你要像我一样不想暴露到公网可以配置代理服务，git配置代理的方式看我这篇文章<br>《<a href="/2538332822.html">git 设置代理拉取代码</a>》</p>
 </li>
 </ol>
 
@@ -359,7 +363,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/gitea/" class="print-no-link">#gitea</a>
+        <a href="/tags/Git/" class="print-no-link">#Git</a>
+      
+        <a href="/tags/Gitea/" class="print-no-link">#Gitea</a>
+      
+        <a href="/tags/%E8%87%AA%E6%89%98%E7%AE%A1/" class="print-no-link">#自托管</a>
       
     </div>
   
@@ -371,7 +379,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>2024-08-30-gitea安装</div>
+      <div>自建 Gitea 服务</div>
       <div>https://www.zshell.top/1253497344.html</div>
     </div>
     <div class="license-meta">
@@ -387,11 +395,6 @@
           <div>2024年8月30日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -421,9 +424,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2055878545.html" title="解决emby无法删除文件问题">
+                      <a href="/2055878545.html" title="Emby 无法删除文件的权限问题">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">解决emby无法删除文件问题</span>
+                        <span class="hidden-mobile">Emby 无法删除文件的权限问题</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -431,8 +434,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/416866345.html" title="和解了 netty butebuf释放问题暂时解决不了">
-                        <span class="hidden-mobile">和解了 netty butebuf释放问题暂时解决不了</span>
+                      <a href="/416866345.html" title="和解了，Netty ByteBuf 释放问题暂时还没解决">
+                        <span class="hidden-mobile">和解了，Netty ByteBuf 释放问题暂时还没解决</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

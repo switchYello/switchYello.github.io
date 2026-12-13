@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1233211011.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,26 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="SpringBoot @EventListener注解的原理和使用1.观察者模式&#x2F;监听者模式​		这个模式大家应该很熟悉，也经常被使用。但是如果我们使用的是Spring框架，其实它内置了一个好用的观察者模式的实现，用法也很简单。 2.用法示例​	下面的代码，首先在类里自动注入了ApplicationEventPublisher，这个也就是我们的ApplicationCOntext，它实现">
+    <meta name="description" content="从发布一个应用事件开始，追踪监听方法如何被注册并在事件到来时执行。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SpringBoot @EventListener注解的原理和使用">
+<meta property="og:title" content="Spring Boot 中 @EventListener 的用法与原理">
 <meta property="og:url" content="https://www.zshell.top/1233211011.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="SpringBoot @EventListener注解的原理和使用1.观察者模式&#x2F;监听者模式​		这个模式大家应该很熟悉，也经常被使用。但是如果我们使用的是Spring框架，其实它内置了一个好用的观察者模式的实现，用法也很简单。 2.用法示例​	下面的代码，首先在类里自动注入了ApplicationEventPublisher，这个也就是我们的ApplicationCOntext，它实现">
+<meta property="og:description" content="从发布一个应用事件开始，追踪监听方法如何被注册并在事件到来时执行。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-08-07T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-08-07T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="观察者模式">
-<meta property="article:tag" content="监听器模式">
-<meta property="article:tag" content="@EventListerer注解">
-<meta property="article:tag" content="springboot消息机制">
+<meta property="article:tag" content="Spring Boot">
+<meta property="article:tag" content="事件机制">
+<meta property="article:tag" content="源码分析">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>SpringBoot @EventListener注解的原理和使用 - 黄朝雨的个人BLOG</title>
+  <title>Spring Boot 中 @EventListener 的用法与原理 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -222,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="SpringBoot @EventListener注解的原理和使用"></span>
+            <span id="subtitle" data-typed-text="Spring Boot 中 @EventListener 的用法与原理"></span>
           
         </div>
 
@@ -299,57 +299,39 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">SpringBoot @EventListener注解的原理和使用</h1>
+            <h1 id="seo-header">Spring Boot 中 @EventListener 的用法与原理</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="SpringBoot-EventListener注解的原理和使用"><a href="#SpringBoot-EventListener注解的原理和使用" class="headerlink" title="SpringBoot @EventListener注解的原理和使用"></a>SpringBoot @EventListener注解的原理和使用</h1><h2 id="1-观察者模式-监听者模式"><a href="#1-观察者模式-监听者模式" class="headerlink" title="1.观察者模式&#x2F;监听者模式"></a>1.观察者模式&#x2F;监听者模式</h2><p>​		这个模式大家应该很熟悉，也经常被使用。但是如果我们使用的是<code>Spring</code>框架，其实它内置了一个好用的观察者模式的实现，用法也很简单。</p>
+                <h2 id="1-观察者模式-监听者模式"><a href="#1-观察者模式-监听者模式" class="headerlink" title="1.观察者模式&#x2F;监听者模式"></a>1.观察者模式&#x2F;监听者模式</h2><p>​		这个模式大家应该很熟悉，也经常被使用。但是如果我们使用的是<code>Spring</code>框架，其实它内置了一个好用的观察者模式的实现，用法也很简单。</p>
 <h2 id="2-用法示例"><a href="#2-用法示例" class="headerlink" title="2.用法示例"></a>2.用法示例</h2><p>​	下面的代码，首先在类里自动注入了<code>ApplicationEventPublisher</code>，这个也就是我们的<code>ApplicationCOntext</code>，它实现了这个接口。</p>
 <p>再在post方法里，发送一条消息，这个消息其实就是一个类的实力。这样这条消息就会发送给监听器。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">// 1.自动注入ApplicationEventPublisher</span><br><span class="hljs-meta">@Autowired</span><br><span class="hljs-keyword">private</span> ApplicationEventPublisher applicationEventPublisher;<br><br><span class="hljs-comment">// 2.在类里面发送消息</span><br><span class="hljs-meta">@PostConstruct</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">post</span><span class="hljs-params">()</span>&#123;<br>	applicationEventPublisher.publishEvent(<span class="hljs-keyword">new</span> <span class="hljs-title class_">UserCreateMessage</span>(<span class="hljs-string">&quot;张三&quot;</span>));<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserCreateMessage</span>&#123;<br>	<span class="hljs-type">public</span> <span class="hljs-title function_">UserCreateMessage</span><span class="hljs-params">(String name)</span> &#123;<br>		<span class="hljs-built_in">this</span>.name = name;<br>	&#125;<br><br>	<span class="hljs-keyword">private</span> String name;<br>	<span class="hljs-keyword">private</span> Date createTime;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>​		在另一个类配置类里面使用注解<code>@EventListener</code>标记一个方法，这里注意参数是泛型的<code>PayloadApplicationEvent</code>，泛型就是我们的消息类型。因为上面发送的消息会被包装成<code>PayloadApplicationEvent</code>对象发送给监听者，<strong>只有泛型类型一致的才会匹配成功，且方法只能有一个参数</strong>。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">//3. 这个方法就可以收到消息</span><br><span class="hljs-meta">@EventListener</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">listener1</span><span class="hljs-params">(PayloadApplicationEvent&lt;UserCreateMessage&gt; event)</span>&#123;<br>	<span class="hljs-type">UserCreateMessage</span> <span class="hljs-variable">payload</span> <span class="hljs-operator">=</span> event.getPayload();<br>	System.out.println(payload);<br>&#125;<br><br></code></pre></td></tr></table></figure>
-
-
 
 <p>​	这就是最简单的用法，要保证上面的注解类会被注册到Spring里才行哦。</p>
 <p>还有就是调用监听者是同步的，在监听方法里抛异常或堵塞都会影响发送消息的方法。</p>
 <h2 id="3-原理"><a href="#3-原理" class="headerlink" title="3.原理"></a>3.原理</h2><p>其实上面添加<code>@EventListener</code>注解的方法被包装成了<code>ApplicationListener</code>对象，上面的类似于下面这种写法，这个应该比较好理解。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Component</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">MyListener</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">ApplicationListener</span>&lt;PayloadApplicationEvent&lt;WebApplication.UserCreateMessage&gt;&gt; &#123;<br>	<br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">onApplicationEvent</span><span class="hljs-params">(PayloadApplicationEvent&lt;WebApplication.UserCreateMessage&gt; event)</span> &#123;<br>		WebApplication.<span class="hljs-type">UserCreateMessage</span> <span class="hljs-variable">payload</span> <span class="hljs-operator">=</span> event.getPayload();<br>		System.out.println(payload);<br>	&#125;<br>	<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>​		那么Spring是什么时候做这件事的呢？</p>
 <p>查看<code>SpringBoot</code>的源码，找到下面的代码,因为我是Tomcat环境，这里创建的<code>ApplicationContext</code>是<code>org.springframework.bootweb.servlet.context.AnnotationConfigServletWebServerApplicationContext</code></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-type">ConfigurableApplicationContext</span> <span class="hljs-title function_">createApplicationContext</span><span class="hljs-params">()</span> &#123;<br>	<span class="hljs-type">Class</span>&lt;?&gt; <span class="hljs-variable">contextClass</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.applicationContextClass;<br>	<span class="hljs-keyword">if</span> (contextClass == <span class="hljs-literal">null</span>) &#123;<br>		<span class="hljs-keyword">try</span> &#123;<br>			<span class="hljs-keyword">switch</span> (<span class="hljs-built_in">this</span>.webApplicationType) &#123;<br>			<span class="hljs-keyword">case</span> SERVLET:<br>				contextClass = Class.forName(DEFAULT_SERVLET_WEB_CONTEXT_CLASS);<br>				<span class="hljs-keyword">break</span>;<br>			<span class="hljs-keyword">case</span> REACTIVE:<br>				contextClass = Class.forName(DEFAULT_REACTIVE_WEB_CONTEXT_CLASS);<br>				<span class="hljs-keyword">break</span>;<br>			<span class="hljs-keyword">default</span>:<br>				contextClass = Class.forName(DEFAULT_CONTEXT_CLASS);<br>			&#125;<br>		&#125;<br>		<span class="hljs-keyword">catch</span> (ClassNotFoundException ex) &#123;<br>			<span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">IllegalStateException</span>(<br>					<span class="hljs-string">&quot;Unable create a default ApplicationContext, &quot;</span> + <span class="hljs-string">&quot;please specify an ApplicationContextClass&quot;</span>,<br>					ex);<br>		&#125;<br>	&#125;<br>	<span class="hljs-keyword">return</span> (ConfigurableApplicationContext) BeanUtils.instantiateClass(contextClass);<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>这是他的构造方法</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">public</span> <span class="hljs-title function_">AnnotationConfigServletWebServerApplicationContext</span><span class="hljs-params">()</span> &#123;<br>	<span class="hljs-built_in">this</span>.reader = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AnnotatedBeanDefinitionReader</span>(<span class="hljs-built_in">this</span>);<br>	<span class="hljs-built_in">this</span>.scanner = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ClassPathBeanDefinitionScanner</span>(<span class="hljs-built_in">this</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p>进到<code>AnnotatedBeanDefinitionReader</code>里面</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">public</span> <span class="hljs-title function_">AnnotatedBeanDefinitionReader</span><span class="hljs-params">(BeanDefinitionRegistry registry, Environment environment)</span> &#123;<br>	Assert.notNull(registry, <span class="hljs-string">&quot;BeanDefinitionRegistry must not be null&quot;</span>);<br>	Assert.notNull(environment, <span class="hljs-string">&quot;Environment must not be null&quot;</span>);<br>	<span class="hljs-built_in">this</span>.registry = registry;<br>	<span class="hljs-built_in">this</span>.conditionEvaluator = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ConditionEvaluator</span>(registry, environment, <span class="hljs-literal">null</span>);<br>	AnnotationConfigUtils.registerAnnotationConfigProcessors(<span class="hljs-built_in">this</span>.registry);<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
-
-
 <p>再进到<code>AnnotationConfigUtis</code>的方法里面，省略了一部分代码，可以看到他注册了一个<code>EventListenerMethodProcessor</code>类到工厂了。这是一个<code>BeanFactory</code>的后置处理器。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">Set</span>&lt;BeanDefinitionHolder&gt; <span class="hljs-title function_">registerAnnotationConfigProcessors</span><span class="hljs-params">(</span><br><span class="hljs-params">			BeanDefinitionRegistry registry, <span class="hljs-meta">@Nullable</span> Object source)</span> &#123;<br><br>		<span class="hljs-type">DefaultListableBeanFactory</span> <span class="hljs-variable">beanFactory</span> <span class="hljs-operator">=</span> unwrapDefaultListableBeanFactory(registry);<br>	......<br>    .....<br>    ......    <br><br>	<span class="hljs-keyword">if</span> (!registry.containsBeanDefinition(EVENT_LISTENER_PROCESSOR_BEAN_NAME)) &#123;<br>			<span class="hljs-type">RootBeanDefinition</span> <span class="hljs-variable">def</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RootBeanDefinition</span>(EventListenerMethodProcessor.class);<br>			def.setSource(source);<br>			beanDefs.add(registerPostProcessor(registry, def, EVENT_LISTENER_PROCESSOR_BEAN_NAME));<br>		&#125;<br>    <br>    ......<br>    ......<br><br>		<span class="hljs-keyword">return</span> beanDefs;<br>	&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>查看这个<code>BeanFactory</code>的后置处理器<code>EventListenerMethodProcessor</code>，下面方法，他会遍历所有bean，找到其中带有<code>@EventListener</code>的方法，将它包装成<code>ApplicationListenerMethodAdapter</code>，注册到工厂里，这样就成功注册到Spring的监听系统里了。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br></pre></td><td class="code"><pre><code class="hljs java">	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">afterSingletonsInstantiated</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-type">ConfigurableListableBeanFactory</span> <span class="hljs-variable">beanFactory</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.beanFactory;<br>		Assert.state(<span class="hljs-built_in">this</span>.beanFactory != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;No ConfigurableListableBeanFactory set&quot;</span>);<br>		<span class="hljs-type">String</span>[] <span class="hljs-variable">beanNames</span> <span class="hljs-operator">=</span> beanFactory.getBeanNamesForType(Object.class);<br>		<span class="hljs-keyword">for</span> (String beanName : beanNames) &#123;<br>			<span class="hljs-keyword">if</span> (!ScopedProxyUtils.isScopedTarget(beanName)) &#123;<br>				<span class="hljs-type">Class</span>&lt;?&gt; <span class="hljs-variable">type</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;<br>				<span class="hljs-keyword">try</span> &#123;<br>					type = AutoProxyUtils.determineTargetClass(beanFactory, beanName);<br>				&#125;<br>				<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>					<span class="hljs-comment">// An unresolvable bean type, probably from a lazy bean - let&#x27;s ignore it.</span><br>					<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>						logger.debug(<span class="hljs-string">&quot;Could not resolve target class for bean with name &#x27;&quot;</span> + beanName + <span class="hljs-string">&quot;&#x27;&quot;</span>, ex);<br>					&#125;<br>				&#125;<br>				<span class="hljs-keyword">if</span> (type != <span class="hljs-literal">null</span>) &#123;<br>					<span class="hljs-keyword">if</span> (ScopedObject.class.isAssignableFrom(type)) &#123;<br>						<span class="hljs-keyword">try</span> &#123;<br>							<span class="hljs-type">Class</span>&lt;?&gt; <span class="hljs-variable">targetClass</span> <span class="hljs-operator">=</span> AutoProxyUtils.determineTargetClass(<br>									beanFactory, ScopedProxyUtils.getTargetBeanName(beanName));<br>							<span class="hljs-keyword">if</span> (targetClass != <span class="hljs-literal">null</span>) &#123;<br>								type = targetClass;<br>							&#125;<br>						&#125;<br>						<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>							<span class="hljs-comment">// An invalid scoped proxy arrangement - let&#x27;s ignore it.</span><br>							<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>								logger.debug(<span class="hljs-string">&quot;Could not resolve target bean for scoped proxy &#x27;&quot;</span> + beanName + <span class="hljs-string">&quot;&#x27;&quot;</span>, ex);<br>							&#125;<br>						&#125;<br>					&#125;<br>					<span class="hljs-keyword">try</span> &#123;<br>						processBean(beanName, type);<br>					&#125;<br>					<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>						<span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BeanInitializationException</span>(<span class="hljs-string">&quot;Failed to process @EventListener &quot;</span> +<br>								<span class="hljs-string">&quot;annotation on bean with name &#x27;&quot;</span> + beanName + <span class="hljs-string">&quot;&#x27;&quot;</span>, ex);<br>					&#125;<br>				&#125;<br>			&#125;<br>		&#125;<br>	&#125;<br><br><br><br><br><span class="hljs-keyword">private</span> <span class="hljs-type">void</span> <span class="hljs-title function_">processBean</span><span class="hljs-params">(<span class="hljs-keyword">final</span> String beanName, <span class="hljs-keyword">final</span> Class&lt;?&gt; targetType)</span> &#123;<br>		<span class="hljs-keyword">if</span> (!<span class="hljs-built_in">this</span>.nonAnnotatedClasses.contains(targetType) &amp;&amp;<br>				!targetType.getName().startsWith(<span class="hljs-string">&quot;java&quot;</span>) &amp;&amp;<br>				!isSpringContainerClass(targetType)) &#123;<br><br>			<span class="hljs-type">Map</span>&lt;Method, EventListener&gt; <span class="hljs-variable">annotatedMethods</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;<br>			<span class="hljs-keyword">try</span> &#123;<br>				annotatedMethods = MethodIntrospector.selectMethods(targetType,<br>						(MethodIntrospector.MetadataLookup&lt;EventListener&gt;) method -&gt;<br>								AnnotatedElementUtils.findMergedAnnotation(method, EventListener.class));<br>			&#125;<br>			<span class="hljs-keyword">catch</span> (Throwable ex) &#123;<br>				<span class="hljs-comment">// An unresolvable type in a method signature, probably from a lazy bean - let&#x27;s ignore it.</span><br>				<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>					logger.debug(<span class="hljs-string">&quot;Could not resolve methods for bean with name &#x27;&quot;</span> + beanName + <span class="hljs-string">&quot;&#x27;&quot;</span>, ex);<br>				&#125;<br>			&#125;<br><br>			<span class="hljs-keyword">if</span> (CollectionUtils.isEmpty(annotatedMethods)) &#123;<br>				<span class="hljs-built_in">this</span>.nonAnnotatedClasses.add(targetType);<br>				<span class="hljs-keyword">if</span> (logger.isTraceEnabled()) &#123;<br>					logger.trace(<span class="hljs-string">&quot;No @EventListener annotations found on bean class: &quot;</span> + targetType.getName());<br>				&#125;<br>			&#125;<br>			<span class="hljs-keyword">else</span> &#123;<br>				<span class="hljs-comment">// Non-empty set of methods</span><br>				<span class="hljs-type">ConfigurableApplicationContext</span> <span class="hljs-variable">context</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.applicationContext;<br>				Assert.state(context != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;No ApplicationContext set&quot;</span>);<br>				<span class="hljs-type">List</span>&lt;EventListenerFactory&gt; <span class="hljs-variable">factories</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.eventListenerFactories;<br>				Assert.state(factories != <span class="hljs-literal">null</span>, <span class="hljs-string">&quot;EventListenerFactory List not initialized&quot;</span>);<br>				<span class="hljs-keyword">for</span> (Method method : annotatedMethods.keySet()) &#123;<br>					<span class="hljs-keyword">for</span> (EventListenerFactory factory : factories) &#123;<br>						<span class="hljs-keyword">if</span> (factory.supportsMethod(method)) &#123;<br>							<span class="hljs-type">Method</span> <span class="hljs-variable">methodToUse</span> <span class="hljs-operator">=</span> AopUtils.selectInvocableMethod(method, context.getType(beanName));<br>							<span class="hljs-type">ApplicationListener</span>&lt;?&gt; <span class="hljs-variable">applicationListener</span> <span class="hljs-operator">=</span><br>									factory.createApplicationListener(beanName, targetType, methodToUse);<br>							<span class="hljs-keyword">if</span> (applicationListener <span class="hljs-keyword">instanceof</span> ApplicationListenerMethodAdapter) &#123;<br>								((ApplicationListenerMethodAdapter) applicationListener).init(context, <span class="hljs-built_in">this</span>.evaluator);<br>							&#125;<br>							context.addApplicationListener(applicationListener);<br>							<span class="hljs-keyword">break</span>;<br>						&#125;<br>					&#125;<br>				&#125;<br>				<span class="hljs-keyword">if</span> (logger.isDebugEnabled()) &#123;<br>					logger.debug(annotatedMethods.size() + <span class="hljs-string">&quot; @EventListener methods processed on bean &#x27;&quot;</span> +<br>							beanName + <span class="hljs-string">&quot;&#x27;: &quot;</span> + annotatedMethods);<br>				&#125;<br>			&#125;<br>		&#125;<br>	&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p>由方法生成<code>Listener</code>的逻辑由<code>EventListenerFactory</code>完成的，这又分为两种，一种是普通的<code>@EventLintener</code>  另一种是<code>@TransactionalEventListener</code> ，是由两个工厂处理的。</p>
 <h2 id="4-总结"><a href="#4-总结" class="headerlink" title="4.总结"></a>4.总结</h2><p>​	上面介绍了<code>@EventListener</code>的原理，其实上面方法里还有一个<code>@TransactionalEventListener</code>注解，其实原理是一模一样的，只是这个监听者可以选择在事务完成后才会被执行，事务执行失败就不会被执行。</p>
@@ -363,19 +345,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring-Boot/" class="print-no-link">#Spring Boot</a>
       
-        <a href="/tags/%E8%A7%82%E5%AF%9F%E8%80%85%E6%A8%A1%E5%BC%8F/" class="print-no-link">#观察者模式</a>
+        <a href="/tags/%E4%BA%8B%E4%BB%B6%E6%9C%BA%E5%88%B6/" class="print-no-link">#事件机制</a>
       
-        <a href="/tags/%E7%9B%91%E5%90%AC%E5%99%A8%E6%A8%A1%E5%BC%8F/" class="print-no-link">#监听器模式</a>
-      
-        <a href="/tags/EventListerer%E6%B3%A8%E8%A7%A3/" class="print-no-link">#@EventListerer注解</a>
-      
-        <a href="/tags/springboot%E6%B6%88%E6%81%AF%E6%9C%BA%E5%88%B6/" class="print-no-link">#springboot消息机制</a>
+        <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" class="print-no-link">#源码分析</a>
       
     </div>
   
@@ -387,7 +393,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>SpringBoot @EventListener注解的原理和使用</div>
+      <div>Spring Boot 中 @EventListener 的用法与原理</div>
       <div>https://www.zshell.top/1233211011.html</div>
     </div>
     <div class="license-meta">
@@ -403,11 +409,6 @@
           <div>2020年8月8日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -437,9 +438,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2775568942.html" title="springCloud-openFeign使用原理">
+                      <a href="/2775568942.html" title="Spring Cloud OpenFeign 的调用原理">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">springCloud-openFeign使用原理</span>
+                        <span class="hidden-mobile">Spring Cloud OpenFeign 的调用原理</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -447,8 +448,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/38886229.html" title="maven依赖的作用域">
-                        <span class="hidden-mobile">maven依赖的作用域</span>
+                      <a href="/38886229.html" title="Maven 依赖作用域详解">
+                        <span class="hidden-mobile">Maven 依赖作用域详解</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

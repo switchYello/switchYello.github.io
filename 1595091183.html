@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1595091183.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="jenkins自动构建项目并发布到maven私服前提条件安装好jenkins 项目maven能正常手动发布 项目源码从svn或者git管理  达到的目的jenkins会轮询svn项目的更改，如果发现项目更改了，则重新编译，并发布到maven私服上  做法1.打开jenkins网页，添加自由风格的项目，名字任意如【project1】  2.配置General 	2.1 配置Discard old b">
+    <meta name="description" content="让构建出的依赖包进入团队使用的 Maven 仓库，供其他项目引用。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="jenkins自动构建项目并发布到maven私服">
+<meta property="og:title" content="Jenkins 自动构建并发布到 Maven 私服">
 <meta property="og:url" content="https://www.zshell.top/1595091183.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="jenkins自动构建项目并发布到maven私服前提条件安装好jenkins 项目maven能正常手动发布 项目源码从svn或者git管理  达到的目的jenkins会轮询svn项目的更改，如果发现项目更改了，则重新编译，并发布到maven私服上  做法1.打开jenkins网页，添加自由风格的项目，名字任意如【project1】  2.配置General 	2.1 配置Discard old b">
+<meta property="og:description" content="让构建出的依赖包进入团队使用的 Maven 仓库，供其他项目引用。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-10-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-10-14T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="jenkins">
+<meta property="article:tag" content="Maven">
+<meta property="article:tag" content="Jenkins">
+<meta property="article:tag" content="持续集成">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>jenkins自动构建项目并发布到maven私服 - 黄朝雨的个人BLOG</title>
+  <title>Jenkins 自动构建并发布到 Maven 私服 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="jenkins自动构建项目并发布到maven私服"></span>
+            <span id="subtitle" data-typed-text="Jenkins 自动构建并发布到 Maven 私服"></span>
           
         </div>
 
@@ -247,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          471 字
+          459 字
         
       </span>
     
@@ -295,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">jenkins自动构建项目并发布到maven私服</h1>
+            <h1 id="seo-header">Jenkins 自动构建并发布到 Maven 私服</h1>
             
             
               <div class="markdown-body">
                 
-                <h3 id="jenkins自动构建项目并发布到maven私服"><a href="#jenkins自动构建项目并发布到maven私服" class="headerlink" title="jenkins自动构建项目并发布到maven私服"></a>jenkins自动构建项目并发布到maven私服</h3><h4 id="前提条件"><a href="#前提条件" class="headerlink" title="前提条件"></a>前提条件</h4><pre><code class="hljs">安装好jenkins
+                <h4 id="前提条件"><a href="#前提条件" class="headerlink" title="前提条件"></a>前提条件</h4><pre><code class="hljs">安装好jenkins
 项目maven能正常手动发布
 项目源码从svn或者git管理
 </code></pre>
@@ -310,13 +314,13 @@
 
 2.配置General
 	2.1 配置Discard old builds指定保存的记录天数和最大构建个数，自动删除前面的构建，防止占用太多存储空间
-	
+
 3.源码管理我选择subversion，填写url选择密码凭据
 	3.1这样每次执行任务时，会将svn的源码下载到该文件夹下，没有该文件夹会自动创建
-	
+
 4.构建触发器选择Poll SCM，定时轮询svn服务器
 	4.1其中corn表达式和平时用的稍有不同,点击输入框后面的问号有说明，我这里写 H * * * * 即每分钟检查一次，因为开发阶段更新比较频繁
-	
+
 5.构建步骤选择`Execute windows batch command`即执行window批处理脚本，因为jenkins我是在本机windows上安装的
 	5.1使用jenkins调用我们的bat脚本，来进行项目编译发布
 	5.2如果我们配置123.bat，默认会调用【jenkins安装目录\workspace\project1\123.bat】，也可以写死绝对路经如【c:123.bat】这样也可以找到
@@ -339,11 +343,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Jenkins/" class="category-chain-item">Jenkins</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/jenkins/" class="print-no-link">#jenkins</a>
+        <a href="/tags/Maven/" class="print-no-link">#Maven</a>
+      
+        <a href="/tags/Jenkins/" class="print-no-link">#Jenkins</a>
+      
+        <a href="/tags/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/" class="print-no-link">#持续集成</a>
       
     </div>
   
@@ -355,7 +391,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>jenkins自动构建项目并发布到maven私服</div>
+      <div>Jenkins 自动构建并发布到 Maven 私服</div>
       <div>https://www.zshell.top/1595091183.html</div>
     </div>
     <div class="license-meta">
@@ -371,11 +407,6 @@
           <div>2019年10月15日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -405,9 +436,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1995720483.html" title="jenkins 自动编译，发布，运行项目">
+                      <a href="/1995720483.html" title="用 Jenkins 自动编译、发布和运行项目">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">jenkins 自动编译，发布，运行项目</span>
+                        <span class="hidden-mobile">用 Jenkins 自动编译、发布和运行项目</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -415,8 +446,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2261257528.html" title="springboot 添加defaultServlet实现更好的文件下载功能">
-                        <span class="hidden-mobile">springboot 添加defaultServlet实现更好的文件下载功能</span>
+                      <a href="/2261257528.html" title="Spring Boot 使用 DefaultServlet 下载文件">
+                        <span class="hidden-mobile">Spring Boot 使用 DefaultServlet 下载文件</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

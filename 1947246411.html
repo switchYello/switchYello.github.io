@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1947246411.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,26 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="spring非单例模式​		一般情况下，使用spring的bean都是单例模式的，默认情况下就是如此。单例模式的bean都是无状态的，但是面对复杂场景下，希望bean内能存储状态，这种情况下就不能够使用单例模式了。 spring提供了 @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) 注解，可以选择是单例模式还是每次使用都创建一个，用法如下。 下面提供">
+    <meta name="description" content="默认单例不适合每次都需要新对象的场景，看看原型作用域对实例获取方式的影响。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="spring非单例模式">
+<meta property="og:title" content="Spring 中的非单例 Bean">
 <meta property="og:url" content="https://www.zshell.top/1947246411.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="spring非单例模式​		一般情况下，使用spring的bean都是单例模式的，默认情况下就是如此。单例模式的bean都是无状态的，但是面对复杂场景下，希望bean内能存储状态，这种情况下就不能够使用单例模式了。 spring提供了 @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) 注解，可以选择是单例模式还是每次使用都创建一个，用法如下。 下面提供">
+<meta property="og:description" content="默认单例不适合每次都需要新对象的场景，看看原型作用域对实例获取方式的影响。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-06-27T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.691Z">
+<meta property="article:modified_time" content="2021-06-27T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="spring">
-<meta property="article:tag" content="原型">
-<meta property="article:tag" content="prototype">
-<meta property="article:tag" content="objectProvider">
-<meta property="article:tag" content="objectFactory">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="依赖注入">
+<meta property="article:tag" content="Bean 生命周期">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>spring非单例模式 - 黄朝雨的个人BLOG</title>
+  <title>Spring 中的非单例 Bean - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -222,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="spring非单例模式"></span>
+            <span id="subtitle" data-typed-text="Spring 中的非单例 Bean"></span>
           
         </div>
 
@@ -251,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          613 字
+          607 字
         
       </span>
     
@@ -299,31 +299,28 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">spring非单例模式</h1>
+            <h1 id="seo-header">Spring 中的非单例 Bean</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="spring非单例模式"><a href="#spring非单例模式" class="headerlink" title="spring非单例模式"></a>spring非单例模式</h1><p>​		一般情况下，使用spring的bean都是单例模式的，默认情况下就是如此。单例模式的bean都是无状态的，但是面对复杂场景下，希望bean内能存储状态，这种情况下就不能够使用单例模式了。</p>
+                <p>​		一般情况下，使用spring的bean都是单例模式的，默认情况下就是如此。单例模式的bean都是无状态的，但是面对复杂场景下，希望bean内能存储状态，这种情况下就不能够使用单例模式了。</p>
 <p>spring提供了 <code>@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)</code> 注解，可以选择是单例模式还是每次使用都创建一个，用法如下。</p>
 <p>下面提供的AService作用域是prototype的,其会在每次使用时创建一个新的，Controller1 Controller2内注入的AService是两个不同的示例，AService的构造方法也没调用两次。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Service</span><br><span class="hljs-meta">@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AService</span> &#123;<br><br>    <span class="hljs-type">public</span> <span class="hljs-title function_">AService</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;AService 被创建&quot;</span>);<br>    &#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Controller</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Controller1</span> &#123;<br><br>    <span class="hljs-meta">@Resource</span><br>    AService aService;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Controller</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Controller2</span> &#123;<br><br>    <span class="hljs-meta">@Resource</span><br>    AService aService;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>上面是一种场景，他将AService注入不同类时，都创建一个新的实例，但是一旦注入完成后，AService对象就不会再改变了，如果想要方法级别每次使用时都创建一个新的，可以向下面这样做。</p>
-<h1 id="做法1-手动获取"><a href="#做法1-手动获取" class="headerlink" title="做法1,手动获取"></a>做法1,手动获取</h1><p>这种做法不太好，向类中注入一个BeanFactory，每次方法中使用时，从BeanFactory中获取，因为我们的作用域是原型模式，所以每次获取的都会新建一个，满足我们的要求。</p>
+<h2 id="做法1-手动获取"><a href="#做法1-手动获取" class="headerlink" title="做法1,手动获取"></a>做法1,手动获取</h2><p>这种做法不太好，向类中注入一个BeanFactory，每次方法中使用时，从BeanFactory中获取，因为我们的作用域是原型模式，所以每次获取的都会新建一个，满足我们的要求。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Controller</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Controller1</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">BeanFactoryAware</span> &#123;<br><br>    BeanFactory beanFactory;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">doSomething</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-type">AService</span> <span class="hljs-variable">aService</span> <span class="hljs-operator">=</span> beanFactory.getBean(AService.class);<br>        System.out.println(aService);<br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">setBeanFactory</span><span class="hljs-params">(BeanFactory beanFactory)</span> <span class="hljs-keyword">throws</span> BeansException &#123;<br>        <span class="hljs-built_in">this</span>.beanFactory = beanFactory;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-<h1 id="做法2，通过ObjectProvider获取"><a href="#做法2，通过ObjectProvider获取" class="headerlink" title="做法2，通过ObjectProvider获取"></a>做法2，通过ObjectProvider获取</h1><p> 注入泛型类型为AService的ObjectProvider，想要使用时，调用其getObject()方法，其内部会像上面手动获取一样，从容器中获取，也能满足我们的要求。<br> 此种方式更优雅一点。</p>
+<h2 id="做法2，通过ObjectProvider获取"><a href="#做法2，通过ObjectProvider获取" class="headerlink" title="做法2，通过ObjectProvider获取"></a>做法2，通过ObjectProvider获取</h2><p> 注入泛型类型为AService的ObjectProvider，想要使用时，调用其getObject()方法，其内部会像上面手动获取一样，从容器中获取，也能满足我们的要求。<br> 此种方式更优雅一点。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Controller</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Controller1</span> &#123;<br><br>    <span class="hljs-meta">@Resource</span><br>    ObjectProvider&lt;AService&gt; objectProvider;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">doSomething</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-type">AService</span> <span class="hljs-variable">aService</span> <span class="hljs-operator">=</span> objectProvider.getObject();<br>        System.out.println(aService);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>本文主要想解决的问题是，某个类想要被Spring管理，但又是非单例的，我们如何优雅使用该类。<br>我们需要了解的是Spring的作用域，他又两种，一种是单例模式，一种是原型模式，原型模式每次从容器中获取时都会创建一个新的实例。<br>如果只是使用@Resource注入，那么注入后对象就不会再改变，不能实现每次使用都创建新的对象。<br>我们可以注入BeanFactory每次使用时手动获取来实现目的。<br>配合ObjectProvider使用，ObjectProvider帮助我们从容器中获取，可以使代码更优雅。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>本文主要想解决的问题是，某个类想要被Spring管理，但又是非单例的，我们如何优雅使用该类。<br>我们需要了解的是Spring的作用域，他又两种，一种是单例模式，一种是原型模式，原型模式每次从容器中获取时都会创建一个新的实例。<br>如果只是使用@Resource注入，那么注入后对象就不会再改变，不能实现每次使用都创建新的对象。<br>我们可以注入BeanFactory每次使用时手动获取来实现目的。<br>配合ObjectProvider使用，ObjectProvider帮助我们从容器中获取，可以使代码更优雅。</p>
 
                 
               </div>
@@ -332,19 +329,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/spring/" class="print-no-link">#spring</a>
+        <a href="/tags/Spring/" class="print-no-link">#Spring</a>
       
-        <a href="/tags/%E5%8E%9F%E5%9E%8B/" class="print-no-link">#原型</a>
+        <a href="/tags/%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5/" class="print-no-link">#依赖注入</a>
       
-        <a href="/tags/prototype/" class="print-no-link">#prototype</a>
-      
-        <a href="/tags/objectProvider/" class="print-no-link">#objectProvider</a>
-      
-        <a href="/tags/objectFactory/" class="print-no-link">#objectFactory</a>
+        <a href="/tags/Bean-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/" class="print-no-link">#Bean 生命周期</a>
       
     </div>
   
@@ -356,7 +377,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>spring非单例模式</div>
+      <div>Spring 中的非单例 Bean</div>
       <div>https://www.zshell.top/1947246411.html</div>
     </div>
     <div class="license-meta">
@@ -372,11 +393,6 @@
           <div>2021年6月28日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -406,9 +422,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1272392355.html" title="spock测试零基础教程">
+                      <a href="/1272392355.html" title="Spock 单元测试入门">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">spock测试零基础教程</span>
+                        <span class="hidden-mobile">Spock 单元测试入门</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -416,8 +432,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1679439756.html" title="spring项目，外部文件读取">
-                        <span class="hidden-mobile">spring项目，外部文件读取</span>
+                      <a href="/1679439756.html" title="Spring 项目读取外部文件">
+                        <span class="hidden-mobile">Spring 项目读取外部文件</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

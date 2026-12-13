@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2368887570.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="1.抽象类内部的静态内部类会被spring扫描到吗？如下面的例子,B会被spring扫描到吗？ 123456789public abstract class A &#123;    @Component    public static class B&#123;            &#125;&#125; 答案是会的因为静态内部类在编译完成后会产生两个文件，spring扫描时是按照文件扫描的">
+    <meta name="description" content="把静态内部类放进抽象类中，观察组件扫描是否会把它作为独立组件注册。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="抽象内内部的静态类会被扫描到吗">
+<meta property="og:title" content="Spring 会扫描抽象类中的静态内部类吗？">
 <meta property="og:url" content="https://www.zshell.top/2368887570.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="1.抽象类内部的静态内部类会被spring扫描到吗？如下面的例子,B会被spring扫描到吗？ 123456789public abstract class A &#123;    @Component    public static class B&#123;            &#125;&#125; 答案是会的因为静态内部类在编译完成后会产生两个文件，spring扫描时是按照文件扫描的">
+<meta property="og:description" content="把静态内部类放进抽象类中，观察组件扫描是否会把它作为独立组件注册。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-01-03T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.691Z">
+<meta property="article:modified_time" content="2021-01-03T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="spring">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="组件扫描">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>抽象内内部的静态类会被扫描到吗 - 黄朝雨的个人BLOG</title>
+  <title>Spring 会扫描抽象类中的静态内部类吗？ - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="抽象内内部的静态类会被扫描到吗"></span>
+            <span id="subtitle" data-typed-text="Spring 会扫描抽象类中的静态内部类吗？"></span>
           
         </div>
 
@@ -295,15 +298,15 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">抽象内内部的静态类会被扫描到吗</h1>
+            <h1 id="seo-header">Spring 会扫描抽象类中的静态内部类吗？</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="1-抽象类内部的静态内部类会被spring扫描到吗？"><a href="#1-抽象类内部的静态内部类会被spring扫描到吗？" class="headerlink" title="1.抽象类内部的静态内部类会被spring扫描到吗？"></a>1.抽象类内部的静态内部类会被spring扫描到吗？</h1><p>如下面的例子,B会被spring扫描到吗？</p>
+                <h2 id="1-抽象类内部的静态内部类会被spring扫描到吗？"><a href="#1-抽象类内部的静态内部类会被spring扫描到吗？" class="headerlink" title="1.抽象类内部的静态内部类会被spring扫描到吗？"></a>1.抽象类内部的静态内部类会被spring扫描到吗？</h2><p>如下面的例子,B会被spring扫描到吗？</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">abstract</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span> &#123;<br><br>    <span class="hljs-meta">@Component</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">B</span>&#123;<br>        <br>    &#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 <p>答案是会的<br>因为静态内部类在编译完成后会产生两个文件，spring扫描时是按照文件扫描的，所以写在抽象类内部的静态类会被扫描到。<br>可以把静态内部类当成一个独立的类看待，和外部类没什么关系。</p>
-<h1 id="2-类全部经名一样的两个类，spring如何处理的？"><a href="#2-类全部经名一样的两个类，spring如何处理的？" class="headerlink" title="2.类全部经名一样的两个类，spring如何处理的？"></a>2.类全部经名一样的两个类，spring如何处理的？</h1><p>如果正式代码里和测试代码里存在同样路径，同名的类，spring是如何处理的，他会加载哪个？</p>
+<h2 id="2-类全部经名一样的两个类，spring如何处理的？"><a href="#2-类全部经名一样的两个类，spring如何处理的？" class="headerlink" title="2.类全部经名一样的两个类，spring如何处理的？"></a>2.类全部经名一样的两个类，spring如何处理的？</h2><p>如果正式代码里和测试代码里存在同样路径，同名的类，spring是如何处理的，他会加载哪个？</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-type">Set</span>&lt;BeanDefinitionHolder&gt; <span class="hljs-title function_">doScan</span><span class="hljs-params">(String... basePackages)</span> &#123;<br>    Assert.notEmpty(basePackages, <span class="hljs-string">&quot;At least one base package must be specified&quot;</span>);<br>    <span class="hljs-type">Set</span>&lt;BeanDefinitionHolder&gt; <span class="hljs-variable">beanDefinitions</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LinkedHashSet</span>&lt;BeanDefinitionHolder&gt;();<br>    <span class="hljs-keyword">for</span> (String basePackage : basePackages) &#123;<br>        <span class="hljs-type">Set</span>&lt;BeanDefinition&gt; <span class="hljs-variable">candidates</span> <span class="hljs-operator">=</span> findCandidateComponents(basePackage);<br>        <span class="hljs-keyword">for</span> (BeanDefinition candidate : candidates) &#123;<br>            <span class="hljs-type">ScopeMetadata</span> <span class="hljs-variable">scopeMetadata</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.scopeMetadataResolver.resolveScopeMetadata(candidate);<br>            candidate.setScope(scopeMetadata.getScopeName());<br>            <span class="hljs-type">String</span> <span class="hljs-variable">beanName</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.beanNameGenerator.generateBeanName(candidate, <span class="hljs-built_in">this</span>.registry);<br>            <span class="hljs-keyword">if</span> (candidate <span class="hljs-keyword">instanceof</span> AbstractBeanDefinition) &#123;<br>                postProcessBeanDefinition((AbstractBeanDefinition) candidate, beanName);<br>            &#125;<br>            <span class="hljs-keyword">if</span> (candidate <span class="hljs-keyword">instanceof</span> AnnotatedBeanDefinition) &#123;<br>                AnnotationConfigUtils.processCommonDefinitionAnnotations((AnnotatedBeanDefinition) candidate);<br>            &#125;<br>            <span class="hljs-keyword">if</span> (checkCandidate(beanName, candidate)) &#123;<br>                <span class="hljs-type">BeanDefinitionHolder</span> <span class="hljs-variable">definitionHolder</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BeanDefinitionHolder</span>(candidate, beanName);<br>                definitionHolder =<br>                        AnnotationConfigUtils.applyScopedProxyMode(scopeMetadata, definitionHolder, <span class="hljs-built_in">this</span>.registry);<br>                beanDefinitions.add(definitionHolder);<br>                registerBeanDefinition(definitionHolder, <span class="hljs-built_in">this</span>.registry);<br>            &#125;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">return</span> beanDefinitions;<br>&#125;<br></code></pre></td></tr></table></figure>
 <p>上面是ClassPathBeanDefinitionScanner类的源码，按照包名扫描到类，再存入Set<BeanDefinition>里面，如果后面遇到全路径名相同的类，由于是set集合，所以后面的会被忽略。<br>而扫描的顺序由类加载器决定，一般是classpath路径的先后顺序排序的，写在前面的先被加载到。</p>
 
@@ -314,11 +317,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/spring/" class="print-no-link">#spring</a>
+        <a href="/tags/Spring/" class="print-no-link">#Spring</a>
+      
+        <a href="/tags/%E7%BB%84%E4%BB%B6%E6%89%AB%E6%8F%8F/" class="print-no-link">#组件扫描</a>
       
     </div>
   
@@ -330,7 +363,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>抽象内内部的静态类会被扫描到吗</div>
+      <div>Spring 会扫描抽象类中的静态内部类吗？</div>
       <div>https://www.zshell.top/2368887570.html</div>
     </div>
     <div class="license-meta">
@@ -346,11 +379,6 @@
           <div>2021年1月4日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -380,9 +408,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/848881081.html" title="ControllerAdvice参数的作用">
+                      <a href="/848881081.html" title="@ControllerAdvice 各参数的作用">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">ControllerAdvice参数的作用</span>
+                        <span class="hidden-mobile">@ControllerAdvice 各参数的作用</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -390,8 +418,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1893635003.html" title="idea好用插件推荐">
-                        <span class="hidden-mobile">idea好用插件推荐</span>
+                      <a href="/1893635003.html" title="我常用的 IntelliJ IDEA 插件">
+                        <span class="hidden-mobile">我常用的 IntelliJ IDEA 插件</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3487395032.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="HeaderWriterFilter内部做了什么，导致静态资源不能访问了此filter会向相应中添加一些响应头，如果不搞清楚可能出现各种问题，策略如下面  ContentTypeOptionsConfig，默认启用配置x-content-type-options响应头  服务器设置该响应头，X-Content-Type-Options: nosniff，则浏览器拒绝MIME不正确的响应，放置MIM">
+    <meta name="description" content="沿着过滤器调用链追踪响应处理，排查静态文件无法正常访问的原因。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="HeaderWriterFilter内部做了什么，导致静态资源不能访问了">
+<meta property="og:title" content="HeaderWriterFilter 为什么会影响静态资源访问？">
 <meta property="og:url" content="https://www.zshell.top/3487395032.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="HeaderWriterFilter内部做了什么，导致静态资源不能访问了此filter会向相应中添加一些响应头，如果不搞清楚可能出现各种问题，策略如下面  ContentTypeOptionsConfig，默认启用配置x-content-type-options响应头  服务器设置该响应头，X-Content-Type-Options: nosniff，则浏览器拒绝MIME不正确的响应，放置MIM">
+<meta property="og:description" content="沿着过滤器调用链追踪响应处理，排查静态文件无法正常访问的原因。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-10-28T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-10-28T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springSecurity">
+<meta property="article:tag" content="过滤器">
+<meta property="article:tag" content="静态资源">
+<meta property="article:tag" content="Spring Security">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>HeaderWriterFilter内部做了什么，导致静态资源不能访问了 - 黄朝雨的个人BLOG</title>
+  <title>HeaderWriterFilter 为什么会影响静态资源访问？ - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="HeaderWriterFilter内部做了什么，导致静态资源不能访问了"></span>
+            <span id="subtitle" data-typed-text="HeaderWriterFilter 为什么会影响静态资源访问？"></span>
           
         </div>
 
@@ -247,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          449 字
+          431 字
         
       </span>
     
@@ -295,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">HeaderWriterFilter内部做了什么，导致静态资源不能访问了</h1>
+            <h1 id="seo-header">HeaderWriterFilter 为什么会影响静态资源访问？</h1>
             
             
               <div class="markdown-body">
                 
-                <h2 id="HeaderWriterFilter内部做了什么，导致静态资源不能访问了"><a href="#HeaderWriterFilter内部做了什么，导致静态资源不能访问了" class="headerlink" title="HeaderWriterFilter内部做了什么，导致静态资源不能访问了"></a>HeaderWriterFilter内部做了什么，导致静态资源不能访问了</h2><pre><code class="hljs">此filter会向相应中添加一些响应头，如果不搞清楚可能出现各种问题，策略如下面
+                <pre><code class="hljs">此filter会向相应中添加一些响应头，如果不搞清楚可能出现各种问题，策略如下面
 </code></pre>
 <h4 id="ContentTypeOptionsConfig，默认启用"><a href="#ContentTypeOptionsConfig，默认启用" class="headerlink" title="ContentTypeOptionsConfig，默认启用"></a>ContentTypeOptionsConfig，默认启用</h4><pre><code class="hljs">配置x-content-type-options响应头
 
@@ -337,6 +341,7 @@ ALLOW-FROM：这种不支持配置需要AllowFromStrategy类处理
 我遇到的情况是，因为默认启用了FrameOptionsConfig:deny，导致了前端不能访问图片资源了，将这个策略禁用即可
 </code></pre>
 <figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs dns"><br>//禁用headerFilter 的禁止iframe访问策略<br>http.headers<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span>.frameOptions<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span>.disable<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br><br></code></pre></td></tr></table></figure>
+
                 
               </div>
             
@@ -344,11 +349,43 @@ ALLOW-FROM：这种不支持配置需要AllowFromStrategy类处理
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/" class="category-chain-item">Spring Security</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springSecurity/" class="print-no-link">#springSecurity</a>
+        <a href="/tags/%E8%BF%87%E6%BB%A4%E5%99%A8/" class="print-no-link">#过滤器</a>
+      
+        <a href="/tags/%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90/" class="print-no-link">#静态资源</a>
+      
+        <a href="/tags/Spring-Security/" class="print-no-link">#Spring Security</a>
       
     </div>
   
@@ -360,7 +397,7 @@ ALLOW-FROM：这种不支持配置需要AllowFromStrategy类处理
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>HeaderWriterFilter内部做了什么，导致静态资源不能访问了</div>
+      <div>HeaderWriterFilter 为什么会影响静态资源访问？</div>
       <div>https://www.zshell.top/3487395032.html</div>
     </div>
     <div class="license-meta">
@@ -376,11 +413,6 @@ ALLOW-FROM：这种不支持配置需要AllowFromStrategy类处理
           <div>2019年10月29日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -410,9 +442,9 @@ ALLOW-FROM：这种不支持配置需要AllowFromStrategy类处理
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1766048619.html" title="springSecurity的两种rememberMe方式">
+                      <a href="/1766048619.html" title="Spring Security 的两种 Remember Me 实现">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">springSecurity的两种rememberMe方式</span>
+                        <span class="hidden-mobile">Spring Security 的两种 Remember Me 实现</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -420,8 +452,8 @@ ALLOW-FROM：这种不支持配置需要AllowFromStrategy类处理
                   <article class="post-next col-6">
                     
                     
-                      <a href="/327144437.html" title="SpringSecurityConf配置">
-                        <span class="hidden-mobile">SpringSecurityConf配置</span>
+                      <a href="/327144437.html" title="Spring Security 配置类笔记">
+                        <span class="hidden-mobile">Spring Security 配置类笔记</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

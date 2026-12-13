@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3460644164.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="​	启动netty报如下异常，工具异常提示能确定重复使用Handler导致的，但我检查了代码不知道是哪里重复使用的。 12345678910111213141516171819202122io.netty.channel.ChannelPipelineException: com.hcy.FrpsHandler is not a @Sharable handler, so can&#x27;t b">
+    <meta name="description" content="异常提示 Handler 没有标记为可共享，但代码里看不出哪里复用了实例，顺着初始化过程查找原因。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="netty遇到的一个bug">
+<meta property="og:title" content="Netty 启动报错：重复使用非共享 Handler">
 <meta property="og:url" content="https://www.zshell.top/3460644164.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="​	启动netty报如下异常，工具异常提示能确定重复使用Handler导致的，但我检查了代码不知道是哪里重复使用的。 12345678910111213141516171819202122io.netty.channel.ChannelPipelineException: com.hcy.FrpsHandler is not a @Sharable handler, so can&#x27;t b">
+<meta property="og:description" content="异常提示 Handler 没有标记为可共享，但代码里看不出哪里复用了实例，顺着初始化过程查找原因。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-18T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-02-18T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="netty">
-<meta property="article:tag" content="遇到的问题">
+<meta property="article:tag" content="问题排查">
+<meta property="article:tag" content="Netty">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>netty遇到的一个bug - 黄朝雨的个人BLOG</title>
+  <title>Netty 启动报错：重复使用非共享 Handler - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="netty遇到的一个bug"></span>
+            <span id="subtitle" data-typed-text="Netty 启动报错：重复使用非共享 Handler"></span>
           
         </div>
 
@@ -296,15 +298,13 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">netty遇到的一个bug</h1>
+            <h1 id="seo-header">Netty 启动报错：重复使用非共享 Handler</h1>
             
             
               <div class="markdown-body">
                 
                 <p>​	启动netty报如下异常，工具异常提示能确定重复使用Handler导致的，但我检查了代码不知道是哪里重复使用的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs java">io.netty.channel.ChannelPipelineException: com.hcy.FrpsHandler is not a <span class="hljs-meta">@Sharable</span> handler, so can<span class="hljs-string">&#x27;t be added or removed multiple times.</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.checkMultiplicity(DefaultChannelPipeline.java:600)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.addLast(DefaultChannelPipeline.java:202)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.addLast(DefaultChannelPipeline.java:381)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.addLast(DefaultChannelPipeline.java:370)</span><br><span class="hljs-string">	at io.netty.bootstrap.ServerBootstrap$ServerBootstrapAcceptor.channelRead(ServerBootstrap.java:203)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:377)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:363)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1410)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:377)</span><br><span class="hljs-string">	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:363)</span><br><span class="hljs-string">	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:919)</span><br><span class="hljs-string">	at io.netty.channel.nio.AbstractNioMessageChannel$NioMessageUnsafe.read(AbstractNioMessageChannel.java:93)</span><br><span class="hljs-string">	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:714)</span><br><span class="hljs-string">	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:650)</span><br><span class="hljs-string">	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:576)</span><br><span class="hljs-string">	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:493)</span><br><span class="hljs-string">	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:989)</span><br><span class="hljs-string">	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)</span><br><span class="hljs-string">	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)</span><br><span class="hljs-string">	at java.lang.Thread.run(Thread.java:748)</span><br></code></pre></td></tr></table></figure>
-
-
 
 <p>此bug引发的原因是因为，我在创建<code>ServerBootstrap</code>时，传入<code>childHandler</code>时，因为比较简单所以直接new出来的<code>Handler</code>，没有使用<code>ChannelInitializer</code>。</p>
 <p>而直接new的<code>Handler</code>会存储在<code>ServerBootstrap</code>中，每个连接都使用相同的<code>Handler</code>，而我的<code>Handler</code>是不允许共享的才导致的错误。</p>
@@ -317,13 +317,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/" class="category-chain-item">Netty</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/netty/" class="print-no-link">#netty</a>
+        <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/" class="print-no-link">#问题排查</a>
       
-        <a href="/tags/%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/" class="print-no-link">#遇到的问题</a>
+        <a href="/tags/Netty/" class="print-no-link">#Netty</a>
       
     </div>
   
@@ -335,7 +363,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>netty遇到的一个bug</div>
+      <div>Netty 启动报错：重复使用非共享 Handler</div>
       <div>https://www.zshell.top/3460644164.html</div>
     </div>
     <div class="license-meta">
@@ -351,11 +379,6 @@
           <div>2020年2月19日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -385,9 +408,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2543870335.html" title="netty监听本地端口引发的问题">
+                      <a href="/2543870335.html" title="Netty 本地测试正常，上云后却无法访问">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">netty监听本地端口引发的问题</span>
+                        <span class="hidden-mobile">Netty 本地测试正常，上云后却无法访问</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -395,8 +418,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3399176269.html" title="springboot Maven打包">
-                        <span class="hidden-mobile">springboot Maven打包</span>
+                      <a href="/3399176269.html" title="Maven 打包 Spring Boot 项目时丢失依赖">
+                        <span class="hidden-mobile">Maven 打包 Spring Boot 项目时丢失依赖</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

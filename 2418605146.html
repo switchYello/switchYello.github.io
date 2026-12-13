@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2418605146.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="让网站支持markdown 语法，让代码高亮 需要引入的文件和作用   文件 作用    shoudowm.js 将markdown文本转成html   github-markdown.min.css 将转成html格式的文章美化   highlight.pack.js 将转成html格式的文本中的代码进行分析语言，转格式   highlight.css 美化文章中的代码段   用法假设文章是通过">
+    <meta name="description" content="从 Markdown 文本到带语法高亮的代码块，记录网页端的渲染过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="让网站支持markdown 语法，让代码高亮">
+<meta property="og:title" content="在网页中渲染 Markdown 并高亮代码">
 <meta property="og:url" content="https://www.zshell.top/2418605146.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="让网站支持markdown 语法，让代码高亮 需要引入的文件和作用   文件 作用    shoudowm.js 将markdown文本转成html   github-markdown.min.css 将转成html格式的文章美化   highlight.pack.js 将转成html格式的文本中的代码进行分析语言，转格式   highlight.css 美化文章中的代码段   用法假设文章是通过">
+<meta property="og:description" content="从 Markdown 文本到带语法高亮的代码块，记录网页端的渲染过程。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-05-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-05-30T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="markdown">
+<meta property="article:tag" content="Markdown">
+<meta property="article:tag" content="代码高亮">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>让网站支持markdown 语法，让代码高亮 - 黄朝雨的个人BLOG</title>
+  <title>在网页中渲染 Markdown 并高亮代码 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="让网站支持markdown 语法，让代码高亮"></span>
+            <span id="subtitle" data-typed-text="在网页中渲染 Markdown 并高亮代码"></span>
           
         </div>
 
@@ -247,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          683 字
+          670 字
         
       </span>
     
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">让网站支持markdown 语法，让代码高亮</h1>
+            <h1 id="seo-header">在网页中渲染 Markdown 并高亮代码</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="让网站支持markdown-语法，让代码高亮"><a href="#让网站支持markdown-语法，让代码高亮" class="headerlink" title="让网站支持markdown 语法，让代码高亮"></a>让网站支持markdown 语法，让代码高亮</h1><hr>
+                <hr>
 <h2 id="需要引入的文件和作用"><a href="#需要引入的文件和作用" class="headerlink" title="需要引入的文件和作用"></a>需要引入的文件和作用</h2><table>
 <thead>
 <tr>
@@ -335,7 +338,6 @@
 </code></pre>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-comment">//因为前面已经引入了 highlight.pack.js 和 highlight.css（这个css可以替换，或者自己修改出喜欢的风格）。</span><br>这里待页面文章插入成功执行<br><br><span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;pre code&#x27;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params">block</span>) &#123;<br>                    hljs.<span class="hljs-title function_">highlightBlock</span>(block);<br>                       &#125;);<br>	<br><span class="hljs-comment">//也就是选择出页面上的‘pre code’ 调用highlightBlock方法，这个方法由highlight 提供，全自动识别代码类型，高亮显示。高亮规则在css中可调节。</span><br><br><br></code></pre></td></tr></table></figure>
 
-
 <h2 id="遇到的问题"><a href="#遇到的问题" class="headerlink" title="遇到的问题"></a>遇到的问题</h2><pre><code class="hljs">由于用的vue axios，动态加载的文章，所以在axios请求回调函数中进行操作。转换markdown文本，插入页面，调用页面高亮方法，一气呵成。
 但是vue插入页面是异步执行的，在运行代码高亮代码时页面上还不存在&#39;pre code&#39;,导致无法将代码高亮显示。
 
@@ -359,11 +361,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">前端开发</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/markdown/" class="print-no-link">#markdown</a>
+        <a href="/tags/Markdown/" class="print-no-link">#Markdown</a>
+      
+        <a href="/tags/%E4%BB%A3%E7%A0%81%E9%AB%98%E4%BA%AE/" class="print-no-link">#代码高亮</a>
       
     </div>
   
@@ -375,7 +400,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>让网站支持markdown 语法，让代码高亮</div>
+      <div>在网页中渲染 Markdown 并高亮代码</div>
       <div>https://www.zshell.top/2418605146.html</div>
     </div>
     <div class="license-meta">
@@ -391,11 +416,6 @@
           <div>2019年5月31日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -425,9 +445,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3302245890.html" title="springboot单元测试 ，spring项目单元测试">
+                      <a href="/3302245890.html" title="Spring Boot 与 Spring 项目的单元测试">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">springboot单元测试 ，spring项目单元测试</span>
+                        <span class="hidden-mobile">Spring Boot 与 Spring 项目的单元测试</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -435,8 +455,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1981756926.html" title="linux 设置开机自启">
-                        <span class="hidden-mobile">linux 设置开机自启</span>
+                      <a href="/1981756926.html" title="Linux 设置开机自启">
+                        <span class="hidden-mobile">Linux 设置开机自启</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2543870335.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="​	昨天用netty写了一个内网穿透工具，服务器用的时阿里云，本地测试没问题后打算放服务器上测试一下，结果就是不能访问。 ​	首先阿里云防火墙端口也打开了，首先怀疑阿里云防火墙配置不能立刻生效，结果等了十几分钟还是不行，然后又换了一台端口本来已经打开了的服务器，结果还是不行。 ​	真是奇怪？能确定第二台服务器的端口是打开了的，也能确定程序在本地跑是正常的？？？？？？？？？ ​	最后竟然是因为net">
+    <meta name="description" content="同一段服务端代码在本机能连通，换到云服务器后却不行。最后把排查重点放到了监听地址上。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="netty监听本地端口引发的问题">
+<meta property="og:title" content="Netty 本地测试正常，上云后却无法访问">
 <meta property="og:url" content="https://www.zshell.top/2543870335.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="​	昨天用netty写了一个内网穿透工具，服务器用的时阿里云，本地测试没问题后打算放服务器上测试一下，结果就是不能访问。 ​	首先阿里云防火墙端口也打开了，首先怀疑阿里云防火墙配置不能立刻生效，结果等了十几分钟还是不行，然后又换了一台端口本来已经打开了的服务器，结果还是不行。 ​	真是奇怪？能确定第二台服务器的端口是打开了的，也能确定程序在本地跑是正常的？？？？？？？？？ ​	最后竟然是因为net">
+<meta property="og:description" content="同一段服务端代码在本机能连通，换到云服务器后却不行。最后把排查重点放到了监听地址上。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-18T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-02-18T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="netty">
-<meta property="article:tag" content="遇到的问题">
+<meta property="article:tag" content="问题排查">
+<meta property="article:tag" content="Netty">
+<meta property="article:tag" content="网络配置">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>netty监听本地端口引发的问题 - 黄朝雨的个人BLOG</title>
+  <title>Netty 本地测试正常，上云后却无法访问 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="netty监听本地端口引发的问题"></span>
+            <span id="subtitle" data-typed-text="Netty 本地测试正常，上云后却无法访问"></span>
           
         </div>
 
@@ -296,7 +299,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">netty监听本地端口引发的问题</h1>
+            <h1 id="seo-header">Netty 本地测试正常，上云后却无法访问</h1>
             
             
               <div class="markdown-body">
@@ -314,13 +317,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/" class="category-chain-item">Netty</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/netty/" class="print-no-link">#netty</a>
+        <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/" class="print-no-link">#问题排查</a>
       
-        <a href="/tags/%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/" class="print-no-link">#遇到的问题</a>
+        <a href="/tags/Netty/" class="print-no-link">#Netty</a>
+      
+        <a href="/tags/%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/" class="print-no-link">#网络配置</a>
       
     </div>
   
@@ -332,7 +365,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>netty监听本地端口引发的问题</div>
+      <div>Netty 本地测试正常，上云后却无法访问</div>
       <div>https://www.zshell.top/2543870335.html</div>
     </div>
     <div class="license-meta">
@@ -348,11 +381,6 @@
           <div>2020年2月19日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -382,9 +410,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1072269388.html" title="h2数据库初探">
+                      <a href="/1072269388.html" title="初探 H2 数据库">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">h2数据库初探</span>
+                        <span class="hidden-mobile">初探 H2 数据库</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -392,8 +420,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3460644164.html" title="netty遇到的一个bug">
-                        <span class="hidden-mobile">netty遇到的一个bug</span>
+                      <a href="/3460644164.html" title="Netty 启动报错：重复使用非共享 Handler">
+                        <span class="hidden-mobile">Netty 启动报错：重复使用非共享 Handler</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

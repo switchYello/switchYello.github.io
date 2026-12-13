@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2860358226.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="thymeleaf 自定义表达式,静态方法1.模板内置了一些方法，比如格式化时间的$&#123;#dates.format(article.date,&#39;yyyy-MM-dd HH:mm&#39;)&#125;  但有时候不满足我们的需求，需要自定义方法。 2.需求，遍历list，拼接list中对象的某个字段，以逗号分隔如： List&lt;People&gt; list &#x3D; new Arr">
+    <meta name="description" content="在模板中使用自定义表达式，并从页面调用 Java 静态方法。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="thymeleaf 自定义表达式,静态方法">
+<meta property="og:title" content="Thymeleaf 自定义表达式与静态方法调用">
 <meta property="og:url" content="https://www.zshell.top/2860358226.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="thymeleaf 自定义表达式,静态方法1.模板内置了一些方法，比如格式化时间的$&#123;#dates.format(article.date,&#39;yyyy-MM-dd HH:mm&#39;)&#125;  但有时候不满足我们的需求，需要自定义方法。 2.需求，遍历list，拼接list中对象的某个字段，以逗号分隔如： List&lt;People&gt; list &#x3D; new Arr">
+<meta property="og:description" content="在模板中使用自定义表达式，并从页面调用 Java 静态方法。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-07-23T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-07-23T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="java">
+<meta property="article:tag" content="Java">
+<meta property="article:tag" content="Thymeleaf">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>thymeleaf 自定义表达式,静态方法 - 黄朝雨的个人BLOG</title>
+  <title>Thymeleaf 自定义表达式与静态方法调用 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="thymeleaf 自定义表达式,静态方法"></span>
+            <span id="subtitle" data-typed-text="Thymeleaf 自定义表达式与静态方法调用"></span>
           
         </div>
 
@@ -247,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          500 字
+          489 字
         
       </span>
     
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">thymeleaf 自定义表达式,静态方法</h1>
+            <h1 id="seo-header">Thymeleaf 自定义表达式与静态方法调用</h1>
             
             
               <div class="markdown-body">
                 
-                <h2 id="thymeleaf-自定义表达式-静态方法"><a href="#thymeleaf-自定义表达式-静态方法" class="headerlink" title="thymeleaf 自定义表达式,静态方法"></a>thymeleaf 自定义表达式,静态方法</h2><h3 id="1-模板内置了一些方法，比如格式化时间的"><a href="#1-模板内置了一些方法，比如格式化时间的" class="headerlink" title="1.模板内置了一些方法，比如格式化时间的"></a>1.模板内置了一些方法，比如格式化时间的</h3><pre><code class="hljs">$&#123;#dates.format(article.date,&#39;yyyy-MM-dd HH:mm&#39;)&#125;
+                <h3 id="1-模板内置了一些方法，比如格式化时间的"><a href="#1-模板内置了一些方法，比如格式化时间的" class="headerlink" title="1.模板内置了一些方法，比如格式化时间的"></a>1.模板内置了一些方法，比如格式化时间的</h3><pre><code class="hljs">$&#123;#dates.format(article.date,&#39;yyyy-MM-dd HH:mm&#39;)&#125;
 </code></pre>
 <p>但有时候不满足我们的需求，需要自定义方法。</p>
 <h3 id="2-需求，遍历list，拼接list中对象的某个字段，以逗号分隔"><a href="#2-需求，遍历list，拼接list中对象的某个字段，以逗号分隔" class="headerlink" title="2.需求，遍历list，拼接list中对象的某个字段，以逗号分隔"></a>2.需求，遍历list，拼接list中对象的某个字段，以逗号分隔</h3><pre><code class="hljs">如：
@@ -315,14 +318,9 @@ list.add(new People(4,&quot;小张&quot;));
 </code></pre>
 <h3 id="3-解决方法"><a href="#3-解决方法" class="headerlink" title="3.解决方法"></a>3.解决方法</h3><h4 id="3-1-写静态方法"><a href="#3-1-写静态方法" class="headerlink" title="3.1 写静态方法"></a>3.1 写静态方法</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-comment">/*遍历集合，找到name对应的字段，并用 separator 拼接成字符串*/</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">IString</span> &#123;<br><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">joinObjects</span><span class="hljs-params">(List&lt;Object&gt; list, String name, String separator)</span> &#123;<br>		<span class="hljs-type">List</span>&lt;String&gt; <span class="hljs-variable">tempList</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(list.size());<br>		<span class="hljs-keyword">for</span> (Object o : list) &#123;<br>			<span class="hljs-keyword">try</span> &#123;<br>				<span class="hljs-type">String</span> <span class="hljs-variable">property</span> <span class="hljs-operator">=</span> BeanUtils.getSimpleProperty(o, name);<br>				<span class="hljs-keyword">if</span> (StringUtils.isNotBlank(property)) &#123;<br>					tempList.add(property);<br>				&#125;<br>			&#125; <span class="hljs-keyword">catch</span> (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) &#123;<br>				e.printStackTrace();<br>			&#125;<br>		&#125;<br>		<span class="hljs-keyword">return</span> StringUtils.join(tempList.iterator(), separator);<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <h4 id="3-2-写一个表达式配置工厂，这个类对于多个表达式可以通用"><a href="#3-2-写一个表达式配置工厂，这个类对于多个表达式可以通用" class="headerlink" title="3.2 写一个表达式配置工厂，这个类对于多个表达式可以通用"></a>3.2 写一个表达式配置工厂，这个类对于多个表达式可以通用</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">IExpressionFactory</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">IExpressionObjectFactory</span> &#123;<br><br>	<span class="hljs-comment">//缓存下</span><br>	<span class="hljs-keyword">private</span> Map&lt;String, Object&gt; map;<br><br>	<span class="hljs-type">public</span> <span class="hljs-title function_">IExpressionFactory</span><span class="hljs-params">(Map&lt;String, Object&gt; map)</span> &#123;<br>		<span class="hljs-built_in">this</span>.map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;(map);<br>	&#125;<br><br>	<span class="hljs-comment">/*获取表达式名字set集合*/</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Set</span>&lt;String&gt; <span class="hljs-title function_">getAllExpressionObjectNames</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-keyword">return</span> map.keySet();<br>	&#125;<br>	<span class="hljs-comment">/*根据表达式名字获取表达式对象*/</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">Object</span> <span class="hljs-title function_">buildObject</span><span class="hljs-params">(IExpressionContext context, String expressionObjectName)</span> &#123;<br>		<span class="hljs-keyword">return</span> map.get(expressionObjectName);<br>	&#125;<br>	<span class="hljs-comment">//是否允许缓存</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">isCacheable</span><span class="hljs-params">(String expressionObjectName)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>	&#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
 
-
-
 <h4 id="3-3-将上面的表达式工厂配置到springboot中"><a href="#3-3-将上面的表达式工厂配置到springboot中" class="headerlink" title="3.3 将上面的表达式工厂配置到springboot中"></a>3.3 将上面的表达式工厂配置到springboot中</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-meta">@Component</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">IExpressionFactoryDialect</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">AbstractDialect</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">IExpressionObjectDialect</span> &#123;<br><br>	<span class="hljs-comment">//表达式配置工厂</span><br>	<span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> IExpressionObjectFactory iExpressionFactory;<br><br>	<span class="hljs-type">public</span> <span class="hljs-title function_">IExpressionFactoryDialect</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-built_in">super</span>(<span class="hljs-string">&quot;hcyExpression&quot;</span>);<br>		<span class="hljs-comment">//map中可以多个</span><br>		<span class="hljs-type">Map</span>&lt;String, Object&gt; <span class="hljs-variable">map</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();<br><br>		<span class="hljs-comment">//配置我们刚才写的工具类，key为页面上引用的名字</span><br>		map.put(<span class="hljs-string">&quot;iStrings&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">IString</span>());<br>		iExpressionFactory = <span class="hljs-keyword">new</span> <span class="hljs-title class_">IExpressionFactory</span>(map);<br>	&#125;<br><br>	<span class="hljs-comment">/*返回工厂*/</span><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">public</span> <span class="hljs-type">IExpressionObjectFactory</span> <span class="hljs-title function_">getExpressionObjectFactory</span><span class="hljs-params">()</span> &#123;<br>		<span class="hljs-keyword">return</span> iExpressionFactory;<br>	&#125;<br><br>&#125;<br><br></code></pre></td></tr></table></figure>
-
 
 <h4 id="3-4-使用"><a href="#3-4-使用" class="headerlink" title="3.4 使用"></a>3.4 使用</h4><pre><code class="hljs">$&#123;#iStrings.joinObjects(articles,&#39;title&#39;,&#39;,&#39;) &#125;
 
@@ -336,11 +334,41 @@ list.add(new People(4,&quot;小张&quot;));
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/java/" class="print-no-link">#java</a>
+        <a href="/tags/Java/" class="print-no-link">#Java</a>
+      
+        <a href="/tags/Thymeleaf/" class="print-no-link">#Thymeleaf</a>
       
     </div>
   
@@ -352,7 +380,7 @@ list.add(new People(4,&quot;小张&quot;));
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>thymeleaf 自定义表达式,静态方法</div>
+      <div>Thymeleaf 自定义表达式与静态方法调用</div>
       <div>https://www.zshell.top/2860358226.html</div>
     </div>
     <div class="license-meta">
@@ -368,11 +396,6 @@ list.add(new People(4,&quot;小张&quot;));
           <div>2019年7月24日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -402,9 +425,9 @@ list.add(new People(4,&quot;小张&quot;));
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3441268053.html" title="mybatis 找不到statement">
+                      <a href="/3441268053.html" title="MyBatis 找不到映射语句的排查记录">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">mybatis 找不到statement</span>
+                        <span class="hidden-mobile">MyBatis 找不到映射语句的排查记录</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -412,8 +435,8 @@ list.add(new People(4,&quot;小张&quot;));
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3472592907.html" title="servlet-mapping 路径配置 斜杠、斜杠星区别">
-                        <span class="hidden-mobile">servlet-mapping 路径配置 斜杠、斜杠星区别</span>
+                      <a href="/3472592907.html" title="Servlet 路径映射：/ 和 /* 有什么区别？">
+                        <span class="hidden-mobile">Servlet 路径映射：/ 和 /* 有什么区别？</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

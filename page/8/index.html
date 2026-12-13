@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/page/8/"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -211,7 +213,7 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/home-bg.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.2)">
       <div class="banner-text text-center fade-in-up">
@@ -256,14 +258,14 @@
       <h2 class="index-header">
         
         <a href="/2553918943.html" target="_blank">
-          maven生命周期和常用插件
+          Maven 生命周期与常用插件
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2553918943.html" target="_blank">
         <div>
-          maven生命周期和常用插件​	 本文讲解下maven的生命周期和常用插件。 maven的生命周期共分为下面三个部分，每个部分由多个步骤组成。1. 清理部分   步骤 描述    pre-clean 在实际项目清理之前执行所需的过程   clean 删除以前的版本生成的所有文件   post-clean 执行完成项目清理所需的过程   2. 编译部分   步骤 描述    validate 验证项
+          把构建阶段与插件目标对应起来，理解执行一条 Maven 命令时有哪些任务参与。
         </div>
       </a>
 
@@ -277,13 +279,34 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/maven/">#maven</a>
+              <a href="/tags/Maven/">#Maven</a>
             
-              <a href="/tags/maven%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">#maven生命周期</a>
+              <a href="/tags/%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7/">#构建工具</a>
             
           </div>
         
@@ -298,14 +321,14 @@
       <h2 class="index-header">
         
         <a href="/4256921896.html" target="_blank">
-          springSecurity认证管理器
+          Spring Security 认证管理器的工作流程
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/4256921896.html" target="_blank">
         <div>
-          springSecurity认证管理器​	 ​		SpringSecurity负责验证用户身份需要用到认证管理器（AuthenticationManager）。 认证管理器的接口很简单，只有一个方法，将用户名密码传入此认证器，如果不报错则为认证通过。 1234public interface AuthenticationManager &#123;	Authentication authentic
+          梳理 AuthenticationManager 和认证提供者之间的职责分工与调用关系。
         </div>
       </a>
 
@@ -319,15 +342,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/" class="category-chain-item">Spring Security</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/">#源码分析</a>
             
-              <a href="/tags/springSecurity/">#springSecurity</a>
+              <a href="/tags/Spring-Security/">#Spring Security</a>
             
-              <a href="/tags/AuthenticationManager/">#AuthenticationManager</a>
+              <a href="/tags/%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81/">#身份认证</a>
             
           </div>
         
@@ -342,14 +393,14 @@
       <h2 class="index-header">
         
         <a href="/1889842632.html" target="_blank">
-          springSecurity限制多用户登录
+          Spring Security 限制同一账号的并发登录
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1889842632.html" target="_blank">
         <div>
-          springSecurity限制多用户登录​	 ​		限制用户多次登录的原理就是，每次用户登录时，将用户的sessionId存储起来，下次在登录时检查已经存在的sessionId列表里此用户登陆了几次，就能据此做处理了。 ​		最简单的就像这样设置，这样做以后后面登录的会将前面最近未使用的session挤掉。 1http.sessionManagement().maximumSessions(1)
+          记录同一用户在多处登录时的会话管理需求，以及项目中的并发会话配置。
         </div>
       </a>
 
@@ -363,15 +414,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/" class="category-chain-item">Spring Security</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/Spring-Security/">#Spring Security</a>
             
-              <a href="/tags/springSecurity/">#springSecurity</a>
-            
-              <a href="/tags/AuthenticationManager/">#AuthenticationManager</a>
+              <a href="/tags/%E4%BC%9A%E8%AF%9D%E7%AE%A1%E7%90%86/">#会话管理</a>
             
           </div>
         
@@ -386,14 +463,14 @@
       <h2 class="index-header">
         
         <a href="/218147151.html" target="_blank">
-          springSecurity 退出登录
+          Spring Security 退出登录流程
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/218147151.html" target="_blank">
         <div>
-          springSecurity 退出登录​	 ​		这个filter比较简单，它要做的事情就是拦截退出登录的请求，执行退出逻辑，执行退出完成逻辑。 1234567891011121314151617181920212223public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)		throws I
+          从退出请求进入过滤器开始，追踪 LogoutFilter 如何完成后续处理。
         </div>
       </a>
 
@@ -407,15 +484,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/" class="category-chain-item">Spring Security</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/Spring-Security/">#Spring Security</a>
             
-              <a href="/tags/springSecurity/">#springSecurity</a>
-            
-              <a href="/tags/logoutFilter/">#logoutFilter</a>
+              <a href="/tags/%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81/">#身份认证</a>
             
           </div>
         
@@ -430,14 +533,14 @@
       <h2 class="index-header">
         
         <a href="/1516389516.html" target="_blank">
-          springSecurity 防止csrf攻击
+          Spring Security 中的 CSRF 防护
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1516389516.html" target="_blank">
         <div>
-          springSecurity 防止csrf攻击​	 ​		启用csrf filter。 123456public class WebSecurityConfig extends WebSecurityConfigurerAdapter &#123;    @Override    protected void configure(HttpSecurity http) throws Exceptio
+          整理 Spring Security 对跨站请求伪造的防护配置及其对表单提交的影响。
         </div>
       </a>
 
@@ -451,15 +554,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/" class="category-chain-item">Spring Security</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/Spring-Security/">#Spring Security</a>
             
-              <a href="/tags/springSecurity/">#springSecurity</a>
-            
-              <a href="/tags/csrf/">#csrf</a>
+              <a href="/tags/CSRF/">#CSRF</a>
             
           </div>
         
@@ -474,14 +603,14 @@
       <h2 class="index-header">
         
         <a href="/3799814089.html" target="_blank">
-          maven utf8控制台下乱码
+          Maven 在 Git Bash 的 UTF-8 控制台中输出乱码
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3799814089.html" target="_blank">
         <div>
-          maven命令 GitBash控制台下乱码​	添加环境变量 键 MAVEN_OPTS 值 -Dfile.encoding&#x3D;UTF-8 ​	重启GItBash，再试。
+          排查 Maven 命令的中文输出，区分构建过程与终端显示使用的字符编码。
         </div>
       </a>
 
@@ -495,53 +624,36 @@
           </div>
         
         
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
             
-              <a href="/tags/maven/">#maven</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
 
-  <div class="row mx-auto index-card">
+<span class="category-chains">
+  
+  
     
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
     
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2412438885.html" target="_blank">
-          logback输出彩色日志，每个请求一种颜色
-        </a>
-      </h2>
+  
+</span>
 
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2412438885.html" target="_blank">
-        <div>
-          logback输出彩色日志，每个请求一种颜色，提高工作效率 TOC{:toc}​	 Java项目，日志使用的时slf4j + logback，在服务器上查看日志时，都是黑白的，想要在服务器上输出的日志是彩色的，可以大大提高查看效率。  ​	配合slf4j的MDC功能可以实现，可以实现一个请求链输出同一种颜色。 输出颜色的基本原理​	linux是自带ANSI功能是支持彩色日志的，可以这样测试下,下面
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2020-06-28 00:00" pubdate>
-              2020-06-28
-            </time>
           </div>
-        
         
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/slf4j/">#slf4j</a>
+              <a href="/tags/Maven/">#Maven</a>
             
-              <a href="/tags/logback/">#logback</a>
+              <a href="/tags/%E5%AD%97%E7%AC%A6%E7%BC%96%E7%A0%81/">#字符编码</a>
+            
+              <a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">#命令行</a>
             
           </div>
         
@@ -556,14 +668,14 @@
       <h2 class="index-header">
         
         <a href="/806832644.html" target="_blank">
-          git rebase使用场景
+          Git rebase 的使用场景
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/806832644.html" target="_blank">
         <div>
-          git rebase使用场景 TOC{:toc}  场景1，多用户对同一远程仓库进行提交A，B同时从仓库pull下来代码，此时两人代码是一样的。 ​	首先是A，进行了修改 123//修改文件a.txtgit add a.txtgit commit -m &quot;修复bug1&quot;  ​	此时A的log是： ![image-20200629144439490](&#x2F;img&#x2F
+          用提交历史截图对比变基前后的分支关系，说明什么时候适合整理本地提交。
         </div>
       </a>
 
@@ -577,13 +689,104 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/git/">#git</a>
+              <a href="/tags/Git/">#Git</a>
             
-              <a href="/tags/git-rebase/">#git rebase</a>
+              <a href="/tags/%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86/">#分支管理</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2412438885.html" target="_blank">
+          用 Logback 给不同请求的日志着色
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2412438885.html" target="_blank">
+        <div>
+          并发请求的日志混在一起不易阅读，尝试用不同颜色区分同一次请求的输出。
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2020-06-28 00:00" pubdate>
+              2020-06-28
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E6%97%A5%E5%BF%97/">#日志</a>
+            
+              <a href="/tags/Logback/">#Logback</a>
             
           </div>
         
@@ -598,14 +801,14 @@
       <h2 class="index-header">
         
         <a href="/1579615193.html" target="_blank">
-          springmvc异常处理
+          Spring MVC 全局异常处理原理
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1579615193.html" target="_blank">
         <div>
-          Springmvc全局异常处理,实现原理​	Springmvc的异常处理是由下面这个接口提供的，只有一个方法，用来处理异常。称之为异常处理器。 1234567public interface HandlerExceptionResolver &#123;	ModelAndView resolveException(			HttpServletRequest request, HttpServlet
+          从控制器抛出异常开始，看 Spring MVC 如何选择对应的异常处理方法。
         </div>
       </a>
 
@@ -619,13 +822,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/java/">#java</a>
+              <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/">#源码分析</a>
             
-              <a href="/tags/%E5%85%A8%E5%B1%80%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86/">#全局异常处理</a>
+              <a href="/tags/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86/">#异常处理</a>
+            
+              <a href="/tags/Spring-MVC/">#Spring MVC</a>
             
           </div>
         
@@ -640,14 +873,14 @@
       <h2 class="index-header">
         
         <a href="/3145821321.html" target="_blank">
-          java web请求乱码问题
+          Java Web 请求参数乱码排查
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3145821321.html" target="_blank">
         <div>
-          java web请求乱码问题1.get请求路径参数内的中文发起请求 /test?name=黄		1.因为有汉字，浏览器会将其编码为Url编码，使用哪种字符集浏览器决定，但是多数应该都是utf-8		2.tomcat解析此处的参数为name=%E9%BB%84的形式		3.代码调用request.getParameterMap() 此时会进行Url解码		4.tomcat将name=%E9%BB%8
+          按请求方式梳理参数的编码和解码过程，定位中文在哪个环节变成了乱码。
         </div>
       </a>
 
@@ -661,13 +894,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/java/">#java</a>
+              <a href="/tags/Java/">#Java</a>
             
-              <a href="/tags/%E4%B9%B1%E7%A0%81%E9%97%AE%E9%A2%98/">#乱码问题</a>
+              <a href="/tags/HTTP/">#HTTP</a>
+            
+              <a href="/tags/%E5%AD%97%E7%AC%A6%E7%BC%96%E7%A0%81/">#字符编码</a>
             
           </div>
         

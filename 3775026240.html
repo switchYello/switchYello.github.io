@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3775026240.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="TOC{:toc}​        我以前写过一个使用DefaultServlet实现下载的博客springboot 添加defaultServlet实现更好的文件下载功能 ,这篇文章是对这类问题的多种解法讲解。  目的​         将图片存储在f:\\test文件夹或其子文件夹下，实现访问http:&#x2F;&#x2F;localhost&#x2F;static&#x2F;1.jpg网页上展示图片，访问http:&#x2F;&#x2F;loca">
+    <meta name="description" content="对比静态资源映射与 DefaultServlet 等处理方式，看看文件请求可以交给谁。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SpringBoot访问静态文件的几种方法">
+<meta property="og:title" content="Spring Boot 访问静态文件的几种方式">
 <meta property="og:url" content="https://www.zshell.top/3775026240.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="TOC{:toc}​        我以前写过一个使用DefaultServlet实现下载的博客springboot 添加defaultServlet实现更好的文件下载功能 ,这篇文章是对这类问题的多种解法讲解。  目的​         将图片存储在f:\\test文件夹或其子文件夹下，实现访问http:&#x2F;&#x2F;localhost&#x2F;static&#x2F;1.jpg网页上展示图片，访问http:&#x2F;&#x2F;loca">
+<meta property="og:description" content="对比静态资源映射与 DefaultServlet 等处理方式，看看文件请求可以交给谁。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-04-09T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-04-09T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="java">
-<meta property="article:tag" content="defaultServlet">
+<meta property="article:tag" content="Spring Boot">
+<meta property="article:tag" content="Servlet">
+<meta property="article:tag" content="静态资源">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>SpringBoot访问静态文件的几种方法 - 黄朝雨的个人BLOG</title>
+  <title>Spring Boot 访问静态文件的几种方式 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="SpringBoot访问静态文件的几种方法"></span>
+            <span id="subtitle" data-typed-text="Spring Boot 访问静态文件的几种方式"></span>
           
         </div>
 
@@ -297,37 +299,29 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">SpringBoot访问静态文件的几种方法</h1>
+            <h1 id="seo-header">Spring Boot 访问静态文件的几种方式</h1>
             
             
               <div class="markdown-body">
                 
-                <ul>
-<li>TOC<br>{:toc}<br>​        我以前写过一个使用<code>DefaultServlet</code>实现下载的博客<a target="_blank" rel="noopener" href="https://www.huangchaoyu.com/2019/10/15/springboot-%E6%B7%BB%E5%8A%A0defaultServlet%E5%AE%9E%E7%8E%B0%E6%9B%B4%E5%A5%BD%E7%9A%84%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD%E5%8A%9F%E8%83%BD/">springboot 添加defaultServlet实现更好的文件下载功能</a> ,这篇文章是对这类问题的多种解法讲解。</li>
-</ul>
-<h1 id="目的"><a href="#目的" class="headerlink" title="目的"></a>目的</h1><p>​         将图片存储在<code>f:\\test</code>文件夹或其子文件夹下，实现访问<code>http://localhost/static/1.jpg</code>网页上展示图片，访问<code>http://localhost/download/1.jpg</code>浏览器下载图片。</p>
-<h1 id="方法1"><a href="#方法1" class="headerlink" title="方法1"></a>方法1</h1><p>​        请参考这篇文章的实现， <a target="_blank" rel="noopener" href="https://www.huangchaoyu.com/2019/10/15/springboot-%E6%B7%BB%E5%8A%A0defaultServlet%E5%AE%9E%E7%8E%B0%E6%9B%B4%E5%A5%BD%E7%9A%84%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD%E5%8A%9F%E8%83%BD/">springboot 添加defaultServlet实现更好的文件下载功能</a>，原理是配置一个<code>DefaultServlet</code>来处理所有静态资源请求。</p>
-<p>​       </p>
-<h1 id="方法2"><a href="#方法2" class="headerlink" title="方法2"></a>方法2</h1><p>​    原理使用<code>Controller</code>拦截掉静态资源的请求，转发到<code>DefaultServlet</code>。</p>
+                <p>​        我以前写过一个使用<code>DefaultServlet</code>实现下载的博客<a href="/2261257528.html">springboot 添加defaultServlet实现更好的文件下载功能</a> ,这篇文章是对这类问题的多种解法讲解。</p>
+<h2 id="目的"><a href="#目的" class="headerlink" title="目的"></a>目的</h2><p>​         将图片存储在<code>f:\\test</code>文件夹或其子文件夹下，实现访问<code>http://localhost/static/1.jpg</code>网页上展示图片，访问<code>http://localhost/download/1.jpg</code>浏览器下载图片。</p>
+<h2 id="方法1"><a href="#方法1" class="headerlink" title="方法1"></a>方法1</h2><p>​        请参考这篇文章的实现， <a href="/2261257528.html">springboot 添加defaultServlet实现更好的文件下载功能</a>，原理是配置一个<code>DefaultServlet</code>来处理所有静态资源请求。</p>
+<h2 id="方法2"><a href="#方法2" class="headerlink" title="方法2"></a>方法2</h2><p>​    原理使用<code>Controller</code>拦截掉静态资源的请求，转发到<code>DefaultServlet</code>。</p>
 <p>​    配置<code>Controller如下</code>，使用<code>RequestMapping</code>分开配置，处理下载的<code>/download/**</code> 和处理展示的 <code>/static/**</code> 分开。</p>
 <p>​    他们俩的唯一区别是，<code>/download/**</code> 手动设置了响应头，在此设置的<code>content-type</code>,后面就不会被设置了，否则会根据资源类型自适应<code>content-type</code>。</p>
 <p>​    调用<code>ServletContext</code>的<code>Dispatcher</code>做转发。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@RestController</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ResourceController</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">ServletContextAware</span> &#123;<br>	<br>	<span class="hljs-comment">//拦截资源，设置响应头application/octet-stream，浏览器表现为下载</span><br>    <span class="hljs-meta">@RequestMapping(&quot;/download/**&quot;)</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">download</span><span class="hljs-params">(HttpServletRequest req, HttpServletResponse resp)</span> <span class="hljs-keyword">throws</span> ServletException, IOException &#123;<br>        resp.setContentType(<span class="hljs-string">&quot;application/octet-stream&quot;</span>);<br>        <span class="hljs-type">RequestDispatcher</span> <span class="hljs-variable">rd</span> <span class="hljs-operator">=</span> req.getServletContext().getNamedDispatcher(<span class="hljs-string">&quot;default&quot;</span>);<br>        rd.forward(req, resp);<br>    &#125;<br>	<br>	<span class="hljs-comment">//拦截static/**，不覆盖响应头，根据类型自适应响应头</span><br>    <span class="hljs-meta">@RequestMapping(&quot;/static/**&quot;)</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">staticSource</span><span class="hljs-params">(HttpServletRequest req, HttpServletResponse resp)</span> <span class="hljs-keyword">throws</span> ServletException, IOException &#123;<br>        <span class="hljs-type">RequestDispatcher</span> <span class="hljs-variable">rd</span> <span class="hljs-operator">=</span> req.getServletContext().getNamedDispatcher(<span class="hljs-string">&quot;default&quot;</span>);<br>        rd.forward(req, resp);<br>    &#125;<br><br>    <span class="hljs-comment">//继承ServletContextAware，此方法内配置</span><br>    <span class="hljs-comment">//文件根目录，需要删除的虚拟路径</span><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">setServletContext</span><span class="hljs-params">(ServletContext servletContext)</span> &#123;<br>        <span class="hljs-type">WebResourceRoot</span> <span class="hljs-variable">attribute</span> <span class="hljs-operator">=</span> (WebResourceRoot) servletContext.getAttribute(Globals.RESOURCES_ATTR);<br>        <span class="hljs-type">String</span> <span class="hljs-variable">basePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;F:\\test&quot;</span>;<br><br>        <br>        <span class="hljs-comment">//假设请求连接是 http://localhost/static/abc/123.jpg</span><br>        <span class="hljs-comment">//则实际查找路径是 F:\\test/abc/123.jpg</span><br>        <span class="hljs-comment">//相当于拿path 减去 下面的第二个参数，再拼接在basePath后面</span><br>        attribute.addPreResources(<span class="hljs-keyword">new</span> <span class="hljs-title class_">DirResourceSet</span>(attribute, <span class="hljs-string">&quot;/static&quot;</span>, basePath, <span class="hljs-string">&quot;/&quot;</span>));<br>        attribute.addPreResources(<span class="hljs-keyword">new</span> <span class="hljs-title class_">DirResourceSet</span>(attribute, <span class="hljs-string">&quot;/download&quot;</span>, basePath, <span class="hljs-string">&quot;/&quot;</span>));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>​        上面的做法是在<code>Controller</code>里面拦截请求，再请求转发到<code>DefaultServlet</code>上，这样就不用配置<code>DefaultServlet</code>的<code>ServletMapper</code>了，使用<code>SpringMvc</code>来管理路径问题。</p>
 <p>​        这种方法默认<code>defaultServlet</code>被配置（<code>Tomcat</code>环境下是会被配置的）。</p>
-<h1 id="方法3"><a href="#方法3" class="headerlink" title="方法3"></a>方法3</h1><p>​        本方法使用<code>Spring</code>的实现，即使底层用的不是<code>Tomcat</code>，<code>Spring</code>也能将这种差异屏蔽。</p>
+<h2 id="方法3"><a href="#方法3" class="headerlink" title="方法3"></a>方法3</h2><p>​        本方法使用<code>Spring</code>的实现，即使底层用的不是<code>Tomcat</code>，<code>Spring</code>也能将这种差异屏蔽。</p>
 <p>​        <code>SpringBoot</code>默认会按顺序扫描以下目录的静态资源文件，这是<code>SpringBoot</code>默认配置的，默认拦截路径是<code>/**</code>。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-string">&quot;classpath:/META-INF/resources/&quot;</span>,<br><span class="hljs-string">&quot;classpath:/resources/&quot;</span>,<br><span class="hljs-string">&quot;classpath:/static/&quot;</span>,<br><span class="hljs-string">&quot;classpath:/public/&quot;</span>,<br><span class="hljs-string">&quot;/&quot;</span><br></code></pre></td></tr></table></figure>
-
-
 
 <p>​        写一个类继承<code>WebMvcConfigurationSupport</code>，实现<code>addResourceHandlers</code>方法</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Configuration</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">WebConfig</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">WebMvcConfigurationSupport</span> &#123;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">addResourceHandlers</span><span class="hljs-params">(ResourceHandlerRegistry registry)</span> &#123;<br>        <span class="hljs-comment">//文件写法</span><br>        registry.addResourceHandler(<span class="hljs-string">&quot;/static/**&quot;</span>, <span class="hljs-string">&quot;/download/**&quot;</span>)<br>                .addResourceLocations(<span class="hljs-string">&quot;file:F:/test/&quot;</span>);<br>        <span class="hljs-comment">//classpath 写法</span><br>        registry.addResourceHandler(<span class="hljs-string">&quot;/classpath/**&quot;</span>)<br>                .addResourceLocations(<span class="hljs-string">&quot;classpath:/static/&quot;</span>, <span class="hljs-string">&quot;classpath:/META-INF/resources/&quot;</span>);<br><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<p>​     </p>
 <p>​        <strong>要注意的点：</strong></p>
 <ul>
 <li><p>资源在外部文件夹下的路径写法要以<code>file:</code>开头，以<code>/</code>结尾，如<code>file:D:/test/</code></p>
@@ -363,15 +357,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring-Boot/" class="print-no-link">#Spring Boot</a>
       
-        <a href="/tags/java/" class="print-no-link">#java</a>
+        <a href="/tags/Servlet/" class="print-no-link">#Servlet</a>
       
-        <a href="/tags/defaultServlet/" class="print-no-link">#defaultServlet</a>
+        <a href="/tags/%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90/" class="print-no-link">#静态资源</a>
       
     </div>
   
@@ -383,7 +405,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>SpringBoot访问静态文件的几种方法</div>
+      <div>Spring Boot 访问静态文件的几种方式</div>
       <div>https://www.zshell.top/3775026240.html</div>
     </div>
     <div class="license-meta">
@@ -399,11 +421,6 @@
           <div>2020年4月10日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -433,9 +450,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3931547153.html" title="linux伪随机数程序卡住">
+                      <a href="/3931547153.html" title="Linux 程序卡在随机数生成环节">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">linux伪随机数程序卡住</span>
+                        <span class="hidden-mobile">Linux 程序卡在随机数生成环节</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -443,8 +460,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3883934631.html" title="java rc4加密">
-                        <span class="hidden-mobile">java rc4加密</span>
+                      <a href="/4078226302.html" title="Spring Boot 集成 Swagger 实战">
+                        <span class="hidden-mobile">Spring Boot 集成 Swagger 实战</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

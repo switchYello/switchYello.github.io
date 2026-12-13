@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/185232587.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="​	本来图方便使用gitpage做静态博客，但国内访问速度太慢，并且因为自己也有服务器，打算移动到自己服务器上，然后定时从github上同步代码，自己写博客仍然直接push到github，使用方式不变。 ​	并且这样也可以在DNS上将国内解析到服务器，国外解析到gitpage，这样一方面节省流量，一方面国内国外速度都能得到保障。下面讲具体步骤。 1 安装ruby 更新apt索引  1apt -ge">
+    <meta name="description" content="从 GitHub Pages 转到自己的服务器，记录 Jekyll 环境和博客站点的搭建过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="服务器安装jekyll，搭建自己的博客">
+<meta property="og:title" content="在服务器上用 Jekyll 搭建个人博客">
 <meta property="og:url" content="https://www.zshell.top/185232587.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="​	本来图方便使用gitpage做静态博客，但国内访问速度太慢，并且因为自己也有服务器，打算移动到自己服务器上，然后定时从github上同步代码，自己写博客仍然直接push到github，使用方式不变。 ​	并且这样也可以在DNS上将国内解析到服务器，国外解析到gitpage，这样一方面节省流量，一方面国内国外速度都能得到保障。下面讲具体步骤。 1 安装ruby 更新apt索引  1apt -ge">
+<meta property="og:description" content="从 GitHub Pages 转到自己的服务器，记录 Jekyll 环境和博客站点的搭建过程。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-29T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-02-29T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="jekyll">
+<meta property="article:tag" content="博客搭建">
+<meta property="article:tag" content="Jekyll">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>服务器安装jekyll，搭建自己的博客 - 黄朝雨的个人BLOG</title>
+  <title>在服务器上用 Jekyll 搭建个人博客 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="服务器安装jekyll，搭建自己的博客"></span>
+            <span id="subtitle" data-typed-text="在服务器上用 Jekyll 搭建个人博客"></span>
           
         </div>
 
@@ -295,7 +298,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">服务器安装jekyll，搭建自己的博客</h1>
+            <h1 id="seo-header">在服务器上用 Jekyll 搭建个人博客</h1>
             
             
               <div class="markdown-body">
@@ -307,62 +310,37 @@
 </ul>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">apt -get update<br></code></pre></td></tr></table></figure>
 
-
-
 <ul>
 <li>安装ruby-full</li>
 </ul>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">apt-get install ruby-full<br></code></pre></td></tr></table></figure>
 
-
-
-<h2 id="2-安装jekyll"><a href="#2-安装jekyll" class="headerlink" title="2 安装jekyll"></a>2 安装jekyll</h2><p><a target="_blank" rel="noopener" href="http://jekyllcn.com/docs/installation/">官网安装教程在这里</a></p>
+<h2 id="2-安装jekyll"><a href="#2-安装jekyll" class="headerlink" title="2 安装jekyll"></a>2 安装jekyll</h2><p><a target="_blank" rel="noopener" href="https://jekyllrb.com/docs/installation/">官网安装教程在这里</a></p>
 <ul>
 <li>不看官方教程，其实就是一个命令即可安装</li>
 </ul>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">gem install jekyll<br></code></pre></td></tr></table></figure>
-
-
 
 <h2 id="3-安装-jekyll-paginate"><a href="#3-安装-jekyll-paginate" class="headerlink" title="3 安装 jekyll-paginate"></a>3 安装 jekyll-paginate</h2><ul>
 <li>这是<code>jekyll</code>的插件，没他可能编译会报错</li>
 </ul>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">gem install jekyll-paginate<br></code></pre></td></tr></table></figure>
 
-
-
 <h2 id="4-尝试编译代码"><a href="#4-尝试编译代码" class="headerlink" title="4 尝试编译代码"></a>4 尝试编译代码</h2><p>从本地将代码用ftp上传到服务器上，使用如下命令,查看能否编译成功，是否报错：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">jekyll build<br></code></pre></td></tr></table></figure>
-
-
 
 <h2 id="5-从github拉取代码"><a href="#5-从github拉取代码" class="headerlink" title="5 从github拉取代码"></a>5 从github拉取代码</h2><p>使用https连接而不是，因为我们只pull 不 push。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">git clone https://github.com/switchYello/switchYello.github.io.git<br></code></pre></td></tr></table></figure>
 
-
-
 <h2 id="6-创建自动化脚本"><a href="#6-创建自动化脚本" class="headerlink" title="6 创建自动化脚本"></a>6 创建自动化脚本</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_">#</span><span class="language-bash">!/bin/bash</span><br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_">#</span><span class="language-bash">gitpage 下载到的目录</span><br>gitLocalPath=/home/hcy/switchYellow.github.io<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_">#</span><span class="language-bash">nginx 存储静态资源的目录</span><br>nginxHtmlPath=/home/hcy/nginx/html<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_">#</span><span class="language-bash">拉去代码</span><br>git -C $gitLocalPath pull origin master<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">编译</span><br>`jekyll build --source $gitLocalPath --destination $gitLocalPath/_site/ --trace `<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">拷贝到nginx静态文件下</span><br>cp -R  $gitLocalPath/_site/* $nginxHtmlPath/<br><br><br></code></pre></td></tr></table></figure>
 
-
-
-
-
-<h2 id="7-安装nginx"><a href="#7-安装nginx" class="headerlink" title="7 安装nginx"></a>7 安装nginx</h2><p><a target="_blank" rel="noopener" href="http://blog.dwzs.fun/2019/06/02/ubuntu-18-%E5%AE%89%E8%A3%85nginx/">可以参考这个安装教程</a></p>
+<h2 id="7-安装nginx"><a href="#7-安装nginx" class="headerlink" title="7 安装nginx"></a>7 安装nginx</h2><p><a href="/3507292475.html">可以参考这个安装教程</a></p>
 <p>将放置编译好的页面文件夹配置到nginx下即可，我的是放在<code>/home/hcy/nginx/html</code>下的。</p>
 <h2 id="8-创建定时任务"><a href="#8-创建定时任务" class="headerlink" title="8.创建定时任务"></a>8.创建定时任务</h2><p>每半小时执行一次拉去编译即可</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell">crontab -e<br><br>0,30 * * * * /home/hcy/autoPullBlog.sh &gt;/dev/null 2&gt;&amp;1<br></code></pre></td></tr></table></figure>
 
-
-
-
-
 <h2 id="9-使用docker"><a href="#9-使用docker" class="headerlink" title="9 使用docker"></a>9 使用docker</h2><p>如果不想安装<code>ruby</code>和<code>jekyll</code>可以直接安装<code>docker</code>,拉取<code>jekyll/jekyll</code>镜像，脚本改成。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_">#</span><span class="language-bash">!/bin/bash</span><br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_">#</span><span class="language-bash">gitpage 下载到的目录</span><br>gitLocalPath=/home/hcy/switchYellow.github.io<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_">#</span><span class="language-bash">nginx 存储静态资源的目录</span><br>nginxHtmlPath=/home/hcy/nginx/html<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_">#</span><span class="language-bash">拉去代码</span><br>git -C $gitLocalPath pull origin master<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">编译</span><br>docker run --rm --volume=&quot;$gitLocalPath:/srv/jekyll&quot; jekyll/jekyll jekyll build<br><span class="hljs-meta prompt_"></span><br><span class="hljs-meta prompt_"># </span><span class="language-bash">拷贝到nginx静态文件下</span><br>cp -R  $gitLocalPath/_site/* $nginxHtmlPath/<br><br></code></pre></td></tr></table></figure>
-
-
-
-
-
 
                 
               </div>
@@ -371,11 +349,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%90%9E%E4%BA%8B%E6%83%85/" class="category-chain-item">搞事情</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/jekyll/" class="print-no-link">#jekyll</a>
+        <a href="/tags/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" class="print-no-link">#博客搭建</a>
+      
+        <a href="/tags/Jekyll/" class="print-no-link">#Jekyll</a>
       
     </div>
   
@@ -387,7 +388,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>服务器安装jekyll，搭建自己的博客</div>
+      <div>在服务器上用 Jekyll 搭建个人博客</div>
       <div>https://www.zshell.top/185232587.html</div>
     </div>
     <div class="license-meta">
@@ -403,11 +404,6 @@
           <div>2020年3月1日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -437,9 +433,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2527058159.html" title="给服务器开启bbr">
+                      <a href="/3083647988.html" title="Netty Channel 的自动读取设置">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">给服务器开启bbr</span>
+                        <span class="hidden-mobile">Netty Channel 的自动读取设置</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -447,8 +443,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1072269388.html" title="h2数据库初探">
-                        <span class="hidden-mobile">h2数据库初探</span>
+                      <a href="/2527058159.html" title="在 Linux 服务器上启用 BBR">
+                        <span class="hidden-mobile">在 Linux 服务器上启用 BBR</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

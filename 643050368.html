@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/643050368.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,25 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="​	 上篇讲了，SpringMvc是如何将返回值转成Json的， 默认情况下Springboot是如何配置HandlerAdapter的，如何根据配置文件影响到ObjectMapper的创建的。 下面讲一讲如何做才是最佳实践，如何做能满足需求。 1. 最大限度使用Springboot的自动配置如果我们想最大限度使用Springboot，且想修改接口返回Json格式等，那么我们可以在配置文件中配置常">
+    <meta name="description" content="接着自动配置的分析，讨论项目需要调整 JSON 输出规则时应该在哪里配置。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="springboot配置MappingJackson2HttpMessageConverter最佳实践">
+<meta property="og:title" content="自定义 Spring Boot 的 Jackson 消息转换器">
 <meta property="og:url" content="https://www.zshell.top/643050368.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="​	 上篇讲了，SpringMvc是如何将返回值转成Json的， 默认情况下Springboot是如何配置HandlerAdapter的，如何根据配置文件影响到ObjectMapper的创建的。 下面讲一讲如何做才是最佳实践，如何做能满足需求。 1. 最大限度使用Springboot的自动配置如果我们想最大限度使用Springboot，且想修改接口返回Json格式等，那么我们可以在配置文件中配置常">
+<meta property="og:description" content="接着自动配置的分析，讨论项目需要调整 JSON 输出规则时应该在哪里配置。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-15T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-02-15T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="jackson">
-<meta property="article:tag" content="HttpMessageConverter">
-<meta property="article:tag" content="json">
+<meta property="article:tag" content="Spring Boot">
+<meta property="article:tag" content="JSON">
+<meta property="article:tag" content="Jackson">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>springboot配置MappingJackson2HttpMessageConverter最佳实践 - 黄朝雨的个人BLOG</title>
+  <title>自定义 Spring Boot 的 Jackson 消息转换器 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -221,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="springboot配置MappingJackson2HttpMessageConverter最佳实践"></span>
+            <span id="subtitle" data-typed-text="自定义 Spring Boot 的 Jackson 消息转换器"></span>
           
         </div>
 
@@ -298,44 +299,33 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">springboot配置MappingJackson2HttpMessageConverter最佳实践</h1>
+            <h1 id="seo-header">自定义 Spring Boot 的 Jackson 消息转换器</h1>
             
             
               <div class="markdown-body">
                 
-                <p>​	</p>
-<p>上篇讲了，<code>SpringMvc是如何将返回值转成Json的</code>，</p>
+                <p>上篇讲了，<code>SpringMvc是如何将返回值转成Json的</code>，</p>
 <p>默认情况下<code>Springboot是如何配置HandlerAdapter</code>的，如何根据配置文件影响到<code>ObjectMapper</code>的创建的。</p>
 <p>下面讲一讲如何做才是最佳实践，如何做能满足需求。</p>
 <h2 id="1-最大限度使用Springboot的自动配置"><a href="#1-最大限度使用Springboot的自动配置" class="headerlink" title="1. 最大限度使用Springboot的自动配置"></a>1. 最大限度使用<code>Springboot</code>的自动配置</h2><p>如果我们想最大限度使用<code>Springboot</code>，且想修改接口返回<code>Json</code>格式等，那么我们可以在配置文件中配置常用的配置。</p>
 <p>我们在配置文件里打出<code>spring.jackson</code>，<code>ide</code>会给我们提示，我们发现常用的配置都有，比如配置输出时间格式的</p>
 <figure class="highlight mel"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs mel"><span class="hljs-keyword">spring</span>.jackson.<span class="hljs-keyword">date</span>-<span class="hljs-keyword">format</span>=yyyy-MM-dd HH:mm:ss<br></code></pre></td></tr></table></figure>
 
-
-
 <p>也可以打开看看下面这个类,里面也有对应的配置</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">org.springframework.boot.autoconfigure.jackson.JacksonProperties<br></code></pre></td></tr></table></figure>
-
-
 
 <h2 id="2-使用自己创建的ObjectMapper"><a href="#2-使用自己创建的ObjectMapper" class="headerlink" title="2.使用自己创建的ObjectMapper"></a>2.使用自己创建的<code>ObjectMapper</code></h2><p>创建一个<code>ObjectMapper</code>的<code>Bean</code>，但要标记为<code>@Primary</code>才能覆盖自动配置的。这样的话配置文件里的配置不会生效，我们自己创建的就可以随心所欲的配置了。</p>
 <p>并且推荐使用下面的第二种方式创建，点开源码能看到它里面添加了额外的配置。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Bean</span><br><span class="hljs-meta">@Primary</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">ObjectMapper</span> <span class="hljs-title function_">objectMapper</span> <span class="hljs-params">()</span>&#123;<br>    <span class="hljs-type">ObjectMapper</span> <span class="hljs-variable">objectMapper</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ObjectMapper</span>();<br>    objectMapper.setDateFormat(<span class="hljs-keyword">new</span> <span class="hljs-title class_">SimpleDateFormat</span>(<span class="hljs-string">&quot;yyyy-MM-dd&quot;</span>));<br>    <span class="hljs-keyword">return</span> objectMapper;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Bean</span><br><span class="hljs-meta">@Primary</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">ObjectMapper</span> <span class="hljs-title function_">objectMapper</span> <span class="hljs-params">()</span>&#123;<br>    <span class="hljs-keyword">return</span> Jackson2ObjectMapperBuilder<br>            .json()<br>            .dateFormat(<span class="hljs-keyword">new</span> <span class="hljs-title class_">SimpleDateFormat</span>(<span class="hljs-string">&quot;yyyy-MM-dd&quot;</span>))<br>            .build();<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>因为<code>org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration</code>里的自动配置，加入了<code>@ConditionalOnMissingBean</code>注解，所以系统就不会自动配置了。</p>
 <h2 id="3-使用自己创建的MappingJackson2HttpMessageConverter"><a href="#3-使用自己创建的MappingJackson2HttpMessageConverter" class="headerlink" title="3. 使用自己创建的MappingJackson2HttpMessageConverter"></a>3. 使用自己创建的<code>MappingJackson2HttpMessageConverter</code></h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Bean</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">MappingJackson2HttpMessageConverter</span> <span class="hljs-title function_">objectMapper</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-type">ObjectMapper</span> <span class="hljs-variable">objectMapper</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ObjectMapper</span>();<br>    objectMapper.setDateFormat(<span class="hljs-keyword">new</span> <span class="hljs-title class_">SimpleDateFormat</span>(<span class="hljs-string">&quot;yyyy-MM-dd&quot;</span>));<br>    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MappingJackson2HttpMessageConverter</span>(objectMapper);<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>因为<code>org.springframework.boot.autoconfigure.http.JacksonHttpMessageConvertersConfiguration</code>类中对<code>MappingJackson2HttpMessageConverter</code>的自动配置添加了条件判断，所以自动配置就不会执行了。</p>
 <p>判断如下</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@ConditionalOnMissingBean(value = MappingJackson2HttpMessageConverter.class,</span><br></code></pre></td></tr></table></figure>
-
-
 
 <h2 id="4-如果继承WebMvcConfigurationSupport"><a href="#4-如果继承WebMvcConfigurationSupport" class="headerlink" title="4.如果继承WebMvcConfigurationSupport"></a>4.如果继承<code>WebMvcConfigurationSupport</code></h2><p>这个类里面又很多<code>MVC</code>相关的配置，我个人比较习惯继承这个类，但是继承这个类后，上面三种方法无论是改配置文件，自定义<code>ObjectMapper</code>，还是自己定义<code>MappingJackson2HttpMessageConverter</code>均失效了。</p>
 <p>大家可以试一下，那么是什么原因导致失效的呢？，如何解决这个问题？</p>
@@ -345,19 +335,13 @@
 <h4 id="2-如何解决这个问题？"><a href="#2-如何解决这个问题？" class="headerlink" title="2. 如何解决这个问题？"></a>2. 如何解决这个问题？</h4><p>既然我习惯继承<code>WebMvcConfigurationSupport</code>，如果想定制<code>ObjectMapper</code>该怎么办呢，查看<code>WebMvcConfigurationSupport</code>源码,发现他有这样一个方法。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Bean</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">RequestMappingHandlerAdapter</span> <span class="hljs-title function_">requestMappingHandlerAdapter</span><span class="hljs-params">()</span> &#123;<br>	<span class="hljs-type">RequestMappingHandlerAdapter</span> <span class="hljs-variable">adapter</span> <span class="hljs-operator">=</span> createRequestMappingHandlerAdapter();<br>	adapter.setContentNegotiationManager(mvcContentNegotiationManager());<br>	<span class="hljs-comment">//这里注入了MessageConverter，请进入getMessageConverters()方法</span><br>	adapter.setMessageConverters(getMessageConverters());<br>	adapter.setWebBindingInitializer(getConfigurableWebBindingInitializer());<br>	adapter.setCustomArgumentResolvers(getArgumentResolvers());<br>	adapter.setCustomReturnValueHandlers(getReturnValueHandlers());<br><br>	<span class="hljs-keyword">if</span> (jackson2Present) &#123;<br>		adapter.setRequestBodyAdvice(Collections.singletonList(<span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonViewRequestBodyAdvice</span>()));<br>		adapter.setResponseBodyAdvice(Collections.singletonList(<span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonViewResponseBodyAdvice</span>()));<br>	&#125;<br><br>	<span class="hljs-type">AsyncSupportConfigurer</span> <span class="hljs-variable">configurer</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">AsyncSupportConfigurer</span>();<br>	configureAsyncSupport(configurer);<br>	<span class="hljs-keyword">if</span> (configurer.getTaskExecutor() != <span class="hljs-literal">null</span>) &#123;<br>		adapter.setTaskExecutor(configurer.getTaskExecutor());<br>	&#125;<br>	<span class="hljs-keyword">if</span> (configurer.getTimeout() != <span class="hljs-literal">null</span>) &#123;<br>		adapter.setAsyncRequestTimeout(configurer.getTimeout());<br>	&#125;<br>	adapter.setCallableInterceptors(configurer.getCallableInterceptors());<br>	adapter.setDeferredResultInterceptors(configurer.getDeferredResultInterceptors());<br><br>	<span class="hljs-keyword">return</span> adapter;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>从上面源码能看到，没有在<code>WebMvcAutoConfiguration</code>里面配置的<code>RequestMappingHandlerAdapter</code>在这里配置了，但这里并没有使用Spring容器里面的<code>ObjectMapper</code>和<code>MappingJackson2HttpMessageConverter</code>，而是新创建的，所以系统自动配置的和我们自己注入到<code>Spring容器</code>的才会失效，因为根本就没有被使用。</p>
 <p>我们看一下是如何添加MessageConverter的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">final</span> <span class="hljs-type">List</span>&lt;HttpMessageConverter&lt;?&gt;&gt; <span class="hljs-title function_">getMessageConverters</span><span class="hljs-params">()</span> &#123;<br>	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.messageConverters == <span class="hljs-literal">null</span>) &#123;<br>		<span class="hljs-built_in">this</span>.messageConverters = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();<br>		<span class="hljs-comment">//这个方法是空实现</span><br>		configureMessageConverters(<span class="hljs-built_in">this</span>.messageConverters);<br>		<span class="hljs-keyword">if</span> (<span class="hljs-built_in">this</span>.messageConverters.isEmpty()) &#123;<br>		<span class="hljs-comment">//添加默认的messageConverters</span><br>			addDefaultHttpMessageConverters(<span class="hljs-built_in">this</span>.messageConverters);<br>		&#125;<br>		<span class="hljs-comment">//继续处理</span><br>		extendMessageConverters(<span class="hljs-built_in">this</span>.messageConverters);<br>	&#125;<br>	<span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>.messageConverters;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>上面代码能看出，首先是通过<code>configureMessageConverters(this.messageConverters)</code>方法配置，但该方法是空实现，然后添加默认的<code>MessageConverter</code>,然后<code>extendMessageConverters(this.messageConverters)</code></p>
 <p>所以我们可以在继承类中重写<code>extendMessageConverters</code>方法，在这个类中对默认的<code>MessageConverter</code>进行修改或添加删除等操作，如下。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">extendMessageConverters</span><span class="hljs-params">(List&lt;HttpMessageConverter&lt;?&gt;&gt; converters)</span> &#123;<br>    <span class="hljs-comment">//将StringHttpMessageConverter设成UTF8格式</span><br>    converters.stream()<br>            .filter(c -&gt; c <span class="hljs-keyword">instanceof</span> StringHttpMessageConverter)<br>            .map(c -&gt; (StringHttpMessageConverter) c)<br>            .forEach(c -&gt; c.setDefaultCharset(StandardCharsets.UTF_8));<br><br>    <span class="hljs-comment">//将MappingJackson2HttpMessageConverter设为自己的ObjectMapper</span><br>    <span class="hljs-type">ObjectMapper</span> <span class="hljs-variable">mapper</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ObjectMapper</span>();<br>    mapper.setDateFormat(<span class="hljs-keyword">new</span> <span class="hljs-title class_">SimpleDateFormat</span>(<span class="hljs-string">&quot;yyyy-MM-dd&quot;</span>));<br>    converters.stream()<br>            .filter(c -&gt; c <span class="hljs-keyword">instanceof</span> MappingJackson2HttpMessageConverter)<br>            .map(c -&gt; (MappingJackson2HttpMessageConverter) c)<br>            .forEach(c -&gt; c.setObjectMapper(mapper));<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <h2 id="5-总结"><a href="#5-总结" class="headerlink" title="5.总结"></a>5.总结</h2><p>如果你不打算继承<code>WebMvcConfigurationSupport</code>，那么自动配置生效，你可以通过配置文件配置<code>Jackson</code>或通过提供自己的类配置<code>Jackson</code>，但注意如果覆盖<code>ObjectMappe</code>r要加<code>@Primary</code>注解才行。</p>
 <p>如果你不小心或打算继承<code>WebMvcConfigurationSupport</code>，那上面的自动配置依然会执行，但不会被使用，这就导致上面的配置不灵了，可以实现<code>extendMessageConverters</code>方法，在里面我们可以任意处理<code>MessageConverter</code>。</p>
@@ -381,17 +365,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring-Boot/" class="print-no-link">#Spring Boot</a>
       
-        <a href="/tags/jackson/" class="print-no-link">#jackson</a>
+        <a href="/tags/JSON/" class="print-no-link">#JSON</a>
       
-        <a href="/tags/HttpMessageConverter/" class="print-no-link">#HttpMessageConverter</a>
-      
-        <a href="/tags/json/" class="print-no-link">#json</a>
+        <a href="/tags/Jackson/" class="print-no-link">#Jackson</a>
       
     </div>
   
@@ -403,7 +413,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>springboot配置MappingJackson2HttpMessageConverter最佳实践</div>
+      <div>自定义 Spring Boot 的 Jackson 消息转换器</div>
       <div>https://www.zshell.top/643050368.html</div>
     </div>
     <div class="license-meta">
@@ -419,11 +429,6 @@
           <div>2020年2月16日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -453,9 +458,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3399176269.html" title="springboot Maven打包">
+                      <a href="/3399176269.html" title="Maven 打包 Spring Boot 项目时丢失依赖">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">springboot Maven打包</span>
+                        <span class="hidden-mobile">Maven 打包 Spring Boot 项目时丢失依赖</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -463,8 +468,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3222672442.html" title="springboot如何自动配置MappingJackson2HttpMessageConverter">
-                        <span class="hidden-mobile">springboot如何自动配置MappingJackson2HttpMessageConverter</span>
+                      <a href="/3222672442.html" title="Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter">
+                        <span class="hidden-mobile">Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

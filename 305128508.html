@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/305128508.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="mysql事务隔离与原理事务遇到的问题数据库的隔离级别会遇到下面三个问题，分别是脏读，不可重复读，幻读。 脏读： ​		事务A读取到事务B尚未提交的数据，这是不能接受的，如果事务B后面回滚了，事务A就相当于读取到了不存在的脏数据。 不可重复读： ​		指事务A读取一条数据 “name&#x3D;张三”，然后事务B修改了该条数据“update name&#x3D;李四”并提交，事务A再次读取时发现n">
+    <meta name="description" content="从并发事务可能遇到的读写问题出发，对照不同隔离级别能够提供的保证。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="mysql事务隔离与原理">
+<meta property="og:title" content="MySQL 事务隔离级别与实现原理">
 <meta property="og:url" content="https://www.zshell.top/305128508.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="mysql事务隔离与原理事务遇到的问题数据库的隔离级别会遇到下面三个问题，分别是脏读，不可重复读，幻读。 脏读： ​		事务A读取到事务B尚未提交的数据，这是不能接受的，如果事务B后面回滚了，事务A就相当于读取到了不存在的脏数据。 不可重复读： ​		指事务A读取一条数据 “name&#x3D;张三”，然后事务B修改了该条数据“update name&#x3D;李四”并提交，事务A再次读取时发现n">
+<meta property="og:description" content="从并发事务可能遇到的读写问题出发，对照不同隔离级别能够提供的保证。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-10-20T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.690Z">
+<meta property="article:modified_time" content="2020-10-20T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="mysql">
+<meta property="article:tag" content="MySQL">
 <meta property="article:tag" content="事务">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>mysql事务隔离与原理 - 黄朝雨的个人BLOG</title>
+  <title>MySQL 事务隔离级别与实现原理 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="mysql事务隔离与原理"></span>
+            <span id="subtitle" data-typed-text="MySQL 事务隔离级别与实现原理"></span>
           
         </div>
 
@@ -296,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">mysql事务隔离与原理</h1>
+            <h1 id="seo-header">MySQL 事务隔离级别与实现原理</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="mysql事务隔离与原理"><a href="#mysql事务隔离与原理" class="headerlink" title="mysql事务隔离与原理"></a>mysql事务隔离与原理</h1><h2 id="事务遇到的问题"><a href="#事务遇到的问题" class="headerlink" title="事务遇到的问题"></a>事务遇到的问题</h2><p>数据库的隔离级别会遇到下面三个问题，分别是脏读，不可重复读，幻读。</p>
+                <h2 id="事务遇到的问题"><a href="#事务遇到的问题" class="headerlink" title="事务遇到的问题"></a>事务遇到的问题</h2><p>数据库的隔离级别会遇到下面三个问题，分别是脏读，不可重复读，幻读。</p>
 <p><strong>脏读</strong>：</p>
 <p>​		事务A读取到事务B尚未提交的数据，这是不能接受的，如果事务B后面回滚了，事务A就相当于读取到了不存在的脏数据。</p>
 <p><strong>不可重复读</strong>：</p>
@@ -354,14 +356,8 @@
 <p>如果事务A执行下面语句，就会对id &#x3D; 2这一条语句加行锁，其他事务无法修改或删除该条数据。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs mysql">select * from table where id = 2 for update<br></code></pre></td></tr></table></figure>
 
-
-
 <p>如果事务A执行下面的语句，将会对 id&gt;2 的部分添加行锁，这里分别是id&#x3D;5和id&#x3D;7，除此之外还会对（7 - max）添加间隙锁，为什么是间隙锁而不是行锁呢，因为此时（7-max）的数据还不存在，也就不能添加行锁了，只能使用间隙锁，锁住暂时不存在的数据的索引间隙。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs mysql">select * from table where id &gt; 2 for update<br></code></pre></td></tr></table></figure>
-
-
-
-
 
 <p>上面只是间隙锁对唯一索引上的规则，如果是普通索引会有不一样的行为。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs mysql">select * from table where number = 2 for update<br></code></pre></td></tr></table></figure>
@@ -389,11 +385,32 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/mysql/" class="print-no-link">#mysql</a>
+        <a href="/tags/MySQL/" class="print-no-link">#MySQL</a>
       
         <a href="/tags/%E4%BA%8B%E5%8A%A1/" class="print-no-link">#事务</a>
       
@@ -407,7 +424,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>mysql事务隔离与原理</div>
+      <div>MySQL 事务隔离级别与实现原理</div>
       <div>https://www.zshell.top/305128508.html</div>
     </div>
     <div class="license-meta">
@@ -423,11 +440,6 @@
           <div>2020年10月21日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -467,8 +479,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2239800896.html" title="springCloudLoadbalance源码解读">
-                        <span class="hidden-mobile">springCloudLoadbalance源码解读</span>
+                      <a href="/2239800896.html" title="Spring Cloud LoadBalancer 源码解读">
+                        <span class="hidden-mobile">Spring Cloud LoadBalancer 源码解读</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

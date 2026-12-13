@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2266882737.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,25 +21,26 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="1. 前言本地的文件或者nas上的文件希望上传到网盘上，以防止本地磁盘损坏造成的数据丢失。同时又不想让网盘能够看到我们私有的照片，因此这里用到了rclone或者alist的文件加密功能。 2.描述alist 提供了网盘挂载能力，他可以将支持的网盘挂载为 webdav协议，这样我们就可以脱离官方的客户端很方便的操纵网盘的文件了。rclone 是remote clone的意思，他的功能挺多的，我通过r">
+    <meta name="description" content="希望本地和 NAS 上的文件加密保存，记录 rclone 与 AList 配合时遇到的问题。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="rclone和alist文件加密问题">
+<meta property="og:title" content="rclone 与 AList 的文件加密问题">
 <meta property="og:url" content="https://www.zshell.top/2266882737.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="1. 前言本地的文件或者nas上的文件希望上传到网盘上，以防止本地磁盘损坏造成的数据丢失。同时又不想让网盘能够看到我们私有的照片，因此这里用到了rclone或者alist的文件加密功能。 2.描述alist 提供了网盘挂载能力，他可以将支持的网盘挂载为 webdav协议，这样我们就可以脱离官方的客户端很方便的操纵网盘的文件了。rclone 是remote clone的意思，他的功能挺多的，我通过r">
+<meta property="og:description" content="希望本地和 NAS 上的文件加密保存，记录 rclone 与 AList 配合时遇到的问题。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2024-08-26-rclone%E5%92%8Calist%E6%96%87%E4%BB%B6%E5%8A%A0%E5%AF%86%E9%97%AE%E9%A2%98/1724605012416.png">
+<meta property="og:image" content="https://www.zshell.top/2266882737/1724605012416.png">
 <meta property="article:published_time" content="2024-08-15T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.693Z">
+<meta property="article:modified_time" content="2024-08-15T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
+<meta property="article:tag" content="加密解密">
 <meta property="article:tag" content="rclone">
-<meta property="article:tag" content="alist">
+<meta property="article:tag" content="AList">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2024-08-26-rclone%E5%92%8Calist%E6%96%87%E4%BB%B6%E5%8A%A0%E5%AF%86%E9%97%AE%E9%A2%98/1724605012416.png">
+<meta name="twitter:image" content="https://www.zshell.top/2266882737/1724605012416.png">
   
   
   
-  <title>rclone和alist文件加密问题 - 黄朝雨的个人BLOG</title>
+  <title>rclone 与 AList 的文件加密问题 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -221,13 +224,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/post/20221031105256464.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="rclone和alist文件加密问题"></span>
+            <span id="subtitle" data-typed-text="rclone 与 AList 的文件加密问题"></span>
           
         </div>
 
@@ -298,7 +301,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">rclone和alist文件加密问题</h1>
+            <h1 id="seo-header">rclone 与 AList 的文件加密问题</h1>
             
             
               <div class="markdown-body">
@@ -310,7 +313,7 @@
 <p>下面是我没弄明白的地方，虽然我按照这么操作实现了目的，但是我并不知原理，后面我有时间再研究下。</p>
 </blockquote>
 <p>新版的alist同样也提供了加密的功能，并且借鉴了rclone的做法，与rclone使用相同的算法。也就是说在密码一致的情况下，rclone加密的文件alist能解密，alist加密的文件rclone能解密，使用起来十分的方便。</p>
-<p>但是alist对密码做了处理，直接拿rclone的密文配置到alist中是不行的，或者相同的明文密码配置到alist中也不行。我参考了<a target="_blank" rel="noopener" href="https://github.com/alist-org/alist/issues/5544">github</a>上这个提问。按照其中说的配置后可以生效。</p>
+<p>但是alist对密码做了处理，直接拿rclone的密文配置到alist中是不行的，或者相同的明文密码配置到alist中也不行。我参考了<a target="_blank" rel="noopener" href="https://github.com/AlistGo/alist/issues/5544">github</a>上这个提问。按照其中说的配置后可以生效。</p>
 <h4 id="3-1-具体操作"><a href="#3-1-具体操作" class="headerlink" title="3.1 具体操作"></a>3.1 具体操作</h4><ol>
 <li>查看rclone配置的密码和盐，文件在用户目录的.config下，其中的密码和密码2就是我们需要的的密码和盐，是以密文形式存储的。</li>
 </ol>
@@ -319,7 +322,7 @@
 <ol start="2">
 <li>配置alist<br>将rclone的密码和盐前面增加 <code>___Obfuscated___</code>前缀粘贴到alist网页配置端的密码和盐位置上就可以了。我猜测是alist检测到 <code>___Obfuscated___</code>前缀就直接保存，而没有前缀的会进行加密。<br>进过我的验证，密码直接输入原始的明文密码或者前缀+rclone密文密码都可以。</li>
 </ol>
-<p><img src="/img/in/2024-08-26-rclone%E5%92%8Calist%E6%96%87%E4%BB%B6%E5%8A%A0%E5%AF%86%E9%97%AE%E9%A2%98/1724605012416.png" srcset="/img/loading.gif" lazyload alt="1724605012416"></p>
+<p><img src="/2266882737/1724605012416.png" srcset="/img/loading.gif" lazyload alt="1724605012416"></p>
 <h4 id="3-2-一些资料"><a href="#3-2-一些资料" class="headerlink" title="3.2 一些资料"></a>3.2 一些资料</h4><p>(rclone的加密部分的文档)[<a target="_blank" rel="noopener" href="https://rclone.org/crypt/]">https://rclone.org/crypt/]</a></p>
 
                 
@@ -354,9 +357,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
+        <a href="/tags/%E5%8A%A0%E5%AF%86%E8%A7%A3%E5%AF%86/" class="print-no-link">#加密解密</a>
+      
         <a href="/tags/rclone/" class="print-no-link">#rclone</a>
       
-        <a href="/tags/alist/" class="print-no-link">#alist</a>
+        <a href="/tags/AList/" class="print-no-link">#AList</a>
       
     </div>
   
@@ -368,7 +373,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>rclone和alist文件加密问题</div>
+      <div>rclone 与 AList 的文件加密问题</div>
       <div>https://www.zshell.top/2266882737.html</div>
     </div>
     <div class="license-meta">
@@ -384,11 +389,6 @@
           <div>2024年8月16日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -418,9 +418,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2949367309.html" title="hexo博客搭建">
+                      <a href="/2949367309.html" title="从 Jekyll 迁移到 Hexo">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">hexo博客搭建</span>
+                        <span class="hidden-mobile">从 Jekyll 迁移到 Hexo</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -428,8 +428,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3256892802.html" title="ss-rust安装">
-                        <span class="hidden-mobile">ss-rust安装</span>
+                      <a href="/3256892802.html" title="shadowsocks-rust 安装笔记">
+                        <span class="hidden-mobile">shadowsocks-rust 安装笔记</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

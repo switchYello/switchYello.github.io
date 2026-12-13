@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3507292475.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="ubuntu 18 安装nginx安装nginx依赖安装gccapt-get install build-essential apt-get install libtool  安装pcre依赖库sudo apt-get update sudo apt-get install libpcre3 libpcre3-dev  安装zlib依赖库apt-get install zlib1g-dev  安装">
+    <meta name="description" content="在 Ubuntu 18 环境中安装 Nginx，整理用到的命令及配置。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ubuntu 18 安装nginx">
+<meta property="og:title" content="在 Ubuntu 18 上安装 Nginx">
 <meta property="og:url" content="https://www.zshell.top/3507292475.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="ubuntu 18 安装nginx安装nginx依赖安装gccapt-get install build-essential apt-get install libtool  安装pcre依赖库sudo apt-get update sudo apt-get install libpcre3 libpcre3-dev  安装zlib依赖库apt-get install zlib1g-dev  安装">
+<meta property="og:description" content="在 Ubuntu 18 环境中安装 Nginx，整理用到的命令及配置。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-06-01T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-06-01T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="nginx">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="Nginx">
+<meta property="article:tag" content="Ubuntu">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>ubuntu 18 安装nginx - 黄朝雨的个人BLOG</title>
+  <title>在 Ubuntu 18 上安装 Nginx - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="ubuntu 18 安装nginx"></span>
+            <span id="subtitle" data-typed-text="在 Ubuntu 18 上安装 Nginx"></span>
           
         </div>
 
@@ -247,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          276 字
+          274 字
         
       </span>
     
@@ -295,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">ubuntu 18 安装nginx</h1>
+            <h1 id="seo-header">在 Ubuntu 18 上安装 Nginx</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="ubuntu-18-安装nginx"><a href="#ubuntu-18-安装nginx" class="headerlink" title="ubuntu 18 安装nginx"></a>ubuntu 18 安装nginx</h1><h2 id="安装nginx依赖"><a href="#安装nginx依赖" class="headerlink" title="安装nginx依赖"></a>安装nginx依赖</h2><h3 id="安装gcc"><a href="#安装gcc" class="headerlink" title="安装gcc"></a>安装gcc</h3><pre><code class="hljs">apt-get install build-essential
+                <h2 id="安装nginx依赖"><a href="#安装nginx依赖" class="headerlink" title="安装nginx依赖"></a>安装nginx依赖</h2><h3 id="安装gcc"><a href="#安装gcc" class="headerlink" title="安装gcc"></a>安装gcc</h3><pre><code class="hljs">apt-get install build-essential
 apt-get install libtool
 </code></pre>
 <h3 id="安装pcre依赖库"><a href="#安装pcre依赖库" class="headerlink" title="安装pcre依赖库"></a>安装pcre依赖库</h3><pre><code class="hljs">sudo apt-get update
@@ -321,7 +325,6 @@ cd nginx-1.17.0
 
 #配置
 ./configure --prefix=/usr/local/nginx
-
 
 #编辑nginx( 这里只是编译还没有安装)
 make
@@ -354,7 +357,7 @@ export PATH=$PATH:$NGINX_HOME/sbin
 保存，
 执行 source /etc/profile ，使配置文件生效
 </code></pre>
-<h2 id="转载自–-这篇博客"><a href="#转载自–-这篇博客" class="headerlink" title="转载自–&gt; 这篇博客"></a>转载自–&gt; <a href="%22https://www.cnblogs.com/piscesLoveCc/p/5794926.html%22">这篇博客</a></h2>
+<h2 id="转载自–-这篇博客"><a href="#转载自–-这篇博客" class="headerlink" title="转载自–&gt; 这篇博客"></a>转载自–&gt; <a target="_blank" rel="noopener" href="https://www.cnblogs.com/piscesLoveCc/p/5794926.html">这篇博客</a></h2>
                 
               </div>
             
@@ -362,11 +365,43 @@ export PATH=$PATH:$NGINX_HOME/sbin
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Nginx/" class="category-chain-item">Nginx</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/nginx/" class="print-no-link">#nginx</a>
+        <a href="/tags/Linux/" class="print-no-link">#Linux</a>
+      
+        <a href="/tags/Nginx/" class="print-no-link">#Nginx</a>
+      
+        <a href="/tags/Ubuntu/" class="print-no-link">#Ubuntu</a>
       
     </div>
   
@@ -378,7 +413,7 @@ export PATH=$PATH:$NGINX_HOME/sbin
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>ubuntu 18 安装nginx</div>
+      <div>在 Ubuntu 18 上安装 Nginx</div>
       <div>https://www.zshell.top/3507292475.html</div>
     </div>
     <div class="license-meta">
@@ -394,11 +429,6 @@ export PATH=$PATH:$NGINX_HOME/sbin
           <div>2019年6月2日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -428,9 +458,9 @@ export PATH=$PATH:$NGINX_HOME/sbin
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/169366740.html" title="openssl生成证书">
+                      <a href="/169366740.html" title="用 OpenSSL 生成证书并配置 Nginx">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">openssl生成证书</span>
+                        <span class="hidden-mobile">用 OpenSSL 生成证书并配置 Nginx</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -438,8 +468,8 @@ export PATH=$PATH:$NGINX_HOME/sbin
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1956753180.html" title="为已安装的nginx 添加模块">
-                        <span class="hidden-mobile">为已安装的nginx 添加模块</span>
+                      <a href="/1956753180.html" title="给已安装的 Nginx 添加模块">
+                        <span class="hidden-mobile">给已安装的 Nginx 添加模块</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

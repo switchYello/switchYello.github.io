@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/106157645.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="maven使用本地的jar包 起因	为了写这个网站后台，我把项目考在移动硬盘中拿回家继续写，结果maven引用的一个jar在公司maven私服里面，我自己电脑里没有。 项目跑不起来。  解决方法	机智的我，想起来连接公司服务器，从其他使用到这个jar的项目中获得到了jar包，可是怎么把这个jar安装到本地的maven中，并让我能够在idea中使用呢？？  配置mavne，下面拿mysql 连接驱动">
+    <meta name="description" content="项目依赖的 JAR 不在远程仓库时，如何让 Maven 找到本地文件？">
 <meta property="og:type" content="article">
-<meta property="og:title" content="maven使用本地的jar包">
+<meta property="og:title" content="Maven 引用本地 JAR 包">
 <meta property="og:url" content="https://www.zshell.top/106157645.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="maven使用本地的jar包 起因	为了写这个网站后台，我把项目考在移动硬盘中拿回家继续写，结果maven引用的一个jar在公司maven私服里面，我自己电脑里没有。 项目跑不起来。  解决方法	机智的我，想起来连接公司服务器，从其他使用到这个jar的项目中获得到了jar包，可是怎么把这个jar安装到本地的maven中，并让我能够在idea中使用呢？？  配置mavne，下面拿mysql 连接驱动">
+<meta property="og:description" content="项目依赖的 JAR 不在远程仓库时，如何让 Maven 找到本地文件？">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-05-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-05-30T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="maven">
+<meta property="article:tag" content="Maven">
+<meta property="article:tag" content="依赖管理">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>maven使用本地的jar包 - 黄朝雨的个人BLOG</title>
+  <title>Maven 引用本地 JAR 包 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="maven使用本地的jar包"></span>
+            <span id="subtitle" data-typed-text="Maven 引用本地 JAR 包"></span>
           
         </div>
 
@@ -247,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          276 字
+          269 字
         
       </span>
     
@@ -295,21 +298,20 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">maven使用本地的jar包</h1>
+            <h1 id="seo-header">Maven 引用本地 JAR 包</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="maven使用本地的jar包"><a href="#maven使用本地的jar包" class="headerlink" title="maven使用本地的jar包"></a>maven使用本地的jar包</h1><hr>
+                <hr>
 <h2 id="起因"><a href="#起因" class="headerlink" title="起因"></a>起因</h2><pre><code class="hljs">	为了写这个网站后台，我把项目考在移动硬盘中拿回家继续写，结果maven引用的一个jar在公司maven私服里面，我自己电脑里没有。
 项目跑不起来。
 </code></pre>
 <h2 id="解决方法"><a href="#解决方法" class="headerlink" title="解决方法"></a>解决方法</h2><pre><code class="hljs">	机智的我，想起来连接公司服务器，从其他使用到这个jar的项目中获得到了jar包，可是怎么把这个jar安装到本地的maven中，并让我能够在idea中使用呢？？
 </code></pre>
 <h2 id="配置mavne，下面拿mysql-连接驱动做讲解"><a href="#配置mavne，下面拿mysql-连接驱动做讲解" class="headerlink" title="配置mavne，下面拿mysql 连接驱动做讲解"></a>配置mavne，下面拿mysql 连接驱动做讲解</h2><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs xml">		<span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>         <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>mysql<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>         <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>mysql-connector-java<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>version<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>system<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">systemPath</span>&gt;</span>d:/mysql-connector.jar<span class="hljs-tag">&lt;/<span class="hljs-name">systemPath</span>&gt;</span><br>     <span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br><br></code></pre></td></tr></table></figure>
+
 <pre><code class="hljs">也就是配置一个systemPath标签，值填本地jar包地址，就可以在idea中运行了
-	
-	
 </code></pre>
 <h2 id="以上配置打包成war包是不会将本地jar-打包进去的，如果需要打包"><a href="#以上配置打包成war包是不会将本地jar-打包进去的，如果需要打包" class="headerlink" title="以上配置打包成war包是不会将本地jar 打包进去的，如果需要打包"></a>以上配置打包成war包是不会将本地jar 打包进去的，如果需要打包</h2><pre><code class="hljs">&lt;plugin&gt;
 	&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
@@ -327,11 +329,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/maven/" class="print-no-link">#maven</a>
+        <a href="/tags/Maven/" class="print-no-link">#Maven</a>
+      
+        <a href="/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/" class="print-no-link">#依赖管理</a>
       
     </div>
   
@@ -343,7 +368,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>maven使用本地的jar包</div>
+      <div>Maven 引用本地 JAR 包</div>
       <div>https://www.zshell.top/106157645.html</div>
     </div>
     <div class="license-meta">
@@ -359,11 +384,6 @@
           <div>2019年5月31日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -393,9 +413,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1956753180.html" title="为已安装的nginx 添加模块">
+                      <a href="/1956753180.html" title="给已安装的 Nginx 添加模块">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">为已安装的nginx 添加模块</span>
+                        <span class="hidden-mobile">给已安装的 Nginx 添加模块</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -403,8 +423,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/4243760172.html" title="springboot+idea 配置热部署">
-                        <span class="hidden-mobile">springboot+idea 配置热部署</span>
+                      <a href="/4243760172.html" title="在 IntelliJ IDEA 中配置 Spring Boot 热部署">
+                        <span class="hidden-mobile">在 IntelliJ IDEA 中配置 Spring Boot 热部署</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

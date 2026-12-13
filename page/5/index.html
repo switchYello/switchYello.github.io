@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/page/5/"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -211,7 +213,7 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/home-bg.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.2)">
       <div class="banner-text text-center fade-in-up">
@@ -256,14 +258,14 @@
       <h2 class="index-header">
         
         <a href="/1894068305.html" target="_blank">
-          groovy闭包 list传参
+          Groovy 闭包如何接收 List 参数
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1894068305.html" target="_blank">
         <div>
-          groovy闭包 list传参​ 问题现象如下代码，定义一个闭包接受两个参数，传递参数时可以传递 size &#x3D; 2 的 List 作为参数， 使用 length &#x3D; 2 的数组不可以，使用 size &#x3D; 2 的 Set 也不可以。 12345678910111213@Test   void test2() &#123;       def closure = &#12
+          列表作为闭包参数传入时，观察形参数量与实际收到的值之间的关系。
         </div>
       </a>
 
@@ -277,11 +279,39 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Groovy/" class="category-chain-item">Groovy</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/groovy/">#groovy</a>
+              <a href="/tags/Groovy/">#Groovy</a>
             
               <a href="/tags/%E9%97%AD%E5%8C%85/">#闭包</a>
             
@@ -298,14 +328,14 @@
       <h2 class="index-header">
         
         <a href="/875549236.html" target="_blank">
-          mybatis-generator多个数据库存在相同的表
+          MyBatis Generator 遇到不同数据库中的同名表
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/875549236.html" target="_blank">
         <div>
-          mybatis-generator多个数据库存在相同的表​ 问题现象使用mybatis时难免会使用其提供的mybatis-generator生成默认的xml和实体类，今天我发现如果本地安装一个mysql，里面创建两个不同的数据库，而他们有相同的表，生成的实体类中可能是随机的。比如我有一个数据库 ‘a’ 里面有一张表 ‘user’，我现在在建一个库‘b’，里面也有一张表‘user’，这样我生成代码时
+          多个库存在相同表名时，代码生成器可能读取到非预期的表信息，记录排查过程。
         </div>
       </a>
 
@@ -319,15 +349,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/MyBatis/" class="category-chain-item">MyBatis</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/mybatis/">#mybatis</a>
+              <a href="/tags/MyBatis/">#MyBatis</a>
             
-              <a href="/tags/bug/">#bug</a>
-            
-              <a href="/tags/generator/">#generator</a>
+              <a href="/tags/%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90/">#代码生成</a>
             
           </div>
         
@@ -342,14 +398,14 @@
       <h2 class="index-header">
         
         <a href="/1509978234.html" target="_blank">
-          mysql使用updatetime作为乐观锁
+          MySQL 用更新时间实现乐观锁
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1509978234.html" target="_blank">
         <div>
-          mysql使用updatetime作为乐观锁本文记录一下，我是用mysql的updatetime字段作为乐观锁版本号遇到的问题。 乐观锁首先标准的乐观锁，应该存在一个version字段，每次更新时人工自增此字段，但是这样每次更新时都要多维护一个字段很麻烦。所以我使用数据库中的update_time字段作为乐观锁的version使用，将update_time字段设为每次有更新时自动刷新，使用此字段当
+          把读取时的更新时间带入更新条件，用受影响的行数判断记录是否已被其他请求修改。
         </div>
       </a>
 
@@ -363,13 +419,34 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/mysql/">#mysql</a>
+              <a href="/tags/MySQL/">#MySQL</a>
             
-              <a href="/tags/bug/">#bug</a>
+              <a href="/tags/%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/">#并发编程</a>
             
               <a href="/tags/%E4%B9%90%E8%A7%82%E9%94%81/">#乐观锁</a>
             
@@ -386,14 +463,14 @@
       <h2 class="index-header">
         
         <a href="/1272392355.html" target="_blank">
-          spock测试零基础教程
+          Spock 单元测试入门
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1272392355.html" target="_blank">
         <div>
-          spock测试零基础教程​		昨天研究了一下spock单元测试，确实特别好用，这也是我第一次接触spock，作为一个新手，网上很多教程讲的太深了，折腾了好几个小时才搞明白。​		所以我想写一个从0开始的简单教程，一步一步做把Demo跑起来，再去看其他人的教程，这样更有效率。 下面我将基于spock2.x版本进行演示。可以新建一个空SpringBoot项目进行测试，防止项目内的其他依赖冲突，Demo
+          从搭建测试环境开始，通过示例熟悉 Spock 的测试结构和断言写法。
         </div>
       </a>
 
@@ -407,13 +484,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/" class="category-chain-item">单元测试</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/spock/">#spock</a>
-            
               <a href="/tags/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/">#单元测试</a>
+            
+              <a href="/tags/Spock/">#Spock</a>
+            
+              <a href="/tags/Groovy/">#Groovy</a>
             
           </div>
         
@@ -428,14 +535,14 @@
       <h2 class="index-header">
         
         <a href="/1947246411.html" target="_blank">
-          spring非单例模式
+          Spring 中的非单例 Bean
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1947246411.html" target="_blank">
         <div>
-          spring非单例模式​		一般情况下，使用spring的bean都是单例模式的，默认情况下就是如此。单例模式的bean都是无状态的，但是面对复杂场景下，希望bean内能存储状态，这种情况下就不能够使用单例模式了。 spring提供了 @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) 注解，可以选择是单例模式还是每次使用都创建一个，用法如下。 下面提供
+          默认单例不适合每次都需要新对象的场景，看看原型作用域对实例获取方式的影响。
         </div>
       </a>
 
@@ -449,19 +556,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/spring/">#spring</a>
+              <a href="/tags/Spring/">#Spring</a>
             
-              <a href="/tags/%E5%8E%9F%E5%9E%8B/">#原型</a>
+              <a href="/tags/%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5/">#依赖注入</a>
             
-              <a href="/tags/prototype/">#prototype</a>
-            
-              <a href="/tags/objectProvider/">#objectProvider</a>
-            
-              <a href="/tags/objectFactory/">#objectFactory</a>
+              <a href="/tags/Bean-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">#Bean 生命周期</a>
             
           </div>
         
@@ -476,14 +607,14 @@
       <h2 class="index-header">
         
         <a href="/1679439756.html" target="_blank">
-          spring项目，外部文件读取
+          Spring 项目读取外部文件
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1679439756.html" target="_blank">
         <div>
-          spring，文件读取spring内置了不错的文件读取工具类，下面讲一下其用法 1.读取classpath下文件   文件路径以classpath:开头，这种方式可以读取resources文件夹下的资源 123456789101112131415161718192021222324    public static void main(String[] args) throws IOExcepti
+          对比资源加载器对路径的处理方式，区分类路径资源和文件系统中的文件。
         </div>
       </a>
 
@@ -497,17 +628,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring/" class="category-chain-item">Spring</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/spring/">#spring</a>
+              <a href="/tags/Spring/">#Spring</a>
             
-              <a href="/tags/FileSystemResourceLoader/">#FileSystemResourceLoader</a>
-            
-              <a href="/tags/ResourceLoader/">#ResourceLoader</a>
-            
-              <a href="/tags/%E6%96%87%E4%BB%B6%E8%AF%BB%E5%8F%96/">#文件读取</a>
+              <a href="/tags/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86/">#资源管理</a>
             
           </div>
         
@@ -522,14 +677,14 @@
       <h2 class="index-header">
         
         <a href="/1388974441.html" target="_blank">
-          prometheus函数的理解
+          如何理解 Prometheus 查询函数
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1388974441.html" target="_blank">
         <div>
-          prometheus函数的理解最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看rate()函数这个函数接受一个范围counter序列，他能返回每秒钟的qps，因为counter是单调递增的，我才他是将最后一个记录的值减去第一个记录的值，再除以时间段的总秒数得到一个浮点型数字，表示每秒增长的数量。这个函数只能返回每秒的数量，如果需要每分钟的可以自己乘
+          结合监控指标和查询结果，记录自己理解 PromQL 函数含义的过程。
         </div>
       </a>
 
@@ -543,13 +698,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/%E7%9B%91%E6%8E%A7/" class="category-chain-item">监控</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/prometheus/">#prometheus</a>
+              <a href="/tags/%E7%9B%91%E6%8E%A7/">#监控</a>
             
-              <a href="/tags/grafana/">#grafana</a>
+              <a href="/tags/Prometheus/">#Prometheus</a>
+            
+              <a href="/tags/PromQL/">#PromQL</a>
             
           </div>
         
@@ -564,14 +749,14 @@
       <h2 class="index-header">
         
         <a href="/2591061718.html" target="_blank">
-          git同步远程已删除的分支
+          Git 清理远程已删除的分支引用
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2591061718.html" target="_blank">
         <div>
-          git同步远程已删除的分支现状   我们使用git协作工作时，可能同事会创建一些临时分支，会将这些临时分支push到远程防止本地丢失。这些分支我们使用git fetch&#x2F;pull时会拉到我们本地，存储在我们本地的远程副本区域。    当同事使用完这些分支后，他们会直接将远程分支删除，我们再次使用git fetch&#x2F;pull时，并不会因为远程分支被删除了就同时将本地副本删除，而是
+          远程分支删除后，本地仍能看到旧的跟踪引用。记录如何让本地列表与远端同步。
         </div>
       </a>
 
@@ -585,11 +770,34 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/git/">#git</a>
+              <a href="/tags/Git/">#Git</a>
+            
+              <a href="/tags/%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86/">#分支管理</a>
             
           </div>
         
@@ -604,14 +812,14 @@
       <h2 class="index-header">
         
         <a href="/3407224340.html" target="_blank">
-          spring-dubbo启动过程
+          Spring 集成 Dubbo 的启动过程
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3407224340.html" target="_blank">
         <div>
-          spring-dubbo启动过程 首先@EnableDubbo注解将DubboComponentScanRegistrar引入进来    2. DubboComponentScanRegistrar类会注册一个ServiceAnnotationBeanPostProcessor，这是一个BeanDefinitionRegistry的后置处理器。    3. 后置处理器对BeanDefinition
+          从注解入口向下追踪，梳理 Spring 启动时如何加载 Dubbo 相关组件。
         </div>
       </a>
 
@@ -625,13 +833,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E4%B8%AD%E9%97%B4%E4%BB%B6/" class="category-chain-item">中间件</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/Spring/">#Spring</a>
             
-              <a href="/tags/dubbo/">#dubbo</a>
+              <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/">#源码分析</a>
+            
+              <a href="/tags/Dubbo/">#Dubbo</a>
             
           </div>
         
@@ -646,14 +884,14 @@
       <h2 class="index-header">
         
         <a href="/3252428711.html" target="_blank">
-          idea字段按照字母顺序排序
+          IntelliJ IDEA 按字母顺序排列字段
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3252428711.html" target="_blank">
         <div>
-          idea自动排序，按照字母顺序排序字段。平时格式化快捷键是 ctrl + alt + L，默认情况下字段顺序是按照书写顺序的，但是想要他按照字母顺序排序如果做呢？ 1 首先找到设置中的排序设置部分  2 双击这个 field private的选项，将排序设成by name  3 按下快捷键 ctrl + alt + shift + L ，弹出的窗口中勾选上排序  4 这样下次排序时就会按照字母顺序
+          通过代码排列规则让字段自动排序，减少格式化后手动调整成员顺序的工作。
         </div>
       </a>
 
@@ -667,11 +905,34 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/idea/">#idea</a>
+              <a href="/tags/IntelliJ-IDEA/">#IntelliJ IDEA</a>
+            
+              <a href="/tags/%E5%BC%80%E5%8F%91%E6%95%88%E7%8E%87/">#开发效率</a>
             
           </div>
         

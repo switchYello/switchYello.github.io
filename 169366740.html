@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/169366740.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="openssl生成证书，配置nginx 所有文件和解释.key  私钥 .crt  证书文件 .csr  证书申请时会用到的记录信息的文件  生成key 和 csr#openssl 在系统当前目录生成 key 和 csr文件 openssl req -new -newkey rsa:2048 -sha256 -nodes -out example_com.csr -keyout example_c">
+    <meta name="description" content="记录证书文件的生成过程，以及这些文件在 Nginx 配置中的对应关系。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="openssl生成证书">
+<meta property="og:title" content="用 OpenSSL 生成证书并配置 Nginx">
 <meta property="og:url" content="https://www.zshell.top/169366740.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="openssl生成证书，配置nginx 所有文件和解释.key  私钥 .crt  证书文件 .csr  证书申请时会用到的记录信息的文件  生成key 和 csr#openssl 在系统当前目录生成 key 和 csr文件 openssl req -new -newkey rsa:2048 -sha256 -nodes -out example_com.csr -keyout example_c">
+<meta property="og:description" content="记录证书文件的生成过程，以及这些文件在 Nginx 配置中的对应关系。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-06-02T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-06-02T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="nginx">
+<meta property="article:tag" content="Nginx">
+<meta property="article:tag" content="OpenSSL">
+<meta property="article:tag" content="HTTPS">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>openssl生成证书 - 黄朝雨的个人BLOG</title>
+  <title>用 OpenSSL 生成证书并配置 Nginx - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="openssl生成证书"></span>
+            <span id="subtitle" data-typed-text="用 OpenSSL 生成证书并配置 Nginx"></span>
           
         </div>
 
@@ -295,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">openssl生成证书</h1>
+            <h1 id="seo-header">用 OpenSSL 生成证书并配置 Nginx</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="openssl生成证书，配置nginx"><a href="#openssl生成证书，配置nginx" class="headerlink" title="openssl生成证书，配置nginx"></a>openssl生成证书，配置nginx</h1><hr>
+                <h2 id="openssl生成证书，配置nginx"><a href="#openssl生成证书，配置nginx" class="headerlink" title="openssl生成证书，配置nginx"></a>openssl生成证书，配置nginx</h2><hr>
 <h2 id="所有文件和解释"><a href="#所有文件和解释" class="headerlink" title="所有文件和解释"></a>所有文件和解释</h2><pre><code class="hljs">.key  私钥
 .crt  证书文件
 .csr  证书申请时会用到的记录信息的文件
@@ -329,11 +333,43 @@ openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Nginx/" class="category-chain-item">Nginx</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/nginx/" class="print-no-link">#nginx</a>
+        <a href="/tags/Nginx/" class="print-no-link">#Nginx</a>
+      
+        <a href="/tags/OpenSSL/" class="print-no-link">#OpenSSL</a>
+      
+        <a href="/tags/HTTPS/" class="print-no-link">#HTTPS</a>
       
     </div>
   
@@ -345,7 +381,7 @@ openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>openssl生成证书</div>
+      <div>用 OpenSSL 生成证书并配置 Nginx</div>
       <div>https://www.zshell.top/169366740.html</div>
     </div>
     <div class="license-meta">
@@ -361,11 +397,6 @@ openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.
           <div>2019年6月3日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -395,9 +426,9 @@ openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2618678352.html" title="mysql 完整改密码步骤">
+                      <a href="/2618678352.html" title="忘记 MySQL 密码后的处理记录">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">mysql 完整改密码步骤</span>
+                        <span class="hidden-mobile">忘记 MySQL 密码后的处理记录</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -405,8 +436,8 @@ openssl x509 -req -in example_com.csr -out example_com.crt -signkey example_com.
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3507292475.html" title="ubuntu 18 安装nginx">
-                        <span class="hidden-mobile">ubuntu 18 安装nginx</span>
+                      <a href="/3507292475.html" title="在 Ubuntu 18 上安装 Nginx">
+                        <span class="hidden-mobile">在 Ubuntu 18 上安装 Nginx</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

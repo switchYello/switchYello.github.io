@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/967757660.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="Spock测试框架中的mock类型​	最近使用Spock做单元测试比较多，但是对其中的Mock理解的比较混乱，今天抽些时间对其中的测试类型做测试，以此来揭示其中的区别。 认识mocking 和 stubing 和 Spying​	mocking翻译成中文就是 “模拟”，stubing翻译成中文就是”存根”，spying翻译成中文就是”间谍”。  模拟拥有的能力是：对方法调用进行验证，在spock中">
+    <meta name="description" content="测试依赖需要返回固定结果或校验调用时，如何选择合适的测试替身？">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Spock测试框架中的mock类型">
+<meta property="og:title" content="Spock 中的测试替身类型">
 <meta property="og:url" content="https://www.zshell.top/967757660.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="Spock测试框架中的mock类型​	最近使用Spock做单元测试比较多，但是对其中的Mock理解的比较混乱，今天抽些时间对其中的测试类型做测试，以此来揭示其中的区别。 认识mocking 和 stubing 和 Spying​	mocking翻译成中文就是 “模拟”，stubing翻译成中文就是”存根”，spying翻译成中文就是”间谍”。  模拟拥有的能力是：对方法调用进行验证，在spock中">
+<meta property="og:description" content="测试依赖需要返回固定结果或校验调用时，如何选择合适的测试替身？">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-10-12T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.692Z">
+<meta property="article:modified_time" content="2022-10-12T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
 <meta property="article:tag" content="单元测试">
-<meta property="article:tag" content="Spring">
 <meta property="article:tag" content="Spock">
+<meta property="article:tag" content="Mock">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>Spock测试框架中的mock类型 - 黄朝雨的个人BLOG</title>
+  <title>Spock 中的测试替身类型 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Spock测试框架中的mock类型"></span>
+            <span id="subtitle" data-typed-text="Spock 中的测试替身类型"></span>
           
         </div>
 
@@ -297,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Spock测试框架中的mock类型</h1>
+            <h1 id="seo-header">Spock 中的测试替身类型</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="Spock测试框架中的mock类型"><a href="#Spock测试框架中的mock类型" class="headerlink" title="Spock测试框架中的mock类型"></a>Spock测试框架中的mock类型</h1><p>​	最近使用Spock做单元测试比较多，但是对其中的Mock理解的比较混乱，今天抽些时间对其中的测试类型做测试，以此来揭示其中的区别。</p>
+                <p>​	最近使用Spock做单元测试比较多，但是对其中的Mock理解的比较混乱，今天抽些时间对其中的测试类型做测试，以此来揭示其中的区别。</p>
 <h2 id="认识mocking-和-stubing-和-Spying"><a href="#认识mocking-和-stubing-和-Spying" class="headerlink" title="认识mocking 和 stubing 和 Spying"></a>认识mocking 和 stubing 和 Spying</h2><p>​	mocking翻译成中文就是 “模拟”，stubing翻译成中文就是”存根”，spying翻译成中文就是”间谍”。</p>
 <ul>
 <li>模拟拥有的能力是：对方法调用进行验证，在spock中表现形式如下。</li>
@@ -324,19 +326,14 @@
 <p>同时使用模拟+存根也是可以的，在spock中是下面这种写法。这种写法下模拟和存根的效果是同时生效的。</p>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs groovy"><span class="hljs-number">1</span> * subscriber.receive(<span class="hljs-string">&quot;message1&quot;</span>) &gt;&gt; <span class="hljs-string">&quot;ok&quot;</span><br></code></pre></td></tr></table></figure>
 
-
-
 <h2 id="spock中的模拟和存根"><a href="#spock中的模拟和存根" class="headerlink" title="spock中的模拟和存根"></a>spock中的模拟和存根</h2><p>​	spock提供三个方法用于生成mock对象，分别是Mock()，Stub()，Spay()。</p>
 <p><strong>不要被他们的名字迷惑了，不要以为Mock对应上面的”模拟”能力，Stub对应”存根”能力，Spay对应”间谍”能力，这是不对的。</strong></p>
-<p>​	</p>
 <p>​	这三个方法都能返回一个对象，</p>
 <p>其中Mock()生成的对象，它拥有上面所说的 “模拟”，“存根”两种能力，</p>
 <p>Stub()生成的对象，只拥有上面说的”存根”一种能力</p>
 <p>Spay()生成的对象具有”模拟”，“存根”，“间谍”三种能力</p>
 <h2 id="spock配置类源码解读"><a href="#spock配置类源码解读" class="headerlink" title="spock配置类源码解读"></a>spock配置类源码解读</h2><p>​	请看这三种类型在源码中的枚举定义</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">enum</span> <span class="hljs-title class_">MockNature</span> &#123;<br>  <span class="hljs-comment">/**</span><br><span class="hljs-comment">   * A mock object whose method calls are verified, which instantiates class-based mock objects with Objenesis,</span><br><span class="hljs-comment">   * and whose strategy for responding to unexpected method calls is &#123;<span class="hljs-doctag">@link</span> ZeroOrNullResponse&#125;.</span><br><span class="hljs-comment">   */</span><br>  MOCK(<span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>, ZeroOrNullResponse.INSTANCE),<br><br>  <span class="hljs-comment">/**</span><br><span class="hljs-comment">   * A mock object whose method calls are not verified, which instantiates class-based mock objects with Objenesis,</span><br><span class="hljs-comment">   * and whose strategy for responding to unexpected method calls is &#123;<span class="hljs-doctag">@link</span> EmptyOrDummyResponse&#125;.</span><br><span class="hljs-comment">   */</span><br>  STUB(<span class="hljs-literal">false</span>, <span class="hljs-literal">true</span>, EmptyOrDummyResponse.INSTANCE),<br><br>  <span class="hljs-comment">/**</span><br><span class="hljs-comment">   * A mock object whose method calls are verified, which instantiates class-based mock objects by calling a</span><br><span class="hljs-comment">   * real constructor, and whose strategy for responding to unexpected method calls is &#123;<span class="hljs-doctag">@link</span> CallRealMethodResponse&#125;.</span><br><span class="hljs-comment">   */</span><br>  SPY(<span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>, CallRealMethodResponse.INSTANCE);<br><br>  <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">boolean</span> verified;<br>  <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">boolean</span> useObjenesis;<br>  <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> IDefaultResponse defaultResponse;<br><br>  MockNature(<span class="hljs-type">boolean</span> verified, <span class="hljs-type">boolean</span> useObjenesis, IDefaultResponse defaultResponse) &#123;<br>    <span class="hljs-built_in">this</span>.verified = verified;<br>    <span class="hljs-built_in">this</span>.useObjenesis = useObjenesis;<br>    <span class="hljs-built_in">this</span>.defaultResponse = defaultResponse;<br>  &#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <p><code>MockNature</code>对象有三个参数，这三个参数的组合决定了这三种类型的特性。</p>
 <p><code>verified</code>：表示是否识别调用次数，调用参数验证。即是否能够使用 <code>1 * foo.doSome()</code> 这种样子的断言验证</p>
@@ -381,11 +378,10 @@
 <p>​	 按照官方的说法，程序编译时会优先解析then块中的mock，所以then块中优先级更高，when块中的mock不会生效。</p>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs groovy"><span class="hljs-meta">@Slf</span>4j<br><span class="hljs-keyword">class</span> <span class="hljs-title class_">TestSpockNoSpring</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Specification</span> &#123;<br><br>    SpockTestService spockTestService = Mock()<br><br>    <span class="hljs-meta">@IgnoreRest</span><br>    <span class="hljs-keyword">def</span> <span class="hljs-string">&quot;test&quot;</span>() &#123;<br>        <span class="hljs-symbol">when:</span><br>        spockTestService.test() &gt;&gt; <span class="hljs-string">&#x27;mock&#x27;</span>		<span class="hljs-comment">//这里优先级比then块中的低</span><br><br>        <span class="hljs-keyword">def</span> doTest = spockTestService.test()<br>        log.info(<span class="hljs-string">&#x27;CallDoTest:&#123;&#125;&#x27;</span>, String.valueOf(doTest))<br><br>        <span class="hljs-symbol">then:</span><br>        spockTestService.test()  &gt;&gt; <span class="hljs-string">&#x27;mock at then&#x27;</span>	<span class="hljs-comment">//这里的mock生效</span><br>    &#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <h3 id="隐式的mock"><a href="#隐式的mock" class="headerlink" title="隐式的mock"></a>隐式的mock</h3><p>​	看下面这里案例，看起来应该是when中的”存根”能力生效了，then块中的”模拟”能力剩下了，但其实并不是这样。</p>
 <p>​	还记得上面提到，spock支持”模拟”+”存根”同时使用吗，then块中虽然只使用了”模拟”能力，其实隐式的使用了”存根”，then块中的语句隐式转换成了这样 <code>1 * spockTestService.test() &gt;&gt; null</code>。结合上面提到的优先级，所以when块中的mock失效。</p>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs groovy"><span class="hljs-meta">@Slf</span>4j<br><span class="hljs-keyword">class</span> <span class="hljs-title class_">TestSpockNoSpring</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Specification</span> &#123;<br><br>    SpockTestService spockTestService = Mock()<br><br>    <span class="hljs-meta">@IgnoreRest</span><br>    <span class="hljs-keyword">def</span> <span class="hljs-string">&quot;test&quot;</span>() &#123;<br><br>        <span class="hljs-symbol">when:</span><br>        spockTestService.test() &gt;&gt; <span class="hljs-string">&#x27;mock&#x27;</span>	<span class="hljs-comment">//此mock失效</span><br><br>        <span class="hljs-keyword">def</span> doTest = spockTestService.test()<br>        log.info(<span class="hljs-string">&#x27;CallDoTest:&#123;&#125;&#x27;</span>, String.valueOf(doTest))<br><br>        <span class="hljs-symbol">then:</span><br>        <span class="hljs-number">1</span> * spockTestService.test()<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
                 
               </div>
             
@@ -393,15 +389,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/" class="category-chain-item">单元测试</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
         <a href="/tags/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/" class="print-no-link">#单元测试</a>
       
-        <a href="/tags/Spring/" class="print-no-link">#Spring</a>
-      
         <a href="/tags/Spock/" class="print-no-link">#Spock</a>
+      
+        <a href="/tags/Mock/" class="print-no-link">#Mock</a>
       
     </div>
   
@@ -413,7 +437,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>Spock测试框架中的mock类型</div>
+      <div>Spock 中的测试替身类型</div>
       <div>https://www.zshell.top/967757660.html</div>
     </div>
     <div class="license-meta">
@@ -429,11 +453,6 @@
           <div>2022年10月13日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -463,9 +482,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3974163911.html" title="记一次prometheus指标重复的问题">
+                      <a href="/3974163911.html" title="一次请求为何让 Prometheus 计数增加两次？">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">记一次prometheus指标重复的问题</span>
+                        <span class="hidden-mobile">一次请求为何让 Prometheus 计数增加两次？</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -473,8 +492,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3972953360.html" title="project reactor中的Mono.from操作符">
-                        <span class="hidden-mobile">project reactor中的Mono.from操作符</span>
+                      <a href="/3972953360.html" title="Project Reactor 中的 Mono.from 系列操作符">
+                        <span class="hidden-mobile">Project Reactor 中的 Mono.from 系列操作符</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

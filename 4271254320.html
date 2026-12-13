@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/4271254320.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,43 +21,43 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="free-mybatis-plugin的使用方法 TOC{:toc}  ​	作为java界开发必备神器idea，其功能强大，提供强大的插件系统，如果使用当前主流的ssm三大框架，一定要安装free-mybatis-plugin。其大大方便了我们使用mybatis。 该插件不仅仅在mapper接口和mapper.xml文件上提供跳转按钮，还内置了generator gui界面，下面看看如何使用。 插">
+    <meta name="description" content="结合 IDE 截图，记录在项目里用插件处理 Mapper 接口与 XML 映射的过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="free-mybatis-plugin的使用方法">
+<meta property="og:title" content="Free MyBatis Plugin 使用笔记">
 <meta property="og:url" content="https://www.zshell.top/4271254320.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="free-mybatis-plugin的使用方法 TOC{:toc}  ​	作为java界开发必备神器idea，其功能强大，提供强大的插件系统，如果使用当前主流的ssm三大框架，一定要安装free-mybatis-plugin。其大大方便了我们使用mybatis。 该插件不仅仅在mapper接口和mapper.xml文件上提供跳转按钮，还内置了generator gui界面，下面看看如何使用。 插">
+<meta property="og:description" content="结合 IDE 截图，记录在项目里用插件处理 Mapper 接口与 XML 映射的过程。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211114318462.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211114749395.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211115058016.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211115724055.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211120105680.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211120307488.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121018781.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121202896.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121332700.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121609488.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121701330.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121833495.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122359965.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122450602.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122608857.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122902877.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122914657.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211123320861.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211123744202.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211114318462.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211114749395.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211115058016.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211115724055.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211120105680.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211120307488.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211121018781.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211121202896.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211121332700.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211121609488.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211121701330.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211121833495.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211122359965.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211122450602.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211122608857.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211122902877.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211122914657.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211123320861.png">
+<meta property="og:image" content="https://www.zshell.top/4271254320/image-20191211123744202.png">
 <meta property="article:published_time" content="2019-12-10T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-12-10T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="mybatis">
-<meta property="article:tag" content="idea">
+<meta property="article:tag" content="IntelliJ IDEA">
+<meta property="article:tag" content="MyBatis">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211114318462.png">
+<meta name="twitter:image" content="https://www.zshell.top/4271254320/image-20191211114318462.png">
   
   
   
-  <title>free-mybatis-plugin的使用方法 - 黄朝雨的个人BLOG</title>
+  <title>Free MyBatis Plugin 使用笔记 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -239,7 +241,7 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -321,10 +323,7 @@
             
               <div class="markdown-body">
                 
-                <h2 id="free-mybatis-plugin的使用方法"><a href="#free-mybatis-plugin的使用方法" class="headerlink" title="free-mybatis-plugin的使用方法"></a>free-mybatis-plugin的使用方法</h2><ul>
-<li>TOC<br>{:toc}</li>
-</ul>
-<p>​	作为java界开发必备神器idea，其功能强大，提供强大的插件系统，如果使用当前主流的ssm三大框架，一定要安装free-mybatis-plugin。其大大方便了我们使用mybatis。</p>
+                <p>​	作为java界开发必备神器idea，其功能强大，提供强大的插件系统，如果使用当前主流的ssm三大框架，一定要安装free-mybatis-plugin。其大大方便了我们使用mybatis。</p>
 <p>该插件不仅仅在mapper接口和mapper.xml文件上提供跳转按钮，还内置了generator gui界面，下面看看如何使用。</p>
 <h3 id="插件功能"><a href="#插件功能" class="headerlink" title="插件功能"></a>插件功能</h3><p>插件一共提供了四个功能:</p>
 <ul>
@@ -333,26 +332,24 @@
 <li>mybatis自动补全及语法错误提示</li>
 <li>集成mybatis generator gui界面</li>
 </ul>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211114318462.png" srcset="/img/loading.gif" lazyload alt="image-20191211114318462"></p>
+<p><img src="/4271254320/image-20191211114318462.png" srcset="/img/loading.gif" lazyload alt="image-20191211114318462"></p>
 <h4 id="功能1：快速从代码跳转到mapper及从mapper返回代码"><a href="#功能1：快速从代码跳转到mapper及从mapper返回代码" class="headerlink" title="功能1：快速从代码跳转到mapper及从mapper返回代码"></a>功能1：快速从代码跳转到mapper及从mapper返回代码</h4><p>​	这是我们最熟悉的功能，他会在我们的mapper.xml文件的select，delete，update等语句左边提供一个箭头</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211114749395.png" srcset="/img/loading.gif" lazyload alt="image-20191211114749395"></p>
+<p><img src="/4271254320/image-20191211114749395.png" srcset="/img/loading.gif" lazyload alt="image-20191211114749395"></p>
 <p>点击它就能跳转到与<code>namespace</code>对应的mapper接口的相应方法上，方便我们快速定位。</p>
 <h4 id="功能2：mybatis自动补全及语法错误提示"><a href="#功能2：mybatis自动补全及语法错误提示" class="headerlink" title="功能2：mybatis自动补全及语法错误提示"></a>功能2：mybatis自动补全及语法错误提示</h4><p>​	我们写sql时，弹出的代码提示就是它做的，也是十分的好用。</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211115058016.png" srcset="/img/loading.gif" lazyload alt="image-20191211115058016"></p>
+<p><img src="/4271254320/image-20191211115058016.png" srcset="/img/loading.gif" lazyload alt="image-20191211115058016"></p>
 <h4 id="功能3，4：集成了mybatis-generator-gui，自动生成代码但比原生的generator更好用"><a href="#功能3，4：集成了mybatis-generator-gui，自动生成代码但比原生的generator更好用" class="headerlink" title="功能3，4：集成了mybatis generator gui，自动生成代码但比原生的generator更好用"></a>功能3，4：集成了<code>mybatis generator gui</code>，自动生成代码但比原生的<code>generator</code>更好用</h4><p>​	idea内置了管理数据库的工具，此插件配合数据库管理工具，可以获取到数据库的连接，表，字段等信息，通过这些信息，此插件就能generator 出对应的mapper，dao，entity等。</p>
 <ul>
 <li>首先打开idea的 <code>database</code>窗口，此窗口一班在最右边，和maven同列。</li>
 </ul>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211115724055.png" srcset="/img/loading.gif" lazyload alt="image-20191211115724055"></p>
+<p><img src="/4271254320/image-20191211115724055.png" srcset="/img/loading.gif" lazyload alt="image-20191211115724055"></p>
 <p>点击maven上面的<code>database</code>按钮会弹出此窗口，点击左边箭头指示的<code>加号</code>选择好数据库类型，数据库驱动，输入完账号密码，连接上数据库，下面的schemas就会显示选中的库。我这里事先连上了，可见名称为<code>test</code>的库内有一张名称为<code>troows</code>的表，表内字段也都显示在上面。</p>
 <ul>
 <li>在表上右键弹出菜单</li>
 </ul>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211120105680.png" srcset="/img/loading.gif" lazyload alt="image-20191211120105680"></p>
+<p><img src="/4271254320/image-20191211120105680.png" srcset="/img/loading.gif" lazyload alt="image-20191211120105680"></p>
 <p>这里第一项<code>mybatis-generator</code>则为gui的生成器，下面的选项还有查看建标语句等等功能，这里不多做介绍了，我们选择第一项<code>mybatis-generator</code>。弹出：</p>
-<img src="/img/in/2019-12-11-free-mybatis-plugin的使用方法/image-20191211120307488.png" srcset="/img/loading.gif" lazyload alt="image-20191211120307488"  />
-
-
+<img src="/4271254320/image-20191211120307488.png" srcset="/img/loading.gif" lazyload alt="image-20191211120307488"  />
 
 <p>第一行选项 <code>table setting</code> 自动填充了表名，主键字段，项目文件夹</p>
 <p>第二行<code>model setting</code>自动填充了生成的实体类文件名，包名，和路径</p>
@@ -361,20 +358,20 @@
 <p>第五行<code>options</code>是生成的选项，一会一个一个来看</p>
 <ul>
 <li><p>我们将路径包名改成自己需要的样子，建议不要选择和项目相同的路径或包名，不然后面生成把前面覆盖了不好把控，可以生成在其他地方，然后复制过来。我将文件生成在java1文件夹下，这样不会干扰本身的程序</p>
-<p>  <img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121018781.png" srcset="/img/loading.gif" lazyload alt="image-20191211121018781"></p>
+<p>  <img src="/4271254320/image-20191211121018781.png" srcset="/img/loading.gif" lazyload alt="image-20191211121018781"></p>
 </li>
 </ul>
 <p>点击确定，项目文件夹下生成了如下文件</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121202896.png" srcset="/img/loading.gif" lazyload alt="image-20191211121202896"></p>
-<h3 id="option中配置选项"><a href="#option中配置选项" class="headerlink" title="option中配置选项"></a>option中配置选项</h3><p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121332700.png" srcset="/img/loading.gif" lazyload alt="image-20191211121332700"></p>
+<p><img src="/4271254320/image-20191211121202896.png" srcset="/img/loading.gif" lazyload alt="image-20191211121202896"></p>
+<h3 id="option中配置选项"><a href="#option中配置选项" class="headerlink" title="option中配置选项"></a>option中配置选项</h3><p><img src="/4271254320/image-20191211121332700.png" srcset="/img/loading.gif" lazyload alt="image-20191211121332700"></p>
 <h4 id="1-分页"><a href="#1-分页" class="headerlink" title="1. 分页"></a>1. 分页</h4><p>单独勾选此选项是没效果的，还需要勾选第五列第二个，生成 example来配合使用才行</p>
 <p>查看生成的example中，多了如下代码，可以设置limit和offset</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121609488.png" srcset="/img/loading.gif" lazyload alt="image-20191211121609488"></p>
+<p><img src="/4271254320/image-20191211121609488.png" srcset="/img/loading.gif" lazyload alt="image-20191211121609488"></p>
 <p>生成的mapper中，selectByExample方法中多了分页查询的逻辑</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121701330.png" srcset="/img/loading.gif" lazyload alt="image-20191211121701330"></p>
+<p><img src="/4271254320/image-20191211121701330.png" srcset="/img/loading.gif" lazyload alt="image-20191211121701330"></p>
 <hr>
 <h4 id="2-实体注释"><a href="#2-实体注释" class="headerlink" title="2.实体注释"></a>2.实体注释</h4><p>​	勾选这个选项，会在生成的实体类上添加数据库建表时添加的注释，但经过测试，不勾选也能生成注释</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211121833495.png" srcset="/img/loading.gif" lazyload alt="image-20191211121833495"></p>
+<p><img src="/4271254320/image-20191211121833495.png" srcset="/img/loading.gif" lazyload alt="image-20191211121833495"></p>
 <hr>
 <h4 id="3-Overwrite-Xml-Overwrite-Java"><a href="#3-Overwrite-Xml-Overwrite-Java" class="headerlink" title="3.Overwrite-Xml , Overwrite-Java"></a>3.Overwrite-Xml , Overwrite-Java</h4><p>​	这两个选项，是生成的代码会覆盖掉原来的代码</p>
 <hr>
@@ -383,26 +380,26 @@
 <h4 id="5-User-Schema"><a href="#5-User-Schema" class="headerlink" title="5.User-Schema"></a>5.User-Schema</h4><p>​	按字面意思是使用数据库名的前缀，我没发现使用这个哪里改变了。</p>
 <hr>
 <h4 id="6-Add-ForUpdate"><a href="#6-Add-ForUpdate" class="headerlink" title="6.Add-ForUpdate"></a>6.Add-ForUpdate</h4><p>这个选项会在example中增加字段</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122359965.png" srcset="/img/loading.gif" lazyload alt="image-20191211122359965"></p>
+<p><img src="/4271254320/image-20191211122359965.png" srcset="/img/loading.gif" lazyload alt="image-20191211122359965"></p>
 <p>sql语句中的 selectByExample，会判断该字段，是否加锁查询</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122450602.png" srcset="/img/loading.gif" lazyload alt="image-20191211122450602"></p>
+<p><img src="/4271254320/image-20191211122450602.png" srcset="/img/loading.gif" lazyload alt="image-20191211122450602"></p>
 <hr>
 <h4 id="7-Repository-annotation"><a href="#7-Repository-annotation" class="headerlink" title="7.Repository-annotation"></a>7.Repository-annotation</h4><p>在生成的mapper接口上，添加@repository注解</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122608857.png" srcset="/img/loading.gif" lazyload alt="image-20191211122608857"></p>
+<p><img src="/4271254320/image-20191211122608857.png" srcset="/img/loading.gif" lazyload alt="image-20191211122608857"></p>
 <hr>
 <h4 id="8-parent-interface"><a href="#8-parent-interface" class="headerlink" title="8.parent-interface"></a>8.parent-interface</h4><p>这个会给mapper接口上生成公共的泛型父类，这样TroowMapper内那些增删改查的接口就转移到父类里面去了。看起来清爽些。</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122902877.png" srcset="/img/loading.gif" lazyload alt="image-20191211122902877"></p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211122914657.png" srcset="/img/loading.gif" lazyload alt="image-20191211122914657"></p>
+<p><img src="/4271254320/image-20191211122902877.png" srcset="/img/loading.gif" lazyload alt="image-20191211122902877"></p>
+<p><img src="/4271254320/image-20191211122914657.png" srcset="/img/loading.gif" lazyload alt="image-20191211122914657"></p>
 <hr>
 <h4 id="9-jsr310-data-and-time-api"><a href="#9-jsr310-data-and-time-api" class="headerlink" title="9.jsr310:data and time api"></a>9.jsr310:data and time api</h4><p>勾选这个，生成实体类中的Data类型会被LocalDateTime代替。</p>
 <hr>
 <h4 id="10-jpa-Annotation"><a href="#10-jpa-Annotation" class="headerlink" title="10.jpa-Annotation"></a>10.jpa-Annotation</h4><p>如图，添加jpa的注解</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211123320861.png" srcset="/img/loading.gif" lazyload alt="image-20191211123320861"></p>
+<p><img src="/4271254320/image-20191211123320861.png" srcset="/img/loading.gif" lazyload alt="image-20191211123320861"></p>
 <hr>
 <h4 id="11-Actual-Column"><a href="#11-Actual-Column" class="headerlink" title="11.Actual-Column"></a>11.Actual-Column</h4><p>一般数据库字段都是用下划线命名，java实体类都是用驼峰法命名，生成代码时会从下划线转成驼峰法，勾选这个，生成的实体类会和数据库字段保持一致，保持下划线命名的方式。</p>
 <hr>
 <h4 id="12-Use-Alias"><a href="#12-Use-Alias" class="headerlink" title="12.Use-Alias"></a>12.Use-Alias</h4><p> 这个很有用，勾选这个，查询sql时，会将查询结果起别名，别名为 <code>表名_字段名</code>，这有很大好处，关联查询时，就不会出现字段同名问题了。</p>
-<p><img src="/img/in/2019-12-11-free-mybatis-plugin%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/image-20191211123744202.png" srcset="/img/loading.gif" lazyload alt="image-20191211123744202"></p>
+<p><img src="/4271254320/image-20191211123744202.png" srcset="/img/loading.gif" lazyload alt="image-20191211123744202"></p>
 <hr>
 <h4 id="13-Use-Example"><a href="#13-Use-Example" class="headerlink" title="13.Use-Example"></a>13.Use-Example</h4><p>​	上面讲过了，勾选这个才会生成example，且需要example才能完成的功能，也要勾选这个</p>
 <hr>
@@ -410,7 +407,6 @@
 <hr>
 <h3 id="默认配置"><a href="#默认配置" class="headerlink" title="默认配置"></a>默认配置</h3><p>​	上面勾选选项，每张表都要重选一次很麻烦，在<code>file-&gt;settings-&gt;tools-&gt;mybatis generator setting</code>选项里面，配置的设置，下次使用时会默认选上的，可以设置自己习惯的选项在这上面即可。</p>
 <h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>​	以上就是free-mybatis-plugin插件的用法了。这个插件真的挺强大的，启用别名查询，添加分页，添加注释，添加jpa，都是挺有用的，节省我们手动处理的时间。</p>
-<p>​	</p>
 
                 
               </div>
@@ -419,13 +415,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/mybatis/" class="print-no-link">#mybatis</a>
+        <a href="/tags/IntelliJ-IDEA/" class="print-no-link">#IntelliJ IDEA</a>
       
-        <a href="/tags/idea/" class="print-no-link">#idea</a>
+        <a href="/tags/MyBatis/" class="print-no-link">#MyBatis</a>
       
     </div>
   
@@ -437,7 +454,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>free-mybatis-plugin的使用方法</div>
+      <div>Free MyBatis Plugin 使用笔记</div>
       <div>https://www.zshell.top/4271254320.html</div>
     </div>
     <div class="license-meta">
@@ -453,11 +470,6 @@
           <div>2019年12月11日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -487,9 +499,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3012547788.html" title="Feign用法教程">
+                      <a href="/3012547788.html" title="Feign 入门：请求路径与参数绑定">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Feign用法教程</span>
+                        <span class="hidden-mobile">Feign 入门：请求路径与参数绑定</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -497,8 +509,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1366727677.html" title="两种创建单例模式的方式">
-                        <span class="hidden-mobile">两种创建单例模式的方式</span>
+                      <a href="/1366727677.html" title="两种懒汉式单例的写法">
+                        <span class="hidden-mobile">两种懒汉式单例的写法</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

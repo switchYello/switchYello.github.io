@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/416866345.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,26 +21,26 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="前言&emsp;&emsp;我先前写了一个代理软件，纯netty写的使用起来没问题。因为先前看了reacto-netty想要应用一下，结果总是出现bytebuf没有主动释放但是refCnt变成0的问题。被这个问题折磨一个星期了，解决不了总在我的脑子里挥之不去，记录下来暂时放一放吧等后面有时间在想。 问题描述数据的正向流程是这样的 data -&gt; AesGcmHandler -&gt; SsP">
+    <meta name="description" content="回顾项目里一直没能彻底解决的缓冲区释放问题，记下目前的排查进展和疑问。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="和解了 netty butebuf释放问题暂时解决不了">
+<meta property="og:title" content="和解了，Netty ByteBuf 释放问题暂时还没解决">
 <meta property="og:url" content="https://www.zshell.top/416866345.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="前言&emsp;&emsp;我先前写了一个代理软件，纯netty写的使用起来没问题。因为先前看了reacto-netty想要应用一下，结果总是出现bytebuf没有主动释放但是refCnt变成0的问题。被这个问题折磨一个星期了，解决不了总在我的脑子里挥之不去，记录下来暂时放一放吧等后面有时间在想。 问题描述数据的正向流程是这样的 data -&gt; AesGcmHandler -&gt; SsP">
+<meta property="og:description" content="回顾项目里一直没能彻底解决的缓冲区释放问题，记下目前的排查进展和疑问。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/post/sad.gif">
+<meta property="og:image" content="https://www.zshell.top/416866345/1724822804202.png">
 <meta property="article:published_time" content="2024-08-27T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.693Z">
+<meta property="article:modified_time" content="2024-08-27T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="bug">
-<meta property="article:tag" content="netty">
-<meta property="article:tag" content="project-reactor">
+<meta property="article:tag" content="Netty">
+<meta property="article:tag" content="ByteBuf">
+<meta property="article:tag" content="内存管理">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/post/sad.gif">
+<meta name="twitter:image" content="https://www.zshell.top/416866345/1724822804202.png">
   
   
   
-  <title>和解了 netty butebuf释放问题暂时解决不了 - 黄朝雨的个人BLOG</title>
+  <title>和解了，Netty ByteBuf 释放问题暂时还没解决 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -222,13 +224,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="和解了 netty butebuf释放问题暂时解决不了"></span>
+            <span id="subtitle" data-typed-text="和解了，Netty ByteBuf 释放问题暂时还没解决"></span>
           
         </div>
 
@@ -299,7 +301,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">和解了 netty butebuf释放问题暂时解决不了</h1>
+            <h1 id="seo-header">和解了，Netty ByteBuf 释放问题暂时还没解决</h1>
             
             
               <div class="markdown-body">
@@ -315,7 +317,7 @@
 <p>问题复现比较随机，但是能够稳定复现，批量发起多次请求的情况下一定可以出现。</p>
 <hr>
 <p>这个问题我已经排查了一个星期了，暂时先放弃</p>
-<p><img src="/img/in/2024-08-28%E5%92%8C%E8%A7%A3%E4%BA%86nettybutebuf%E9%87%8A%E6%94%BE%E9%97%AE%E9%A2%98%E6%9A%82%E6%97%B6%E8%A7%A3%E5%86%B3%E4%B8%8D%E4%BA%86/1724822804202.png" srcset="/img/loading.gif" lazyload alt="1724822804202"></p>
+<p><img src="/416866345/1724822804202.png" srcset="/img/loading.gif" lazyload alt="1724822804202"></p>
 
                 
               </div>
@@ -324,15 +326,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/" class="category-chain-item">Netty</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/bug/" class="print-no-link">#bug</a>
+        <a href="/tags/Netty/" class="print-no-link">#Netty</a>
       
-        <a href="/tags/netty/" class="print-no-link">#netty</a>
+        <a href="/tags/ByteBuf/" class="print-no-link">#ByteBuf</a>
       
-        <a href="/tags/project-reactor/" class="print-no-link">#project-reactor</a>
+        <a href="/tags/%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86/" class="print-no-link">#内存管理</a>
       
     </div>
   
@@ -344,7 +374,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>和解了 netty butebuf释放问题暂时解决不了</div>
+      <div>和解了，Netty ByteBuf 释放问题暂时还没解决</div>
       <div>https://www.zshell.top/416866345.html</div>
     </div>
     <div class="license-meta">
@@ -360,11 +390,6 @@
           <div>2024年8月28日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -394,9 +419,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1253497344.html" title="2024-08-30-gitea安装">
+                      <a href="/1253497344.html" title="自建 Gitea 服务">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">2024-08-30-gitea安装</span>
+                        <span class="hidden-mobile">自建 Gitea 服务</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -404,8 +429,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2949367309.html" title="hexo博客搭建">
-                        <span class="hidden-mobile">hexo博客搭建</span>
+                      <a href="/2949367309.html" title="从 Jekyll 迁移到 Hexo">
+                        <span class="hidden-mobile">从 Jekyll 迁移到 Hexo</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

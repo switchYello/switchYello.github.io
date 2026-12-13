@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/866610002.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="本文演示如何使用linux的crontab功能定时执行脚本。 cron表达式linux使用的是五段的cron表达式，分别是： 分钟，小时，天，月，星期   可选值  分钟         0 - 59 小时         0 - 23 天 			1 - 31 月   		  1 - 12 星期		 1-6 0 表示周日 输入 crontab --help 查看1234567usage:	cron">
+    <meta name="description" content="通过任务示例说明时间表达式的写法，以及怎样让脚本按计划执行。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="linux设置crontab定时任务">
+<meta property="og:title" content="用 crontab 设置 Linux 定时任务">
 <meta property="og:url" content="https://www.zshell.top/866610002.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="本文演示如何使用linux的crontab功能定时执行脚本。 cron表达式linux使用的是五段的cron表达式，分别是： 分钟，小时，天，月，星期   可选值  分钟         0 - 59 小时         0 - 23 天 			1 - 31 月   		  1 - 12 星期		 1-6 0 表示周日 输入 crontab --help 查看1234567usage:	cron">
+<meta property="og:description" content="通过任务示例说明时间表达式的写法，以及怎样让脚本按计划执行。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-03-21T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-03-21T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="linux">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="定时任务">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>linux设置crontab定时任务 - 黄朝雨的个人BLOG</title>
+  <title>用 crontab 设置 Linux 定时任务 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="linux设置crontab定时任务"></span>
+            <span id="subtitle" data-typed-text="用 crontab 设置 Linux 定时任务"></span>
           
         </div>
 
@@ -295,7 +298,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">linux设置crontab定时任务</h1>
+            <h1 id="seo-header">用 crontab 设置 Linux 定时任务</h1>
             
             
               <div class="markdown-body">
@@ -344,11 +347,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Linux/" class="category-chain-item">Linux</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/linux/" class="print-no-link">#linux</a>
+        <a href="/tags/Linux/" class="print-no-link">#Linux</a>
+      
+        <a href="/tags/%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1/" class="print-no-link">#定时任务</a>
       
     </div>
   
@@ -360,7 +393,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>linux设置crontab定时任务</div>
+      <div>用 crontab 设置 Linux 定时任务</div>
       <div>https://www.zshell.top/866610002.html</div>
     </div>
     <div class="license-meta">
@@ -376,11 +409,6 @@
           <div>2020年3月22日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -410,9 +438,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2868684685.html" title="netty利用IdleStateHandler实现pingPong">
+                      <a href="/2868684685.html" title="用 Netty IdleStateHandler 实现心跳检测">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">netty利用IdleStateHandler实现pingPong</span>
+                        <span class="hidden-mobile">用 Netty IdleStateHandler 实现心跳检测</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -420,8 +448,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3106064082.html" title="maven打包成minijar">
-                        <span class="hidden-mobile">maven打包成minijar</span>
+                      <a href="/3106064082.html" title="用 Maven Shade Plugin 精简 JAR 包">
+                        <span class="hidden-mobile">用 Maven Shade Plugin 精简 JAR 包</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

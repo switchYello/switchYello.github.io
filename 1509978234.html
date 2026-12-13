@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1509978234.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="mysql使用updatetime作为乐观锁本文记录一下，我是用mysql的updatetime字段作为乐观锁版本号遇到的问题。 乐观锁首先标准的乐观锁，应该存在一个version字段，每次更新时人工自增此字段，但是这样每次更新时都要多维护一个字段很麻烦。所以我使用数据库中的update_time字段作为乐观锁的version使用，将update_time字段设为每次有更新时自动刷新，使用此字段当">
+    <meta name="description" content="把读取时的更新时间带入更新条件，用受影响的行数判断记录是否已被其他请求修改。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="mysql使用updatetime作为乐观锁">
+<meta property="og:title" content="MySQL 用更新时间实现乐观锁">
 <meta property="og:url" content="https://www.zshell.top/1509978234.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="mysql使用updatetime作为乐观锁本文记录一下，我是用mysql的updatetime字段作为乐观锁版本号遇到的问题。 乐观锁首先标准的乐观锁，应该存在一个version字段，每次更新时人工自增此字段，但是这样每次更新时都要多维护一个字段很麻烦。所以我使用数据库中的update_time字段作为乐观锁的version使用，将update_time字段设为每次有更新时自动刷新，使用此字段当">
+<meta property="og:description" content="把读取时的更新时间带入更新条件，用受影响的行数判断记录是否已被其他请求修改。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-06-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.691Z">
+<meta property="article:modified_time" content="2021-06-30T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="mysql">
-<meta property="article:tag" content="bug">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="并发编程">
 <meta property="article:tag" content="乐观锁">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>mysql使用updatetime作为乐观锁 - 黄朝雨的个人BLOG</title>
+  <title>MySQL 用更新时间实现乐观锁 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="mysql使用updatetime作为乐观锁"></span>
+            <span id="subtitle" data-typed-text="MySQL 用更新时间实现乐观锁"></span>
           
         </div>
 
@@ -249,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          665 字
+          657 字
         
       </span>
     
@@ -297,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">mysql使用updatetime作为乐观锁</h1>
+            <h1 id="seo-header">MySQL 用更新时间实现乐观锁</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="mysql使用updatetime作为乐观锁"><a href="#mysql使用updatetime作为乐观锁" class="headerlink" title="mysql使用updatetime作为乐观锁"></a>mysql使用updatetime作为乐观锁</h1><p>本文记录一下，我是用mysql的updatetime字段作为乐观锁版本号遇到的问题。</p>
+                <p>本文记录一下，我是用mysql的updatetime字段作为乐观锁版本号遇到的问题。</p>
 <h2 id="乐观锁"><a href="#乐观锁" class="headerlink" title="乐观锁"></a>乐观锁</h2><p>首先标准的乐观锁，应该存在一个version字段，每次更新时人工自增此字段，但是这样每次更新时都要多维护一个字段很麻烦。<br>所以我使用数据库中的update_time字段作为乐观锁的version使用，将update_time字段设为每次有更新时自动刷新，使用此字段当作version使用，免去了每次自己维度版本号的问题。</p>
 <p>如下面sql:</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sql">`update_time` datetime <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span> <span class="hljs-keyword">ON</span> <span class="hljs-keyword">UPDATE</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span> COMMENT <span class="hljs-string">&#x27;更新时间&#x27;</span><br></code></pre></td></tr></table></figure>
@@ -310,12 +312,10 @@
 <p>使用乐观锁时是这样的:</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">update</span> <span class="hljs-keyword">table</span> <span class="hljs-keyword">set</span>  field <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;field&#x27;</span> <span class="hljs-keyword">where</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> update_time <span class="hljs-operator">=</span> update_time<br></code></pre></td></tr></table></figure>
 
-
 <h2 id="精度问题"><a href="#精度问题" class="headerlink" title="精度问题"></a>精度问题</h2><p>但是这又引入了新的问题，默认情况下datetime的精度是秒级的，如果同一秒的两次更新，乐观锁是不生效的。</p>
 <p>为了解决这个问题，我将update_time字段的精度设置为小数点后6位，缩小精度后，乐观锁只有在同时0.000001秒内同时执行才会失效。<br>这样改动后在我需要的场景下，是可以满足要求的，一方面是因为与数据库的网络交互本身就比0.000001秒长，另一方面我的场景不需要乐观锁百分百生效</p>
 <p>如下是我使用了的sql更新表结构。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sql">`update_time` datetime(<span class="hljs-number">6</span>) <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span>(<span class="hljs-number">6</span>) <span class="hljs-keyword">ON</span> <span class="hljs-keyword">UPDATE</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span>(<span class="hljs-number">6</span>) COMMENT <span class="hljs-string">&#x27;更新时间&#x27;</span><br></code></pre></td></tr></table></figure>
-
 
 <p>改动后手动更新一条数据，发现update_time字段果然保留了小数点后6位，于是我将代码部署到测试环境进行测试。</p>
 <h2 id="踩坑"><a href="#踩坑" class="headerlink" title="踩坑"></a>踩坑</h2><p>部署测试环境开始测试后，发现我的更新语句失效了，更新条数是0条。于是我在本地进行测试。</p>
@@ -333,13 +333,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/mysql/" class="print-no-link">#mysql</a>
+        <a href="/tags/MySQL/" class="print-no-link">#MySQL</a>
       
-        <a href="/tags/bug/" class="print-no-link">#bug</a>
+        <a href="/tags/%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" class="print-no-link">#并发编程</a>
       
         <a href="/tags/%E4%B9%90%E8%A7%82%E9%94%81/" class="print-no-link">#乐观锁</a>
       
@@ -353,7 +374,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>mysql使用updatetime作为乐观锁</div>
+      <div>MySQL 用更新时间实现乐观锁</div>
       <div>https://www.zshell.top/1509978234.html</div>
     </div>
     <div class="license-meta">
@@ -369,11 +390,6 @@
           <div>2021年7月1日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -403,9 +419,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/875549236.html" title="mybatis-generator多个数据库存在相同的表">
+                      <a href="/875549236.html" title="MyBatis Generator 遇到不同数据库中的同名表">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">mybatis-generator多个数据库存在相同的表</span>
+                        <span class="hidden-mobile">MyBatis Generator 遇到不同数据库中的同名表</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -413,8 +429,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1272392355.html" title="spock测试零基础教程">
-                        <span class="hidden-mobile">spock测试零基础教程</span>
+                      <a href="/1272392355.html" title="Spock 单元测试入门">
+                        <span class="hidden-mobile">Spock 单元测试入门</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

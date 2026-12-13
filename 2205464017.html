@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2205464017.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="Flux parallel操作符1. parallel操作符​	parallel操作符执行过后，会生成一个新的flux 即parallelFLux。他能够接受多个订阅者，他会从原始flux中请求perfetch个元素，将上游传递push过来的元素依次按顺序分配给子订阅者。 ​	分配上游元素过程是：依次分配给下游每个订阅者，当某个子订阅者请求数已经满足时，将跳过此订阅者继续向下一个子订阅者分配。 ​">
+    <meta name="description" content="把一条数据流拆成多个并行分支，观察分支数量与实际执行线程之间的关系。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Flux parallel操作符的用法">
+<meta property="og:title" content="Flux.parallel 的用法">
 <meta property="og:url" content="https://www.zshell.top/2205464017.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="Flux parallel操作符1. parallel操作符​	parallel操作符执行过后，会生成一个新的flux 即parallelFLux。他能够接受多个订阅者，他会从原始flux中请求perfetch个元素，将上游传递push过来的元素依次按顺序分配给子订阅者。 ​	分配上游元素过程是：依次分配给下游每个订阅者，当某个子订阅者请求数已经满足时，将跳过此订阅者继续向下一个子订阅者分配。 ​">
+<meta property="og:description" content="把一条数据流拆成多个并行分支，观察分支数量与实际执行线程之间的关系。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-01-16T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.692Z">
+<meta property="article:modified_time" content="2022-01-16T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="flux">
-<meta property="article:tag" content="parallel">
-<meta property="article:tag" content="reactor">
+<meta property="article:tag" content="并发编程">
+<meta property="article:tag" content="Project Reactor">
+<meta property="article:tag" content="Flux">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>Flux parallel操作符的用法 - 黄朝雨的个人BLOG</title>
+  <title>Flux.parallel 的用法 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Flux parallel操作符的用法"></span>
+            <span id="subtitle" data-typed-text="Flux.parallel 的用法"></span>
           
         </div>
 
@@ -297,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Flux parallel操作符的用法</h1>
+            <h1 id="seo-header">Flux.parallel 的用法</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="Flux-parallel操作符"><a href="#Flux-parallel操作符" class="headerlink" title="Flux parallel操作符"></a>Flux parallel操作符</h1><h2 id="1-parallel操作符"><a href="#1-parallel操作符" class="headerlink" title="1. parallel操作符"></a>1. parallel操作符</h2><p>​	parallel操作符执行过后，会生成一个新的flux 即parallelFLux。他能够接受多个订阅者，他会从原始flux中请求perfetch个元素，将上游传递push过来的元素依次按顺序分配给子订阅者。</p>
+                <h2 id="Flux-parallel操作符"><a href="#Flux-parallel操作符" class="headerlink" title="Flux parallel操作符"></a>Flux parallel操作符</h2><h2 id="1-parallel操作符"><a href="#1-parallel操作符" class="headerlink" title="1. parallel操作符"></a>1. parallel操作符</h2><p>​	parallel操作符执行过后，会生成一个新的flux 即parallelFLux。他能够接受多个订阅者，他会从原始flux中请求perfetch个元素，将上游传递push过来的元素依次按顺序分配给子订阅者。</p>
 <p>​	分配上游元素过程是：依次分配给下游每个订阅者，当某个子订阅者请求数已经满足时，将跳过此订阅者继续向下一个子订阅者分配。</p>
 <p>​	他有两个个参数 parallelism 和 prefetch，第一个参数表示划分子流的数量默认等于cpu核心数，prefetch表示向原始流预取的数量。</p>
 <h2 id="2-parallel操作符后接map操作符"><a href="#2-parallel操作符后接map操作符" class="headerlink" title="2. parallel操作符后接map操作符"></a>2. parallel操作符后接map操作符</h2><pre><code class="hljs">	map操作符会将真实订阅者生成代理，他将上游onNext的值使用map操作符进行转换。在parallelFlux场景下，它会将每个子订阅者包装起来进行转换。
@@ -318,15 +320,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E5%93%8D%E5%BA%94%E5%BC%8F%E7%BC%96%E7%A8%8B/" class="category-chain-item">响应式编程</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/flux/" class="print-no-link">#flux</a>
+        <a href="/tags/%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" class="print-no-link">#并发编程</a>
       
-        <a href="/tags/parallel/" class="print-no-link">#parallel</a>
+        <a href="/tags/Project-Reactor/" class="print-no-link">#Project Reactor</a>
       
-        <a href="/tags/reactor/" class="print-no-link">#reactor</a>
+        <a href="/tags/Flux/" class="print-no-link">#Flux</a>
       
     </div>
   
@@ -338,7 +368,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>Flux parallel操作符的用法</div>
+      <div>Flux.parallel 的用法</div>
       <div>https://www.zshell.top/2205464017.html</div>
     </div>
     <div class="license-meta">
@@ -354,11 +384,6 @@
           <div>2022年1月17日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -388,9 +413,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3230586475.html" title="mybatis dynamic查询指定字段">
+                      <a href="/3230586475.html" title="MyBatis Dynamic SQL 查询指定字段">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">mybatis dynamic查询指定字段</span>
+                        <span class="hidden-mobile">MyBatis Dynamic SQL 查询指定字段</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -398,8 +423,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/933416019.html" title="reactor中的线程池">
-                        <span class="hidden-mobile">reactor中的线程池</span>
+                      <a href="/933416019.html" title="Project Reactor 中的线程池">
+                        <span class="hidden-mobile">Project Reactor 中的线程池</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

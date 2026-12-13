@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1633824014.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="笔记dubbo查找需要暴漏的服务DubboService 注解上描述的很清楚，将该注解增加到facade的实现类上 可以配合dubbo.scan.base-packages &#x3D; x.y.z  标注在哪个包下查找实现类，以此加快查找速度">
+    <meta name="description" content="在接口实现类上标记 DubboService，并通过扫描包配置限定服务查找范围。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="笔记">
+<meta property="og:title" content="Dubbo 服务扫描笔记">
 <meta property="og:url" content="https://www.zshell.top/1633824014.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="笔记dubbo查找需要暴漏的服务DubboService 注解上描述的很清楚，将该注解增加到facade的实现类上 可以配合dubbo.scan.base-packages &#x3D; x.y.z  标注在哪个包下查找实现类，以此加快查找速度">
+<meta property="og:description" content="在接口实现类上标记 DubboService，并通过扫描包配置限定服务查找范围。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-02-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.692Z">
+<meta property="article:modified_time" content="2023-02-14T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="dubbo">
-<meta property="article:tag" content="笔记">
+<meta property="article:tag" content="组件扫描">
+<meta property="article:tag" content="Dubbo">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>笔记 - 黄朝雨的个人BLOG</title>
+  <title>Dubbo 服务扫描笔记 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="笔记"></span>
+            <span id="subtitle" data-typed-text="Dubbo 服务扫描笔记"></span>
           
         </div>
 
@@ -248,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          65 字
+          63 字
         
       </span>
     
@@ -296,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">笔记</h1>
+            <h1 id="seo-header">Dubbo 服务扫描笔记</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="笔记"><a href="#笔记" class="headerlink" title="笔记"></a>笔记</h1><h2 id="dubbo查找需要暴漏的服务"><a href="#dubbo查找需要暴漏的服务" class="headerlink" title="dubbo查找需要暴漏的服务"></a>dubbo查找需要暴漏的服务</h2><p>DubboService 注解上描述的很清楚，将该注解增加到facade的实现类上</p>
+                <h2 id="dubbo查找需要暴漏的服务"><a href="#dubbo查找需要暴漏的服务" class="headerlink" title="dubbo查找需要暴漏的服务"></a>dubbo查找需要暴漏的服务</h2><p>DubboService 注解上描述的很清楚，将该注解增加到facade的实现类上</p>
 <p>可以配合dubbo.scan.base-packages &#x3D; x.y.z  标注在哪个包下查找实现类，以此加快查找速度</p>
 
                 
@@ -311,13 +313,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E4%B8%AD%E9%97%B4%E4%BB%B6/" class="category-chain-item">中间件</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/dubbo/" class="print-no-link">#dubbo</a>
+        <a href="/tags/%E7%BB%84%E4%BB%B6%E6%89%AB%E6%8F%8F/" class="print-no-link">#组件扫描</a>
       
-        <a href="/tags/%E7%AC%94%E8%AE%B0/" class="print-no-link">#笔记</a>
+        <a href="/tags/Dubbo/" class="print-no-link">#Dubbo</a>
       
     </div>
   
@@ -329,7 +359,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>笔记</div>
+      <div>Dubbo 服务扫描笔记</div>
       <div>https://www.zshell.top/1633824014.html</div>
     </div>
     <div class="license-meta">
@@ -345,11 +375,6 @@
           <div>2023年2月15日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -379,9 +404,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2318249654.html" title="idea调试debug javascript不生效">
+                      <a href="/2318249654.html" title="IntelliJ IDEA 调试 JavaScript 不生效">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">idea调试debug javascript不生效</span>
+                        <span class="hidden-mobile">IntelliJ IDEA 调试 JavaScript 不生效</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -389,8 +414,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1170055610.html" title="Spring的Qualifier注解">
-                        <span class="hidden-mobile">Spring的Qualifier注解</span>
+                      <a href="/1170055610.html" title="Spring @Qualifier 注解的用法">
+                        <span class="hidden-mobile">Spring @Qualifier 注解的用法</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

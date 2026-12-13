@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3966182547.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="guava eventBus使用和分析eventBus就是类似于观察这模式，我们将监听器注册到eventBus内，调用eventBus的post（object）方法， 将任何object对象发送到eventbus中，如果某个eventbus内的监听器对该object感兴趣，则会被回掉。并将该object作为参数传进去  为什么使用eventBus使用非常方便，效率高，且监听器只需加一个注解即可，不">
+    <meta name="description" content="从事件的注册和发布入手，看看 EventBus 怎样把消息交给订阅者。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="guava eventBus使用和分析">
+<meta property="og:title" content="Guava EventBus 的用法与实现">
 <meta property="og:url" content="https://www.zshell.top/3966182547.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="guava eventBus使用和分析eventBus就是类似于观察这模式，我们将监听器注册到eventBus内，调用eventBus的post（object）方法， 将任何object对象发送到eventbus中，如果某个eventbus内的监听器对该object感兴趣，则会被回掉。并将该object作为参数传进去  为什么使用eventBus使用非常方便，效率高，且监听器只需加一个注解即可，不">
+<meta property="og:description" content="从事件的注册和发布入手，看看 EventBus 怎样把消息交给订阅者。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-08-08T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-08-08T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="java">
+<meta property="article:tag" content="Guava">
+<meta property="article:tag" content="事件机制">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>guava eventBus使用和分析 - 黄朝雨的个人BLOG</title>
+  <title>Guava EventBus 的用法与实现 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="guava eventBus使用和分析"></span>
+            <span id="subtitle" data-typed-text="Guava EventBus 的用法与实现"></span>
           
         </div>
 
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">guava eventBus使用和分析</h1>
+            <h1 id="seo-header">Guava EventBus 的用法与实现</h1>
             
             
               <div class="markdown-body">
                 
-                <h2 id="guava-eventBus使用和分析"><a href="#guava-eventBus使用和分析" class="headerlink" title="guava eventBus使用和分析"></a>guava eventBus使用和分析</h2><pre><code class="hljs">eventBus就是类似于观察这模式，我们将监听器注册到eventBus内，调用eventBus的post（object）方法，
+                <pre><code class="hljs">eventBus就是类似于观察这模式，我们将监听器注册到eventBus内，调用eventBus的post（object）方法，
 将任何object对象发送到eventbus中，如果某个eventbus内的监听器对该object感兴趣，则会被回掉。并将该object作为参数传进去
 </code></pre>
 <h2 id="为什么使用"><a href="#为什么使用" class="headerlink" title="为什么使用"></a>为什么使用</h2><pre><code class="hljs">eventBus使用非常方便，效率高，且监听器只需加一个注解即可，不需要特定的方法名，不需要实现特定的接口，
@@ -319,10 +322,7 @@
 
 <h3 id="取消注册观察者"><a href="#取消注册观察者" class="headerlink" title="取消注册观察者"></a>取消注册观察者</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs dart"> <span class="hljs-keyword">void</span> <span class="hljs-title function_">unregister</span>(<span class="hljs-title class_">Object</span> listener) &#123;<br><br><span class="hljs-comment">//通过反射获取该class及父类的的所有方法，检索带有 `@Subscribe`注解的方法</span><br><span class="hljs-comment">//键为Subscriber注解方法的参数类型，值为同为此类型的所有method，包装成Subscriber对象</span><br>   <span class="hljs-title class_">Multimap</span>&lt;<span class="hljs-title class_">Class</span>&lt;?&gt;, <span class="hljs-title class_">Subscriber</span>&gt; listenerMethods = <span class="hljs-title function_">findAllSubscribers</span>(listener);<br><br><span class="hljs-comment">//遍历map，从总的观察者集合中移除这些观察者，每个观察者等同于一个带注解的方法</span><br>   <span class="hljs-keyword">for</span> (<span class="hljs-title class_">Entry</span>&lt;<span class="hljs-title class_">Class</span>&lt;?&gt;, <span class="hljs-title class_">Collection</span>&lt;<span class="hljs-title class_">Subscriber</span>&gt;&gt; entry : listenerMethods.<span class="hljs-title function_">asMap</span>().<span class="hljs-title function_">entrySet</span>()) &#123;<br>     <span class="hljs-title class_">Class</span>&lt;?&gt; eventType = entry.<span class="hljs-title function_">getKey</span>();<br>     <span class="hljs-title class_">Collection</span>&lt;<span class="hljs-title class_">Subscriber</span>&gt; listenerMethodsForType = entry.<span class="hljs-title function_">getValue</span>();<br><br>     <span class="hljs-title class_">CopyOnWriteArraySet</span>&lt;<span class="hljs-title class_">Subscriber</span>&gt; currentSubscribers = subscribers.<span class="hljs-title function_">get</span>(eventType);<br>     <span class="hljs-keyword">if</span> (currentSubscribers == <span class="hljs-keyword">null</span> || !currentSubscribers.<span class="hljs-title function_">removeAll</span>(listenerMethodsForType)) &#123;<br>       <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">IllegalArgumentException</span>(<br>           <span class="hljs-string">&quot;missing event subscriber for an annotated method. Is &quot;</span> + listener + <span class="hljs-string">&quot; registered?&quot;</span>);<br>     &#125;<br><br>     <span class="hljs-comment">// don&#x27;t try to remove the set if it&#x27;s empty; that can&#x27;t be done safely without a lock</span><br>     <span class="hljs-comment">// anyway, if the set is empty it&#x27;ll just be wrapping an array of length 0</span><br>   &#125;<br> &#125;<br><br></code></pre></td></tr></table></figure>
 
-
-
 <h3 id="发布消息"><a href="#发布消息" class="headerlink" title="发布消息"></a>发布消息</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs dart"> public <span class="hljs-keyword">void</span> <span class="hljs-title function_">post</span>(<span class="hljs-title class_">Object</span> event) &#123;<br><span class="hljs-comment">//根据消息类型，和消息的祖先类型，获取对应的观察者    </span><br><span class="hljs-title class_">Iterator</span>&lt;<span class="hljs-title class_">Subscriber</span>&gt; eventSubscribers = subscribers.<span class="hljs-title function_">getSubscribers</span>(event);<br>   <span class="hljs-comment">//至少有一个观察者，则循环回掉他们的方法，否则，发送一个DeadEvent，可以写一个观察者观察DeadEvent类，这样如果有某种类型的事件没有观察者可以检测到</span><br><span class="hljs-keyword">if</span> (eventSubscribers.<span class="hljs-title function_">hasNext</span>()) &#123;<br>     dispatcher.<span class="hljs-title function_">dispatch</span>(event, eventSubscribers);<br>   &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (!(event instanceof <span class="hljs-title class_">DeadEvent</span>)) &#123;<br>     <span class="hljs-comment">// the event had no subscribers and was not itself a DeadEvent</span><br>     <span class="hljs-title function_">post</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">DeadEvent</span>(<span class="hljs-keyword">this</span>, event));<br>   &#125;<br> &#125;<br><br></code></pre></td></tr></table></figure>
-
 
 <h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><pre><code class="hljs">注册时会将对象的父类，父父类等的带注解的方法统统注册进来，得到一个参数类型为键，实际method为值的map ，即 map&lt;class,Set&lt;Method&gt;&gt;
 
@@ -341,11 +341,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/java/" class="print-no-link">#java</a>
+        <a href="/tags/Guava/" class="print-no-link">#Guava</a>
+      
+        <a href="/tags/%E4%BA%8B%E4%BB%B6%E6%9C%BA%E5%88%B6/" class="print-no-link">#事件机制</a>
       
     </div>
   
@@ -357,7 +387,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>guava eventBus使用和分析</div>
+      <div>Guava EventBus 的用法与实现</div>
       <div>https://www.zshell.top/3966182547.html</div>
     </div>
     <div class="license-meta">
@@ -373,11 +403,6 @@
           <div>2019年8月9日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -407,9 +432,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/4227925025.html" title="追踪一下slf4j的工作原理">
+                      <a href="/4227925025.html" title="追踪 SLF4J 的工作原理">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">追踪一下slf4j的工作原理</span>
+                        <span class="hidden-mobile">追踪 SLF4J 的工作原理</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -417,8 +442,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/4248451535.html" title="可以使用位操作存储简单一对多的情况">
-                        <span class="hidden-mobile">可以使用位操作存储简单一对多的情况</span>
+                      <a href="/4248451535.html" title="用位运算表示简单的一对多关系">
+                        <span class="hidden-mobile">用位运算表示简单的一对多关系</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

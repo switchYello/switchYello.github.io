@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2527058159.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="​	首先要求服务器内核版本 &gt; 4.9,通过命令uname -a查看内核版本。如果内核版本小，请升级内核吧，不同发行版本升级方式不太一样，自行搜索。 一，开启bbr在这里前提是内核版本 &gt; 4.9, bbr是自带的，我们只要开启即可。 修改系统变量： 12echo &quot;net.core.default_qdisc&#x3D;fq&quot; &gt;&gt; &#x2F;etc&#x2F;sysctl.co">
+    <meta name="description" content="先确认服务器的内核版本，再记录拥塞控制算法的配置和检查方式。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="给服务器开启bbr">
+<meta property="og:title" content="在 Linux 服务器上启用 BBR">
 <meta property="og:url" content="https://www.zshell.top/2527058159.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="​	首先要求服务器内核版本 &gt; 4.9,通过命令uname -a查看内核版本。如果内核版本小，请升级内核吧，不同发行版本升级方式不太一样，自行搜索。 一，开启bbr在这里前提是内核版本 &gt; 4.9, bbr是自带的，我们只要开启即可。 修改系统变量： 12echo &quot;net.core.default_qdisc&#x3D;fq&quot; &gt;&gt; &#x2F;etc&#x2F;sysctl.co">
+<meta property="og:description" content="先确认服务器的内核版本，再记录拥塞控制算法的配置和检查方式。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-02-29T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-02-29T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="linux">
-<meta property="article:tag" content="bbr">
-<meta property="article:tag" content="服务器">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="网络配置">
+<meta property="article:tag" content="BBR">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>给服务器开启bbr - 黄朝雨的个人BLOG</title>
+  <title>在 Linux 服务器上启用 BBR - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="给服务器开启bbr"></span>
+            <span id="subtitle" data-typed-text="在 Linux 服务器上启用 BBR"></span>
           
         </div>
 
@@ -297,7 +299,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">给服务器开启bbr</h1>
+            <h1 id="seo-header">在 Linux 服务器上启用 BBR</h1>
             
             
               <div class="markdown-body">
@@ -307,27 +309,17 @@
 <p>修改系统变量：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs shell">echo &quot;net.core.default_qdisc=fq&quot; &gt;&gt; /etc/sysctl.conf<br>echo &quot;net.ipv4.tcp_congestion_control=bbr&quot; &gt;&gt; /etc/sysctl.conf<br></code></pre></td></tr></table></figure>
 
-
-
 <p>如果权限不够使用下面命令代替：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs shell">sudo bash -c &#x27;echo &quot;net.core.default_qdisc=fq&quot; &gt;&gt; /etc/sysctl.conf&#x27;<br>sudo bash -c &#x27;echo &quot;net.ipv4.tcp_congestion_control=bbr&quot; &gt;&gt; /etc/sysctl.conf&#x27;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>保存生效</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">sysctl -p<br></code></pre></td></tr></table></figure>
-
-
-
-
 
 <p>执行下面两个命令验证开启结果：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs shell">sysctl net.ipv4.tcp_available_congestion_control<br><br><br>lsmod | grep bbr<br><br></code></pre></td></tr></table></figure>
 
 <p>​	应该会返回带有ssr字符的结果，则表示开启成功。</p>
 <h2 id="二-，关闭bbr"><a href="#二-，关闭bbr" class="headerlink" title="二 ，关闭bbr"></a>二 ，关闭bbr</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">sed -i <span class="hljs-string">&#x27;/net\.core\.default_qdisc=fq/d&#x27;</span> /etc/sysctl.conf</span><br><span class="hljs-meta prompt_">$ </span><span class="language-bash">sed -i <span class="hljs-string">&#x27;/net\.ipv4\.tcp_congestion_control=bbr/d&#x27;</span> /etc/sysctl.conf</span><br><span class="hljs-meta prompt_">$ </span><span class="language-bash">sysctl -p</span><br></code></pre></td></tr></table></figure>
-
-
 
 <p>关闭后需要重启服务器才行，使用上面的命令验证关闭结果。</p>
 <h2 id="三-，效果"><a href="#三-，效果" class="headerlink" title="三 ，效果"></a>三 ，效果</h2><p>因为我在我的国内5M服务器上试的，本来速度能跑满，开启后感觉变化不大。</p>
@@ -339,15 +331,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Linux/" class="category-chain-item">Linux</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/linux/" class="print-no-link">#linux</a>
+        <a href="/tags/Linux/" class="print-no-link">#Linux</a>
       
-        <a href="/tags/bbr/" class="print-no-link">#bbr</a>
+        <a href="/tags/%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/" class="print-no-link">#网络配置</a>
       
-        <a href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/" class="print-no-link">#服务器</a>
+        <a href="/tags/BBR/" class="print-no-link">#BBR</a>
       
     </div>
   
@@ -359,7 +379,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>给服务器开启bbr</div>
+      <div>在 Linux 服务器上启用 BBR</div>
       <div>https://www.zshell.top/2527058159.html</div>
     </div>
     <div class="license-meta">
@@ -375,11 +395,6 @@
           <div>2020年3月1日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -409,9 +424,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3083647988.html" title="netty将channel设为自动读取">
+                      <a href="/185232587.html" title="在服务器上用 Jekyll 搭建个人博客">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">netty将channel设为自动读取</span>
+                        <span class="hidden-mobile">在服务器上用 Jekyll 搭建个人博客</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -419,8 +434,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/185232587.html" title="服务器安装jekyll，搭建自己的博客">
-                        <span class="hidden-mobile">服务器安装jekyll，搭建自己的博客</span>
+                      <a href="/1072269388.html" title="初探 H2 数据库">
+                        <span class="hidden-mobile">初探 H2 数据库</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

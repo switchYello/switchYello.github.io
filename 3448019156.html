@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3448019156.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="springboot注册拦截器不生效​		通常注册filter是向下面这样注册的，但是如果使用lambda又没有写filter名字就会导致后面的不生效，因为注册时是按照名字作为key存入map里面的，如果已经注册后面同名的就会忽略。 如果没有给名字，名字就是filter的类名，而lambda的类型是object类，所以是同名的。 1234567891011121314151617181920212">
+    <meta name="description" content="用 Lambda 创建过滤器却没有指定名称，默认名称冲突导致后续注册被忽略。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="springboot注册拦截器不生效">
+<meta property="og:title" content="Spring Boot 注册多个 Filter 时为什么只有一个生效？">
 <meta property="og:url" content="https://www.zshell.top/3448019156.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="springboot注册拦截器不生效​		通常注册filter是向下面这样注册的，但是如果使用lambda又没有写filter名字就会导致后面的不生效，因为注册时是按照名字作为key存入map里面的，如果已经注册后面同名的就会忽略。 如果没有给名字，名字就是filter的类名，而lambda的类型是object类，所以是同名的。 1234567891011121314151617181920212">
+<meta property="og:description" content="用 Lambda 创建过滤器却没有指定名称，默认名称冲突导致后续注册被忽略。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2020-12-03T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.690Z">
+<meta property="article:modified_time" content="2020-12-03T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="bug">
+<meta property="article:tag" content="Spring Boot">
+<meta property="article:tag" content="问题排查">
+<meta property="article:tag" content="过滤器">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>springboot注册拦截器不生效 - 黄朝雨的个人BLOG</title>
+  <title>Spring Boot 注册多个 Filter 时为什么只有一个生效？ - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="springboot注册拦截器不生效"></span>
+            <span id="subtitle" data-typed-text="Spring Boot 注册多个 Filter 时为什么只有一个生效？"></span>
           
         </div>
 
@@ -248,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          285 字
+          276 字
         
       </span>
     
@@ -296,29 +299,17 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">springboot注册拦截器不生效</h1>
+            <h1 id="seo-header">Spring Boot 注册多个 Filter 时为什么只有一个生效？</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="springboot注册拦截器不生效"><a href="#springboot注册拦截器不生效" class="headerlink" title="springboot注册拦截器不生效"></a>springboot注册拦截器不生效</h1><p>​		通常注册filter是向下面这样注册的，但是如果使用lambda又没有写filter名字就会导致后面的不生效，因为注册时是按照名字作为key存入map里面的，如果已经注册后面同名的就会忽略。</p>
+                <p>​		通常注册filter是向下面这样注册的，但是如果使用lambda又没有写filter名字就会导致后面的不生效，因为注册时是按照名字作为key存入map里面的，如果已经注册后面同名的就会忽略。</p>
 <p>如果没有给名字，名字就是filter的类名，而lambda的类型是object类，所以是同名的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs java">   <span class="hljs-meta">@Bean</span><br>   <span class="hljs-keyword">public</span> <span class="hljs-type">FilterRegistrationBean</span>&lt;Filter&gt; <span class="hljs-title function_">timeFilter</span><span class="hljs-params">()</span> &#123;<br>       <span class="hljs-type">FilterRegistrationBean</span>&lt;Filter&gt; <span class="hljs-variable">reg</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FilterRegistrationBean</span>&lt;&gt;();<br>       reg.setFilter((request, response, chain) -&gt; &#123;<br>           <span class="hljs-type">HttpServletRequest</span> <span class="hljs-variable">req</span> <span class="hljs-operator">=</span> (HttpServletRequest) request;<br>           <span class="hljs-keyword">try</span> &#123;<br>               chain.doFilter(request, response);<br>           &#125; <span class="hljs-keyword">finally</span> &#123;<br>               log.info(<span class="hljs-string">&quot;1111&quot;</span>);<br>           &#125;<br>       &#125;);<br>       reg.addUrlPatterns(<span class="hljs-string">&quot;/*&quot;</span>);<br>       <span class="hljs-keyword">return</span> reg;<br>   &#125;<br><br><span class="hljs-meta">@Bean</span><br>   <span class="hljs-keyword">public</span> <span class="hljs-type">FilterRegistrationBean</span>&lt;Filter&gt; <span class="hljs-title function_">timeFilter</span><span class="hljs-params">()</span> &#123;<br>       <span class="hljs-type">FilterRegistrationBean</span>&lt;Filter&gt; <span class="hljs-variable">reg</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FilterRegistrationBean</span>&lt;&gt;();<br>       reg.setFilter((request, response, chain) -&gt; &#123;<br>           <span class="hljs-type">HttpServletRequest</span> <span class="hljs-variable">req</span> <span class="hljs-operator">=</span> (HttpServletRequest) request;<br>           <span class="hljs-keyword">try</span> &#123;<br>               chain.doFilter(request, response);<br>           &#125; <span class="hljs-keyword">finally</span> &#123;<br>               log.info(<span class="hljs-string">&quot;222&quot;</span>);<br>           &#125;<br>       &#125;);<br>       reg.addUrlPatterns(<span class="hljs-string">&quot;/*&quot;</span>);<br>       <span class="hljs-keyword">return</span> reg;<br>   &#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <p>上面这样写，第二个是不生效的，正确的做法是像下面这样，给使用setName设置一个名字</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Bean</span><br>   <span class="hljs-keyword">public</span> <span class="hljs-type">FilterRegistrationBean</span>&lt;Filter&gt; <span class="hljs-title function_">timeFilter</span><span class="hljs-params">()</span> &#123;<br>       <span class="hljs-type">FilterRegistrationBean</span>&lt;Filter&gt; <span class="hljs-variable">reg</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">FilterRegistrationBean</span>&lt;&gt;();<br>       reg.setFilter((request, response, chain) -&gt; &#123;<br>           <span class="hljs-type">HttpServletRequest</span> <span class="hljs-variable">req</span> <span class="hljs-operator">=</span> (HttpServletRequest) request;<br>           <span class="hljs-keyword">try</span> &#123;<br>               chain.doFilter(request, response);<br>           &#125; <span class="hljs-keyword">finally</span> &#123;<br>               log.info(<span class="hljs-string">&quot;1111&quot;</span>);<br>           &#125;<br>       &#125;);<br>       reg.addUrlPatterns(<span class="hljs-string">&quot;/*&quot;</span>);<br>       reg.setName(<span class="hljs-string">&quot;filter1&quot;</span>);<br>       <span class="hljs-keyword">return</span> reg;<br>   &#125;<br></code></pre></td></tr></table></figure>
-
-
-
-
-
-
-
-
-
-
 
                 
               </div>
@@ -327,13 +318,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring-Boot/" class="print-no-link">#Spring Boot</a>
       
-        <a href="/tags/bug/" class="print-no-link">#bug</a>
+        <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/" class="print-no-link">#问题排查</a>
+      
+        <a href="/tags/%E8%BF%87%E6%BB%A4%E5%99%A8/" class="print-no-link">#过滤器</a>
       
     </div>
   
@@ -345,7 +366,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>springboot注册拦截器不生效</div>
+      <div>Spring Boot 注册多个 Filter 时为什么只有一个生效？</div>
       <div>https://www.zshell.top/3448019156.html</div>
     </div>
     <div class="license-meta">
@@ -361,11 +382,6 @@
           <div>2020年12月4日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -395,9 +411,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1893635003.html" title="idea好用插件推荐">
+                      <a href="/1893635003.html" title="我常用的 IntelliJ IDEA 插件">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">idea好用插件推荐</span>
+                        <span class="hidden-mobile">我常用的 IntelliJ IDEA 插件</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -405,8 +421,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1013025642.html" title="vscode按照字母顺序排序">
-                        <span class="hidden-mobile">vscode按照字母顺序排序</span>
+                      <a href="/1013025642.html" title="VS Code 按字母顺序排序">
+                        <span class="hidden-mobile">VS Code 按字母顺序排序</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/196472165.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="ssh远程端口转发到本地，微信开发，内网映射微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器需要条件：1.公网服务器需要软件：2.xshell#步骤：	1.打开xshell 选择新建	2.选择‘连接选项卡’ 输入主机ip，协议选ssh，端口默认22	3.切换到‘用户身份验证’ 选项卡，输入用户名，密码	4.切换到 ‘隧道’选项卡，点击添加按钮，		4.1类型">
+    <meta name="description" content="微信开发时需要让远端请求到达本地服务，记录当时的开发环境和端口映射需求。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ssh远程端口转发到本地，微信开发，内网映射">
+<meta property="og:title" content="微信开发中的 SSH 端口转发">
 <meta property="og:url" content="https://www.zshell.top/196472165.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="ssh远程端口转发到本地，微信开发，内网映射微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器需要条件：1.公网服务器需要软件：2.xshell#步骤：	1.打开xshell 选择新建	2.选择‘连接选项卡’ 输入主机ip，协议选ssh，端口默认22	3.切换到‘用户身份验证’ 选项卡，输入用户名，密码	4.切换到 ‘隧道’选项卡，点击添加按钮，		4.1类型">
+<meta property="og:description" content="微信开发时需要让远端请求到达本地服务，记录当时的开发环境和端口映射需求。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-07-09T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-07-09T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="微信">
+<meta property="article:tag" content="SSH">
+<meta property="article:tag" content="微信开发">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>ssh远程端口转发到本地，微信开发，内网映射 - 黄朝雨的个人BLOG</title>
+  <title>微信开发中的 SSH 端口转发 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="ssh远程端口转发到本地，微信开发，内网映射"></span>
+            <span id="subtitle" data-typed-text="微信开发中的 SSH 端口转发"></span>
           
         </div>
 
@@ -247,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          282 字
+          264 字
         
       </span>
     
@@ -295,15 +298,25 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">ssh远程端口转发到本地，微信开发，内网映射</h1>
+            <h1 id="seo-header">微信开发中的 SSH 端口转发</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="ssh远程端口转发到本地，微信开发，内网映射"><a href="#ssh远程端口转发到本地，微信开发，内网映射" class="headerlink" title="ssh远程端口转发到本地，微信开发，内网映射"></a>ssh远程端口转发到本地，微信开发，内网映射</h1><h2 id="微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器"><a href="#微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器" class="headerlink" title="微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器"></a>微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器</h2><h3 id="需要条件：1-公网服务器"><a href="#需要条件：1-公网服务器" class="headerlink" title="需要条件：1.公网服务器"></a>需要条件：1.公网服务器</h3><h3 id="需要软件：2-xshell"><a href="#需要软件：2-xshell" class="headerlink" title="需要软件：2.xshell"></a>需要软件：2.xshell</h3><p>#步骤：<br>	1.打开xshell 选择新建<br>	2.选择‘连接选项卡’ 输入主机ip，协议选ssh，端口默认22<br>	3.切换到‘用户身份验证’ 选项卡，输入用户名，密码<br>	4.切换到 ‘隧道’选项卡，点击添加按钮，<br>		4.1类型选择 ‘远程（传入）’<br>		4.2源主机输入服务器ip<br>		4.3侦听端口选择服务器监听端口<br>		4.4不要勾选“仅接受本地连接”<br>		4.5目标主机输入localhost<br>		4.6目标端口输入本地监听端口</p>
-<pre><code class="hljs">5.保存，并连上服务器
+                <h2 id="微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器"><a href="#微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器" class="headerlink" title="微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器"></a>微信开发，需要公网ip，想要达到的目的是访问服务器指定端口，可以将请求映射到本地的服务器</h2><h3 id="需要条件：1-公网服务器"><a href="#需要条件：1-公网服务器" class="headerlink" title="需要条件：1.公网服务器"></a>需要条件：1.公网服务器</h3><h3 id="需要软件：2-xshell"><a href="#需要软件：2-xshell" class="headerlink" title="需要软件：2.xshell"></a>需要软件：2.xshell</h3><h2 id="步骤："><a href="#步骤：" class="headerlink" title="步骤："></a>步骤：</h2><pre><code class="hljs">1.打开xshell 选择新建
+2.选择‘连接选项卡’ 输入主机ip，协议选ssh，端口默认22
+3.切换到‘用户身份验证’ 选项卡，输入用户名，密码
+4.切换到 ‘隧道’选项卡，点击添加按钮，
+	4.1类型选择 ‘远程（传入）’
+	4.2源主机输入服务器ip
+	4.3侦听端口选择服务器监听端口
+	4.4不要勾选“仅接受本地连接”
+	4.5目标主机输入localhost
+	4.6目标端口输入本地监听端口
+
+5.保存，并连上服务器
 </code></pre>
-<h2 id="本地开启一个服务器用于测试。"><a href="#本地开启一个服务器用于测试。" class="headerlink" title="本地开启一个服务器用于测试。"></a>本地开启一个服务器用于测试。</h2><h2 id="不出意外的话，访问远程服务器的指定端口，能转发到本地的服务器上，类似于ngrok-frp。"><a href="#不出意外的话，访问远程服务器的指定端口，能转发到本地的服务器上，类似于ngrok-frp。" class="headerlink" title="不出意外的话，访问远程服务器的指定端口，能转发到本地的服务器上，类似于ngrok frp。"></a>不出意外的话，访问远程服务器的指定端口，能转发到本地的服务器上，类似于ngrok frp。</h2><h1 id="如果连不通，请检查远程端口是否开放，防火墙等问题。"><a href="#如果连不通，请检查远程端口是否开放，防火墙等问题。" class="headerlink" title="如果连不通，请检查远程端口是否开放，防火墙等问题。"></a>如果连不通，请检查远程端口是否开放，防火墙等问题。</h1>
+<h2 id="本地开启一个服务器用于测试。"><a href="#本地开启一个服务器用于测试。" class="headerlink" title="本地开启一个服务器用于测试。"></a>本地开启一个服务器用于测试。</h2><h2 id="不出意外的话，访问远程服务器的指定端口，能转发到本地的服务器上，类似于ngrok-frp。"><a href="#不出意外的话，访问远程服务器的指定端口，能转发到本地的服务器上，类似于ngrok-frp。" class="headerlink" title="不出意外的话，访问远程服务器的指定端口，能转发到本地的服务器上，类似于ngrok frp。"></a>不出意外的话，访问远程服务器的指定端口，能转发到本地的服务器上，类似于ngrok frp。</h2><h2 id="如果连不通，请检查远程端口是否开放，防火墙等问题。"><a href="#如果连不通，请检查远程端口是否开放，防火墙等问题。" class="headerlink" title="如果连不通，请检查远程端口是否开放，防火墙等问题。"></a>如果连不通，请检查远程端口是否开放，防火墙等问题。</h2>
                 
               </div>
             
@@ -311,11 +324,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/%E5%BE%AE%E4%BF%A1/" class="print-no-link">#微信</a>
+        <a href="/tags/SSH/" class="print-no-link">#SSH</a>
+      
+        <a href="/tags/%E5%BE%AE%E4%BF%A1%E5%BC%80%E5%8F%91/" class="print-no-link">#微信开发</a>
       
     </div>
   
@@ -327,7 +363,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>ssh远程端口转发到本地，微信开发，内网映射</div>
+      <div>微信开发中的 SSH 端口转发</div>
       <div>https://www.zshell.top/196472165.html</div>
     </div>
     <div class="license-meta">
@@ -343,11 +379,6 @@
           <div>2019年7月10日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -377,9 +408,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1971814338.html" title="解决 Xshell6 Xftp6 强制升级">
+                      <a href="/1971814338.html" title="Xshell 6 与 Xftp 6 强制升级问题记录">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">解决 Xshell6 Xftp6 强制升级</span>
+                        <span class="hidden-mobile">Xshell 6 与 Xftp 6 强制升级问题记录</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -387,8 +418,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2645512854.html" title="adb 控制手机屏幕滑动">
-                        <span class="hidden-mobile">adb 控制手机屏幕滑动</span>
+                      <a href="/2645512854.html" title="用 ADB 模拟手机屏幕滑动">
+                        <span class="hidden-mobile">用 ADB 模拟手机屏幕滑动</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

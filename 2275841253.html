@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/2275841253.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,24 +21,26 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="​	家里网络不好，手机开热点不稳定，所以使用手机的usb共享网络供电脑上网，但在window10下会导致底部状态栏卡死的现象，使用下面的方法能够解决问题。">
+    <meta name="description" content="手机热点不稳定，改用 USB 共享网络后任务栏却卡住了。记录这次排查经历。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="安卓手机usb共享网络导致window10底部卡住">
+<meta property="og:title" content="Android USB 网络共享导致 Windows 10 任务栏卡顿">
 <meta property="og:url" content="https://www.zshell.top/2275841253.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="​	家里网络不好，手机开热点不稳定，所以使用手机的usb共享网络供电脑上网，但在window10下会导致底部状态栏卡死的现象，使用下面的方法能够解决问题。">
+<meta property="og:description" content="手机热点不稳定，改用 USB 共享网络后任务栏却卡住了。记录这次排查经历。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2020-02-13-%E5%AE%89%E5%8D%93%E6%89%8B%E6%9C%BAusb%E5%85%B1%E4%BA%AB%E7%BD%91%E7%BB%9C%E5%AF%BC%E8%87%B4window10%E5%BA%95%E9%83%A8%E5%8D%A1%E4%BD%8F/image-20200213230329377.png">
+<meta property="og:image" content="https://www.zshell.top/2275841253/image-20200213230329377.png">
 <meta property="article:published_time" content="2020-02-12T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-02-12T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="usb共享网络">
+<meta property="article:tag" content="Android">
+<meta property="article:tag" content="问题排查">
+<meta property="article:tag" content="Windows">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2020-02-13-%E5%AE%89%E5%8D%93%E6%89%8B%E6%9C%BAusb%E5%85%B1%E4%BA%AB%E7%BD%91%E7%BB%9C%E5%AF%BC%E8%87%B4window10%E5%BA%95%E9%83%A8%E5%8D%A1%E4%BD%8F/image-20200213230329377.png">
+<meta name="twitter:image" content="https://www.zshell.top/2275841253/image-20200213230329377.png">
   
   
   
-  <title>安卓手机usb共享网络导致window10底部卡住 - 黄朝雨的个人BLOG</title>
+  <title>Android USB 网络共享导致 Windows 10 任务栏卡顿 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -220,13 +224,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="安卓手机usb共享网络导致window10底部卡住"></span>
+            <span id="subtitle" data-typed-text="Android USB 网络共享导致 Windows 10 任务栏卡顿"></span>
           
         </div>
 
@@ -297,13 +301,13 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">安卓手机usb共享网络导致window10底部卡住</h1>
+            <h1 id="seo-header">Android USB 网络共享导致 Windows 10 任务栏卡顿</h1>
             
             
               <div class="markdown-body">
                 
                 <p>​	家里网络不好，手机开热点不稳定，所以使用手机的usb共享网络供电脑上网，但在window10下会导致底部状态栏卡死的现象，使用下面的方法能够解决问题。</p>
-<p><img src="/img/in/2020-02-13-%E5%AE%89%E5%8D%93%E6%89%8B%E6%9C%BAusb%E5%85%B1%E4%BA%AB%E7%BD%91%E7%BB%9C%E5%AF%BC%E8%87%B4window10%E5%BA%95%E9%83%A8%E5%8D%A1%E4%BD%8F/image-20200213230329377.png" srcset="/img/loading.gif" lazyload alt="image-20200213230329377"></p>
+<p><img src="/2275841253/image-20200213230329377.png" srcset="/img/loading.gif" lazyload alt="image-20200213230329377"></p>
 
                 
               </div>
@@ -312,11 +316,36 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/usb%E5%85%B1%E4%BA%AB%E7%BD%91%E7%BB%9C/" class="print-no-link">#usb共享网络</a>
+        <a href="/tags/Android/" class="print-no-link">#Android</a>
+      
+        <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/" class="print-no-link">#问题排查</a>
+      
+        <a href="/tags/Windows/" class="print-no-link">#Windows</a>
       
     </div>
   
@@ -328,7 +357,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>安卓手机usb共享网络导致window10底部卡住</div>
+      <div>Android USB 网络共享导致 Windows 10 任务栏卡顿</div>
       <div>https://www.zshell.top/2275841253.html</div>
     </div>
     <div class="license-meta">
@@ -344,11 +373,6 @@
           <div>2020年2月13日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -378,9 +402,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/3222672442.html" title="springboot如何自动配置MappingJackson2HttpMessageConverter">
+                      <a href="/3222672442.html" title="Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">springboot如何自动配置MappingJackson2HttpMessageConverter</span>
+                        <span class="hidden-mobile">Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -388,8 +412,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/736025888.html" title="记一次跨域问题">
-                        <span class="hidden-mobile">记一次跨域问题</span>
+                      <a href="/736025888.html" title="Spring Boot 已配置跨域，为什么浏览器仍然报错？">
+                        <span class="hidden-mobile">Spring Boot 已配置跨域，为什么浏览器仍然报错？</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

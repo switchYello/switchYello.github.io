@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3278664172.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,22 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="将逐帧加载的图片转变成 模糊慢慢清楚的形式关键词：Progressive1234567891011121314151617181920212223242526272829&#x2F;*逐帧加载的图片转变成画质加载的形式*&#x2F;private static void switchPic(String source, String target) throws IOException &#123;	&#x2F;*删除目标文件">
+    <meta name="description" content="图片加载时不再从上到下一行行出现，而是先显示轮廓，再逐渐补齐细节。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="将逐帧加载的图片转变成 模糊慢慢清楚的形式">
+<meta property="og:title" content="让图片从模糊到清晰逐步加载">
 <meta property="og:url" content="https://www.zshell.top/3278664172.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="将逐帧加载的图片转变成 模糊慢慢清楚的形式关键词：Progressive1234567891011121314151617181920212223242526272829&#x2F;*逐帧加载的图片转变成画质加载的形式*&#x2F;private static void switchPic(String source, String target) throws IOException &#123;	&#x2F;*删除目标文件">
+<meta property="og:description" content="图片加载时不再从上到下一行行出现，而是先显示轮廓，再逐渐补齐细节。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-06-20T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-06-20T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="java">
+<meta property="article:tag" content="图像处理">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>将逐帧加载的图片转变成 模糊慢慢清楚的形式 - 黄朝雨的个人BLOG</title>
+  <title>让图片从模糊到清晰逐步加载 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +220,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="将逐帧加载的图片转变成 模糊慢慢清楚的形式"></span>
+            <span id="subtitle" data-typed-text="让图片从模糊到清晰逐步加载"></span>
           
         </div>
 
@@ -247,7 +249,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          170 字
+          150 字
         
       </span>
     
@@ -295,13 +297,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">将逐帧加载的图片转变成 模糊慢慢清楚的形式</h1>
+            <h1 id="seo-header">让图片从模糊到清晰逐步加载</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="将逐帧加载的图片转变成-模糊慢慢清楚的形式"><a href="#将逐帧加载的图片转变成-模糊慢慢清楚的形式" class="headerlink" title="将逐帧加载的图片转变成 模糊慢慢清楚的形式"></a>将逐帧加载的图片转变成 模糊慢慢清楚的形式</h1><h3 id="关键词：Progressive"><a href="#关键词：Progressive" class="headerlink" title="关键词：Progressive"></a>关键词：Progressive</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><br><span class="hljs-comment">/*逐帧加载的图片转变成画质加载的形式*/</span><br><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">switchPic</span><span class="hljs-params">(String source, String target)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br><br>	<span class="hljs-comment">/*删除目标文件夹*/</span><br>	<span class="hljs-keyword">if</span> (Files.exists(Paths.get(target))) &#123;<br>		Files.delete(Paths.get(target));<br>	&#125;<br><br>	<span class="hljs-comment">/*读取图片*/</span><br>	<span class="hljs-type">BufferedImage</span> <span class="hljs-variable">read</span> <span class="hljs-operator">=</span> ImageIO.read(<span class="hljs-keyword">new</span> <span class="hljs-title class_">File</span>(source));<br>	<br>	<span class="hljs-comment">/*创建write*/</span><br>	<span class="hljs-type">JPEGImageWriter</span> <span class="hljs-variable">w</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JPEGImageWriter</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">JPEGImageWriterSpi</span>());<br>	w.setOutput(<span class="hljs-keyword">new</span> <span class="hljs-title class_">FileImageOutputStream</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">File</span>(target)));<br>	<br>	<span class="hljs-comment">/*修改参数，顺便压缩下*/</span><br>	<span class="hljs-type">ImageWriteParam</span> <span class="hljs-variable">p</span> <span class="hljs-operator">=</span> w.getDefaultWriteParam();<br>	p.setProgressiveMode(ImageWriteParam.MODE_COPY_FROM_METADATA);<br>	p.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);<br>	p.setCompressionQuality(<span class="hljs-number">0.7F</span>);<br>	<br>	<span class="hljs-comment">/*写入文件*/</span><br>	w.write(<span class="hljs-literal">null</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">IIOImage</span>(read, <span class="hljs-literal">null</span>, <span class="hljs-literal">null</span>), p);<br>	<br>	<br>&#125;<br><br></code></pre></td></tr></table></figure>
-
+                <h3 id="关键词：Progressive"><a href="#关键词：Progressive" class="headerlink" title="关键词：Progressive"></a>关键词：Progressive</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><br><span class="hljs-comment">/*逐帧加载的图片转变成画质加载的形式*/</span><br><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">switchPic</span><span class="hljs-params">(String source, String target)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br><br>	<span class="hljs-comment">/*删除目标文件夹*/</span><br>	<span class="hljs-keyword">if</span> (Files.exists(Paths.get(target))) &#123;<br>		Files.delete(Paths.get(target));<br>	&#125;<br><br>	<span class="hljs-comment">/*读取图片*/</span><br>	<span class="hljs-type">BufferedImage</span> <span class="hljs-variable">read</span> <span class="hljs-operator">=</span> ImageIO.read(<span class="hljs-keyword">new</span> <span class="hljs-title class_">File</span>(source));<br>	<br>	<span class="hljs-comment">/*创建write*/</span><br>	<span class="hljs-type">JPEGImageWriter</span> <span class="hljs-variable">w</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JPEGImageWriter</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">JPEGImageWriterSpi</span>());<br>	w.setOutput(<span class="hljs-keyword">new</span> <span class="hljs-title class_">FileImageOutputStream</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">File</span>(target)));<br>	<br>	<span class="hljs-comment">/*修改参数，顺便压缩下*/</span><br>	<span class="hljs-type">ImageWriteParam</span> <span class="hljs-variable">p</span> <span class="hljs-operator">=</span> w.getDefaultWriteParam();<br>	p.setProgressiveMode(ImageWriteParam.MODE_COPY_FROM_METADATA);<br>	p.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);<br>	p.setCompressionQuality(<span class="hljs-number">0.7F</span>);<br>	<br>	<span class="hljs-comment">/*写入文件*/</span><br>	w.write(<span class="hljs-literal">null</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">IIOImage</span>(read, <span class="hljs-literal">null</span>, <span class="hljs-literal">null</span>), p);<br>	<br>	<br>&#125;<br><br></code></pre></td></tr></table></figure>
 
 <h2 id="可以讲图片放入nginx下，利用chrome-将网速调慢，可以看出，转变前是-逐行加载的形式，转变后是由模糊慢慢变清楚的形式"><a href="#可以讲图片放入nginx下，利用chrome-将网速调慢，可以看出，转变前是-逐行加载的形式，转变后是由模糊慢慢变清楚的形式" class="headerlink" title="可以讲图片放入nginx下，利用chrome 将网速调慢，可以看出，转变前是 逐行加载的形式，转变后是由模糊慢慢变清楚的形式"></a>可以讲图片放入nginx下，利用chrome 将网速调慢，可以看出，转变前是 逐行加载的形式，转变后是由模糊慢慢变清楚的形式</h2>
                 
@@ -311,11 +312,32 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">前端开发</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/java/" class="print-no-link">#java</a>
+        <a href="/tags/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/" class="print-no-link">#图像处理</a>
       
     </div>
   
@@ -327,7 +349,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>将逐帧加载的图片转变成 模糊慢慢清楚的形式</div>
+      <div>让图片从模糊到清晰逐步加载</div>
       <div>https://www.zshell.top/3278664172.html</div>
     </div>
     <div class="license-meta">
@@ -343,11 +365,6 @@
           <div>2019年6月21日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -377,9 +394,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2005901105.html" title="HttpClient Fluent API使用方法">
+                      <a href="/2005901105.html" title="HttpClient Fluent API 用法">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">HttpClient Fluent API使用方法</span>
+                        <span class="hidden-mobile">HttpClient Fluent API 用法</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -387,8 +404,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2285636061.html" title="nginx rewrite实现restful风格页面">
-                        <span class="hidden-mobile">nginx rewrite实现restful风格页面</span>
+                      <a href="/2285636061.html" title="用 Nginx rewrite 实现 RESTful 风格的 URL">
+                        <span class="hidden-mobile">用 Nginx rewrite 实现 RESTful 风格的 URL</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

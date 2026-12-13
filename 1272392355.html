@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1272392355.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,33 +21,34 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="spock测试零基础教程​		昨天研究了一下spock单元测试，确实特别好用，这也是我第一次接触spock，作为一个新手，网上很多教程讲的太深了，折腾了好几个小时才搞明白。​		所以我想写一个从0开始的简单教程，一步一步做把Demo跑起来，再去看其他人的教程，这样更有效率。 下面我将基于spock2.x版本进行演示。可以新建一个空SpringBoot项目进行测试，防止项目内的其他依赖冲突，Demo">
+    <meta name="description" content="从搭建测试环境开始，通过示例熟悉 Spock 的测试结构和断言写法。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="spock测试零基础教程">
+<meta property="og:title" content="Spock 单元测试入门">
 <meta property="og:url" content="https://www.zshell.top/1272392355.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="spock测试零基础教程​		昨天研究了一下spock单元测试，确实特别好用，这也是我第一次接触spock，作为一个新手，网上很多教程讲的太深了，折腾了好几个小时才搞明白。​		所以我想写一个从0开始的简单教程，一步一步做把Demo跑起来，再去看其他人的教程，这样更有效率。 下面我将基于spock2.x版本进行演示。可以新建一个空SpringBoot项目进行测试，防止项目内的其他依赖冲突，Demo">
+<meta property="og:description" content="从搭建测试环境开始，通过示例熟悉 Spock 的测试结构和断言写法。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701180417247.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701180837107.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701180955534.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701181926632.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701182059634.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701182812721.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701183548811.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701183909934.png">
-<meta property="og:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701190437780.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701180417247.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701180837107.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701180955534.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701181926632.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701182059634.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701182812721.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701183548811.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701183909934.png">
+<meta property="og:image" content="https://www.zshell.top/1272392355/image-20210701190437780.png">
 <meta property="article:published_time" content="2021-06-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.691Z">
+<meta property="article:modified_time" content="2021-06-30T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="spock">
 <meta property="article:tag" content="单元测试">
+<meta property="article:tag" content="Spock">
+<meta property="article:tag" content="Groovy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701180417247.png">
+<meta name="twitter:image" content="https://www.zshell.top/1272392355/image-20210701180417247.png">
   
   
   
-  <title>spock测试零基础教程 - 黄朝雨的个人BLOG</title>
+  <title>Spock 单元测试入门 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -229,13 +232,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="spock测试零基础教程"></span>
+            <span id="subtitle" data-typed-text="Spock 单元测试入门"></span>
           
         </div>
 
@@ -306,26 +309,22 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">spock测试零基础教程</h1>
+            <h1 id="seo-header">Spock 单元测试入门</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="spock测试零基础教程"><a href="#spock测试零基础教程" class="headerlink" title="spock测试零基础教程"></a>spock测试零基础教程</h1><p>​		昨天研究了一下spock单元测试，确实特别好用，这也是我第一次接触spock，作为一个新手，网上很多教程讲的太深了，折腾了好几个小时才搞明白。<br>​		所以我想写一个从0开始的简单教程，一步一步做把Demo跑起来，再去看其他人的教程，这样更有效率。</p>
+                <p>​		昨天研究了一下spock单元测试，确实特别好用，这也是我第一次接触spock，作为一个新手，网上很多教程讲的太深了，折腾了好几个小时才搞明白。<br>​		所以我想写一个从0开始的简单教程，一步一步做把Demo跑起来，再去看其他人的教程，这样更有效率。</p>
 <p>下面我将基于spock2.x版本进行演示。可以新建一个空SpringBoot项目进行测试，防止项目内的其他依赖冲突，Demo跑不起来。</p>
 <h2 id="1-引入依赖"><a href="#1-引入依赖" class="headerlink" title="1.引入依赖"></a>1.引入依赖</h2><p>这里引入了spock2.x的包，默认情况下spock会自动将groovy引入进来，我这里主动声明了groovy的依赖</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.spockframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spock-core<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>2.0-groovy-3.0<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br><br><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.spockframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spock-core<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>2.0-groovy-3.0<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-
-
-
-
 <h2 id="2-创建测试类"><a href="#2-创建测试类" class="headerlink" title="2.创建测试类"></a>2.创建测试类</h2><p>在测试目录下，右键选择Spock Specification，会自动创建一个类继承了Specification。</p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701180417247.png" srcset="/img/loading.gif" lazyload alt="image-20210701180417247"></p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701180837107.png" srcset="/img/loading.gif" lazyload alt="image-20210701180837107"></p>
+<p><img src="/1272392355/image-20210701180417247.png" srcset="/img/loading.gif" lazyload alt="image-20210701180417247"></p>
+<p><img src="/1272392355/image-20210701180837107.png" srcset="/img/loading.gif" lazyload alt="image-20210701180837107"></p>
 <p>上面这一步也可以选择创建一个普通Groovy Class，我们手动继承Specification也是一样的。</p>
 <h2 id="3-编写测试方法"><a href="#3-编写测试方法" class="headerlink" title="3.编写测试方法"></a>3.编写测试方法</h2><p>下面就是我们编写的测试方法，我们定义 a &#x3D; 1+1，然后断言 a &#x3D;&#x3D; 2</p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701180955534.png" srcset="/img/loading.gif" lazyload alt="image-20210701180955534"></p>
+<p><img src="/1272392355/image-20210701180955534.png" srcset="/img/loading.gif" lazyload alt="image-20210701180955534"></p>
 <p>上图中的步骤</p>
 <ol>
 <li>我们定义一个方法，其中方法名是双引号引起来的，Groovy中是允许这样的，这也是Spock的一个规范，不用双引号引起来也是可以的。</li>
@@ -335,11 +334,11 @@
 <li>我们可以在then:代码块中进行断言，不需要assert这样的关键字，直接写语句就可以，使用返回值为boolean的语句,会被当成断言使用</li>
 </ol>
 <h2 id="4-执行"><a href="#4-执行" class="headerlink" title="4.执行"></a>4.执行</h2><p>​	就像使用junit一样，点击1处执行测试，我的idea里面有时点击2处的执行不太好使，但1处总是可以的，如果有和我一样的情况，可以尝试使用1处的执行按钮。</p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701181926632.png" srcset="/img/loading.gif" lazyload alt="image-20210701181926632"></p>
+<p><img src="/1272392355/image-20210701181926632.png" srcset="/img/loading.gif" lazyload alt="image-20210701181926632"></p>
 <p>执行通过了。</p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701182059634.png" srcset="/img/loading.gif" lazyload alt="image-20210701182059634"></p>
+<p><img src="/1272392355/image-20210701182059634.png" srcset="/img/loading.gif" lazyload alt="image-20210701182059634"></p>
 <h2 id="5-还有哪些代码块"><a href="#5-还有哪些代码块" class="headerlink" title="5.还有哪些代码块"></a>5.还有哪些代码块</h2><p>上面我们看到，我们在when 中执行我们的逻辑，在then中验证我们的逻辑。除此之外还有下面几个块</p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701182812721.png" srcset="/img/loading.gif" lazyload alt="image-20210701182812721"></p>
+<p><img src="/1272392355/image-20210701182812721.png" srcset="/img/loading.gif" lazyload alt="image-20210701182812721"></p>
 <p>首先</p>
 <p>1 处given，一般是第一个代码块，我们在此准备需要验证的数据</p>
 <p>2 处的when 和 3处的then 是必须配合使用的，when用来执行操作，then用来验证操作</p>
@@ -351,24 +350,20 @@
 <p>10 &#x3D;&#x3D; Math.max(10,5)</p>
 <p>2 &#x3D;&#x3D; Math.max(2,3)</p>
 <p>我们可以使用where块解决此问题</p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701183548811.png" srcset="/img/loading.gif" lazyload alt="image-20210701183548811"></p>
+<p><img src="/1272392355/image-20210701183548811.png" srcset="/img/loading.gif" lazyload alt="image-20210701183548811"></p>
 <ol>
 <li>在代码中使用到了变量 a,b,c但我们并没有在使用之前定义它们</li>
 <li>where块中，我们使用竖线作为分隔符，c a b 作为表头，写了一个表格，这样spock会依次拿表格中的每一行带入到c  a  b的变量总进行测试，上述表格中有四条数据，所以总共测试四次</li>
 </ol>
 <p>执行结果也明确表示，第四条测试没通过：</p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701183909934.png" srcset="/img/loading.gif" lazyload alt="image-20210701183909934"></p>
+<p><img src="/1272392355/image-20210701183909934.png" srcset="/img/loading.gif" lazyload alt="image-20210701183909934"></p>
 <h2 id="7-配合springboot-进行测试"><a href="#7-配合springboot-进行测试" class="headerlink" title="7.配合springboot 进行测试"></a>7.配合springboot 进行测试</h2><p>​	在上面基础上，添加spring-boot-starter-test的依赖，排除掉<code>junit-vintage-engine</code>，因为我们需要junit5版本的依赖，而这个是junit4版本的，我们将其排除掉。</p>
 <p>​	spock2需要junit5，springboot2自带的就是junit5，spock1需要junit4，springboot1自带的就是junit4。</p>
 <p>​	如果需要交叉版本使用，需要自己处理好依赖版本关系。我这里使用的是spock2+springboot2的组合</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework.boot<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-boot-starter-test<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">exclusions</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">exclusion</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.hamcrest<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>hamcrest-core<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">exclusion</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">exclusion</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.junit.vintage<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>junit-vintage-engine<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">exclusion</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">exclusions</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-
-
-
-
 <p>使用方式如下：</p>
-<p><img src="/img/in/2021-07-01-spock%E6%B5%8B%E8%AF%95%E9%9B%B6%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/image-20210701190437780.png" srcset="/img/loading.gif" lazyload alt="image-20210701190437780"></p>
+<p><img src="/1272392355/image-20210701190437780.png" srcset="/img/loading.gif" lazyload alt="image-20210701190437780"></p>
 <p>1 使用@SpringBootTest注解标识类</p>
 <p>2 自动注入是可以使用的，我们这里注入一个DataSource</p>
 <p>3 验证数据源可用</p>
@@ -384,13 +379,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/" class="category-chain-item">单元测试</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/spock/" class="print-no-link">#spock</a>
-      
         <a href="/tags/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/" class="print-no-link">#单元测试</a>
+      
+        <a href="/tags/Spock/" class="print-no-link">#Spock</a>
+      
+        <a href="/tags/Groovy/" class="print-no-link">#Groovy</a>
       
     </div>
   
@@ -402,7 +427,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>spock测试零基础教程</div>
+      <div>Spock 单元测试入门</div>
       <div>https://www.zshell.top/1272392355.html</div>
     </div>
     <div class="license-meta">
@@ -418,11 +443,6 @@
           <div>2021年7月1日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -452,9 +472,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1509978234.html" title="mysql使用updatetime作为乐观锁">
+                      <a href="/1509978234.html" title="MySQL 用更新时间实现乐观锁">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">mysql使用updatetime作为乐观锁</span>
+                        <span class="hidden-mobile">MySQL 用更新时间实现乐观锁</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -462,8 +482,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1947246411.html" title="spring非单例模式">
-                        <span class="hidden-mobile">spring非单例模式</span>
+                      <a href="/1947246411.html" title="Spring 中的非单例 Bean">
+                        <span class="hidden-mobile">Spring 中的非单例 Bean</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3472592907.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="servlet-mapping 路径配置怎么配， &#x2F; &#x2F;* 区别1.匹配规则&#x2F;xx 表示精准匹配xx路径  *.action 表示匹配action为后缀的  &#x2F; 表示匹配所有路径，优先级较低  &#x2F;* 匹配所有路径 优先级小于 &#x2F;xx这种精准匹配，小于&#x2F;xx&#x2F;*这种路径比他更为精准的匹配 大于*.action这种后缀匹配，这将导致一些问题   2.默认servlet处理静态资源和jsp，为什么什么都">
+    <meta name="description" content="对比两种 servlet-mapping 写法，看看不同请求最终交给哪个 Servlet 处理。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="servlet-mapping 路径配置 斜杠、斜杠星区别">
+<meta property="og:title" content="Servlet 路径映射：&#x2F; 和 &#x2F;* 有什么区别？">
 <meta property="og:url" content="https://www.zshell.top/3472592907.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="servlet-mapping 路径配置怎么配， &#x2F; &#x2F;* 区别1.匹配规则&#x2F;xx 表示精准匹配xx路径  *.action 表示匹配action为后缀的  &#x2F; 表示匹配所有路径，优先级较低  &#x2F;* 匹配所有路径 优先级小于 &#x2F;xx这种精准匹配，小于&#x2F;xx&#x2F;*这种路径比他更为精准的匹配 大于*.action这种后缀匹配，这将导致一些问题   2.默认servlet处理静态资源和jsp，为什么什么都">
+<meta property="og:description" content="对比两种 servlet-mapping 写法，看看不同请求最终交给哪个 Servlet 处理。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-07-22T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-07-22T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="java">
+<meta property="article:tag" content="HTTP">
+<meta property="article:tag" content="Servlet">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>servlet-mapping 路径配置 斜杠、斜杠星区别 - 黄朝雨的个人BLOG</title>
+  <title>Servlet 路径映射：/ 和 /* 有什么区别？ - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="servlet-mapping 路径配置 斜杠、斜杠星区别"></span>
+            <span id="subtitle" data-typed-text="Servlet 路径映射：/ 和 /* 有什么区别？"></span>
           
         </div>
 
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">servlet-mapping 路径配置 斜杠、斜杠星区别</h1>
+            <h1 id="seo-header">Servlet 路径映射：/ 和 /* 有什么区别？</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="servlet-mapping-路径配置怎么配，-区别"><a href="#servlet-mapping-路径配置怎么配，-区别" class="headerlink" title="servlet-mapping 路径配置怎么配， / /* 区别"></a>servlet-mapping 路径配置怎么配， <code>/</code> <code>/*</code> 区别</h1><h2 id="1-匹配规则"><a href="#1-匹配规则" class="headerlink" title="1.匹配规则"></a>1.匹配规则</h2><pre><code class="hljs">/xx 表示精准匹配xx路径
+                <h2 id="servlet-mapping-路径配置怎么配，-区别"><a href="#servlet-mapping-路径配置怎么配，-区别" class="headerlink" title="servlet-mapping 路径配置怎么配， / /* 区别"></a>servlet-mapping 路径配置怎么配， <code>/</code> <code>/*</code> 区别</h2><h2 id="1-匹配规则"><a href="#1-匹配规则" class="headerlink" title="1.匹配规则"></a>1.匹配规则</h2><pre><code class="hljs">/xx 表示精准匹配xx路径
 
 *.action 表示匹配action为后缀的
 
@@ -310,8 +313,6 @@
 </code></pre>
 <hr>
 <h2 id="2-默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp"><a href="#2-默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp" class="headerlink" title="2.默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp"></a>2.默认servlet处理静态资源和jsp，为什么什么都不写也能访问静态资源和jsp</h2><pre><code class="hljs">因为: tomcat容器自带两个servlet，请查看tomcat的web.xml（非项目的），里面写着两个servlet分别是
-
-
 
 //默认的servlet 名字叫default
 &lt;servlet&gt;
@@ -359,15 +360,13 @@
 &lt;/servlet-mapping&gt;
 </code></pre>
 <blockquote>
-<p>可以看出default servlet 默认情况下处理webapp目录下的静态文件，比如我们放一张图片或一个css文件在webapp目录下可以直接访问<br>  jsp servlet 处理webapp目录下的*.jsp文件，这样我们不用写任何代码就能访问jsp文件
-	</p>
+<p>可以看出default servlet 默认情况下处理webapp目录下的静态文件，比如我们放一张图片或一个css文件在webapp目录下可以直接访问<br>  jsp servlet 处理webapp目录下的*.jsp文件，这样我们不用写任何代码就能访问jsp文件</p>
 </blockquote>
 <hr>
 <h2 id="3-配置springmvc，如何不影响静态资源访问"><a href="#3-配置springmvc，如何不影响静态资源访问" class="headerlink" title="3.配置springmvc，如何不影响静态资源访问"></a>3.配置springmvc，如何不影响静态资源访问</h2><h3 id="3-1-配置方式1"><a href="#3-1-配置方式1" class="headerlink" title="3.1 配置方式1"></a>3.1 配置方式1</h3><pre><code class="hljs">&lt;servlet-mapping&gt;
 	&lt;servlet-name&gt;dispatcher&lt;/servlet-name&gt;
 	&lt;url-pattern&gt;*.do&lt;/url-pattern&gt;
 &lt;/servlet-mapping&gt;	
-
 
 我们配置springmvc为  *.do 等行使的路径。这样可以将我们的请求与tomcat默认的分开，相互不影响。
 </code></pre>
@@ -425,7 +424,6 @@ localhost/xyz   	--&gt;D
 localhost/xyz.do    --&gt;D
 localhost/   		--&gt;D
 
-
 可以看到 /*的拦截优先级太高，
 除了精准匹配和次精准匹配外，其他如 *.do 这种类型不起作用，/也不起作用。
 从而导致默认静态文件无法访问，默认jsp文件无法访问，servlet请求转发到jsp无法实现。
@@ -441,11 +439,41 @@ localhost/   		--&gt;D
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/java/" class="print-no-link">#java</a>
+        <a href="/tags/HTTP/" class="print-no-link">#HTTP</a>
+      
+        <a href="/tags/Servlet/" class="print-no-link">#Servlet</a>
       
     </div>
   
@@ -457,7 +485,7 @@ localhost/   		--&gt;D
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>servlet-mapping 路径配置 斜杠、斜杠星区别</div>
+      <div>Servlet 路径映射：/ 和 /* 有什么区别？</div>
       <div>https://www.zshell.top/3472592907.html</div>
     </div>
     <div class="license-meta">
@@ -473,11 +501,6 @@ localhost/   		--&gt;D
           <div>2019年7月23日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -507,9 +530,9 @@ localhost/   		--&gt;D
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2860358226.html" title="thymeleaf 自定义表达式,静态方法">
+                      <a href="/2860358226.html" title="Thymeleaf 自定义表达式与静态方法调用">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">thymeleaf 自定义表达式,静态方法</span>
+                        <span class="hidden-mobile">Thymeleaf 自定义表达式与静态方法调用</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -517,8 +540,8 @@ localhost/   		--&gt;D
                   <article class="post-next col-6">
                     
                     
-                      <a href="/4018746505.html" title="使用nginx后，后端无法获取真实ip">
-                        <span class="hidden-mobile">使用nginx后，后端无法获取真实ip</span>
+                      <a href="/4018746505.html" title="Nginx 反向代理后，后端拿不到客户端 IP">
+                        <span class="hidden-mobile">Nginx 反向代理后，后端拿不到客户端 IP</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

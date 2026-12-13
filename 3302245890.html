@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3302245890.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="springboot单元测试 ，spring项目单元测试1.springboot添加maven12345&lt;dependency&gt;         &lt;groupId&gt;org.springframework.boot&lt;&#x2F;groupId&gt;         &lt;artifactId&gt;spring-boot-starter-test&lt;&#x2F;artifactId">
+    <meta name="description" content="对照两类项目的测试配置，看看测试类如何加载 Spring 上下文。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="springboot单元测试 ，spring项目单元测试">
+<meta property="og:title" content="Spring Boot 与 Spring 项目的单元测试">
 <meta property="og:url" content="https://www.zshell.top/3302245890.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="springboot单元测试 ，spring项目单元测试1.springboot添加maven12345&lt;dependency&gt;         &lt;groupId&gt;org.springframework.boot&lt;&#x2F;groupId&gt;         &lt;artifactId&gt;spring-boot-starter-test&lt;&#x2F;artifactId">
+<meta property="og:description" content="对照两类项目的测试配置，看看测试类如何加载 Spring 上下文。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-05-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-05-30T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
+<meta property="article:tag" content="Spring Boot">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="单元测试">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>springboot单元测试 ，spring项目单元测试 - 黄朝雨的个人BLOG</title>
+  <title>Spring Boot 与 Spring 项目的单元测试 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="springboot单元测试 ，spring项目单元测试"></span>
+            <span id="subtitle" data-typed-text="Spring Boot 与 Spring 项目的单元测试"></span>
           
         </div>
 
@@ -247,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          215 字
+          204 字
         
       </span>
     
@@ -295,18 +299,18 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">springboot单元测试 ，spring项目单元测试</h1>
+            <h1 id="seo-header">Spring Boot 与 Spring 项目的单元测试</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="springboot单元测试-，spring项目单元测试"><a href="#springboot单元测试-，spring项目单元测试" class="headerlink" title="springboot单元测试 ，spring项目单元测试"></a>springboot单元测试 ，spring项目单元测试</h1><h1 id="1-springboot"><a href="#1-springboot" class="headerlink" title="1.springboot"></a>1.springboot</h1><h2 id="添加maven"><a href="#添加maven" class="headerlink" title="添加maven"></a>添加maven</h2><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>         <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework.boot<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>         <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-boot-starter-test<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>         <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br>     <span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
+                <h2 id="1-springboot"><a href="#1-springboot" class="headerlink" title="1.springboot"></a>1.springboot</h2><h2 id="添加maven"><a href="#添加maven" class="headerlink" title="添加maven"></a>添加maven</h2><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>         <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework.boot<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>         <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-boot-starter-test<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>         <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br>     <span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
 <h2 id="编写一个测试类，加上注解"><a href="#编写一个测试类，加上注解" class="headerlink" title="编写一个测试类，加上注解"></a>编写一个测试类，加上注解</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-comment">//启动类所在的class</span><br><span class="hljs-meta">@SpringBootTest(classes = DemoApplication.class)</span><br><span class="hljs-meta">@RunWith(SpringRunner.class)</span>            <span class="hljs-comment">//固定的</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Test</span> &#123;<br>	<span class="hljs-comment">//注入需要用到的类</span><br>	<span class="hljs-meta">@Autowired</span><br>	<span class="hljs-keyword">private</span> BingImageMapper bingImageMapper;<br><br><br>	<span class="hljs-comment">//测试执行的方法</span><br>	<span class="hljs-meta">@org</span>.junit.Test<br>	<span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">test</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>		<span class="hljs-comment">//可以正常使用</span><br>		bingImageMapper.selectByPrimaryKey(<span class="hljs-number">1</span>);<br>	&#125;<br>&#125;<br><br><br></code></pre></td></tr></table></figure>
 
 <h2 id="运行"><a href="#运行" class="headerlink" title="运行"></a>运行</h2><pre><code class="hljs">直接执行test方法即可
 </code></pre>
-<h1 id="2-spring"><a href="#2-spring" class="headerlink" title="2.spring"></a>2.spring</h1><h2 id="编写测试类继承-AbstractJUnit4SpringContextTests，并添加注解，将web-xml中配置的的配置文件也写在注解里"><a href="#编写测试类继承-AbstractJUnit4SpringContextTests，并添加注解，将web-xml中配置的的配置文件也写在注解里" class="headerlink" title="编写测试类继承 AbstractJUnit4SpringContextTests，并添加注解，将web.xml中配置的的配置文件也写在注解里"></a>编写测试类继承 <code>AbstractJUnit4SpringContextTests</code>，并添加注解，将<code>web.xml</code>中配置的的配置文件也写在注解里</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-meta">@ContextConfiguration(&#123;&quot;/applicationContext.xml&quot;,&quot;/testspring/applicationContext.xml&quot;,&quot;/dao-applicationContext-db.xml&quot;&#125;)</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">PointTest</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">AbstractJUnit4SpringContextTests</span>&#123;<br>	<span class="hljs-comment">//注入需要用到的类</span><br>	<span class="hljs-meta">@Autowired</span><br>	<span class="hljs-keyword">private</span> BingImageMapper bingImageMapper;<br><br>	<span class="hljs-comment">//测试执行的方法</span><br>	<span class="hljs-meta">@org</span>.junit.Test<br>	<span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">test</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>	<span class="hljs-comment">//可以正常使用</span><br>		bingImageMapper.selectByPrimaryKey(<span class="hljs-number">1</span>);<br>	&#125;<br>&#125;<br><br><br></code></pre></td></tr></table></figure>
+<h2 id="2-spring"><a href="#2-spring" class="headerlink" title="2.spring"></a>2.spring</h2><h2 id="编写测试类继承-AbstractJUnit4SpringContextTests，并添加注解，将web-xml中配置的的配置文件也写在注解里"><a href="#编写测试类继承-AbstractJUnit4SpringContextTests，并添加注解，将web-xml中配置的的配置文件也写在注解里" class="headerlink" title="编写测试类继承 AbstractJUnit4SpringContextTests，并添加注解，将web.xml中配置的的配置文件也写在注解里"></a>编写测试类继承 <code>AbstractJUnit4SpringContextTests</code>，并添加注解，将<code>web.xml</code>中配置的的配置文件也写在注解里</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-meta">@ContextConfiguration(&#123;&quot;/applicationContext.xml&quot;,&quot;/testspring/applicationContext.xml&quot;,&quot;/dao-applicationContext-db.xml&quot;&#125;)</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">PointTest</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">AbstractJUnit4SpringContextTests</span>&#123;<br>	<span class="hljs-comment">//注入需要用到的类</span><br>	<span class="hljs-meta">@Autowired</span><br>	<span class="hljs-keyword">private</span> BingImageMapper bingImageMapper;<br><br>	<span class="hljs-comment">//测试执行的方法</span><br>	<span class="hljs-meta">@org</span>.junit.Test<br>	<span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">test</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>	<span class="hljs-comment">//可以正常使用</span><br>		bingImageMapper.selectByPrimaryKey(<span class="hljs-number">1</span>);<br>	&#125;<br>&#125;<br><br><br></code></pre></td></tr></table></figure>
 
 <h2 id="如果有多个配置，全写进去"><a href="#如果有多个配置，全写进去" class="headerlink" title="如果有多个配置，全写进去"></a>如果有多个配置，全写进去</h2>
                 
@@ -316,11 +320,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring-Boot/" class="print-no-link">#Spring Boot</a>
+      
+        <a href="/tags/Spring/" class="print-no-link">#Spring</a>
+      
+        <a href="/tags/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/" class="print-no-link">#单元测试</a>
       
     </div>
   
@@ -332,7 +368,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>springboot单元测试 ，spring项目单元测试</div>
+      <div>Spring Boot 与 Spring 项目的单元测试</div>
       <div>https://www.zshell.top/3302245890.html</div>
     </div>
     <div class="license-meta">
@@ -348,11 +384,6 @@
           <div>2019年5月31日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -382,9 +413,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/4243760172.html" title="springboot+idea 配置热部署">
+                      <a href="/4243760172.html" title="在 IntelliJ IDEA 中配置 Spring Boot 热部署">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">springboot+idea 配置热部署</span>
+                        <span class="hidden-mobile">在 IntelliJ IDEA 中配置 Spring Boot 热部署</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -392,8 +423,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2418605146.html" title="让网站支持markdown 语法，让代码高亮">
-                        <span class="hidden-mobile">让网站支持markdown 语法，让代码高亮</span>
+                      <a href="/2418605146.html" title="在网页中渲染 Markdown 并高亮代码">
+                        <span class="hidden-mobile">在网页中渲染 Markdown 并高亮代码</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

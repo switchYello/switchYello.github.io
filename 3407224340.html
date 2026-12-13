@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3407224340.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="spring-dubbo启动过程 首先@EnableDubbo注解将DubboComponentScanRegistrar引入进来    2. DubboComponentScanRegistrar类会注册一个ServiceAnnotationBeanPostProcessor，这是一个BeanDefinitionRegistry的后置处理器。    3. 后置处理器对BeanDefinition">
+    <meta name="description" content="从注解入口向下追踪，梳理 Spring 启动时如何加载 Dubbo 相关组件。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="spring-dubbo启动过程">
+<meta property="og:title" content="Spring 集成 Dubbo 的启动过程">
 <meta property="og:url" content="https://www.zshell.top/3407224340.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="spring-dubbo启动过程 首先@EnableDubbo注解将DubboComponentScanRegistrar引入进来    2. DubboComponentScanRegistrar类会注册一个ServiceAnnotationBeanPostProcessor，这是一个BeanDefinitionRegistry的后置处理器。    3. 后置处理器对BeanDefinition">
+<meta property="og:description" content="从注解入口向下追踪，梳理 Spring 启动时如何加载 Dubbo 相关组件。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-02-08T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.691Z">
+<meta property="article:modified_time" content="2021-02-08T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="dubbo">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="源码分析">
+<meta property="article:tag" content="Dubbo">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>spring-dubbo启动过程 - 黄朝雨的个人BLOG</title>
+  <title>Spring 集成 Dubbo 的启动过程 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="spring-dubbo启动过程"></span>
+            <span id="subtitle" data-typed-text="Spring 集成 Dubbo 的启动过程"></span>
           
         </div>
 
@@ -248,7 +251,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          447 字
+          441 字
         
       </span>
     
@@ -296,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">spring-dubbo启动过程</h1>
+            <h1 id="seo-header">Spring 集成 Dubbo 的启动过程</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="spring-dubbo启动过程"><a href="#spring-dubbo启动过程" class="headerlink" title="spring-dubbo启动过程"></a>spring-dubbo启动过程</h1><ol>
+                <ol>
 <li><p>首先@EnableDubbo注解将DubboComponentScanRegistrar引入进来</p>
 <pre><code class="hljs">   2. DubboComponentScanRegistrar类会注册一个ServiceAnnotationBeanPostProcessor，这是一个BeanDefinitionRegistry的后置处理器。
    3. 后置处理器对BeanDefinitionRegistry进行后置处理，他会使用scan扫描EnableDubbo注解上标注的包名内的类，扫描到的同时会注册进spring。
@@ -310,8 +313,6 @@
 </ol>
 <p><strong>org.apache.dubbo.config.spring.beans.factory.annotation.ServiceAnnotationBeanPostProcessor#registerServiceBeans</strong></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">private</span> <span class="hljs-type">void</span> <span class="hljs-title function_">registerServiceBeans</span><span class="hljs-params">(Set&lt;String&gt; packagesToScan, BeanDefinitionRegistry registry)</span> &#123;<br><br>       <span class="hljs-type">DubboClassPathBeanDefinitionScanner</span> <span class="hljs-variable">scanner</span> <span class="hljs-operator">=</span><br>               <span class="hljs-keyword">new</span> <span class="hljs-title class_">DubboClassPathBeanDefinitionScanner</span>(registry, environment, resourceLoader);<br><br>       <span class="hljs-type">BeanNameGenerator</span> <span class="hljs-variable">beanNameGenerator</span> <span class="hljs-operator">=</span> resolveBeanNameGenerator(registry);<br><br>       scanner.setBeanNameGenerator(beanNameGenerator);<br>	<span class="hljs-comment">//扫描带有注解的类，同时兼容阿里版本的dubbo</span><br>       scanner.addIncludeFilter(<span class="hljs-keyword">new</span> <span class="hljs-title class_">AnnotationTypeFilter</span>(Service.class));<br>       scanner.addIncludeFilter(<span class="hljs-keyword">new</span> <span class="hljs-title class_">AnnotationTypeFilter</span>(com.alibaba.dubbo.config.annotation.Service.class));<br><br>       <span class="hljs-keyword">for</span> (String packageToScan : packagesToScan) &#123;<br><br>           <span class="hljs-comment">// 扫描此包名下的类，此方法里扫描到后会直接注册到spring容器里</span><br>           scanner.scan(packageToScan);<br><br>           <span class="hljs-type">Set</span>&lt;BeanDefinitionHolder&gt; <span class="hljs-variable">beanDefinitionHolders</span> <span class="hljs-operator">=</span><br>                   findServiceBeanDefinitionHolders(scanner, packageToScan, registry, beanNameGenerator);<br><br>           <span class="hljs-keyword">if</span> (!CollectionUtils.isEmpty(beanDefinitionHolders)) &#123;<br>		<span class="hljs-comment">//将扫描到的dubbo类包装成ServiceBean.class，也注册到spring容器</span><br>               <span class="hljs-keyword">for</span> (BeanDefinitionHolder beanDefinitionHolder : beanDefinitionHolders) &#123;<br>                   registerServiceBean(beanDefinitionHolder, registry, scanner);<br>               &#125;<br><br>           &#125; <span class="hljs-keyword">else</span> &#123;<br>               <span class="hljs-keyword">if</span> (logger.isWarnEnabled()) &#123;<br>                   logger.warn(<span class="hljs-string">&quot;No Spring Bean annotating Dubbo&#x27;s @Service was found under package[&quot;</span><br>                           + packageToScan + <span class="hljs-string">&quot;]&quot;</span>);<br>               &#125;<br>           &#125;<br>       &#125;<br>   &#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <ol start="4">
 <li><p>上述使用scan扫描到的bean，注册到spring的同时，会再包装成ServiceBean也注册到spring里面</p>
@@ -329,13 +330,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E4%B8%AD%E9%97%B4%E4%BB%B6/" class="category-chain-item">中间件</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/Spring/" class="print-no-link">#Spring</a>
       
-        <a href="/tags/dubbo/" class="print-no-link">#dubbo</a>
+        <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" class="print-no-link">#源码分析</a>
+      
+        <a href="/tags/Dubbo/" class="print-no-link">#Dubbo</a>
       
     </div>
   
@@ -347,7 +378,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>spring-dubbo启动过程</div>
+      <div>Spring 集成 Dubbo 的启动过程</div>
       <div>https://www.zshell.top/3407224340.html</div>
     </div>
     <div class="license-meta">
@@ -363,11 +394,6 @@
           <div>2021年2月9日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -397,9 +423,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2591061718.html" title="git同步远程已删除的分支">
+                      <a href="/2591061718.html" title="Git 清理远程已删除的分支引用">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">git同步远程已删除的分支</span>
+                        <span class="hidden-mobile">Git 清理远程已删除的分支引用</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -407,8 +433,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/3252428711.html" title="idea字段按照字母顺序排序">
-                        <span class="hidden-mobile">idea字段按照字母顺序排序</span>
+                      <a href="/3252428711.html" title="IntelliJ IDEA 按字母顺序排列字段">
+                        <span class="hidden-mobile">IntelliJ IDEA 按字母顺序排列字段</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

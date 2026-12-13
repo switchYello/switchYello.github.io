@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/4256921896.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,26 +21,26 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="springSecurity认证管理器​	 ​		SpringSecurity负责验证用户身份需要用到认证管理器（AuthenticationManager）。 认证管理器的接口很简单，只有一个方法，将用户名密码传入此认证器，如果不报错则为认证通过。 1234public interface AuthenticationManager &#123;	Authentication authentic">
+    <meta name="description" content="梳理 AuthenticationManager 和认证提供者之间的职责分工与调用关系。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="springSecurity认证管理器">
+<meta property="og:title" content="Spring Security 认证管理器的工作流程">
 <meta property="og:url" content="https://www.zshell.top/4256921896.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="springSecurity认证管理器​	 ​		SpringSecurity负责验证用户身份需要用到认证管理器（AuthenticationManager）。 认证管理器的接口很简单，只有一个方法，将用户名密码传入此认证器，如果不报错则为认证通过。 1234public interface AuthenticationManager &#123;	Authentication authentic">
+<meta property="og:description" content="梳理 AuthenticationManager 和认证提供者之间的职责分工与调用关系。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.zshell.top/img/in/2020-07-20-springSecurity%E8%AE%A4%E8%AF%81%E7%AE%A1%E7%90%86%E5%99%A8/image-20200720125330662.png">
+<meta property="og:image" content="https://www.zshell.top/4256921896/image-20200720125330662.png">
 <meta property="article:published_time" content="2020-07-19T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.689Z">
+<meta property="article:modified_time" content="2020-07-19T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="springboot">
-<meta property="article:tag" content="springSecurity">
-<meta property="article:tag" content="AuthenticationManager">
+<meta property="article:tag" content="源码分析">
+<meta property="article:tag" content="Spring Security">
+<meta property="article:tag" content="身份认证">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.zshell.top/img/in/2020-07-20-springSecurity%E8%AE%A4%E8%AF%81%E7%AE%A1%E7%90%86%E5%99%A8/image-20200720125330662.png">
+<meta name="twitter:image" content="https://www.zshell.top/4256921896/image-20200720125330662.png">
   
   
   
-  <title>springSecurity认证管理器 - 黄朝雨的个人BLOG</title>
+  <title>Spring Security 认证管理器的工作流程 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -222,13 +224,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="springSecurity认证管理器"></span>
+            <span id="subtitle" data-typed-text="Spring Security 认证管理器的工作流程"></span>
           
         </div>
 
@@ -251,7 +253,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          678 字
+          672 字
         
       </span>
     
@@ -299,24 +301,19 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">springSecurity认证管理器</h1>
+            <h1 id="seo-header">Spring Security 认证管理器的工作流程</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="springSecurity认证管理器"><a href="#springSecurity认证管理器" class="headerlink" title="springSecurity认证管理器"></a>springSecurity认证管理器</h1><p>​	</p>
-<p>​		SpringSecurity负责验证用户身份需要用到认证管理器（AuthenticationManager）。</p>
+                <p>​		SpringSecurity负责验证用户身份需要用到认证管理器（AuthenticationManager）。</p>
 <p>认证管理器的接口很简单，只有一个方法，将用户名密码传入此认证器，如果不报错则为认证通过。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">AuthenticationManager</span> &#123;<br>	<span class="hljs-type">Authentication</span> <span class="hljs-title function_">authenticate</span><span class="hljs-params">(Authentication authentication)</span><br>			<span class="hljs-keyword">throws</span> AuthenticationException;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-
-
 <h2 id="认证管理器"><a href="#认证管理器" class="headerlink" title="认证管理器"></a>认证管理器</h2><p>​		在springSecurity里，我们可以配置多个认证管理器，将多个认证管理器合并成一个<code>ProviderManager</code>对外提供服务，只要有一个认证管理器认证通过，则表示通过，是一种责任链模式。</p>
-<p>​	<img src="/img/in/2020-07-20-springSecurity%E8%AE%A4%E8%AF%81%E7%AE%A1%E7%90%86%E5%99%A8/image-20200720125330662.png" srcset="/img/loading.gif" lazyload alt="image-20200720125330662"></p>
+<p>​	<img src="/4256921896/image-20200720125330662.png" srcset="/img/loading.gif" lazyload alt="image-20200720125330662"></p>
 <p>​		将多个authenticationProviders合并成一个的代码实现在这里</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">//org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder#performBuild 	</span><br><span class="hljs-meta">@Override</span><br>	<span class="hljs-keyword">protected</span> <span class="hljs-type">ProviderManager</span> <span class="hljs-title function_">performBuild</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>        <span class="hljs-comment">//将多个authenticationProviders合并成一个</span><br>		<span class="hljs-type">ProviderManager</span> <span class="hljs-variable">providerManager</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ProviderManager</span>(authenticationProviders,<br>				parentAuthenticationManager);<br>        <span class="hljs-comment">//验证通过是否擦除密码</span><br>		<span class="hljs-keyword">if</span> (eraseCredentials != <span class="hljs-literal">null</span>) &#123;<br>			providerManager.setEraseCredentialsAfterAuthentication(eraseCredentials);<br>		&#125;<br>		<span class="hljs-keyword">if</span> (eventPublisher != <span class="hljs-literal">null</span>) &#123;<br>			providerManager.setAuthenticationEventPublisher(eventPublisher);<br>		&#125;<br>		providerManager = postProcess(providerManager);<br>		<span class="hljs-keyword">return</span> providerManager;<br>	&#125;<br></code></pre></td></tr></table></figure>
-
-
 
 <h2 id="配置认证管理器"><a href="#配置认证管理器" class="headerlink" title="配置认证管理器"></a>配置认证管理器</h2><p>配置的方式有两种，一种是重写下面的方法，配置好<code>userDetailService</code> 和 <code>passwoedEncoder</code>。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Override</span><br><span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">configure</span><span class="hljs-params">(AuthenticationManagerBuilder auth)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>    auth.userDetailsService(<span class="hljs-keyword">new</span> <span class="hljs-title class_">UserDetailsService</span>() &#123;<br>        <span class="hljs-meta">@Override</span><br>        <span class="hljs-keyword">public</span> <span class="hljs-type">UserDetails</span> <span class="hljs-title function_">loadUserByUsername</span><span class="hljs-params">(String username)</span> <span class="hljs-keyword">throws</span> UsernameNotFoundException &#123;<br>            <span class="hljs-comment">//此处从数据库加载用户信息，并构造出userDetail的实例返回</span><br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>        &#125;<br>    &#125;).passwordEncoder(<span class="hljs-keyword">new</span> <span class="hljs-title class_">PasswordEncoder</span>() &#123;<br>        <span class="hljs-meta">@Override</span><br>        <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">encode</span><span class="hljs-params">(CharSequence rawPassword)</span> &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>        &#125;<br><br>        <span class="hljs-comment">//验证前传入的密码和数据库里的密码是否正确</span><br>        <span class="hljs-meta">@Override</span><br>        <span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">matches</span><span class="hljs-params">(CharSequence rawPassword, String encodedPassword)</span> &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<br>        &#125;<br>    &#125;);<br><br>&#125;<br></code></pre></td></tr></table></figure>
@@ -326,21 +323,12 @@
 <p>具体实现请查看在<code>@EnableGlobalAuthentication</code>注解是如何做的。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">//配置初始化userDetail的配置</span><br><span class="hljs-meta">@Bean</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">InitializeUserDetailsBeanManagerConfigurer</span> <span class="hljs-title function_">initializeUserDetailsBeanManagerConfigurer</span><span class="hljs-params">(ApplicationContext context)</span> &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">InitializeUserDetailsBeanManagerConfigurer</span>(context);<br>	&#125;<br><br><span class="hljs-comment">//配置会被自动注入进来</span><br><span class="hljs-meta">@Autowired(required = false)</span><br><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">setGlobalAuthenticationConfigurers</span><span class="hljs-params">(</span><br><span class="hljs-params">    List&lt;GlobalAuthenticationConfigurerAdapter&gt; configurers)</span> &#123;<br>    configurers.sort(AnnotationAwareOrderComparator.INSTANCE);<br>    <span class="hljs-built_in">this</span>.globalAuthConfigurers = configurers;<br>&#125;<br><br><span class="hljs-comment">//配置内部的实现</span><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">InitializeUserDetailsManagerConfigurer</span><br>			<span class="hljs-keyword">extends</span> <span class="hljs-title class_">GlobalAuthenticationConfigurerAdapter</span> &#123;<br>		<span class="hljs-meta">@Override</span><br>		<span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">configure</span><span class="hljs-params">(AuthenticationManagerBuilder auth)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>			<span class="hljs-keyword">if</span> (auth.isConfigured()) &#123;<br>				<span class="hljs-keyword">return</span>;<br>			&#125;<br>            <span class="hljs-comment">//从容器内获取UserDetailsService</span><br>			<span class="hljs-type">UserDetailsService</span> <span class="hljs-variable">userDetailsService</span> <span class="hljs-operator">=</span> getBeanOrNull(<br>					UserDetailsService.class);<br>			<span class="hljs-keyword">if</span> (userDetailsService == <span class="hljs-literal">null</span>) &#123;<br>				<span class="hljs-keyword">return</span>;<br>			&#125;<br>			<span class="hljs-comment">//从容器内获取PasswordEncoder</span><br>			<span class="hljs-type">PasswordEncoder</span> <span class="hljs-variable">passwordEncoder</span> <span class="hljs-operator">=</span> getBeanOrNull(PasswordEncoder.class);<br>			<span class="hljs-type">UserDetailsPasswordService</span> <span class="hljs-variable">passwordManager</span> <span class="hljs-operator">=</span> getBeanOrNull(UserDetailsPasswordService.class);<br>		<br>            <span class="hljs-comment">//创建DaoAuthenticationProvider</span><br>			<span class="hljs-type">DaoAuthenticationProvider</span> <span class="hljs-variable">provider</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">DaoAuthenticationProvider</span>();<br>			provider.setUserDetailsService(userDetailsService);<br>			<span class="hljs-keyword">if</span> (passwordEncoder != <span class="hljs-literal">null</span>) &#123;<br>				provider.setPasswordEncoder(passwordEncoder);<br>			&#125;<br>			<span class="hljs-keyword">if</span> (passwordManager != <span class="hljs-literal">null</span>) &#123;<br>				provider.setUserDetailsPasswordService(passwordManager);<br>			&#125;<br>			provider.afterPropertiesSet();<br><br>			auth.authenticationProvider(provider);<br>		&#125;<br><br><br></code></pre></td></tr></table></figure>
 
-
-
 <p>​	上面两种配置方式都是可以的，本人更推荐第一种方式。一方面代码几种在一个配置文件里，比较方便查找，一方面如果想配置多个<code>HttpSecurity</code>，每个有独立的<code>UserDetailService</code>也更方便。</p>
 <h2 id="框架对两种配置方式如何选择的"><a href="#框架对两种配置方式如何选择的" class="headerlink" title="框架对两种配置方式如何选择的"></a>框架对两种配置方式如何选择的</h2><p>​	查看代码</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java">org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter#authenticationManager<br></code></pre></td></tr></table></figure>
 
 <p>​	通过<code>configure</code>方法重写，如果没重写则为自动配置，重写了就是手动配置。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">protected</span> <span class="hljs-type">AuthenticationManager</span> <span class="hljs-title function_">authenticationManager</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>	<span class="hljs-comment">//如果没初始化则初始化</span><br>       <span class="hljs-keyword">if</span> (!authenticationManagerInitialized) &#123;<br>	<span class="hljs-comment">//默认将disableLocalConfigureAuthenticationBldr设置true</span><br>           configure(localConfigureAuthenticationBldr);<br>	<span class="hljs-comment">//使用本地自定义配置，就是配置1</span><br>		<span class="hljs-keyword">if</span> (disableLocalConfigureAuthenticationBldr) &#123;<br>			authenticationManager = authenticationConfiguration<br>					.getAuthenticationManager();<br>		&#125;<br>	<span class="hljs-comment">//使用自动配置，配置2</span><br>		<span class="hljs-keyword">else</span> &#123;<br>			authenticationManager = localConfigureAuthenticationBldr.build();<br>		&#125;<br>		authenticationManagerInitialized = <span class="hljs-literal">true</span>;<br>	&#125;<br>	<span class="hljs-keyword">return</span> authenticationManager;<br>&#125;<br><br>	<span class="hljs-keyword">protected</span> <span class="hljs-type">void</span> <span class="hljs-title function_">configure</span><span class="hljs-params">(AuthenticationManagerBuilder auth)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>	<span class="hljs-built_in">this</span>.disableLocalConfigureAuthenticationBldr = <span class="hljs-literal">true</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
-
-
-
-
-
 
                 
               </div>
@@ -349,15 +337,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Security/" class="category-chain-item">Spring Security</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/springboot/" class="print-no-link">#springboot</a>
+        <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" class="print-no-link">#源码分析</a>
       
-        <a href="/tags/springSecurity/" class="print-no-link">#springSecurity</a>
+        <a href="/tags/Spring-Security/" class="print-no-link">#Spring Security</a>
       
-        <a href="/tags/AuthenticationManager/" class="print-no-link">#AuthenticationManager</a>
+        <a href="/tags/%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81/" class="print-no-link">#身份认证</a>
       
     </div>
   
@@ -369,7 +385,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>springSecurity认证管理器</div>
+      <div>Spring Security 认证管理器的工作流程</div>
       <div>https://www.zshell.top/4256921896.html</div>
     </div>
     <div class="license-meta">
@@ -385,11 +401,6 @@
           <div>2020年7月20日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -419,9 +430,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2553918943.html" title="maven生命周期和常用插件">
+                      <a href="/2553918943.html" title="Maven 生命周期与常用插件">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">maven生命周期和常用插件</span>
+                        <span class="hidden-mobile">Maven 生命周期与常用插件</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -429,8 +440,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1889842632.html" title="springSecurity限制多用户登录">
-                        <span class="hidden-mobile">springSecurity限制多用户登录</span>
+                      <a href="/1889842632.html" title="Spring Security 限制同一账号的并发登录">
+                        <span class="hidden-mobile">Spring Security 限制同一账号的并发登录</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

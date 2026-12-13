@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3232883387.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="maven 的resources标签使用 TOC{:toc}  默认情况下的maven资源配置​        此标签用来控制资源的拷贝，maven对资源的控制是使用maven-resources插件完成的。 使用mvn help:effective-pom查看实际使用的配置。resources插件默认会执行testResources 和 resources 两个goal 123456789101">
+    <meta name="description" content="配置资源目录和文件筛选规则，控制哪些资源会进入构建结果。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="maven 的resources标签使用">
+<meta property="og:title" content="Maven resources 标签用法">
 <meta property="og:url" content="https://www.zshell.top/3232883387.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="maven 的resources标签使用 TOC{:toc}  默认情况下的maven资源配置​        此标签用来控制资源的拷贝，maven对资源的控制是使用maven-resources插件完成的。 使用mvn help:effective-pom查看实际使用的配置。resources插件默认会执行testResources 和 resources 两个goal 123456789101">
+<meta property="og:description" content="配置资源目录和文件筛选规则，控制哪些资源会进入构建结果。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-09-25T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-09-25T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="maven">
+<meta property="article:tag" content="Maven">
+<meta property="article:tag" content="资源管理">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>maven 的resources标签使用 - 黄朝雨的个人BLOG</title>
+  <title>Maven resources 标签用法 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="maven 的resources标签使用"></span>
+            <span id="subtitle" data-typed-text="Maven resources 标签用法"></span>
           
         </div>
 
@@ -295,19 +298,14 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">maven 的resources标签使用</h1>
+            <h1 id="seo-header">Maven resources 标签用法</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="maven-的resources标签使用"><a href="#maven-的resources标签使用" class="headerlink" title="maven 的resources标签使用"></a>maven 的resources标签使用</h1><ul>
-<li>TOC<br>{:toc}</li>
-</ul>
-<h2 id="默认情况下的maven资源配置"><a href="#默认情况下的maven资源配置" class="headerlink" title="默认情况下的maven资源配置"></a>默认情况下的maven资源配置</h2><p>​        此标签用来控制资源的拷贝，maven对资源的控制是使用<code>maven-resources</code>插件完成的。</p>
+                <h2 id="默认情况下的maven资源配置"><a href="#默认情况下的maven资源配置" class="headerlink" title="默认情况下的maven资源配置"></a>默认情况下的maven资源配置</h2><p>​        此标签用来控制资源的拷贝，maven对资源的控制是使用<code>maven-resources</code>插件完成的。</p>
 <p>使用<code>mvn help:effective-pom</code>查看实际使用的配置。<code>resources插件</code>默认会执行<code>testResources</code> 和 <code>resources</code> 两个goal</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">plugin</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>maven-resources-plugin<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>2.6<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">executions</span>&gt;</span><br>      <span class="hljs-tag">&lt;<span class="hljs-name">execution</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">id</span>&gt;</span>default-testResources<span class="hljs-tag">&lt;/<span class="hljs-name">id</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">phase</span>&gt;</span>process-test-resources<span class="hljs-tag">&lt;/<span class="hljs-name">phase</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">goals</span>&gt;</span><br>          <span class="hljs-tag">&lt;<span class="hljs-name">goal</span>&gt;</span>testResources<span class="hljs-tag">&lt;/<span class="hljs-name">goal</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">goals</span>&gt;</span><br>      <span class="hljs-tag">&lt;/<span class="hljs-name">execution</span>&gt;</span><br>      <span class="hljs-tag">&lt;<span class="hljs-name">execution</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">id</span>&gt;</span>default-resources<span class="hljs-tag">&lt;/<span class="hljs-name">id</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">phase</span>&gt;</span>process-resources<span class="hljs-tag">&lt;/<span class="hljs-name">phase</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">goals</span>&gt;</span><br>          <span class="hljs-tag">&lt;<span class="hljs-name">goal</span>&gt;</span>resources<span class="hljs-tag">&lt;/<span class="hljs-name">goal</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">goals</span>&gt;</span><br>      <span class="hljs-tag">&lt;/<span class="hljs-name">execution</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">executions</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">plugin</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-
 
 <p>​        resources插件默认执行上面两个goal，这两个步骤分别对测试资源和正式资源进行拷贝。</p>
 <p>从哪里拷贝到哪里是由<code>resources</code>标签决定。默认<code>resources</code>标签是：</p>
@@ -319,11 +317,8 @@
 <p> <em><strong>这个标签写在<code>build</code>标签下，用来配置resources插件工作</strong></em></p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">build</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">resources</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">resource</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">directory</span>&gt;</span>src/main/resources<span class="hljs-tag">&lt;/<span class="hljs-name">directory</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">targetPath</span>&gt;</span>abc<span class="hljs-tag">&lt;/<span class="hljs-name">targetPath</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">includes</span>&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">include</span>&gt;</span>application.*<span class="hljs-tag">&lt;/<span class="hljs-name">include</span>&gt;</span><br>            <span class="hljs-tag">&lt;/<span class="hljs-name">includes</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">filtering</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">filtering</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">resource</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">resources</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">build</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-
-
 <ul>
 <li><h3 id="directory"><a href="#directory" class="headerlink" title="directory"></a>directory</h3><p>  ​        表示原资源路径，请填写相对路径，相对于pom所在的目录，即如果<code>pom.xml</code>在<code>d:project</code>文件夹下，默认的相对路径为<code>d:project/</code>  ，拼在一起就变成<code>d:project/src/main/resources</code>，所以这里填写路径不要以 <code>/</code>开头，否则会变成绝对路径。这个选项是必填的。</p>
-<p>  ​    </p>
 </li>
 <li><h3 id="targetPath"><a href="#targetPath" class="headerlink" title="targetPath"></a>targetPath</h3><p>​         资源拷贝的目标地址，这个路径是选填的。默认输出路径为<code>target/classes/</code>，如此处填写<code>abc</code>，</p>
 <p>则会将<code>src/main/resources</code>下的文件拷贝到<code>target/classes/abc</code>文件夹下。不写就是拷贝到<code>target/classes/</code>。</p>
@@ -363,18 +358,8 @@
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>​        需要注意的一点是，如果在自己的pom里配置的resource标签，超级父pom里的resource就会失效了，比如下面这样配置后，只会拷贝<code>src/main/myImage</code>里的内容，默认的<code>src/main/resources</code>内的内容就不会被拷贝了。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">resources</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">resource</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">directory</span>&gt;</span>src/main/myImage<span class="hljs-tag">&lt;/<span class="hljs-name">directory</span>&gt;</span><br>  <span class="hljs-tag">&lt;/<span class="hljs-name">resource</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">resources</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-<p>​        </p>
 <p>​        可以再添加一个，两个<code>resource</code>共同配置即可。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">resource</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">directory</span>&gt;</span>src/main/myImage<span class="hljs-tag">&lt;/<span class="hljs-name">directory</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">resource</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">resource</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">directory</span>&gt;</span>src/main/resources<span class="hljs-tag">&lt;/<span class="hljs-name">directory</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">resource</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-
-
-
-
-
-
-
-
 
                 
               </div>
@@ -383,11 +368,34 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/maven/" class="print-no-link">#maven</a>
+        <a href="/tags/Maven/" class="print-no-link">#Maven</a>
+      
+        <a href="/tags/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86/" class="print-no-link">#资源管理</a>
       
     </div>
   
@@ -399,7 +407,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>maven 的resources标签使用</div>
+      <div>Maven resources 标签用法</div>
       <div>https://www.zshell.top/3232883387.html</div>
     </div>
     <div class="license-meta">
@@ -415,11 +423,6 @@
           <div>2019年9月26日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -449,9 +452,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1155163571.html" title="springboot 添加自定义过滤器，servlet,监听器,拦截器">
+                      <a href="/1155163571.html" title="Spring Boot 注册过滤器、Servlet、监听器和拦截器">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">springboot 添加自定义过滤器，servlet,监听器,拦截器</span>
+                        <span class="hidden-mobile">Spring Boot 注册过滤器、Servlet、监听器和拦截器</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -459,8 +462,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2246394244.html" title="netty buttyBuf的三种复制方式">
-                        <span class="hidden-mobile">netty buttyBuf的三种复制方式</span>
+                      <a href="/2246394244.html" title="Netty ByteBuf 的三种复制方式">
+                        <span class="hidden-mobile">Netty ByteBuf 的三种复制方式</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

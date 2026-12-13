@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/3537035799.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="Mysql 开启远程登录 1.连接mysqlmysql -uroot -p  2.切换到mysql数据库use mysql  3.查看当前root用户,(其实就是user表的一条记录)select user,host from user  3.1 初始化密码（刚安装可能是没有密码的）#如果没有初始化mysql密码的，可以使用下面语句  #旧版本 update user set password&#x3D;P">
+    <meta name="description" content="整理 MySQL 用户登录、密码设置和远程访问相关的配置笔记。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Mysql 开启远程登录,设置密码">
+<meta property="og:title" content="MySQL 远程登录与密码设置">
 <meta property="og:url" content="https://www.zshell.top/3537035799.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="Mysql 开启远程登录 1.连接mysqlmysql -uroot -p  2.切换到mysql数据库use mysql  3.查看当前root用户,(其实就是user表的一条记录)select user,host from user  3.1 初始化密码（刚安装可能是没有密码的）#如果没有初始化mysql密码的，可以使用下面语句  #旧版本 update user set password&#x3D;P">
+<meta property="og:description" content="整理 MySQL 用户登录、密码设置和远程访问相关的配置笔记。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-06-02T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-06-02T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="mysql">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="用户管理">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>Mysql 开启远程登录,设置密码 - 黄朝雨的个人BLOG</title>
+  <title>MySQL 远程登录与密码设置 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Mysql 开启远程登录,设置密码"></span>
+            <span id="subtitle" data-typed-text="MySQL 远程登录与密码设置"></span>
           
         </div>
 
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Mysql 开启远程登录,设置密码</h1>
+            <h1 id="seo-header">MySQL 远程登录与密码设置</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="Mysql-开启远程登录"><a href="#Mysql-开启远程登录" class="headerlink" title="Mysql 开启远程登录"></a>Mysql 开启远程登录</h1><hr>
+                <h2 id="Mysql-开启远程登录"><a href="#Mysql-开启远程登录" class="headerlink" title="Mysql 开启远程登录"></a>Mysql 开启远程登录</h2><hr>
 <h2 id="1-连接mysql"><a href="#1-连接mysql" class="headerlink" title="1.连接mysql"></a>1.连接mysql</h2><pre><code class="hljs">mysql -uroot -p
 </code></pre>
 <h2 id="2-切换到mysql数据库"><a href="#2-切换到mysql数据库" class="headerlink" title="2.切换到mysql数据库"></a>2.切换到mysql数据库</h2><pre><code class="hljs">use mysql
@@ -354,11 +357,34 @@ FLUSH PRIVILEGES;
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/mysql/" class="print-no-link">#mysql</a>
+        <a href="/tags/MySQL/" class="print-no-link">#MySQL</a>
+      
+        <a href="/tags/%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86/" class="print-no-link">#用户管理</a>
       
     </div>
   
@@ -370,7 +396,7 @@ FLUSH PRIVILEGES;
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>Mysql 开启远程登录,设置密码</div>
+      <div>MySQL 远程登录与密码设置</div>
       <div>https://www.zshell.top/3537035799.html</div>
     </div>
     <div class="license-meta">
@@ -386,11 +412,6 @@ FLUSH PRIVILEGES;
           <div>2019年6月3日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -420,9 +441,9 @@ FLUSH PRIVILEGES;
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1321738366.html" title="apache.commons.lang3 优雅的解决为空则返回默认值功能">
+                      <a href="/1321738366.html" title="Apache Commons Lang：为空值提供默认值">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">apache.commons.lang3 优雅的解决为空则返回默认值功能</span>
+                        <span class="hidden-mobile">Apache Commons Lang：为空值提供默认值</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -430,8 +451,8 @@ FLUSH PRIVILEGES;
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2618678352.html" title="mysql 完整改密码步骤">
-                        <span class="hidden-mobile">mysql 完整改密码步骤</span>
+                      <a href="/2618678352.html" title="忘记 MySQL 密码后的处理记录">
+                        <span class="hidden-mobile">忘记 MySQL 密码后的处理记录</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/page/11/"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -211,7 +213,7 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/home-bg.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.2)">
       <div class="banner-text text-center fade-in-up">
@@ -255,15 +257,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/185232587.html" target="_blank">
-          服务器安装jekyll，搭建自己的博客
+        <a href="/2527058159.html" target="_blank">
+          在 Linux 服务器上启用 BBR
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/185232587.html" target="_blank">
+      <a class="index-excerpt index-excerpt__noimg" href="/2527058159.html" target="_blank">
         <div>
-          ​	本来图方便使用gitpage做静态博客，但国内访问速度太慢，并且因为自己也有服务器，打算移动到自己服务器上，然后定时从github上同步代码，自己写博客仍然直接push到github，使用方式不变。 ​	并且这样也可以在DNS上将国内解析到服务器，国外解析到gitpage，这样一方面节省流量，一方面国内国外速度都能得到保障。下面讲具体步骤。 1 安装ruby 更新apt索引  1apt -ge
+          先确认服务器的内核版本，再记录拥塞控制算法的配置和检查方式。
         </div>
       </a>
 
@@ -277,11 +279,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Linux/" class="category-chain-item">Linux</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/jekyll/">#jekyll</a>
+              <a href="/tags/Linux/">#Linux</a>
+            
+              <a href="/tags/%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/">#网络配置</a>
+            
+              <a href="/tags/BBR/">#BBR</a>
             
           </div>
         
@@ -296,14 +330,14 @@
       <h2 class="index-header">
         
         <a href="/1072269388.html" target="_blank">
-          h2数据库初探
+          初探 H2 数据库
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1072269388.html" target="_blank">
         <div>
-          首先是这个h2数据库的官网http://www.h2database.com 当前最新的maven： 12345&lt;dependency&gt;    &lt;groupId&gt;com.h2database&lt;/groupId&gt;    &lt;artifactId&gt;h2&lt;/artifactId&gt;    &lt;version&gt;1.4.200&lt;/ver
+          从 H2 官网和控制台开始，记录第一次使用这个轻量级数据库的过程。
         </div>
       </a>
 
@@ -317,11 +351,32 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/h2/">#h2</a>
+              <a href="/tags/H2/">#H2</a>
             
               <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">#数据库</a>
             
@@ -338,14 +393,14 @@
       <h2 class="index-header">
         
         <a href="/2543870335.html" target="_blank">
-          netty监听本地端口引发的问题
+          Netty 本地测试正常，上云后却无法访问
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2543870335.html" target="_blank">
         <div>
-          ​	昨天用netty写了一个内网穿透工具，服务器用的时阿里云，本地测试没问题后打算放服务器上测试一下，结果就是不能访问。 ​	首先阿里云防火墙端口也打开了，首先怀疑阿里云防火墙配置不能立刻生效，结果等了十几分钟还是不行，然后又换了一台端口本来已经打开了的服务器，结果还是不行。 ​	真是奇怪？能确定第二台服务器的端口是打开了的，也能确定程序在本地跑是正常的？？？？？？？？？ ​	最后竟然是因为net
+          同一段服务端代码在本机能连通，换到云服务器后却不行。最后把排查重点放到了监听地址上。
         </div>
       </a>
 
@@ -359,13 +414,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/" class="category-chain-item">Netty</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/netty/">#netty</a>
+              <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/">#问题排查</a>
             
-              <a href="/tags/%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/">#遇到的问题</a>
+              <a href="/tags/Netty/">#Netty</a>
+            
+              <a href="/tags/%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/">#网络配置</a>
             
           </div>
         
@@ -380,14 +465,14 @@
       <h2 class="index-header">
         
         <a href="/3460644164.html" target="_blank">
-          netty遇到的一个bug
+          Netty 启动报错：重复使用非共享 Handler
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3460644164.html" target="_blank">
         <div>
-          ​	启动netty报如下异常，工具异常提示能确定重复使用Handler导致的，但我检查了代码不知道是哪里重复使用的。 12345678910111213141516171819202122io.netty.channel.ChannelPipelineException: com.hcy.FrpsHandler is not a @Sharable handler, so can&#x27;t b
+          异常提示 Handler 没有标记为可共享，但代码里看不出哪里复用了实例，顺着初始化过程查找原因。
         </div>
       </a>
 
@@ -401,13 +486,41 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/" class="category-chain-item">Netty</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/netty/">#netty</a>
+              <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/">#问题排查</a>
             
-              <a href="/tags/%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/">#遇到的问题</a>
+              <a href="/tags/Netty/">#Netty</a>
             
           </div>
         
@@ -422,14 +535,14 @@
       <h2 class="index-header">
         
         <a href="/3399176269.html" target="_blank">
-          springboot Maven打包
+          Maven 打包 Spring Boot 项目时丢失依赖
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3399176269.html" target="_blank">
         <div>
-          今天使用maven命令打包springboot项目成可执行jar，总是无法成功。表现为打包的jar包只有项目本身的Class，不包含依赖。 但是把项目文件复制到其他目录就能正常使用。后来发现原因是这这样。 项目是一个多Module项目，父pom中这样写的。 123456789101112131415161718192021&lt;build&gt;       &lt;pluginManageme
+          多模块项目生成的 JAR 只有自身的 class 文件，换个目录却正常。问题线索藏在父 POM 里。
         </div>
       </a>
 
@@ -443,13 +556,45 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/maven/">#maven</a>
+              <a href="/tags/Maven/">#Maven</a>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/Spring-Boot/">#Spring Boot</a>
+            
+              <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/">#问题排查</a>
+            
+              <a href="/tags/%E6%89%93%E5%8C%85%E9%83%A8%E7%BD%B2/">#打包部署</a>
             
           </div>
         
@@ -464,14 +609,14 @@
       <h2 class="index-header">
         
         <a href="/643050368.html" target="_blank">
-          springboot配置MappingJackson2HttpMessageConverter最佳实践
+          自定义 Spring Boot 的 Jackson 消息转换器
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/643050368.html" target="_blank">
         <div>
-          ​	 上篇讲了，SpringMvc是如何将返回值转成Json的， 默认情况下Springboot是如何配置HandlerAdapter的，如何根据配置文件影响到ObjectMapper的创建的。 下面讲一讲如何做才是最佳实践，如何做能满足需求。 1. 最大限度使用Springboot的自动配置如果我们想最大限度使用Springboot，且想修改接口返回Json格式等，那么我们可以在配置文件中配置常
+          接着自动配置的分析，讨论项目需要调整 JSON 输出规则时应该在哪里配置。
         </div>
       </a>
 
@@ -485,17 +630,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/Spring-Boot/">#Spring Boot</a>
             
-              <a href="/tags/jackson/">#jackson</a>
+              <a href="/tags/JSON/">#JSON</a>
             
-              <a href="/tags/HttpMessageConverter/">#HttpMessageConverter</a>
-            
-              <a href="/tags/json/">#json</a>
+              <a href="/tags/Jackson/">#Jackson</a>
             
           </div>
         
@@ -510,14 +681,14 @@
       <h2 class="index-header">
         
         <a href="/3222672442.html" target="_blank">
-          springboot如何自动配置MappingJackson2HttpMessageConverter
+          Spring Boot 如何自动配置 MappingJackson2HttpMessageConverter
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3222672442.html" target="_blank">
         <div>
-          ​	 springboot开箱即用，写一个Controller，再配合RestController，无需其他配置，就能直接返回Json到前台，那他是怎么做到的呢?，如何定制它?，因为只靠默认是不能满足我们的需求的，花了点时间看下源码，进行如下总结。 springmvc如何将返回值转成json的我们知道，当请求到达DispatchServlet时，该servlet会查找到对应的HandlerMapp
+          从控制器返回对象说起，追踪 Spring Boot 为 JSON 响应配置消息转换器的过程。
         </div>
       </a>
 
@@ -531,17 +702,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/Spring-Boot/">#Spring Boot</a>
             
-              <a href="/tags/jackson/">#jackson</a>
+              <a href="/tags/Jackson/">#Jackson</a>
             
-              <a href="/tags/HttpMessageConverter/">#HttpMessageConverter</a>
-            
-              <a href="/tags/json/">#json</a>
+              <a href="/tags/%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE/">#自动配置</a>
             
           </div>
         
@@ -556,14 +753,14 @@
       <h2 class="index-header">
         
         <a href="/2275841253.html" target="_blank">
-          安卓手机usb共享网络导致window10底部卡住
+          Android USB 网络共享导致 Windows 10 任务栏卡顿
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2275841253.html" target="_blank">
         <div>
-          ​	家里网络不好，手机开热点不稳定，所以使用手机的usb共享网络供电脑上网，但在window10下会导致底部状态栏卡死的现象，使用下面的方法能够解决问题。
+          手机热点不稳定，改用 USB 共享网络后任务栏却卡住了。记录这次排查经历。
         </div>
       </a>
 
@@ -577,11 +774,36 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/usb%E5%85%B1%E4%BA%AB%E7%BD%91%E7%BB%9C/">#usb共享网络</a>
+              <a href="/tags/Android/">#Android</a>
+            
+              <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/">#问题排查</a>
+            
+              <a href="/tags/Windows/">#Windows</a>
             
           </div>
         
@@ -596,14 +818,14 @@
       <h2 class="index-header">
         
         <a href="/736025888.html" target="_blank">
-          记一次跨域问题
+          Spring Boot 已配置跨域，为什么浏览器仍然报错？
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/736025888.html" target="_blank">
         <div>
-          springboot项目，后台已经配置好允许跨域，但前台仍是报跨域问题无法通过，追踪源码+debug发现原因，这里记录一下。 案发场景：  springboot项目。 已重写WebMvcConfigurationSupport的addCorsMappings(CorsRegistry registry) 方法，并添加了允许跨域的逻辑。 跨域的原因是在http协议下发送https请求，引起的跨域。
+          重写 addCorsMappings 后请求仍然失败，沿着 Spring MVC 源码调试配置生效的过程。
         </div>
       </a>
 
@@ -617,11 +839,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/springboot/">#springboot</a>
+              <a href="/tags/Spring-Boot/">#Spring Boot</a>
+            
+              <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/">#问题排查</a>
+            
+              <a href="/tags/Spring-MVC/">#Spring MVC</a>
             
               <a href="/tags/%E8%B7%A8%E5%9F%9F/">#跨域</a>
             
@@ -638,14 +892,14 @@
       <h2 class="index-header">
         
         <a href="/2519329010.html" target="_blank">
-          记一次Jackson引发的血案
+          记一次 Jackson 与 Fastjson 混用引发的问题
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2519329010.html" target="_blank">
         <div>
-          记一次Jackson引发的血案一昨天修改项目，想用Jackson逐渐替换项目中使用的Fastjson，项目较旧，已经配置了FastJsonHttpMessageConverter用于springmvc的返回值序列化，这是前提。 二既然是用了Jackson解析json，有几个接口返回值里里有JsonNode类型，这是jackson的类，FastJson无法序列化，所以配置文件里添加了MappingJ
+          旧项目已经配置了 Fastjson 转换器，逐步引入 Jackson 后，返回值的序列化行为却和预期不同。
         </div>
       </a>
 
@@ -659,15 +913,45 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/java/">#java</a>
+              <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/">#问题排查</a>
             
-              <a href="/tags/jackson/">#jackson</a>
+              <a href="/tags/JSON/">#JSON</a>
             
-              <a href="/tags/springmvc%E8%BF%94%E5%9B%9E%E5%80%BC%E8%BF%87%E6%BB%A4null/">#springmvc返回值过滤null</a>
+              <a href="/tags/Spring-MVC/">#Spring MVC</a>
+            
+              <a href="/tags/Jackson/">#Jackson</a>
             
           </div>
         

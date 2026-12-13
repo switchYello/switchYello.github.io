@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1388974441.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,23 +21,24 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="prometheus函数的理解最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看rate()函数这个函数接受一个范围counter序列，他能返回每秒钟的qps，因为counter是单调递增的，我才他是将最后一个记录的值减去第一个记录的值，再除以时间段的总秒数得到一个浮点型数字，表示每秒增长的数量。这个函数只能返回每秒的数量，如果需要每分钟的可以自己乘">
+    <meta name="description" content="结合监控指标和查询结果，记录自己理解 PromQL 函数含义的过程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="prometheus函数的理解">
+<meta property="og:title" content="如何理解 Prometheus 查询函数">
 <meta property="og:url" content="https://www.zshell.top/1388974441.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="prometheus函数的理解最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看rate()函数这个函数接受一个范围counter序列，他能返回每秒钟的qps，因为counter是单调递增的，我才他是将最后一个记录的值减去第一个记录的值，再除以时间段的总秒数得到一个浮点型数字，表示每秒增长的数量。这个函数只能返回每秒的数量，如果需要每分钟的可以自己乘">
+<meta property="og:description" content="结合监控指标和查询结果，记录自己理解 PromQL 函数含义的过程。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-04-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.691Z">
+<meta property="article:modified_time" content="2021-04-30T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="prometheus">
-<meta property="article:tag" content="grafana">
+<meta property="article:tag" content="监控">
+<meta property="article:tag" content="Prometheus">
+<meta property="article:tag" content="PromQL">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>prometheus函数的理解 - 黄朝雨的个人BLOG</title>
+  <title>如何理解 Prometheus 查询函数 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -219,13 +222,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="prometheus函数的理解"></span>
+            <span id="subtitle" data-typed-text="如何理解 Prometheus 查询函数"></span>
           
         </div>
 
@@ -296,12 +299,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">prometheus函数的理解</h1>
+            <h1 id="seo-header">如何理解 Prometheus 查询函数</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="prometheus函数的理解"><a href="#prometheus函数的理解" class="headerlink" title="prometheus函数的理解"></a>prometheus函数的理解</h1><h2 id="最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看"><a href="#最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看" class="headerlink" title="最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看"></a>最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看</h2><h3 id="rate-函数"><a href="#rate-函数" class="headerlink" title="rate()函数"></a>rate()函数</h3><p>这个函数接受一个范围counter序列，他能返回每秒钟的qps，因为counter是单调递增的，我才他是将最后一个记录的值减去第一个记录的值，再除以时间段的总秒数<br>得到一个浮点型数字，表示每秒增长的数量。这个函数只能返回每秒的数量，如果需要每分钟的可以自己乘以60，因为是浮点类型的，所以精度应该还可以接受。</p>
+                <h2 id="最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看"><a href="#最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看" class="headerlink" title="最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看"></a>最近在研究prometheus，花了一天时间理解了几个主要函数的原理，现在记录以下，给以后的自己看</h2><h3 id="rate-函数"><a href="#rate-函数" class="headerlink" title="rate()函数"></a>rate()函数</h3><p>这个函数接受一个范围counter序列，他能返回每秒钟的qps，因为counter是单调递增的，我才他是将最后一个记录的值减去第一个记录的值，再除以时间段的总秒数<br>得到一个浮点型数字，表示每秒增长的数量。这个函数只能返回每秒的数量，如果需要每分钟的可以自己乘以60，因为是浮点类型的，所以精度应该还可以接受。</p>
 <p>与之对应的还有一个increase()函数，他能求出参数指定的counter序列的首尾数值只差，但他其实是先计算出rate(),再乘以时间段的秒数得出来的。<br>相当于给rate()函数包一层。官方推荐得到的值只用于人工查看时方便阅读使用。</p>
 <h3 id="sum-函数"><a href="#sum-函数" class="headerlink" title="sum()函数"></a>sum()函数</h3><p>他的用法如下</p>
 <blockquote>
@@ -338,13 +341,43 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/%E7%9B%91%E6%8E%A7/" class="category-chain-item">监控</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/prometheus/" class="print-no-link">#prometheus</a>
+        <a href="/tags/%E7%9B%91%E6%8E%A7/" class="print-no-link">#监控</a>
       
-        <a href="/tags/grafana/" class="print-no-link">#grafana</a>
+        <a href="/tags/Prometheus/" class="print-no-link">#Prometheus</a>
+      
+        <a href="/tags/PromQL/" class="print-no-link">#PromQL</a>
       
     </div>
   
@@ -356,7 +389,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>prometheus函数的理解</div>
+      <div>如何理解 Prometheus 查询函数</div>
       <div>https://www.zshell.top/1388974441.html</div>
     </div>
     <div class="license-meta">
@@ -372,11 +405,6 @@
           <div>2021年5月1日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -406,9 +434,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1679439756.html" title="spring项目，外部文件读取">
+                      <a href="/1679439756.html" title="Spring 项目读取外部文件">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">spring项目，外部文件读取</span>
+                        <span class="hidden-mobile">Spring 项目读取外部文件</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -416,8 +444,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2591061718.html" title="git同步远程已删除的分支">
-                        <span class="hidden-mobile">git同步远程已删除的分支</span>
+                      <a href="/2591061718.html" title="Git 清理远程已删除的分支引用">
+                        <span class="hidden-mobile">Git 清理远程已删除的分支引用</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

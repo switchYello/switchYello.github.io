@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top/1878396521.html"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -19,22 +21,23 @@
   <meta name="author" content="hcy">
   <meta name="keywords" content="黄朝雨,huangchaoyu">
   
-    <meta name="description" content="netty 不要要在future监听器的回掉函数中抛出异常promise身上添加的监听器，当promise完成过后，会回掉&#96;notifyListeners();&#96;方法。通知所有的监听器 在监听器内抛出的异常都会被吃掉打印出来。  1234567891011121314151617181920212223242526272829303132333435363738394041424344454647">
+    <meta name="description" content="监听器中的异常会传到哪里？从回调执行过程看它和普通同步调用的区别。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="netty 不要要在future监听器的回掉函数中抛出异常">
+<meta property="og:title" content="不要在 Netty Future 监听器的回调中抛出异常">
 <meta property="og:url" content="https://www.zshell.top/1878396521.html">
 <meta property="og:site_name" content="黄朝雨的个人BLOG">
-<meta property="og:description" content="netty 不要要在future监听器的回掉函数中抛出异常promise身上添加的监听器，当promise完成过后，会回掉&#96;notifyListeners();&#96;方法。通知所有的监听器 在监听器内抛出的异常都会被吃掉打印出来。  1234567891011121314151617181920212223242526272829303132333435363738394041424344454647">
+<meta property="og:description" content="监听器中的异常会传到哪里？从回调执行过程看它和普通同步调用的区别。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-11-06T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T07:24:36.687Z">
+<meta property="article:modified_time" content="2019-11-06T16:00:00.000Z">
 <meta property="article:author" content="黄朝雨">
-<meta property="article:tag" content="netty">
+<meta property="article:tag" content="Netty">
+<meta property="article:tag" content="异常处理">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>netty 不要要在future监听器的回掉函数中抛出异常 - 黄朝雨的个人BLOG</title>
+  <title>不要在 Netty Future 监听器的回调中抛出异常 - 黄朝雨的个人BLOG</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -218,13 +221,13 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/gene-head-img.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="netty 不要要在future监听器的回掉函数中抛出异常"></span>
+            <span id="subtitle" data-typed-text="不要在 Netty Future 监听器的回调中抛出异常"></span>
           
         </div>
 
@@ -247,7 +250,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          314 字
+          297 字
         
       </span>
     
@@ -295,12 +298,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">netty 不要要在future监听器的回掉函数中抛出异常</h1>
+            <h1 id="seo-header">不要在 Netty Future 监听器的回调中抛出异常</h1>
             
             
               <div class="markdown-body">
                 
-                <h3 id="netty-不要要在future监听器的回掉函数中抛出异常"><a href="#netty-不要要在future监听器的回掉函数中抛出异常" class="headerlink" title="netty 不要要在future监听器的回掉函数中抛出异常"></a>netty 不要要在future监听器的回掉函数中抛出异常</h3><pre><code class="hljs">promise身上添加的监听器，当promise完成过后，会回掉`notifyListeners();`方法。通知所有的监听器
+                <pre><code class="hljs">promise身上添加的监听器，当promise完成过后，会回掉`notifyListeners();`方法。通知所有的监听器
 在监听器内抛出的异常都会被吃掉打印出来。
 </code></pre>
 <figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br></pre></td><td class="code"><pre><code class="hljs dart"><br>	<span class="hljs-comment">//判断是否要通知监听器</span><br>   private <span class="hljs-keyword">void</span> <span class="hljs-title function_">notifyListeners</span>() &#123;<br>        <span class="hljs-title class_">EventExecutor</span> executor = <span class="hljs-title function_">executor</span>();<br>        <span class="hljs-keyword">if</span> (executor.<span class="hljs-title function_">inEventLoop</span>()) &#123;<br>            <span class="hljs-keyword">final</span> <span class="hljs-title class_">InternalThreadLocalMap</span> threadLocals = <span class="hljs-title class_">InternalThreadLocalMap</span>.<span class="hljs-title function_">get</span>();<br>            <span class="hljs-keyword">final</span> <span class="hljs-built_in">int</span> stackDepth = threadLocals.<span class="hljs-title function_">futureListenerStackDepth</span>();<br>            <span class="hljs-keyword">if</span> (stackDepth &lt; MAX_LISTENER_STACK_DEPTH) &#123;<br>                threadLocals.<span class="hljs-title function_">setFutureListenerStackDepth</span>(stackDepth + <span class="hljs-number">1</span>);<br>                <span class="hljs-keyword">try</span> &#123;<br>                    <span class="hljs-title function_">notifyListenersNow</span>();<br>                &#125; <span class="hljs-keyword">finally</span> &#123;<br>                    threadLocals.<span class="hljs-title function_">setFutureListenerStackDepth</span>(stackDepth);<br>                &#125;<br>                <span class="hljs-keyword">return</span>;<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-title function_">safeExecute</span>(executor, <span class="hljs-keyword">new</span> <span class="hljs-title class_">Runnable</span>() &#123;<br>            <span class="hljs-meta">@Override</span><br>            public <span class="hljs-keyword">void</span> <span class="hljs-title function_">run</span>() &#123;<br>                <span class="hljs-title function_">notifyListenersNow</span>();<br>            &#125;<br>        &#125;);<br>    &#125;<br><br>	<span class="hljs-comment">//根据监听器类不同的处理方法</span><br>private <span class="hljs-keyword">void</span> <span class="hljs-title function_">notifyListenersNow</span>() &#123;<br>    <span class="hljs-title class_">Object</span> listeners;<br>    synchronized (<span class="hljs-keyword">this</span>) &#123;<br>        <span class="hljs-comment">// Only proceed if there are listeners to notify and we are not already notifying listeners.</span><br>        <span class="hljs-keyword">if</span> (notifyingListeners || <span class="hljs-keyword">this</span>.listeners == <span class="hljs-keyword">null</span>) &#123;<br>            <span class="hljs-keyword">return</span>;<br>        &#125;<br>        notifyingListeners = <span class="hljs-keyword">true</span>;<br>        listeners = <span class="hljs-keyword">this</span>.listeners;<br>        <span class="hljs-keyword">this</span>.listeners = <span class="hljs-keyword">null</span>;<br>    &#125;<br>    <span class="hljs-keyword">for</span> (;;) &#123;<br>        <span class="hljs-keyword">if</span> (listeners instanceof <span class="hljs-title class_">DefaultFutureListeners</span>) &#123;<br>            <span class="hljs-title function_">notifyListeners0</span>((<span class="hljs-title class_">DefaultFutureListeners</span>) listeners);<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            <span class="hljs-title function_">notifyListener0</span>(<span class="hljs-keyword">this</span>, (<span class="hljs-title class_">GenericFutureListener</span>&lt;?&gt;) listeners);<br>        &#125;<br>        synchronized (<span class="hljs-keyword">this</span>) &#123;<br>            <span class="hljs-keyword">if</span> (<span class="hljs-keyword">this</span>.listeners == <span class="hljs-keyword">null</span>) &#123;<br>                <span class="hljs-comment">// Nothing can throw from within this method, so setting notifyingListeners back to false does not</span><br>                <span class="hljs-comment">// need to be in a finally block.</span><br>                notifyingListeners = <span class="hljs-keyword">false</span>;<br>                <span class="hljs-keyword">return</span>;<br>            &#125;<br>            listeners = <span class="hljs-keyword">this</span>.listeners;<br>            <span class="hljs-keyword">this</span>.listeners = <span class="hljs-keyword">null</span>;<br>        &#125;<br>    &#125;<br>&#125;<br><br><br>	<span class="hljs-comment">//循环遍历所有的监听器</span><br>private <span class="hljs-keyword">void</span> <span class="hljs-title function_">notifyListeners0</span>(<span class="hljs-title class_">DefaultFutureListeners</span> listeners) &#123;<br>    <span class="hljs-title class_">GenericFutureListener</span>&lt;?&gt;[] a = listeners.<span class="hljs-title function_">listeners</span>();<br>    <span class="hljs-built_in">int</span> size = listeners.<span class="hljs-title function_">size</span>();<br>    <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; size; i ++) &#123;<br>        <span class="hljs-title function_">notifyListener0</span>(<span class="hljs-keyword">this</span>, a[i]);<br>    &#125;<br>&#125;<br><span class="hljs-comment">//回掉operationComplete方法，捕获所有的Throwable并warn输出出来</span><br>  private <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">notifyListener0</span>(<span class="hljs-title class_">Future</span> future, <span class="hljs-title class_">GenericFutureListener</span> l) &#123;<br>    <span class="hljs-keyword">try</span> &#123;<br>        l.<span class="hljs-title function_">operationComplete</span>(future);<br>    &#125; <span class="hljs-keyword">catch</span> (<span class="hljs-title class_">Throwable</span> t) &#123;<br>        <span class="hljs-keyword">if</span> (logger.<span class="hljs-title function_">isWarnEnabled</span>()) &#123;<br>            logger.<span class="hljs-title function_">warn</span>(<span class="hljs-string">&quot;An exception was thrown by &quot;</span> + l.<span class="hljs-title function_">getClass</span>().<span class="hljs-title function_">getName</span>() + <span class="hljs-string">&quot;.operationComplete()&quot;</span>, t);<br>        &#125;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
@@ -315,11 +318,41 @@
             <div>
               <div class="post-metas my-3">
   
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/Netty/" class="category-chain-item">Netty</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/netty/" class="print-no-link">#netty</a>
+        <a href="/tags/Netty/" class="print-no-link">#Netty</a>
+      
+        <a href="/tags/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86/" class="print-no-link">#异常处理</a>
       
     </div>
   
@@ -331,7 +364,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>netty 不要要在future监听器的回掉函数中抛出异常</div>
+      <div>不要在 Netty Future 监听器的回调中抛出异常</div>
       <div>https://www.zshell.top/1878396521.html</div>
     </div>
     <div class="license-meta">
@@ -347,11 +380,6 @@
           <div>2019年11月7日</div>
         </div>
       
-      
-        <div class="license-meta-item license-meta-date">
-          <div>更新于</div>
-          <div>2026年12月13日</div>
-        </div>
       
       
         <div class="license-meta-item">
@@ -381,9 +409,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/1825389021.html" title="netty应该怎样处理异常">
+                      <a href="/1825389021.html" title="Netty 应该怎样处理异常？">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">netty应该怎样处理异常</span>
+                        <span class="hidden-mobile">Netty 应该怎样处理异常？</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -391,8 +419,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/1766048619.html" title="springSecurity的两种rememberMe方式">
-                        <span class="hidden-mobile">springSecurity的两种rememberMe方式</span>
+                      <a href="/1766048619.html" title="Spring Security 的两种 Remember Me 实现">
+                        <span class="hidden-mobile">Spring Security 的两种 Remember Me 实现</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

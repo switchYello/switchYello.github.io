@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
   <link rel="icon" href="/img/favicon.ico">
   
+    <link rel="canonical" href="https://www.zshell.top"/>
+  
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -211,7 +213,7 @@
   
 
 <div id="banner" class="banner" false
-     style="background: url('/img/home-bg.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.2)">
       <div class="banner-text text-center fade-in-up">
@@ -256,14 +258,14 @@
       <h2 class="index-header">
         
         <a href="/2533120135.html" target="_blank">
-          project reactor切换线程导致内存溢出的坑
+          Project Reactor 切换线程时的内存溢出问题
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2533120135.html" target="_blank">
         <div>
-          reactor会在很多地方使用到缓存，或者称为预取功能。但当上游生产的对象比较大想要减少预取的数量时可能会踩到坑，需要格外注意。事例代码123456789101112131415161718public static void main(String[] args) &#123;    Flux.range(0, 10000)            .buffer(1)            //
+          上游生成的对象很大，即使减少了预取数量，切换线程后仍可能占用大量内存。用示例追踪缓存的位置。
         </div>
       </a>
 
@@ -277,13 +279,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E5%93%8D%E5%BA%94%E5%BC%8F%E7%BC%96%E7%A8%8B/" class="category-chain-item">响应式编程</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/java/">#java</a>
+              <a href="/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/">#问题排查</a>
             
-              <a href="/tags/reactor/">#reactor</a>
+              <a href="/tags/Project-Reactor/">#Project Reactor</a>
+            
+              <a href="/tags/%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86/">#内存管理</a>
             
           </div>
         
@@ -298,14 +330,14 @@
       <h2 class="index-header">
         
         <a href="/2533120124.html" target="_blank">
-          docker使用macvlan获取独立ip
+          用 Docker macvlan 给容器分配独立 IP
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2533120124.html" target="_blank">
         <div>
-          docker使用macvlan获取独立ipdocker启动的容器会获取一个docker分配的内网ip，一般是172开头。现在想让容器内获取一个与宿主机同级别的ip，在路由器看来是两个独立的设备。 这里需要使用linux的 macvlan功能，他可以把物理网卡虚拟出来一个，让其拥有独立的mac地址，在路由器看来就是独立的设备。 docker macvlan的官方文档 操作 使用docker命令创建一
+          希望容器像局域网中的独立设备一样拥有自己的地址，记录 macvlan 网络的配置方式。
         </div>
       </a>
 
@@ -319,55 +351,43 @@
           </div>
         
         
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
             
-              <a href="/tags/linux/">#linux</a>
-            
-              <a href="/tags/docker/">#docker</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
 
-  <div class="row mx-auto index-card">
+<span class="category-chains">
+  
+  
     
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
     
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/3242209425.html" target="_blank">
-          /etc/systemd/system和/lib/systemd/system的区别
-        </a>
-      </h2>
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Docker/" class="category-chain-item">Docker</a>
+  
+  
 
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/3242209425.html" target="_blank">
-        <div>
-          &#x2F;etc&#x2F;systemd&#x2F;system和&#x2F;lib&#x2F;systemd&#x2F;system的区别记录一下这个问题： 我们系统里存在这两个目录都是可以存放systemd执行的配置文件的。他们有什么区别呢？  &#x2F;etc&#x2F;systemd&#x2F;system &#x2F;lib&#x2F;systemd&#x2F;system  优先
-        </div>
-      </a>
+  
 
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2025-04-30 00:00" pubdate>
-              2025-04-30
-            </time>
+      </span>
+    
+  
+</span>
+
           </div>
-        
         
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/linux/">#linux</a>
+              <a href="/tags/%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/">#网络配置</a>
             
-              <a href="/tags/systemctl/">#systemctl</a>
+              <a href="/tags/Docker/">#Docker</a>
+            
+              <a href="/tags/macvlan/">#macvlan</a>
             
           </div>
         
@@ -382,14 +402,14 @@
       <h2 class="index-header">
         
         <a href="/1745260155.html" target="_blank">
-          如何删除 syncthing 中忽略的文件
+          如何删除 Syncthing 中已忽略的文件？
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/1745260155.html" target="_blank">
         <div>
-          如何删除 syncthing 中忽略的文件记录一下这个问题： 首先我又两台机器：    机器 作用    PC 数据发送方   SERVER 中转或备份   现在我有一些数据，先前是从PC同步到SERVER了的，后面我不想同步这些数据了。如果我只是简单的增加忽略模式，那先前已经同步到SERVER上的并不会被删除。按照下面步骤可以实现删除的效果，其实是利用了 恢复本地改变 的功能 操作步骤： PC端
+          同步规则忽略文件后，磁盘上的旧文件仍然存在。记录处理这些残留文件的经历。
         </div>
       </a>
 
@@ -403,13 +423,106 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%90%9E%E4%BA%8B%E6%83%85/" class="category-chain-item">搞事情</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/linux/">#linux</a>
+              <a href="/tags/Syncthing/">#Syncthing</a>
             
-              <a href="/tags/syncthing/">#syncthing</a>
+              <a href="/tags/%E6%96%87%E4%BB%B6%E5%90%8C%E6%AD%A5/">#文件同步</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/3242209425.html" target="_blank">
+          systemd 两个系统服务目录有什么区别？
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/3242209425.html" target="_blank">
+        <div>
+          对比 /etc/systemd/system 和 /lib/systemd/system，区分本地服务配置与软件包提供的单元文件。
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2025-04-30 00:00" pubdate>
+              2025-04-30
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/" class="category-chain-item">运维部署</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E9%83%A8%E7%BD%B2/Linux/" class="category-chain-item">Linux</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/Linux/">#Linux</a>
+            
+              <a href="/tags/%E7%B3%BB%E7%BB%9F%E6%9C%8D%E5%8A%A1/">#系统服务</a>
+            
+              <a href="/tags/systemd/">#systemd</a>
             
           </div>
         
@@ -431,7 +544,7 @@
       
       <a class="index-excerpt index-excerpt__noimg" href="/1880172858.html" target="_blank">
         <div>
-          最近的反思&emsp;&emsp;最近的工作状态不太好，做事情变得拖拉了，精力不足思考问题时感觉头脑不灵活了，尤其是工作到下午的时候犯困。但是晚上10点多到家后反而有精神，平时上床后也得玩手机到12点半至1点才能睡觉，从而形成了恶性循环。 反思&emsp;&emsp; 有哪些问题导致的我最近的变化呢？我将如何改变它：  儿子半夜醒来要抱，夜间睡觉要打断好几次，不能睡完整的觉。&emsp;&emsp
+          白天精神不济，晚上回家却迟迟不睡。回顾最近的作息和工作状态，给自己列出几项改变。
         </div>
       </a>
 
@@ -470,7 +583,9 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/%E6%80%9D%E8%80%83/">#思考</a>
+              <a href="/tags/%E9%9A%8F%E7%AC%94/">#随笔</a>
+            
+              <a href="/tags/%E7%94%9F%E6%B4%BB%E8%AE%B0%E5%BD%95/">#生活记录</a>
             
           </div>
         
@@ -492,7 +607,7 @@
       
       <a class="index-excerpt index-excerpt__noimg" href="/2518805489.html" target="_blank">
         <div>
-          费曼学习法前言&emsp;&emsp; 费曼是一个获取过诺贝尔奖的人，他讲述了一种学习方法，通过这种方法可以让你比别人对事物的学习更快更透彻。   方法描述&emsp;&emsp;  费曼学习法可以简化为四个单词: Concept （概念）、Review （回顾）、Simplify （简化）、Teach （教给别人）。   方法步骤第一步： 假装把它（知识）交给一个小孩子&emsp;&emsp;
+          试着用自己的话把学过的内容讲清楚，从讲不明白的地方找出理解上的缺口。
         </div>
       </a>
 
@@ -531,7 +646,9 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/%E5%AD%A6%E4%B9%A0%E7%90%86%E8%AE%BA/">#学习理论</a>
+              <a href="/tags/%E9%9A%8F%E7%AC%94/">#随笔</a>
+            
+              <a href="/tags/%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95/">#学习方法</a>
             
           </div>
         
@@ -546,14 +663,14 @@
       <h2 class="index-header">
         
         <a href="/227567824.html" target="_blank">
-          shardingjdbc4.x初始化数据源过程
+          Sharding-JDBC 4.x 数据源初始化过程
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/227567824.html" target="_blank">
         <div>
-          shardingjdbc4.x初始化数据源过程前言 看过好几遍了老是忘记，idea点击配置时总是跳转到DataSourceUtil中引起误解。所以我这次要把他记录下来。     使用shardingjdbc4.x配置数据源时，一般我们是这个配置的。那他背后是如何将数据源创建出来的呢，下面请看源码。   1234567891011121314spring.shardingsphere.datasou
+          跟踪应用启动时的数据源创建过程，梳理分片配置和实际数据源之间的关系。
         </div>
       </a>
 
@@ -567,13 +684,43 @@
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/%E4%B8%AD%E9%97%B4%E4%BB%B6/" class="category-chain-item">中间件</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
         
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/java/">#java</a>
+              <a href="/tags/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/">#源码分析</a>
             
-              <a href="/tags/shardingjdbc/">#shardingjdbc</a>
+              <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">#数据库</a>
+            
+              <a href="/tags/Sharding-JDBC/">#Sharding-JDBC</a>
             
           </div>
         
@@ -588,14 +735,14 @@
       <h2 class="index-header">
         
         <a href="/3456619767.html" target="_blank">
-          linux的dns解析
+          Linux 中的 DNS 解析
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/3456619767.html" target="_blank">
         <div>
-          linux的dns解析dns是我们最常用的功能，他就是实现一个目的，域名转换成ip，在linux系统中如何配置最好呢。 最简单的dns系统默认会查找 /etc/resolv.conf 文件查找dns，所以我只要修改该文件就能改变系统使用的dns,像下面这样 123[root@www ~]# vim /etc/resolv.confnameserver 168.95.1.1nameserver 13
+          从常用的域名解析过程说起，整理 Linux 系统中的 DNS 配置和相关工具。
         </div>
       </a>
 
@@ -634,9 +781,11 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/linux/">#linux</a>
+              <a href="/tags/Linux/">#Linux</a>
             
-              <a href="/tags/dns/">#dns</a>
+              <a href="/tags/%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/">#网络配置</a>
+            
+              <a href="/tags/DNS/">#DNS</a>
             
           </div>
         
@@ -651,14 +800,14 @@
       <h2 class="index-header">
         
         <a href="/750222647.html" target="_blank">
-          docker配置使用ipv6
+          为 Docker 配置 IPv6
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/750222647.html" target="_blank">
         <div>
-          &emsp;&emsp; 现在家庭宽带基本都有公网的ipv6地址了，本篇介绍如何让容器内获取到ip6地址，这里说的ip6地址不是从路由器获取的公网地址而是由docker分配的内网地址。当容器内的程序向外部发送消息时docker会进行转换，因此这个地址虽然不能被外部访问，但是可以访问外部也是有价值的。 1.检查本地的ipv6是否正确使用下面命令尝试ping和curl试试能否成功，不成功代表本地的ip
+          家庭宽带已经能使用公网 IPv6，接下来尝试让 Docker 中的服务也用上它。
         </div>
       </a>
 
@@ -697,7 +846,11 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/docker/">#docker</a>
+              <a href="/tags/%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/">#网络配置</a>
+            
+              <a href="/tags/Docker/">#Docker</a>
+            
+              <a href="/tags/IPv6/">#IPv6</a>
             
           </div>
         
@@ -712,14 +865,14 @@
       <h2 class="index-header">
         
         <a href="/2141418386.html" target="_blank">
-          docker compose 安装 ZeroTier 客户端
+          用 Docker Compose 安装 ZeroTier 客户端
         </a>
       </h2>
 
       
       <a class="index-excerpt index-excerpt__noimg" href="/2141418386.html" target="_blank">
         <div>
-          1. compose文件123456789101112131415name: zerotierservices:  zerotier-one:    image: zerotier/zerotier:latest    container_name: zerotier-one    restart: always    cap_add:      - NET_ADMIN      - SYS_AD
+          整理家庭网络中运行 ZeroTier 客户端时使用的 Compose 文件与容器配置。
         </div>
       </a>
 
@@ -758,7 +911,11 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/tags/zeroTier/">#zeroTier</a>
+              <a href="/tags/%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/">#网络配置</a>
+            
+              <a href="/tags/Docker/">#Docker</a>
+            
+              <a href="/tags/ZeroTier/">#ZeroTier</a>
             
           </div>
         
