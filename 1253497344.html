@@ -270,7 +270,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          548 字
+          540 字
         
       </span>
     
@@ -330,20 +330,20 @@
 <p>启动页面我没有截图，稍微看一下基本不用改什么。因为一个人用，数据库选择sqlite3就可以了。他会创建一个用户名为 <code>git</code>作为ssh的user，与gitea的管理员没关系，所以不用修改。</p>
 <h3 id="2-配置"><a href="#2-配置" class="headerlink" title="2. 配置"></a>2. 配置</h3><p>初始时是没有账户的，在页面上自己注册一个就好，第一个用户就是管理员。</p>
 <ol>
-<li>配置ssh展示端口：<br>&emsp;&emsp;在docker映射的data目录下找到这个 <code>/opt/docker/gitea/data/gitea/conf/app.ini</code>配置文件，在  <code>server </code>下面修改 <code>SSH_PORT</code>字段的值为docker映射出来的值。我这里是 222 ,他决定了页面展示的端口，容器内的ssh仍然监听的是22端口不受影响。</li>
+<li>配置ssh展示端口：<br>在docker映射的data目录下找到这个 <code>/opt/docker/gitea/data/gitea/conf/app.ini</code>配置文件，在  <code>server </code>下面修改 <code>SSH_PORT</code>字段的值为docker映射出来的值。我这里是 222 ,他决定了页面展示的端口，容器内的ssh仍然监听的是22端口不受影响。</li>
 </ol>
 <p><img src="/1253497344/1725017785653.png" srcset="/img/loading.gif" lazyload alt="1725017785653"></p>
 <ol start="2">
-<li>配置ssh密钥：<br>&emsp;&emsp; 首先生成一个ssh密钥,生成流程中密码就不要输入了，不然后面每次连接都要输入密码很麻烦。默认会将生成<code>id_rsa, id_rsa.pub</code> 放在用户目录下的<code>.ssh</code>文件夹下。</li>
+<li>配置ssh密钥：<br>首先生成一个ssh密钥,生成流程中密码就不要输入了，不然后面每次连接都要输入密码很麻烦。默认会将生成<code>id_rsa, id_rsa.pub</code> 放在用户目录下的<code>.ssh</code>文件夹下。</li>
 </ol>
 <p>使用这个命令生成密钥：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">ssh-keygen -t rsa<br></code></pre></td></tr></table></figure>
 
 <p>在页面上点击用户头像，将公钥(.pub的那个)文本打开粘贴进去。<br><img src="/1253497344/image.png" srcset="/img/loading.gif" lazyload alt="alt text"></p>
 <ol start="3">
-<li><p>拉取代码：<br>&emsp;&emsp;  接下来页面上创建一个仓库就可以正常拉取代码了。</p>
+<li><p>拉取代码：<br>接下来页面上创建一个仓库就可以正常拉取代码了。</p>
 </li>
-<li><p>使用代理：<br>&emsp;&emsp;  你要像我一样不想暴露到公网可以配置代理服务，git配置代理的方式看我这篇文章<br>《<a href="/2538332822.html">git 设置代理拉取代码</a>》</p>
+<li><p>使用代理：<br>你要像我一样不想暴露到公网可以配置代理服务，git配置代理的方式看我这篇文章<br>《<a href="/2538332822.html">git 设置代理拉取代码</a>》</p>
 </li>
 </ol>
 
